@@ -72,6 +72,8 @@ Let \(\Cl\) be the set of isometry classes in the genus of \(L\), and let \(\Gam
 
 In rank \(16\) the class set is \(\{E_8 \perp E_8,\, D_{16}^+\}\), with \(\lvert\Gamma\rvert = 2 \cdot 696729600^2\) and \(2^{15}\cdot 16!\) \cite{CoS}.
 
+Among the \(2\)-neighbours of \(E_8 \perp E_8\), exactly \(135^2\) are isometric to \(D_{16}^+\) \cite[Sect.~3.3.1]{CL}.
+
 \begin{problem}\label{pr:rank16}
 The Brandt matrix of the class set of rank \(16\) at \(p = 2\) is
 \(\begin{pmatrix} 14670 & 18225 \\ 12870 & 20025 \end{pmatrix}\), with eigenvalues \(32895\) and \(1800\).
@@ -184,8 +186,10 @@ Eichler's mass formula \(\sum_i 1/w_i = (11 - 1)/12\) then gives \(w_2 = 3\) \ci
 \(B(2) = \begin{pmatrix} 1 & 2 \\ 3 & 0 \end{pmatrix}\) and \(B(3) = \begin{pmatrix} 2 & 2 \\ 3 & 1 \end{pmatrix}\), with eigenvalues \(3, -2\) and \(4, -1\).
 \end{problem}
 
+The space \(M_2(\Gamma_0(11))\) has dimension two, with cuspidal subspace spanned by \(f := q\prod_{n \ge 1}(1 - q^n)^2(1 - q^{11n})^2 = q - 2q^2 - q^3 + 2q^4 + q^5 + \cdots\) \cite[\S6, (6.4) and (6.6)]{Gr}.
+
 \begin{problem}\label{pr:basis}
-Let \(f := q\prod_{n \ge 1}(1 - q^n)^2(1 - q^{11n})^2 = q - 2q^2 - q^3 + 2q^4 + q^5 + \cdots\).  Then \(\Theta_{\Oc_1} - \Theta_{\Oc_2} = -2f\), and \((1, -1)\,B(\ell) = a_\ell(f)\,(1, -1)\) for \(\ell = 2, 3\).
+\(\Theta_{\Oc_1} - \Theta_{\Oc_2} = -2f\), and \((1, -1)\,B(\ell) = a_\ell(f)\,(1, -1)\) for \(\ell = 2, 3\).
 \end{problem}
 
 The eigenvalues \(-2\) and \(-1\) are the traces of Frobenius of the elliptic curve \(X_0(11)\) at \(2\) and \(3\).
@@ -241,7 +245,7 @@ The corresponding statements of the Lean proof \cite{GL} are \texttt{New.Data.Is
 \item[\ref{pr:nb-line}] Compare the two indices at the intersection.  For the converse consider \(v\in pM\setminus pL\).  For the lifting step try \(v+ptw\), where \(v\cdot w\not\equiv0\pmod p\) and \(t\in\Z\) is to be chosen.
 \item[\ref{pr:nb-count}] The discriminant of \(L/pL\) is \((-1)^k\) times a square.  A split space of dimension \(2k\) has \(p^{2k-1} + p^k - p^{k-1}\) isotropic vectors, counting \(0\).
 \item[\ref{pr:nb-adjoint}] Count the orbits of pairs \((L,M)\) with \(M\in\Nb_p(L)\) under the rational orthogonal group of \(L\otimes\Q\), weighted by the inverse order of the stabilizer of the pair, in two ways.  The relation is symmetric because \(L \in \Nb_p(M)\).
-\item[\ref{pr:rank16}] Chenevier and Lannes give the orbit sizes for the two-neighbours of \(E_8\perp E_8\): \(270\) and \(14400\) for the orbits returning to its class, and \(135^2\) for the orbit reaching \(D_{16}^+\) \cite[Ch.~III, \S3.1]{CL}.  The row sums are \(32895\).  Use Problem~\ref{pr:nb-adjoint} for the second row.
+\item[\ref{pr:rank16}] The two orbits returning to the class of \(E_8\perp E_8\) have sizes \(270\) and \(14400\) \cite[Sect.~3.3.1]{CL}.  The row sums are \(32895\).  Use Problem~\ref{pr:nb-adjoint} for the second row.
 \end{description}
 
 \subsection*{\S\ref{sec:eichler}}
@@ -267,7 +271,7 @@ The corresponding statements of the Lean proof \cite{GL} are \texttt{New.Data.Is
 \begin{description}
 \item[\ref{pr:order}] Write an element as \((a + c/2) + (b + d/2)\ii + (c/2)j + (d/2)k\).
 \item[\ref{pr:brandt}] Find the diagonal entries from \(r_{\Oc_1}(m)\) and from \(\Theta_{\Oc_2}\), and the others from the row sums.  Check \(w_2B_{12} = w_1B_{21}\).
-\item[\ref{pr:basis}] Both sides lie in \(M_2(\Gamma_0(11))\), which has dimension \(2\); compare the coefficients of \(q^0, q^1, q^2\).
+\item[\ref{pr:basis}] Both sides lie in \(M_2(\Gamma_0(11))\).  Compare the coefficients of \(q^0, q^1, q^2\).
 \end{description}
 
 \subsection*{\S\ref{sec:split}}

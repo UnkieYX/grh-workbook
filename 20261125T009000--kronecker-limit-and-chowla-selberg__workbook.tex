@@ -6,6 +6,7 @@
 \externaldocument[ec-]{20261124T223000--elliptic-curves-for-the-proof__workbook}
 \externaldocument[od-]{20261125T008000--one-cm-determinant__workbook}
 \externaldocument[da-]{20261126T030300--the-data__workbook}
+\externaldocument[zr-]{20261125T001000--zeros-to-ramp-sums__workbook}
 
 % Chapter number; \ref{chap} gives it.
 \newcounter{chap}
@@ -76,6 +77,8 @@ In particular \(E(\tau, s)\) continues meromorphically to \(\operatorname{Re} s 
 At \(s = 1\) the last term in Problem~\ref{pr:fourier} is \(-4\pi \log \bigl\lvert \prod_{n \ge 1} (1 - q^n) \bigr\rvert\).
 \end{problem}
 
+By Section~\ref{zr-sec:ramp}, \(\zeta(u) = (u-1)^{-1} + \gamma + O(u-1)\) as \(u \to 1\).
+
 \begin{problem}\label{pr:const}
 As \(s \to 1\),
 \[
@@ -113,6 +116,8 @@ which continues \(\zeta(s, x)\) to \(\operatorname{Re} s > -1\) with a single po
 \begin{problem}\label{pr:hz0}
 \(\zeta(0, x) = \frac12 - x\), and \(\zeta(s, \frac12) = (2^s - 1)\zeta(s)\).
 \end{problem}
+
+For \(x > 0\), the Weierstrass product is \(1/\Gamma(x) = x e^{\gamma x}\prod_{n\ge1}(1+x/n)e^{-x/n}\) \cite[(5.8.2)]{DLMF}.  The logarithmic series may be differentiated twice term by term.
 
 \begin{problem}\label{pr:lerch-diff}
 \(\partial_x^2\, \zeta'(0, x) = \zeta(2, x) = (\log\Gamma)''(x)\), and \(\zeta'(0, x+1) - \zeta'(0, x) = \log x\).
@@ -268,7 +273,7 @@ The Lean proof \cite{GL} uses the area formula \texttt{CMLattice.chowla\_selberg
 \item[\ref{pr:fourier}] Separate \(n = 0\).  For \(n\ne0\) apply Problem~\ref{pr:poisson} with \(nx\) and \(\lvert n\rvert y\), pair the two signs of \(n\), and collect the terms with \(k\lvert n\rvert=N\).  For the continuation, \(K_\nu(z)\) decays exponentially as \(z \to \infty\), uniformly for \(\nu\) in a compact set.
 \item[\ref{pr:K-half}] Substitute \(t = e^{2v}\) and then \(w = \sinh v\), and reduce to a Gaussian integral.
 \item[\ref{pr:q-terms}] \(\sum_{n \ge 1} \sigma_{-1}(n)\, q^n = -\sum_{m \ge 1}\log(1 - q^m)\).  Compare \(2\zeta(2)y\) with \(-4\pi\log\lvert e^{\pi\ii\tau/12}\rvert\).
-\item[\ref{pr:const}] \(\zeta(2s - 1) = \frac{1}{2(s-1)} + \gamma + O(s-1)\), and \(\psi(\frac12) = -\gamma - 2\log 2\) by the duplication formula.
+\item[\ref{pr:const}] \(\psi(\frac12) = -\gamma - 2\log 2\) by the duplication formula.
 \item[\ref{pr:eta-mod}] Theorem~\ref{thm:klf} and Problem~\ref{pr:E-inv}.
 \item[\ref{pr:Zi}] \(Z(s) = E(\ii, s)\) and \(\eta(\ii) > 0\).  Then compare with the Laurent expansion of \(4\zeta(s)L(s,\chi)\), using \(L(1, \chi) = \pi/4\).
 \end{description}
@@ -308,6 +313,7 @@ The Lean proof \cite{GL} uses the area formula \texttt{CMLattice.chowla\_selberg
 \bibitem[Ap]{Ap} T.~M.~Apostol, \emph{Introduction to Analytic Number Theory}, Undergrad.\ Texts Math., Springer, 1976.
 \bibitem[CS]{CS} A.~Selberg and S.~Chowla, \emph{On Epstein's zeta-function}, J.\ reine angew.\ Math.\ \textbf{227} (1967), 86--110.
 \bibitem[Dav]{Dav} H.~Davenport, \emph{Multiplicative Number Theory}, 3rd ed., Grad.\ Texts in Math.\ 74, Springer, 2000.
+\bibitem[DLMF]{DLMF} \emph{NIST Digital Library of Mathematical Functions}, \url{https://dlmf.nist.gov/5.8#E2}.
 \bibitem[GL]{GL} L.~Sernau, \emph{GRH for Dirichlet \(L\)-functions, in Lean~4}, a shorter rewriting of the Lean proof, text by Claude, \url{https://github.com/lsernau/grh-lean}, commit \texttt{72fead1}, readable edition \texttt{grh/}.
 \bibitem[Gr]{Gr} B.~H.~Gross, \emph{On the periods of abelian integrals and a formula of Chowla and Selberg}, with an appendix by D.~E.~Rohrlich, Invent.\ Math.\ \textbf{45} (1978), 193--211.
 \bibitem[La]{La} S.~Lang, \emph{Elliptic Functions}, 2nd ed., Grad.\ Texts in Math.\ 112, Springer, 1987.

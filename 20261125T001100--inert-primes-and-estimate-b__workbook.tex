@@ -110,6 +110,8 @@ and write $c\mu$ for the sequence $n \mapsto c(n)\mu(n)$, with $\mu$ the M\"obiu
 $\Gamma_j(s) = \frac12 \pi^{-(s+j)/2}\, \Gamma\bigl(\frac{s+j}{2}\bigr)$ for $\Re s > 0$.  In particular $\Gamma_1(1) = 1/(2\pi)$.
 \end{problem}
 
+Dirichlet's class number formula gives $L(1,\chi_7) = \pi/\sqrt 7$ since $\Q(\sqrt{-7})$ has class number $1$ and two roots of unity \cite[Ch.~6]{Dav}.
+
 \begin{problem}\label{pr:theta-mellin}
 (i) Let $\chi$ be a nonprincipal character modulo $q$ of parity $j$.  For $\Re s > 0$ the integral $\int_0^\infty \Theta_\chi(u)\, u^{s - 1/2}\, du/u$ converges absolutely and equals $\Gamma_j(s) L(s, \chi)$.  For $\chi = \chi_7$, $j = 1$ and $s = 1$ its value is $1/(2\sqrt 7) = 0.18898\ldots$
 (ii) For every character $\chi$ and $\Re s > 1$, $\int_0^\infty \Theta_{\chi\mu}(u)\, u^{s - 1/2}\, du/u = \Gamma_j(s)/L(s, \chi)$.
@@ -218,7 +220,7 @@ In the readable edition of the Lean proof \cite{GL}, the file \tl{grh/src/Lib/An
 
 \subsection*{\S\ref{sec:choice}}
 \begin{description}
-\item[\ref{pr:theta-mellin}] Integrate term by term where the sum converges absolutely.  For (i) with $0 < \Re s \le 1$, bound $\sum_n \chi(n) w_j(nu)$ for small $u$ by partial summation, using that the partial sums of $\chi$ are bounded.  For the value, $L(1, \chi_7) = \pi/\sqrt 7$ by the class number formula.
+\item[\ref{pr:theta-mellin}] Integrate term by term where the sum converges absolutely.  For (i) with $0 < \Re s \le 1$, bound $\sum_n \chi(n) w_j(nu)$ for small $u$ by partial summation, using that the partial sums of $\chi$ are bounded.
 \item[\ref{pr:theta-fe}] The transformation formula for the theta function of a primitive character \cite[Ch.~9]{Dav}; then substitute $u \mapsto 1/(qu)$.
 \item[\ref{pr:mollifier}] (i) Compare the sum with an integral; $w_j$ is unimodal on $(0, \infty)$.  (ii) The difference is the integral over $0 < u \le 1/T$; use (i) on both integrals.
 \item[\ref{pr:half-line}] On $\Re z = \frac12$ the factor $u^{z - 1/2}$ has modulus $1$.  Use Problem~\ref{pr:theta-fe} and $q^{-1/2} \ge 1/T$.

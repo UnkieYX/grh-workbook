@@ -64,6 +64,8 @@ Let \(d \equiv 7 \pmod 8\) be prime, \(K = \Q(\sqrt{-d})\), and \(\Lambda\), \(t
 
 Our curve is \(\mathcal C\colon y^2 + xy = x^3 - x^2 - 2x - 1\), of \(j\)-invariant \(-3375\), with complex multiplication by the integers of \(K = \Q(\sqrt{-7})\) \cite[App.~A, \S3]{ATAEC}, and \(t\) is the point \((2,-1)\).
 
+For a Weierstrass equation with coefficients \(a_i^{\mathrm W}\) and invariants \(b_2,c_4\), let \(\Lambda\) be the period lattice of \(dx/(2y + a_1^{\mathrm W}x + a_3^{\mathrm W})\).  In the uniformization, the \(x\)-coordinate is \(\wp_\Lambda(z)-b_2/12\) and \(g_2(\Lambda)=c_4/12\) \cite[\S\S III.1 and VI.3]{AEC}.  For \(c>0\), \(\wp_{c\Lambda}(cz)=c^{-2}\wp_\Lambda(z)\) and \(g_2(c\Lambda)=c^{-4}g_2(\Lambda)\).
+
 \begin{problem}\label{pr:curve}
 (i) \(\#\mathcal C(\F_5) = 6\), and \(t\) has order \(2\).  (ii) For the lattice of the differential \(dx/(2y + x)\), \(\wp(t) = 7/4\) and \(g_2 = 35/4\); after scaling the lattice by \(7^{1/4}\), \(\wp(t) = \sqrt7/4\), \(g_2 = 5/4 = 12\wp(t)^2 - 4\) and \(a_1^2 = 3\sqrt7\).  (iii) Neither \(\omega t\) nor \(\bar\omega t\) lies in the lattice, \(\omega = (1+\sqrt{-7})/2\).
 \end{problem}
@@ -152,6 +154,8 @@ A \emph{resolution of the identity} on \(E^{\mathcal I}\) is a finite family \((
 
 \emph{Standard data as theta products} \cite{GL}.  Let \(V\) be a standard positive definite space over \(E\) with coordinates \(\mathcal I\) (Section~\ref{ob-sec:spaces}); standard data and jet series on \(V\) are defined as in Definitions~\ref{d2-def:standard} and~\ref{d2-def:jet-series} with \(V\) in place of \(\mathrm{Hom}(X_j, X_{j+1})\).  Let \(\delta \in \Oc_K\), \(\delta \ne 0\), and \(\varphi\) standard of denominator \(\delta\).  There are a resolution \((u_l, m_l)_{l \in \mathcal L}\) of the identity, with \(\alpha_0^{-1}u_l\) integral at the primes above \(p\) for the finite idele \(\alpha_0\) of the Weil data, and \(H \in \Op[[y(u_l^\dagger z) : l \in \mathcal L]]\), such that the jet series of \(\varphi\) at scale \(\bar\delta\sqrt{2\pi/\sqrt d}/\Omega_0\), read through \(\eta\), is \(\bigl(\prod_l \tth(u_l^\dagger z)^{m_l}\bigr)^{\delta\bar\delta} H\).  The coefficients of \(\eta(\cper)\, u_l^\dagger z\) are integral; if \(p \nmid q_1\), the \(u_l\) are integral at the primes above \(p\) and \(\lvert\eta(\cper)\rvert = 1\).  \emph{Status}: read from the proof; it uses tight frames (families satisfying the weighted identity of Definition~\ref{def:resolution} up to a positive scalar) and finite Fourier inversion for theta functions \cite{Mu}.
 
+Since \(\operatorname{disc}(K)=-d\) and \(d\nmid q_1\) by Problem~\ref{da-pr:split}(i), the fields \(K\) and \(\Q(\zeta_{q_1})\) have coprime discriminants and are linearly disjoint.  Thus \(\Oc_E = \Oc_K[\zeta_{q_1}]\) \cite[Prop.~I.2.11]{Ne}, and the elements integral at all primes of \(E\) above \(p\) form \(\Z_{(p)}[(1+\sqrt{-d})/2,\zeta_{q_1}]\).
+
 \begin{problem}\label{pr:partner}
 Let \(\chi_K(p) \ne 1\), \(e \in I_p^\circ\), \(\tau \in \Phi\), and \(\beta \in E\) integral at the primes above \(p\).  Then \(\eta(\overline{\tau(\beta)})^{p^e} \equiv \eta(\tau_e(\beta)) \pmod{\pi_p}\).
 \end{problem}
@@ -195,7 +199,7 @@ In the Lean proof \cite{GL} (namespace \tl{New.} omitted), Theorem~\ref{thm:norm
 
 \subsection*{\S\ref{sec:curve}}
 \begin{description}
-\item[\ref{pr:curve}] (ii) \(\wp = x + b_2/12\) and \(g_2 = c_4/12\) for this differential \cite[\S VI.3]{AEC}; scaling the lattice by \(c_0 > 0\) multiplies \(\wp\) by \(c_0^{-2}\) and \(g_2\) by \(c_0^{-4}\).  (iii) The lattice is stable under conjugation and \(\bar t \equiv t\) modulo it, as \(t\) is a real point; use \(\omega + \bar\omega = 1\).
+\item[\ref{pr:curve}] (iii) The lattice is stable under conjugation and \(\bar t \equiv t\) modulo it, as \(t\) is a real point; use \(\omega + \bar\omega = 1\).
 \item[\ref{pr:g-coeff}] \(\wp'' = 6\wp^2 - g_2/2\); \(\wp_t(0) = \wp_t'(0) = 0\).  Then \(n(n-1)[z^n]g = [z^{n-2}]\wp_t\) for \(n \ge 3\).
 \item[\ref{pr:support}] Raising to the \(p\)-th power is additive modulo \(p\).  Write \(p^{2i} + p^{2k+1}\) as \(p^{\min}(1 + p^{\lvert\cdot\rvert})\).
 \item[\ref{pr:first-coefficient}] Which degrees \((p^e+1)p^j\), \(e\) odd, equal \(p+1\)?  Problem~\ref{pr:g-coeff}.
@@ -215,7 +219,7 @@ In the Lean proof \cite{GL} (namespace \tl{New.} omitted), Theorem~\ref{thm:norm
 
 \subsection*{\S\ref{sec:general}}
 \begin{description}
-\item[\ref{pr:partner}] Write \(\beta = \alpha/b\) with \(\alpha \in \Oc_E\) and \(b\) prime to \(p\); \(\Oc_E = \Oc_K[\zeta_{q_1}]\) since the discriminants of \(K\) and \(\Q(\zeta_{q_1})\) are coprime \cite[Prop.~I.2.11]{Ne}.  Compare two ring maps \(\Oc_E \to \Op/\pi_p\) on \(\zeta_{q_1}\) and \((1+\sqrt{-d})/2\), as in Problem~\ref{pr:frobenius}.
+\item[\ref{pr:partner}] Compare the two sides on \(\zeta_{q_1}\) and \((1+\sqrt{-d})/2\), as in Problem~\ref{pr:frobenius}.
 \item[\ref{pr:rescale}] Problem~\ref{pf-pr:coupling}(i).
 \item[\ref{pr:jet-ring}] \(\tth' = -g'\tth\); \(d\,g''(0) = -\eta(\sqrt{-d}) \cdot \eta(\sqrt{-d})g''(0)\).
 \item[\ref{pr:derivatives}] Consider the constant term of each iterated partial derivative of \(F\) separately, and then use the coefficients of \(Q\).  For \(\mathcal C\), \(g''(0)\) is integral at \(5\).

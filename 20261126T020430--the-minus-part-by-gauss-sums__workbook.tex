@@ -70,6 +70,8 @@ By Problem~\ref{tt-pr:c-action}, for odd \(\ell\) and \(e>0\) the module of maps
 \(\chi_\ell(c)=-1\).  Hence \(\Upsilon(c)=-1\) if and only if \(\psi(-1)=(-1)^{e+1}\), that is, if and only if \(\psi\) is \emph{critical} for \(e\).
 \end{problem}
 
+For a primitive character \(\chi\) of conductor \(f\) and an integer \(k \ge 2\), one has \(L(1-k,\chi)=-B_{k,\chi}/k\) \cite[Thm.~4.2]{Wa}.  Write \(\chi(-1)=(-1)^a\) with \(a\in\{0,1\}\).  The completed function \(\Lambda(s,\chi):=(f/\pi)^{(s+a)/2}\Gamma((s+a)/2)L(s,\chi)\) satisfies \(\Lambda(s,\chi)=W(\chi)\Lambda(1-s,\bar\chi)\) for a constant \(W(\chi)\) of modulus \(1\) \cite[Chs.~8--9]{Dav}.
+
 \begin{problem}\label{pr:parity}
 Let \(\chi\) be a primitive Dirichlet character and \(k\ge2\).  Then \(B_{k,\chi}=0\) if \(\chi(-1)\ne(-1)^k\), and \(B_{k,\chi}\ne0\) if \(\chi(-1)=(-1)^k\).  So \(L(-e,\chi)\ne0\), for \(e\ge1\), exactly when \(\chi\) is critical for \(e\).
 \end{problem}
@@ -92,6 +94,8 @@ On the components of the critical characters an \(L\)-value is available.  How c
 \begin{problem}\label{pr:integral}
 For integers \(k\ge1\), \(N\ge1\) and \(a\), the number \((k+1)!\,N^kB_k(a/N)\) is an integer.  In particular \(\beta_a\in\Z\).
 \end{problem}
+
+For \(0<x\le1\) and integers \(m\ge0\), the Hurwitz zeta function satisfies \(\zeta(-m,x)=-B_{m+1}(x)/(m+1)\) \cite[Thm.~4.2]{Wa}.
 
 \begin{problem}\label{pr:hurwitz}
 Let \(\chi\) be a Dirichlet character modulo \(N\), not necessarily primitive.  Then \(\sum_{0\le a<N}\chi(a)\beta_a=-(e+2)!\,(e+1)\,N\,L(-e,\chi)\).  For \(N=3\), \(e=1\) and \(\chi\) trivial both sides are \(-6\).
@@ -179,6 +183,8 @@ Let \(\sigma\) generate a cyclic group of order \(M\), \(D=\sum_{i=1}^{M-1}i\sig
 
 The Hilbert symbol over \(\Q\) gives a classical example of global reciprocity \cite[Ch.~III]{Se}.
 
+For \(a,b\in\Q^\times\), the Hilbert symbols satisfy \(\prod_v(a,b)_v=1\) \cite[Ch.~III, \S2]{Se}.  At an odd prime \(p\) the symbol is \(1\) when both arguments are \(p\)-adic units, and at the real place it is \(-1\) exactly when both arguments are negative \cite[Ch.~III, \S1]{Se}.
+
 \begin{problem}\label{pr:hilbert}
 The Hilbert symbol \((-1,-1)_v\) is \(-1\) for \(v=\infty\) and \(v=2\), and \(1\) for odd \(v\).  If \(a,b\in\Q^\times\) and \((a,b)_v=1\) for all places \(v\ne r\), then \((a,b)_r=1\).
 \end{problem}
@@ -214,6 +220,8 @@ At \(j=30\) the value reflects the irregular pair \((37,32)\) of Problem~\ref{ds
 Let \(\ell\) be odd, \(N=\ell\), \(\psi=1\) and \(e\) odd.  Then \(v_\ell(\lambda_\psi)=v_\ell(B_{e+1})+1+v_\ell\bigl((e+2)!\bigr)\).  For \(\ell=691\), \(e=11\) this is \(2\), while \(h_{691,11}(\Q)=1\).
 \end{problem}
 
+For odd \(e\ge1\) with \((\ell-1)\nmid(e+1)\), the number \(B_{e+1}/(e+1)\) is \(\ell\)-integral by Problem~\ref{tt-pr:den-zeta}.
+
 \begin{problem}\label{pr:compare}
 If \(\ell\) is odd, \(e\) is odd and \((\ell-1)\nmid(e+1)\) (so \(\ell\ge5\)), the value of Problem~\ref{pr:psi-one} exceeds the value \(h_{\ell,e}(\Q)\) given by Theorem~\ref{tt-thm:MW} by exactly \(1+v_\ell\bigl((e+2)!\bigr)+v_\ell(e+1)\).
 \end{problem}
@@ -234,14 +242,14 @@ In the Lean proof \cite{GL}, Theorem~\ref{tt-thm:oddsha} is \tl{New.\allowbreak{
 \begin{description}\setlength{\itemsep}{0pt}
 \item[\ref{pr:split}] The projections \((1\pm\sigma)/2\).
 \item[\ref{pr:parts}] \(c\) acts on roots of unity by inversion.
-\item[\ref{pr:parity}] \(B_k(1-s)=(-1)^kB_k(s)\); for the nonvanishing, \(L(1-k,\chi)=-B_{k,\chi}/k\) \cite[Thm.~4.2]{Wa} and the functional equation relating \(L(1-k,\chi)\) to \(L(k,\bar\chi)\ne0\).
+\item[\ref{pr:parity}] \(B_k(1-s)=(-1)^kB_k(s)\).  For nonvanishing, use the functional equation and \(L(k,\bar\chi)\ne0\).
 \item[\ref{pr:degree}] The quadratic Gauss sum.
 \end{description}
 
 \noindent\S\ref{sec:bernoulli}.
 \begin{description}\setlength{\itemsep}{0pt}
 \item[\ref{pr:integral}] Expand \(B_k(a/N)\) in powers of \(a/N\), and apply von Staudt--Clausen to the coefficients.
-\item[\ref{pr:hurwitz}] \(L(s,\chi)=N^{-s}\sum_{a=1}^N\chi(a)\zeta(s,a/N)\) and \(\zeta(-e,x)=-B_{e+1}(x)/(e+1)\) \cite[Ch.~4]{Wa}.
+\item[\ref{pr:hurwitz}] \(L(s,\chi)=N^{-s}\sum_{a=1}^N\chi(a)\zeta(s,a/N)\).
 \item[\ref{pr:size}] The Fourier series of \(B_k(s)\) on \([0,1]\), obtained by integrating by parts with \(B_k'=kB_{k-1}\); and \(\zeta(k)\le\zeta(2)\).
 \item[\ref{pr:matrix}] Substitute \(t=st'\); then orthogonality of characters.
 \item[\ref{pr:eigen}] Problems~\ref{pr:hurwitz} and~\ref{pr:parity}, and \(L(-e,\chi)=L(-e,\chi_0)\prod_{p\mid N}(1-\chi_0(p)p^e)\) for the primitive \(\chi_0\) inducing \(\chi\).
@@ -254,7 +262,6 @@ In the Lean proof \cite{GL}, Theorem~\ref{tt-thm:oddsha} is \tl{New.\allowbreak{
 \begin{description}\setlength{\itemsep}{0pt}
 \item[\ref{pr:theta}] Here \(F\nmid ua\).  For the group-ring identity, reindex the sum over units as in the prime-modulus Problem~\ref{ds-pr:c-twist}.
 \item[\ref{pr:derivative}] Telescope, using \(\sigma^M=1\).
-\item[\ref{pr:hilbert}] The formulas for \((a,b)_v\) and the product formula \cite[Ch.~III, \S2]{Se}.
 \item[\ref{pr:exponent-rank}] Evaluate at \(g_1,\dots,g_k\).
 \item[\ref{pr:sum-e}] Bound one factor by a power of \(2\).
 \end{description}
@@ -263,7 +270,6 @@ In the Lean proof \cite{GL}, Theorem~\ref{tt-thm:oddsha} is \tl{New.\allowbreak{
 \begin{description}\setlength{\itemsep}{0pt}
 \item[\ref{pr:37}] Compute \(\lambda_\psi=2\sum_{t=1}^{36}\omega(t)^j(6t^2-222t+1369)\) in \(\Z_{37}\) to a few digits.
 \item[\ref{pr:psi-one}] \(B^{(\ell)}_{k,1}=(1-\ell^{k-1})B_k\), \(B_{12}=-691/2730\), and Theorem~\ref{tt-thm:MW}.
-\item[\ref{pr:compare}] \(B_{e+1}/(e+1)\) is \(\ell\)-integral when \((\ell-1)\nmid(e+1)\) \cite[Cor.~5.14]{Wa}.
 \end{description}
 
 }
@@ -271,6 +277,7 @@ In the Lean proof \cite{GL}, Theorem~\ref{tt-thm:oddsha} is \tl{New.\allowbreak{
 {\small
 \begin{thebibliography}{Ru91}
 \bibitem[BG]{BG} G.~Banaszak and W.~Gajda, \emph{Euler systems for higher \(K\)-theory of number fields}, J.\ Number Theory \textbf{58} (1996), 213--252.
+\bibitem[Dav]{Dav} H.~Davenport, \emph{Multiplicative Number Theory}, 3rd ed., revised by H.~L.~Montgomery, Grad.\ Texts in Math.\ 74, Springer, 2000.
 \bibitem[GL]{GL} L.~Sernau, \emph{GRH for Dirichlet \(L\)-functions, in Lean~4}, a shorter rewriting of the Lean proof, text by Claude, \url{https://github.com/lsernau/grh-lean}, commit \texttt{72fead1}, readable edition \texttt{grh/}.
 \bibitem[Gr]{Gr} C.~Greither, \emph{Class groups of abelian fields, and the main conjecture}, Ann.\ Inst.\ Fourier (Grenoble) \textbf{42} (1992), 449--499.
 \bibitem[IR]{IR} K.~Ireland and M.~Rosen, \emph{A Classical Introduction to Modern Number Theory}, 2nd ed., Grad.\ Texts in Math.\ 84, Springer, 1990.

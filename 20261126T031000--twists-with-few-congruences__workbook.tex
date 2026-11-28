@@ -80,6 +80,8 @@ The polynomial input is Theorem~\ref{w2-thm:polynomials}; it is read from the pr
 
 Two local conditions of the same dimension can give Selmer groups of different lengths.
 
+The tame quotient of \(G_{\Q_{11}}\) is the semidirect product of tame inertia \(\prod_{r\ne11}\Z_r\), over primes \(r\), by the procyclic group \(\widehat{\Z}\), whose arithmetic Frobenius generator acts by \(s\mapsto s^{11}\) \cite[Ch.~II, \S7]{Ne}.
+
 \begin{problem}\label{pr:tilted-line}
 A continuous cocycle of \(G_{\Q_{11}}\) with values in \(\mathbb F_5\) and trivial action is a homomorphism; it is trivial on wild inertia and is determined by its values \((a, b)\) at a Frobenius lift and at a generator of tame inertia, and all \(25\) pairs occur.  The unramified classes form the line \(b = 0\), and the line \(b = 2a\) meets it only in \(0\).
 \end{problem}
@@ -184,7 +186,7 @@ In the Lean proof \cite{GL} (\nolinkurl{grh/src/}, namespace \texttt{New.Selmer}
 \subsection*{Section~\ref{sec:twisting}}
 \begin{description}
 \item[\ref{pr:insertion-model}] Write \(a\) modulo \(uv\) as \(b + ku\) with \(0 \le k < v\), and remove the \(a\) divisible by \(v\).
-\item[\ref{pr:tilted-line}] In the quotient of \(G_{\Q_{11}}\) by wild inertia, an arithmetic Frobenius lift \(\varphi\) and a generator \(s\) of tame inertia satisfy \(\varphi s\varphi^{-1} = s^{11}\).  Reduce \(11\) modulo \(5\).
+\item[\ref{pr:tilted-line}] Reduce \(11\) modulo \(5\).
 \item[\ref{pr:psi-power}] For the last claim, the \(\lg_{w'}\) with \(w' \ne w\) are unramified at \(w\) because \(Q\) is admissible.
 \item[\ref{pr:inertia-sum}] \(\lg_w\) is trivial on wild inertia, and a generator of tame inertia at \(w\) maps to a generator of \(\Z/\ell^{h_1}\); so \(\chi_\zeta(s_w) = \zeta_w^a\) with \(a\) prime to \(\ell\), and \(\zeta_w^{an}\), \(\zeta_w^n\) have the same order.  At \(\bar w\) use \(\lg_w(g^c) = -\lg_w(g)\).  Then Problem~\ref{w1-pr:powers-far}.
 \item[\ref{pr:twist-from-roots}] Choose \(s_0\) as in Theorem~\ref{w2-thm:polynomials}, then a rational \(\rho > 0\) with \(s_0\rho \le \varepsilon/2\), then \(h_0\) by Corollary~\ref{w1-pr:powers} with the bounds \(\bd + 1 \ge 0\) (the polynomial input supplies for each \(F\) a point \(x_F\) with \(0\le\val(F(x_F))\le\bd+s_0\rho\)) and \(\varepsilon/2\), then a sufficiently large \(h_1 \ge h_0\) and the data of the input at level \(\ell^{h_1}\).  Use Problem~\ref{pr:psi-power}; for the ramification, Problem~\ref{w1-pr:powers-far}; for the last sum, Problem~\ref{pr:inertia-sum} and \(2\,\#Q \le s_0\).

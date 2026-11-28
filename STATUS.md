@@ -10,6 +10,10 @@ Proved here in general are the deductions: the theorem from A, B and C; Theorem 
 
 ## What changed
 
+### 29 November 2026. Facts stated before the problems that use them
+
+In twelve sheets (Chapters 2, 11, 15, 20, 22, 24, 27, 28, 36, 55, 60, 85), a formula, constant or cited theorem that a problem needs, and that was given only in its hint, is now stated in the text before the problem, with its source. Hints that only repeated the fact were shortened or removed. No labels changed.
+
 ### 28 November 2026. Chapter 1: other weights moved to the end
 
 The section on smoothing and the Cesàro weight is now the last section of Chapter 1 and is marked as not used later, so the Dirichlet $L$-function criterion is §1.3. The paragraph on why the arithmetic gives the ramp moved to the end of §1.1. Dirichlet characters modulo $q$ are now written $\nu$, since $\psi$ is Chebyshev's function. Labels are unchanged; the numbers of the problems in the last two sections changed.

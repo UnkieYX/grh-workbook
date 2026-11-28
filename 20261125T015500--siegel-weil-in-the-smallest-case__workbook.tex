@@ -121,6 +121,8 @@ If \(p \nmid j\), then \(\alpha_p(j) = 1 - p^{-k}\).
 If \(p \Vert j\), then \(\alpha_p(j) = (1 - p^{-k})(1 + p^{1-k})\).  More generally, for \(v=v_p(j)\), one has \(\alpha_p(j)=(1-p^{-k})\sum_{i=0}^{v}p^{i(1-k)}\).
 \end{problem}
 
+For positive even \(k\), Euler's evaluation is \(\zeta(k) = (-1)^{k/2+1}(2\pi)^k B_k/(2\,k!)\) \cite[Ch.~VII, Prop.~7]{SeA}.
+
 \begin{problem}\label{pr:siegel-product}
 \(\alpha_\infty(j)\prod_p \alpha_p(j) = -\frac{2k}{B_k}\,\sigma_{k-1}(j)\).
 \end{problem}
@@ -243,7 +245,7 @@ The corresponding statements of the Lean proof \cite{GL} are \texttt{IsFillingDa
 \item[\ref{pr:count-Fp}] Induction on \(k\): count first the solutions with \(x_k = 0\), then those with \(x_k \ne 0\).
 \item[\ref{pr:alpha-unit}] Every solution modulo \(p\) of \(Q(x) \equiv j\) has \(x \not\equiv 0\), and the gradient of \(Q\) is nonzero there, for every \(p\), because \(L\) is unimodular; apply Hensel's lemma.
 \item[\ref{pr:alpha-p}] Separate the solutions with \(x \not\equiv 0 \pmod p\), which lift as in Problem~\ref{pr:alpha-unit}, from those with \(x \equiv 0\), for which \(Q(x) \equiv 0 \pmod{p^2}\).  When \(p^2\mid j\), what density comes from vectors divisible by \(p\)?
-\item[\ref{pr:siegel-product}] The Euler product of \(\zeta(k)\), Euler's formula for \(\zeta(k)\) in terms of \(B_k\), and \(\sigma_{k-1}(j) = j^{k-1}\sigma_{1-k}(j)\).
+\item[\ref{pr:siegel-product}] Use the Euler product of \(\zeta(k)\) and \(\sigma_{k-1}(j) = j^{k-1}\sigma_{1-k}(j)\).
 \end{description}
 
 \subsection*{\S\ref{sec:hermitian}}
