@@ -122,6 +122,10 @@ If $\beta > \frac12$, the contribution of this conjugate pair exceeds $\sqrt x$ 
 
 We use the following measurable version of Landau's theorem \cite{Lan}.  Montgomery and Vaughan \cite[Lemma~15.1]{MV} assume local Riemann integrability and use $x^{-s}$; their proof applies to the Lebesgue integral below after replacing $s$ by $s+1$.  Let $A \colon [1, \infty) \to \R$ be measurable and bounded on compact sets, with $A(x) \ge 0$ for $x \ge X_0$.  Let $\sigma_c$ be the infimum of the real $\sigma$ with $\int_1^\infty \lvert A(x) \rvert x^{-\sigma-1} \, d x < \infty$, and suppose that $-\infty < \sigma_c < \infty$.  Then $H(s) := \int_1^\infty A(x) x^{-s-1} \, d x$ is holomorphic in $\Re s > \sigma_c$, and it has no holomorphic continuation to a neighborhood of $\sigma_c$.
 
+\begin{problem}[Landau's theorem]\label{pr:landau-taylor}
+In this situation, let $b < c$ be real numbers with $c > \sigma_c$.  If the Taylor series of $H$ at $c$ converges at $b$, then $\int_1^\infty \lvert A(x) \rvert x^{-b-1} \, d x < \infty$.  In particular, $H$ has no holomorphic continuation to a neighborhood of $\sigma_c$.
+\end{problem}
+
 \begin{problem}\label{pr:below}
 In this situation $H(\sigma)$ is bounded below for real $\sigma \in (\sigma_c, \sigma_c + 1]$.
 \end{problem}
@@ -169,10 +173,6 @@ The argument of Problem~\ref{pr:real-zero} proves the following generalization o
 \begin{theorem}\label{thm:landau-polar}
 Let $A \colon [1, \infty) \to \R$ be measurable with $\lvert A(x) \rvert \le C x^2$ for some $C$, and let $\beta > 0$.  Suppose that $\int_1^\infty A(x) x^{-s-1} \, d x$, which converges for $\Re s > 2$, continues to a meromorphic function $\Phi$ on $\C$ whose poles in $\Re s > 0$ are at most simple.  Suppose that the residue of $\Phi$ at every real $x > \beta$ has real part $\ge 0$, and that $A(x) \le x^\beta$ for all large $x$.  Then $\Phi$ has no poles in $\Re s > \beta$.
 \end{theorem}
-
-\begin{problem}[Optional]\label{pr:landau-taylor}
-Let $A$, $\sigma_c$ and $H$ be as in Landau's theorem at the start of this section, and let $b < c$ be real numbers with $c > \sigma_c$.  If the Taylor series of $H$ at $c$ converges at $b$, then $\int_1^\infty \lvert A(x) \rvert x^{-b-1} \, d x < \infty$.  In particular, $H$ has no holomorphic continuation to a neighborhood of $\sigma_c$.
-\end{problem}
 
 \section{Smoothing, and the Ces\`aro weight}\label{sec:smoothing}
 
@@ -322,13 +322,13 @@ In the Lean proof \cite{GL} (readable edition), Theorem~\ref{thm:dirichlet} is \
 
 \subsection*{\S\ref{sec:landau}}
 \begin{description}
+\item[\ref{pr:landau-taylor}] The bounded initial interval contributes an entire function.  On the tail, the exponential series for $x^{c-b}$ has nonnegative terms, so Tonelli's theorem applies.  A Taylor disk centered just to the right of $\sigma_c$ in a holomorphic continuation would reach a real point to its left.
 \item[\ref{pr:below}] Split the integral at $X_0$.
 \item[\ref{pr:H}] Use Problem~\ref{pr:S-integral} for $\sigma_c \le 1$ and Problem~\ref{pr:F} for the formula for $H$.  For $\sigma_c > -\infty$ use Problem~\ref{pr:F-poles}: $\zeta$ has infinitely many zeros in the critical strip \cite[Ch.~12]{Dav}, so it has nonreal ones.
 \item[\ref{pr:real-zero}] By Landau's theorem $\sigma_c$ is a singularity of $H$.  Of the real points in $(\theta, 1]$, only real zeros of $\zeta$ can be singular (Problem~\ref{pr:F-poles}).  Find the sign of the residue of $F$ at a real zero $\beta \in (0,1)$, and compare with Problem~\ref{pr:below}.
 \item[\ref{pr:zeta-negative}] Consider $(1 - 2^{1-\sigma})\zeta(\sigma) = \sum_{n \ge 1} (-1)^{n-1} n^{-\sigma}$.
 \item[\ref{pr:rh-from}] Use Theorem~\ref{thm:one-sided} and the symmetry $\rho \mapsto 1 - \rho$.
 \item[\ref{pr:two-poles}] $2\cos(t\log x) = x^{it} + x^{-it}$.
-\item[\ref{pr:landau-taylor}] The bounded initial interval contributes an entire function.  On the tail, the exponential series for $x^{c-b}$ has nonnegative terms, so Tonelli's theorem applies.  A Taylor disk centered just to the right of $\sigma_c$ in a holomorphic continuation would reach a real point to its left.
 \end{description}
 
 \subsection*{\S\ref{sec:smoothing}}
