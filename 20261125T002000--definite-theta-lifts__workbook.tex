@@ -91,7 +91,7 @@ Determine the local factors from the class masses, taking the local factors as u
 
 For all positive ranks, \cite[Corollary~4.3]{JZ} gives \(\delta_n=1\) for odd \(n\) and \(\delta_n=2^n-1\) for even \(n\).
 
-In rank \(5\), with \(\delta_5 = 1\), the formula gives \(M_5 = 1/73728\).  Two unimodular lattices of the same rank over \(\Oc\), each containing a vector \(x\) with \(h(x,x)\) odd, lie in the same genus \cite[Corollary~2.2]{JZ}; thus \(\Lambda \perp I_1 \in \Cl_5\).
+In rank \(5\), with \(\delta_5 = 1\), the formula gives \(M_5 = 1/73728\).  Two unimodular lattices of the same rank over \(\Oc\), each containing a vector \(x\) with \(h(x,x)\) odd, lie in the same genus \cite[Corollary~2.2]{JZ}; thus \(\Lambda \perp I_1 \in \Cl_5\), where \(\Lambda\) is the Gaussian Hermitian lattice with underlying real lattice \(E_8\).
 
 \begin{problem}\label{pr:rank-five}
 The only vectors \(x \in \Lambda \perp I_1\) with \(h(x,x) = 1\) are the four multiples \(u e\), \(u \in \mu_4\), of a generator \(e\) of \(I_1\); hence \(\Gamma_{\Lambda \perp I_1} = \Gamma_\Lambda \times \mu_4\).  Moreover \(\Cl_5 = \{I_5, \Lambda \perp I_1\}\).
@@ -192,8 +192,9 @@ When \(4 \mid \lvert\lambda\rvert\) and the gaps of \(\lambda\) are large, the s
 Let \(r_0 < r_1\), and let \(u \in \Z^{r_0}\) and \(w \in \Z^{r_1}\) be strictly decreasing.  Then
 \[
   \frac{M_{r_1} D_{r_1}(w)}{M_{r_0} D_{r_0}(u)}
-  = \frac{V_{r_1}(w)}{V_{r_0}(u)}\; \pi^{-\sum_{r = r_0+1}^{r_1} r} \prod_{r = r_0+1}^{r_1} \kappa_r .
+  = \frac{V_{r_1}(w)}{V_{r_0}(u)}\; \pi^{-\sum_{r = r_0+1}^{r_1} r} \prod_{r = r_0+1}^{r_1} \kappa_r ,
 \]
+where \(\kappa_r = \pi^r M_r/((r-1)! M_{r-1})\) by~\eqref{eq:kappa}.
 \end{problem}
 
 With \(r_0 = 0\), where \(M_0 = D_0 = V_0 = 1\) (empty products), Problem~\ref{pr:count} reads as follows.

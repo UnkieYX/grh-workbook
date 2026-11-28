@@ -42,11 +42,11 @@
 Chapter~\ref{zr-chap}, \emph{From zeros to a one-sided bound}, Sections~\ref{zr-sec:ramp}, \ref{zr-sec:landau} and~\ref{zr-sec:dirichlet}: the functions $G$ and $G_\chi$ of its equations \eqref{zr-eq:G} and \eqref{zr-eq:Gchi}, the transform $F$ of \eqref{zr-eq:F}, Landau's theorem and the argument of Problem~\ref{zr-pr:real-zero}.  Quadratic reciprocity with its supplements \cite[Ch.~I, \S3]{SeA}, the Jacobi symbol and its reciprocity law \cite[Ch.~5]{IR}, and the splitting of primes in an imaginary quadratic field \cite[Ch.~I, \S8]{Ne}.  From Davenport \cite{Dav}: Dirichlet's theorem in the form that $\sum \log p/p$ over the primes of an invertible class diverges (Ch.~4), primitive characters (Ch.~5), the theta functions of a primitive character and their transformation formula (Ch.~9), and the P\'olya--Vinogradov inequality (Ch.~23).  The three-lines theorem \cite[Ch.~12]{Ru}. % check-numbers: ok (Davenport, Rudin): Ch.~4; Ch.~5; Ch.~9; Ch.~23; Ch.~12
 
 \medskip
-The criterion of Theorem~\ref{zr-thm:dirichlet} assumes a one-sided bound for a remainder of a sum with coefficients $\Lambda(n)(1 - \chi_d(n))$ over the $n \equiv 1 \pmod{q_0}$.  We first study the unrestricted sum with these coefficients, which are supported on odd powers of primes inert in an imaginary quadratic field and on powers of the ramified prime.  How does its centered value compare with $G$, and what information does it give about the zeros of $\zeta$?
+The criterion of Theorem~\ref{zr-thm:dirichlet} assumes a one-sided bound for a remainder of a sum with coefficients $\Lambda(n)(1 - \chi_d(n))$ over the $n \equiv 1 \pmod{q_0}$, where $\chi_d(n) := \bigl(\frac{n}{d}\bigr)$ is the Legendre symbol for the prime $d$.  We first study the unrestricted sum with these coefficients, which are supported on odd powers of primes inert in an imaginary quadratic field and on powers of the ramified prime.  How does its centered value compare with $G$, and what information does it give about the zeros of $\zeta$?
 
 \section{Inert primes and a quadratic character}\label{sec:inert}
 
-Let $d \equiv 3 \pmod 4$ be a prime, let $K := \Q(\sqrt{-d})$, and let $\chi_d(n) := \bigl(\frac{n}{d}\bigr)$ be the Legendre symbol.
+Let $d \equiv 3 \pmod 4$ be a prime and let $K := \Q(\sqrt{-d})$.
 
 \begin{problem}\label{pr:kronecker}
 (i) For every prime $p$, $\chi_d(p)$ is $1$, $-1$ or $0$ according as $p$ splits, is inert, or ramifies in $K$.
@@ -94,7 +94,7 @@ In the proof the weight is restricted further, to prime powers $n \equiv 1 \pmod
 
 \section{The choice of \texorpdfstring{$d$}{d}}\label{sec:choice}
 
-Is there a prime $d \equiv 7 \pmod 8$ for which $L(s, \chi_d)$ has no zero in a given box $\Bx(\beta, t_0)$ with $\beta > \frac12$?  Problem~\ref{pr:count-d} bounds the number of exceptional primes $d \equiv 7 \pmod 8$ up to $X$.  The quantity that detects a zero is built from theta series.
+Is there a prime $d \equiv 7 \pmod 8$ for which $L(s, \chi_d)$ has no zero in a given box $\Bx(\beta, t_0) = \{s \in \C : \Re s \ge \beta,\ \lvert \Im s \rvert \le t_0\}$ with $\beta > \frac12$?  Problem~\ref{pr:count-d} bounds the number of exceptional primes $d \equiv 7 \pmod 8$ up to $X$.  The quantity that detects a zero is built from theta series.
 
 For $j \in \{0, 1\}$ let $w_j(z) := z^j e^{-\pi z^2}$ for $z \in \R$, and let
 \[

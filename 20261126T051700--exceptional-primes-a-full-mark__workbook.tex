@@ -57,7 +57,7 @@ At an exceptional prime \(p < x_1\) the total collision cost \(m C_p(\varnothing
 
 \section{The primes above an exceptional prime}\label{sec:primes}
 
-Let \(p\) be a prime with \(\chi_K(p) = -1\) and \(\eta\colon \C \to \C_p\) a ring map.  Then \(p \ne d\), and \(p \nmid q_1\) by Problem~\ref{dl-pr:qone-split}; so \(p\) is unramified in \(E\).  For \(\sigma \in \Phi\), \(v_\sigma\) is the prime of \(E\) induced by \(\eta \circ \Phi_\sigma\), and \(\bar v\) is the complex conjugate of \(v\).
+Let \(p\) be a prime with \(\chi_K(p) = -1\) and \(\eta\colon \C \to \C_p\) a ring map.  Then \(p \ne d\), and \(p \nmid q_1\) by Problem~\ref{dl-pr:qone-split}; so \(p\) is unramified in \(E\).  For \(\sigma \in \Phi\), \(v_\sigma\) is the prime of \(E\) induced by \(\eta \circ \Phi_\sigma\), where \(\Phi_\sigma\colon E\to\C\) is the chosen embedding representing \(\sigma\) (Definition~\ref{ob-def:gauge}), and \(\bar v\) is the complex conjugate of \(v\).
 
 \begin{definition}\label{def:fp}
 The \emph{residue degree above \(p\)} is \(f_p := \operatorname{lcm}(2, o)\), where \(o\) is the order of \([-p]\) in \(\Phi \cong (\Z/q_1)^\times\).
@@ -86,13 +86,13 @@ If \(p < x_1\) is exceptional, a full mark at \((p, \eta)\) exists.
 For a full mark, \(C_p(\Phi_{\Mk}) = 0\) (Problem~\ref{dl-pr:full-mark}).  Let \(\Mb := \{\bar v : v \in \Mk\}\) and \(\Phi_{\Mb} := \{\sigma : v_\sigma \in \Mb\}\).
 
 \begin{problem}\label{pr:no-b-place}
-Let \(\Mk\) be a mark.  No \(\sigma \in \Phi_{\Mk} \cup \Phi_{\Mb}\) is a \(b\)-place, so \(\kappa(\sigma) = a/x_1\) there.  For \(v \in \Mk\), \(\sigma \mapsto [-p]\sigma\) maps \(\{\sigma : v_\sigma = v\}\) bijectively onto \(\{\sigma : v_\sigma = \bar v\}\) and preserves \(\kappa\).
+Let \(\Mk\) be a mark.  No \(\sigma \in \Phi_{\Mk} \cup \Phi_{\Mb}\) is among the places \(\Phi_b\) of weight \(b\), so \(\kappa(\sigma) = a/x_1\) there (Definition~\ref{da-def:data}).  For \(v \in \Mk\), \(\sigma \mapsto [-p]\sigma\) maps \(\{\sigma : v_\sigma = v\}\) bijectively onto \(\{\sigma : v_\sigma = \bar v\}\) and preserves \(\kappa\).
 \end{problem}
 
 The \emph{model} is that of Problem~\ref{d2-pr:two-places}: \(\Phi = (\Z/4)^\times = \{1, 3\}\), both places are \(a\)-places, \(a = 24\), and \(p = 5\) is treated as inert, so that \([-5^e]\) exchanges \(1\) and \(3\) for every \(e \in I_5\), the odd \(e \ge 1\).  Think of \(1\) as inducing \(v\) and \(3\) as inducing \(\bar v\), and put \(\Phi_{\Mk} := \{1\}\).  There are two rows, \(0\) and \(1\), and \(\beta\) has \(24\) columns of height one at each place and no others.  The model is bookkeeping, not data.
 
 \begin{problem}\label{pr:model-mark}
-In the model, \(C_5(\varnothing) = 10\) and \(C_5(\{1\}) = 0\); \(\Dc(\beta) = 0\), while \(\Dc(\beta \smallsetminus \{1\}) + \gamma_5 \cdot 24 = 10 = 48\gamma_5\), with \(\gamma_5 = 5/24\).
+In the model, with predicted divisibility \(\Dc\) (Definition~\ref{d1-def:predicted}) and \(\beta \smallsetminus \{1\}\) obtained by erasing the height-one columns at \(1\) (Definition~\ref{d1-def:erase}), \(C_5(\varnothing) = 10\) and \(C_5(\{1\}) = 0\); \(\Dc(\beta) = 0\), while \(\Dc(\beta \smallsetminus \{1\}) + \gamma_5 \cdot 24 = 10 = 48\gamma_5\), with \(\gamma_5 = 5/24\).
 \end{problem}
 
 Without the mark the collision takes the whole credit \(48\gamma_5\); with it, nothing is lost.  The erasure is not free: at a neighbour the charges and the diagonal cost \(a_v\) (Section~\ref{sec:neighbour}), and \(Y_v\) carries the factor \(p^{a_v}\) that pays for them.
@@ -159,7 +159,7 @@ In a model of (B), take \(q_v=25\), \(p^{f_p/2}=5\), \(\chi_{v,0}=1\), and ranks
 Let \(0\le n\le n'\), \(\Qc\in\Oc_\eta[X]\) with \(\Qc(0)=1\), and \(s_0=p^{(t+1)f_p/2}\).  Let \(\Theta\colon V\to V'\) be a linear map of complex vector spaces, with endomorphisms \(T_i\) of \(V\) for \(0\le i\le n\) and \(T'_i\) of \(V'\) for \(0\le i\le n'\).  Suppose \(\sum_{i=0}^{n'}(-X)^i q_v^{\binom i2}T'_i\Theta=\Qc(X)\,\Theta\sum_{i=0}^{n}(-s_0 X)^i q_v^{\binom i2}T_i\) as polynomials in \(X\).  Then for every \(0\le i\le n\) there are \(c_{ii'}\in\Oc_\eta\), depending only on \(\Qc,q_v,i,i'\), with \(s_0^i q_v^{\binom i2}\Theta T_i=\sum_{i'\le i}c_{ii'}T'_{i'}\Theta\).
 \end{problem}
 
-Put \(\tr := r_p f(n_m + r_p)\), the \emph{transfer exponent}.
+Let \(\tr := r_p f(n_m + r_p)\) be the \emph{transfer exponent}, where \(f = \#\Phi\) (Section~\ref{da-sec:field}).
 
 \begin{problem}\label{pr:scalar}
 For \(i \le r_p\), \(p^{(t+1)if_p/2}q_v^{\binom i2}\) divides \(p^{fr_pt}\); and \((j+1) f r_p t \le \tr\) for \(j < m\).

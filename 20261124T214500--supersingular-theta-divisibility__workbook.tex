@@ -100,7 +100,7 @@ In this range \(v_{11}(t(a,w)) = \max(\lfloor a/11 \rfloor - w, 0)\).  Each deri
 
 \section{The lemniscate and its formal group}\label{sec:lemniscate}
 
-Let \(E\) be the smooth projective model of \(y^2 = 1 - X^4\), with origin \((0,1)\).  It is a curve of genus one with good reduction at every odd prime.  The map \(u \mapsto (\sll u, \sll' u)\) identifies \(\C/L\) with \(E(\C)\), where \(L \subset \Lambda\) is the period lattice of \(\sll\).  The function \(X\) is a parameter at the origin, \(du = dX/y\) is an invariant differential, and the addition law is
+Let \(E\) be the smooth projective model of \(y^2 = 1 - X^4\), with origin \((0,1)\).  It is a curve of genus one with good reduction at every odd prime.  The map \(u \mapsto (\sll u, \sll' u)\) identifies \(\C/L\) with \(E(\C)\), where the period lattice \(L\) of \(\sll\) is contained in \(\Lambda = \varpi\Z[\ii]\).  The function \(X\) is a parameter at the origin, \(du = dX/y\) is an invariant differential, and the addition law is
 \[
   \sll(u + v) = \frac{\sll u\, \sll' v + \sll v\, \sll' u}{1 + \sll^2 u\, \sll^2 v} .
 \]
@@ -238,7 +238,7 @@ Let \(p \equiv 3 \pmod 4\).  Then \(F^{(p+1)}(0) \equiv 2 b_{p-1} \pmod p\).  He
 
 For \(p \equiv 3 \pmod 4\), the coefficient of \(u^{p+1}\) in \(\log F\) is \(c_p/p\) with \(c_p = 2b_{p-1}/\bigl((p+1)(p-1)!\bigr)\) a unit.  For \(p = 3, 7, 11\) this coefficient is \(\tfrac16, -\tfrac1{140}, \tfrac1{2475}\), so \(c_p = \tfrac12, -\tfrac1{20}, \tfrac1{225}\).  By the Exercise below, for \(g(u) := \exp(c_p u^{p+1}/p)\) one has \(v_p(g^{(k)}(0)) = k/(p^2-1) + O(\log k)\) as \(k\) tends to infinity through multiples of \(p+1\).  At \(p=3\) the comparison gives \(60/8=7.5\), while \(v_3(F^{(60)}(0))=7\).  We do not know whether \(v_p(F^{(k)}(0)) = k/(p^2-1) + O(\log k)\) holds for each fixed prime \(p \equiv 3 \pmod 4\) as \(k\) tends to infinity through multiples of \(4\); the other derivatives vanish at \(0\) by Problem~\ref{pr:F}.
 
-For \(p \equiv 3 \pmod 4\), the first term of the \(u\)-series of \(\log F\) with a non-\(p\)-integral coefficient is \(c_p u^{p+1}/p\).  We next consider the product \(\Theta\) in two variables.  Chapter~\ref{ip-chap}, \emph{The isotropic plane}, shows that for \(p \equiv 3 \pmod 8\) its restrictions to the axes in the directions \(e_\pm\) are integral in the lemniscate parameter (Theorem~\ref{ip-thm:line}).  After division by the two axis restrictions, the remaining factor equals \(1\) on both axes (Problem~\ref{ip-pr:factor}).  At \(p = 7\) the axis restriction is not integral (Problem~\ref{ip-pr:p7}).
+For \(p \equiv 3 \pmod 4\), the first term of the \(u\)-series of \(\log F\) with a non-\(p\)-integral coefficient is \(c_p u^{p+1}/p\).  We next consider the product \(\Theta(Z_1, Z_2) = F(Z_1) F(Z_2)\).  Chapter~\ref{ip-chap}, \emph{The isotropic plane}, shows that for \(p \equiv 3 \pmod 8\) its restrictions to the axes in the directions \(e_\pm = (1, \pm\zeta)\) are integral in the lemniscate parameter (Theorem~\ref{ip-thm:line}).  After division by the two axis restrictions, the remaining factor equals \(1\) on both axes (Problem~\ref{ip-pr:factor}).  At \(p = 7\) the axis restriction is not integral (Problem~\ref{ip-pr:p7}).
 
 \subsection*{Exercise}
 Let \(c\) be a \(p\)-adic unit and let \(g(u) := \exp(c u^{p+1}/p)\).  For an integer \(m \ge 0\), write \(k := (p+1)m\).  Then

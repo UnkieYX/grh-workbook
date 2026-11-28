@@ -40,7 +40,7 @@ Chapter~\ref{st-chap}, \emph{The invariant derivation at a supersingular prime}:
 
 \section{The isotropic plane}\label{sec:plane}
 
-The function \(F\) does not gain by itself (Problem~\ref{st-pr:failure}).  Why should \(\Theta\) along the directions \(e_\pm = (1, \pm\zeta)\) do better?  They are the eigenlines of an action of \(\Z[\zeta]\) on \(\Z[\ii]^2\).  Let
+The function \(F\) does not gain by itself (Problem~\ref{st-pr:failure}).  Why should \(\Theta\) along the directions \(e_\pm = (1, \pm\zeta)\) of Section~\ref{st-sec:moments}, with \(\zeta = e^{2\pi\ii/8}\), do better?  They are the eigenlines of an action of \(\Z[\zeta]\) on \(\Z[\ii]^2\).  Let
 \[
   \rho(\zeta) := \begin{pmatrix} 0 & 1 \\ \ii & 0 \end{pmatrix},
 \]
@@ -78,7 +78,7 @@ We call \(e_-\) the \emph{partner} of \(e_+\).  In terms of embeddings, \(\sigma
 
 Let \(P(s) := \Theta(s e_+) = F(s)\, F(\zeta s)\).  Since \(F\) is even, \(\Theta(t e_-) = P(t)\), and \(t(n, 0) = P^{(n)}(0)\).  Write \(P(s) = \hat P(\sll s)\) with \(\hat P \in \Q[[X]]\).  We show that \(\hat P\) is \(p\)-integral for every prime \(p \equiv 3 \pmod 8\), unlike \(F\).
 
-Let \(L\) be the period lattice of \(\sll\) and \(\eta\) the quasi-period map of \(\Lambda\).  Since \(\eta(\ii\omega) = -\ii\eta(\omega)\), Legendre's relation gives \(\eta(\omega) = (\pi/\operatorname{vol}\Lambda)\, \bar\omega\), and with the law \(\sigma(u + \omega) = \pm e^{\eta(\omega)(u + \omega/2)}\sigma(u)\) \cite[\S I.5]{Si2},
+Let \(L\) be the period lattice of \(\sll\) and \(\eta\) the quasi-period map of the lemniscatic lattice \(\Lambda = \varpi\Z[\ii]\) of Section~\ref{st-sec:moments}.  Since \(\eta(\ii\omega) = -\ii\eta(\omega)\), Legendre's relation gives \(\eta(\omega) = (\pi/\operatorname{vol}\Lambda)\, \bar\omega\), and with the law \(\sigma(u + \omega) = \pm e^{\eta(\omega)(u + \omega/2)}\sigma(u)\) \cite[\S I.5]{Si2},
 \[
   F(u + \omega) = \exp\bigl(c\, \bar\omega u + \tfrac{c}{2} \lvert\omega\rvert^2\bigr) F(u),
   \qquad \omega \in \Lambda,\quad c := \frac{2\pi}{\operatorname{vol}\Lambda} .
@@ -105,14 +105,14 @@ Let \(\mathcal{A}\) be \(E \times E\) over \(\Oc\), an abelian scheme on which \
 Now let \(p \equiv 3 \pmod 8\), and let \(a\) be as in Problem~\ref{pr:a}.
 
 \begin{problem}\label{pr:functional}
-\(\hat P([a]X) = \hat F_a(X, [\zeta]X)\, \hat P([\bar a]X)\).
+\(\hat P([a]X) = \hat F_a(X, [\zeta]X)\, \hat P([\bar a]X)\), where \([b]X\) is the endomorphism of \(\hat E\) with linear term \(bX\) for \(b \in \Oc\) (Problem~\ref{st-pr:O-action}).
 \end{problem}
 
 \begin{problem}\label{pr:BK-induction}
 The coefficients of \(\hat P\) lie in \(\Z_{(p)}\).
 \end{problem}
 
-Problems~\ref{pr:Fa}--\ref{pr:BK-induction} and Theorem~\ref{st-thm:single} prove the following.
+Problems~\ref{pr:Fa}--\ref{pr:BK-induction} and Theorem~\ref{st-thm:single} prove the following, with \(E_p(n) = \sum_{i \ge 1,\ i \text{ odd}} \lfloor n/p^i \rfloor\) as in Section~\ref{st-sec:odd}.
 
 \begin{theorem}\label{thm:line}
 Let \(p \equiv 3 \pmod 8\).  Then \(\hat P \in \Z_{(p)}[[X]]\), and \(v_p(t(n, 0)) = v_p(P^{(n)}(0)) \ge E_p(n)\) for every \(n \ge 0\).
@@ -181,7 +181,7 @@ Let \(M = s^p t/p\) and let \(w \ge 0\) be an integer.  Show that \(\partial_s^{
 
 \section{Questions}\label{sec:questions}
 
-Theorem~\ref{thm:main} does not extend to \(p \equiv 7 \pmod 8\): it fails at \(p = 7\) (Problem~\ref{pr:p7}).  What fails is the choice of directions: \(e_\pm\) are global eigenlines of \(\Z[\zeta]\), and they are isotropic modulo \(p\) only for \(p \equiv 3 \pmod 8\) (Problem~\ref{pr:isotropic}).  For every prime \(p \equiv 3 \pmod 4\), the local form \(H_p\) on \(\Oc^2\) admits a basis \(f, f'\) with \(H_p(f, f) = H_p(f', f') = 0\) and \(H_p(f, f') = 1\).  If \(p \equiv 7 \pmod 8\), neither line \(\Q_p(\ii)e_\pm\) contains a nonzero isotropic vector.  Theorem~\ref{thm:main} concerns the two global eigenlines.
+Theorem~\ref{thm:main} does not extend to \(p \equiv 7 \pmod 8\): it fails at \(p = 7\) (Problem~\ref{pr:p7}).  What fails is the choice of directions: \(e_\pm\) are global eigenlines of \(\Z[\zeta]\), and they are isotropic modulo \(p\) only for \(p \equiv 3 \pmod 8\) (Problem~\ref{pr:isotropic}).  For every prime \(p \equiv 3 \pmod 4\), the local Hermitian form \(H_p(z,w) = z_1 \sigma_p(w_1) + z_2 \sigma_p(w_2)\) on \(\Oc^2\) admits a basis \(f, f'\) with \(H_p(f, f) = H_p(f', f') = 0\) and \(H_p(f, f') = 1\).  If \(p \equiv 7 \pmod 8\), neither line \(\Q_p(\ii)e_\pm\) contains a nonzero isotropic vector.  Theorem~\ref{thm:main} concerns the two global eigenlines.
 
 Let \(A\) be an abelian variety with complex multiplication by the ring of integers of a CM field \(K\), with CM type \(\Phi\) (one embedding \(K \hookrightarrow \C\) from each complex-conjugate pair), and let \(\Theta\) be a normalized theta function on its universal cover.  Fix a prime \(p\) and an embedding \(\jmath : \overline{\Q} \hookrightarrow \overline{\Q}_p\), so that \(\jmath \circ \phi\) determines a prime of \(K\) above \(p\).  The eigenlines \(\C e_\phi\) (\(\phi \in \Phi\)) replace \(e_\pm\); the isotropic plane uses \(K = \Q(\zeta)\), \(\Phi = \{\sigma_+, \sigma_-\}\).  The argument of Section~\ref{sec:line} on \(\C e_\phi\) needs an element \(a\) of the CM order with \(\phi(a)\) a non-unit and \(\phi(\bar a)\) a unit, and such an element exists exactly when complex conjugation does not fix the prime of \(K\) determined by \(\phi\).  In the first sum of Theorem~\ref{thm:main}, the subtracted order is \(w\), the order along \(e_-\).  For \(p \equiv 3 \pmod 8\), \(e_-\) is the partner direction at every odd level \(i\), since \(c \circ \Frob^i \circ \sigma_+ = \sigma_-\).  For a general CM type, suppose \(p\) is unramified in the normal closure of \(K\), and let \(\Frob\) be the arithmetic Frobenius at the chosen prime of that closure.  At a level \(i\) with \(\Frob^i \circ \phi \notin \Phi\), is the order subtracted from the order along \(e_\phi\) the order along \(e_{c \circ \Frob^i \circ \phi}\)?
 

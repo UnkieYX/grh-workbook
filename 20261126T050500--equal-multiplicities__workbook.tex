@@ -100,7 +100,7 @@ At level \(37\) the factor of the constants is \(X - 3\), and what remains is th
 Let \(V\) be a framed space of rank \(r\) over \(E\) with numbered signs \(s = (s(0), \dots, s(r-1))\) (in this sheet \(s\) is a system of signs and, below, \(a\) an element of a group algebra; the numbers \(s\) and \(a\) of the data do not occur), such as \(Y_0\) or \(W_j\) (Sections~\ref{ob-sec:spaces} and~\ref{ob-sec:forms}).  Through the frames, all such \(V\) have the same finite adelic unitary group \(G_f\), that of the identity form; it acts on forms on \(V\) by right translation.  \(H(V)\) and its subspaces carry the Petersson inner product \(\langle y', y\rangle\) of Definition~\ref{ob-def:petersson}, conjugate-linear in the first argument.
 
 \begin{definition}\label{def:gap}
-The numbered signs \(s\) of \(V\) satisfy the \emph{gap hypothesis} if at every infinite place \(\tau \in \Phi\) the entries \(2\varsigma_\tau(0), \dots, 2\varsigma_\tau(r-1)\) are distinct, are congruent to \(r - 1\) modulo \(2\), and satisfy \(\lvert 2\varsigma_\tau(i) - 2\varsigma_\tau(i')\rvert \ge 2\Delta\) whenever \(s(i) \ne s(i')\).
+With \(\varsigma_\tau\) the initial segment of the target parameter at \(\tau\) and \(\Delta = 2r^8\) (Section~\ref{ob-sec:weights}), the numbered signs \(s\) of \(V\) satisfy the \emph{gap hypothesis} if at every infinite place \(\tau \in \Phi\) the entries \(2\varsigma_\tau(0), \dots, 2\varsigma_\tau(r-1)\) are distinct, are congruent to \(r - 1\) modulo \(2\), and satisfy \(\lvert 2\varsigma_\tau(i) - 2\varsigma_\tau(i')\rvert \ge 2\Delta\) whenever \(s(i) \ne s(i')\).
 \end{definition}
 
 Under the gap hypothesis the proof shows that \(H(V)\) is finite-dimensional.
@@ -116,7 +116,7 @@ In this sheet \(G_f^{\Mcal}\) is the subgroup of the \(g \in G_f\) whose compone
 In this sheet we call a family \(\lambda = (\lambda_{w,i})\) of complex numbers indexed by the finite places \(w\) and \(i \in \mathbb N\) an \emph{eigensystem}, and write \(H(V)_\lambda := \{y \in H(V) : h_{w,i} y = \lambda_{w,i} y \text{ for all } w, i\}\).  The proof lets \(\bar G\) act on \(H(V)\) through integral lifts whose components outside \(\Mcal \cup \overline{\Mcal}\) are \(1\).
 
 \begin{problem}\label{pr:commute}
-An element of \(G_f^{\Mcal}\) commutes with every element of \(G_f\) whose components outside \(\Mcal \cup \overline{\Mcal}\) are \(1\).  Hence every \(h \in \TM\) commutes with the action of \(\bar G\), and so with \(e_0\), on \(H(V)\), and maps \(H_g(V)\) to itself.
+An element of \(G_f^{\Mcal}\) commutes with every element of \(G_f\) whose components outside \(\Mcal \cup \overline{\Mcal}\) are \(1\).  Hence every \(h \in \TM\) commutes with the action of \(\bar G\)on \(H(V)\) and hence preserves \(H_g(V) = e_0 H(V)\) (Section~\ref{ob-sec:forms}), where \(e_0\) is the good-form idempotent of Section~\ref{ob-sec:chosen}.
 \end{problem}
 
 For \(V\) satisfying the gap hypothesis and \(h \in \TM\), write \(\tr(h \mid H_g(V))\) for the trace of the restriction of \(h\) to \(H_g(V)\).  The proof establishes the following.

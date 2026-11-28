@@ -99,7 +99,7 @@ Why should an average of theta series be an Eisenstein series?  Its coefficients
 \[
   \alpha_p(j) := \lim_{r \to \infty} p^{r(1-m)}\, \#\{x \in L/p^rL : Q(x) \equiv j \pmod{p^r}\},
 \]
-and define the \emph{archimedean density} by \(\alpha_\infty(j) := \frac{d}{dt}\operatorname{vol}\{x \in L \otimes \R : Q(x) \le t\}\big|_{t=j}\), the volume being normalized so that \(L\) has covolume \(1\).  In this language Siegel's theorem reads
+and define the \emph{archimedean density} by \(\alpha_\infty(j) := \frac{d}{dt}\operatorname{vol}\{x \in L \otimes \R : Q(x) \le t\}\big|_{t=j}\), the volume being normalized so that \(L\) has covolume \(1\).  With \(r_L(j) = \#\{x \in L : x \cdot x = 2j\}\), Siegel's theorem reads
 \begin{equation}\label{eq:siegel-local}
   \frac{1}{\mu_m}\sum_{L \in C_m} \frac{r_L(j)}{g_L} = \alpha_\infty(j) \prod_p \alpha_p(j) \qquad (j \ge 1),
 \end{equation}
@@ -133,7 +133,7 @@ Thus the right side of \eqref{eq:siegel-local} is the \(j\)th coefficient of \(E
 For \(m = 8\) and \(m = 16\), and every \(j \ge 1\), the mass-weighted mean of \(r_L(j)\) over \(C_m\) is \(\alpha_\infty(j)\prod_p\alpha_p(j)\).
 \end{theorem}
 
-Weil reformulated \eqref{eq:siegel} as an identity on adelic groups: the integral of the theta function over \(O(V)(\Q)\backslash O(V)(\mathbb{A})\) taken with the invariant measure of total mass one, is an Eisenstein series, under hypotheses that include the absolute convergence of the Eisenstein series \cite[Theorem~5]{We65}.  For a positive definite space the quotient is compact.  With the theta kernel attached to a lattice, the integral with measure of total mass one is the normalized genus average.  This is the \emph{Siegel--Weil formula in the convergent range}.
+Weil reformulated \eqref{eq:siegel} as an identity on adelic groups: for the rational quadratic space \(V = L \otimes_\Z \Q\), the integral of the theta function over \(O(V)(\Q)\backslash O(V)(\mathbb{A})\) taken with the invariant measure of total mass one, is an Eisenstein series, under hypotheses that include the absolute convergence of the Eisenstein series \cite[Theorem~5]{We65}.  For a positive definite space the quotient is compact.  With the theta kernel attached to a lattice, the integral with measure of total mass one is the normalized genus average.  This is the \emph{Siegel--Weil formula in the convergent range}.
 
 
 \section{The Hermitian class set over \texorpdfstring{\(\Z[\ii]\)}{Z[i]}}\label{sec:hermitian}
@@ -217,7 +217,7 @@ Let \(1_2\) be the identity matrix.  Then \(I_5\) contains \(320\) pairs \((x,y)
 For \(a = 0\) one can take the lift one step further and pair it with the constant form.
 
 \begin{problem}\label{pr:period}
-For \(n' \ge 3\), \(\langle v_0, 1\rangle = M_{n'}\,E^{(n')}(\ii/2)\).  For \(n' = 5\) this is \(G_5(\ii/2)/73728\), and \(G_5(\ii/2) = 2.06195\ldots\).
+For the Hermitian Eisenstein series \(E^{(n')}\) of Section~\ref{sec:hermitian}, \(n' \ge 3\), one has \(\langle v_0, 1\rangle = M_{n'}\,E^{(n')}(\ii/2)\).  Since \(E^{(5)} = G_5\), the rank-five value is \(G_5(\ii/2)/73728\), and \(G_5(\ii/2) = 2.06195\ldots\).
 \end{problem}
 
 The classical Rallis inner product formula gives a nonvanishing criterion.  Let \(\varphi\) be a nonzero form on \(\Cl_n\) that is a decomposable vector in an irreducible automorphic representation, and form its theta lift \(\Theta\varphi\) to \(\Cl_{n'}\), \(n'>4n\), with decomposable test data.  In the doubling calculation of \(\lVert\Theta\varphi\rVert^2\), one integrates the doubled theta kernel over the target unitary quotient.  For the lattice data at the standard stabilizer level this inner integral is a genus average, as in Problem~\ref{pr:gram}.  The Siegel--Weil formula evaluates the theta integral \cite{Ra,JSLi}.  With the standard doubling normalization, the ratio \(\lVert\Theta\varphi\rVert^2/\lVert\varphi\rVert^2\) is, up to a nonzero measure constant, a partial twisted standard \(L\)-value divided by the unramified normalizing product of Tate \(L\)-values, times the local integrals at the remaining places \cite[\S2.4]{Li24}.  In this range the Euler products converge absolutely and are nonzero, so nonvanishing of those local integrals implies nonvanishing of the lift.  For sums of decomposable data or vectors, expand the pairing by sesquilinearity.

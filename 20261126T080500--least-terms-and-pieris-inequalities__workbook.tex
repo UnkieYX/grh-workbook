@@ -145,7 +145,7 @@ To bound the defects of a least term, we extract a polynomial in one variable wh
 
 \section{The auxiliary polynomial}\label{sec:aux}
 
-Let \(F\) be a form of bidegree \((\mu,\mu)\) in the field model.  Take \(z^\alpha\) with nonzero coefficient in \(F\) and assume that its weight is least among all terms of all \(\SL_2(\F_{25})\)-translates of \(F\).  We first treat the defect at letter \(0\).
+Let \(F\) be a form of bidegree \((\mu,\mu)\) in the field model.  Take \(z^\alpha\) with nonzero coefficient in \(F\) and assume that its weight, with weight \(0\) on the \(\xv_s\) and weights in \([1/2,1]\) on the \(\yv_s\), is least among all terms of all \(\SL_2(\F_{25})\)-translates of \(F\).  We first treat the defect at letter \(0\).
 
 \begin{definition}\label{def:aux}
 The substitution \(\Sv\) in the two letters is given by
@@ -206,7 +206,7 @@ The general root lemma extends the bound on defects to cycles with more variable
 \section{The root lemma}\label{sec:root}
 
 \begin{theorem}\label{thm:root}
-Let a Frobenius cycle of length \(N_0\ge1\) from \(W'\) to \(O\) be given as in Definition~\ref{d4-def:cycle}, allowing any commutative coefficient ring \(O\).  Fix distinct rows \(a,a'\) and real weights such that \(\wt(\yv_s)-\wt(\xv_s)\in[1/2,1]\) for every \(s\).  Let \(F\) be a polynomial over \(O\), \(\alpha\) an exponent, and \(l\ge0\) an integer.  Suppose \(\varpi^{l+1}\) does not divide \([z^\alpha]F\) and every translate by \(\SL_2(W')\) in rows and columns \(a,a'\) has Gauss order at least \(l+\wt\cdot\alpha\).  Then at every letter \(i\), with \([s-i]\) the least nonnegative residue modulo \(N_0\),
+Let a Frobenius cycle of length \(N_0\ge1\) from \(W'\) to \(O\) be given as in Definition~\ref{d4-def:cycle}, allowing any commutative coefficient ring \(O\).  Fix distinct rows \(a,a'\), with \(\xv_s,\yv_s\) in rows \(a,a'\) in even letters and \(a',a\) in odd letters, respectively.  Take real weights such that \(\wt(\yv_s)-\wt(\xv_s)\in[1/2,1]\) for every \(s\).  Let \(F\) be a polynomial over \(O\), \(\alpha\) an exponent, and \(l\ge0\) an integer.  Suppose \(\varpi^{l+1}\) does not divide \([z^\alpha]F\) and every translate by \(\SL_2(W')\) in rows and columns \(a,a'\) has Gauss order at least \(l+\wt\cdot\alpha\).  Then at every letter \(i\), with \([s-i]\) the least nonnegative residue modulo \(N_0\),
 \[
   q\alpha(\yv_i)+\sum_{s\ne i}P^{[s-i]}\alpha(\yv_s)
   \ \le\ \sum_s P^{[s-i]}\alpha(\xv_s).

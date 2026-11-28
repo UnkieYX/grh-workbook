@@ -130,7 +130,7 @@ The remaining conditions for a Selmer datum are a scalar inertia action and a bo
 Show that some inertia element at a place dividing \(M\) prime to \(\ell\) acts on \(L\) by a scalar \(\lambda\) with \(\lambda^2-1\in\Oc^\times\), and that its conjugate inverse acts by the same scalar.  To test the square-unit condition at \(\ell=3\), show that no unit whose residue belongs to \(\F_3^\times\) satisfies \(\lambda^2-1\in\Oc^\times\), and that \(\mathrm i\) satisfies the condition in \(\Z_3[\mathrm i]\).
 \end{problem}
 
-For a lattice in \(R\), the coefficient-ring form of the crystalline rank formula (Theorem~\ref{bk-thm:rank}) uses the labeled jumps of clause~(b).  At \(w\mid\ell\), the finitely generated \(\Oc\)-module \(\mathcal Z_w=Z_f(L|_{G_w})\) has rank
+For a lattice in \(R\), the coefficient-ring form of the crystalline rank formula (Theorem~\ref{bk-thm:rank}) uses the labeled jumps of clause~(b).  At \(w\mid\ell\), the finitely generated \(\Oc\)-module \(\mathcal Z_w=Z_f(L|_{G_w})\) of integral crystalline cocycles (Definition~\ref{bk-def:Zf}) has rank
 \[
   r'+\sum_{\sigma\mapsto w}\#\{u\in\mathrm{HT}_\sigma:u<0\},
 \]
@@ -150,10 +150,10 @@ Let \(R\) be main-summand-like of rank \(r'\) and \(w_0\in\mathcal M\) be prime 
 
 \section{One character for all bounds}\label{sec:twists}
 
-To apply the small-twists theorem at a common torsion level, choose \(w_0\) above one of \(p_0,p_1\) different from \(\ell\).  The set of chosen places above each \(p_i\) is nonempty and their residue-field sizes are \(p_i\) (Section~\ref{ob-sec:chosen}).  Use the same \(\Sigma_0\) and \(g_0\) for the representations and the systems of Theorem~\ref{w4-thm:pair-system}.  There are finitely many critical pairs (see the hint for Problem~\ref{pr:assemble}).
+To apply the small-twists theorem at a common torsion level, choose \(w_0\) above one of \(p_0,p_1\) different from \(\ell\).  The set of chosen places above each \(p_i\) is nonempty and their residue-field sizes are \(p_i\) (Section~\ref{ob-sec:chosen}).  Use the same \(\Sigma_0\) and \(g_0=s_{w_0}\), the tame generator at the fixed place above \(w_0\), for the representations and the systems of Theorem~\ref{w4-thm:pair-system}.  There are finitely many critical pairs (see the hint for Problem~\ref{pr:assemble}).
 
 \begin{problem}\label{pr:torsion}
-Given a finite family of main-summand-like representations, show that there is one coefficient ring over which each representation has a lattice with a datum as in Theorem~\ref{thm:datum}, and that \(c_{\mathrm{tor}}=(4f+3)rn_\ell+2\) is a torsion level for the family of data.  In the numerical model \(\ell=3\), \(r=e_{\Oc}=1\) and \(c_{\mathrm{tor}}=2\), the residue-field inequality asks for more than \(5\) elements.
+Given a finite family of main-summand-like representations, show that there is one coefficient ring over which each representation has a lattice with a datum as in Theorem~\ref{thm:datum}, and that \(c_{\mathrm{tor}}=(4f+3)rn_\ell+2\) is a torsion level for the family of data, where \(n_\ell=\val_\ell(\mathcal N)\) (Definition~\ref{dp-def:clearing-bound}).  In the numerical model \(\ell=3\), \(r=e_{\Oc}=1\) and \(c_{\mathrm{tor}}=2\), the residue-field inequality asks for more than \(5\) elements.
 \end{problem}
 
 Two facts connect the character and length bounds of Theorem~\ref{tw-thm:small} to the twists used in Theorem~\ref{tw-thm:twisting}.

@@ -147,7 +147,7 @@ For \(Q' \subseteq Q\) and \(0 \ne a \in \Oc\), the module of \(\Ti\) \emph{tied
 
 \section{Untying along a line}\label{sec:line}
 
-In the tied module the value of a cocycle at each tame generator is given by its value at a Frobenius element, and the term \(\mathrm{inr}\) is missing from the bound.  The twists we want are not tied.  The ties are removed along a line through the origin of the space of the \(X_w\).  In the construction below, \(\Fr_{w_*}^{+}\) and \(\Fr_{w_*}^{-}\) act modulo \(\ell^{\ctor}\) as \(g_0^{+}\) and \(g_0^{-}\); at the origin, releasing the two ties at \(w_*\) then increases the \(\Oc\)-length by at most \(\mathrm{inr}(\TS)\).  At the levels and radii specified below, the increase in length from the other primes is bounded by the valuation of a product of determinants evaluated on the line, and at a suitable point the normalized valuation of this product equals its Gauss valuation.
+In the tied module the value of a cocycle at each tame generator is given by its value at a Frobenius element, and the term \(\mathrm{inr}\) is missing from the bound.  The twists we want are not tied.  The ties are removed along a line through the origin of the space of the \(X_w\).  At the first tied prime \(w_*\), \(\Fr_{w_*}^{+}\) and \(\Fr_{w_*}^{-}\) act modulo \(\ell^{\ctor}\) as \(g_0^{+}\) and \(g_0^{-}\); at the origin, releasing the ties there and at its conjugate increases the \(\Oc\)-length by at most \(\mathrm{inr}(\TS)\).  At the levels and radii specified below, the increase in length from the other primes is bounded by the valuation of a product of determinants evaluated on the line, and at a suitable point the normalized valuation of this product equals its Gauss valuation.
 
 \begin{problem}\label{pr:geometric}
 Let \(0 < \rho \le 1\), \(h\) a nonnegative integer, and \(\alpha \in \Zl\) with \(\val(\alpha - 1) \ge \rho\).  Then \(\val\bigl(\sum_{0 \le j < \ell^{h}} \alpha^j\bigr) \ge h\rho\); for \(\ell = 3\), \(\alpha = 4\), \(h = 2\) the sum is \(87381 = 9 \cdot 9709\).  Hence, let \(c\) be a nonnegative integer with \(h_1\rho \ge c\), and let \(x\) have coordinates in a coefficient ring \(\Oc'\) with \(\val(x_w) \ge \rho\) for every \(w \in Q\).  Modulo \(\ell^c\Oc'\), one has \((1 + x_w)^{\ell^{h_1}} \equiv 1\) for every \(w \in Q\) and \(\chi_x(gu) \equiv \chi_x(g)\chi_x(u)\) for all \(g, u \in G_E\).
@@ -172,7 +172,7 @@ Now fix one of the Selmer data, \(\TS = \Ti\), with a torsion level \(\ctor\), t
 
 \begin{problem}\label{pr:det-gauss}
 \textup{(a)} Let \(\Oc'\) be a discrete valuation ring, \(0 \ne a \in \Oc'\) and \(A\) an \(r' \times r'\) matrix over \(\Oc'\).  The kernel of \(A\) on \((\Oc'/a)^{r'}\) has length at most \(\ord_{\Oc'}\det A\).
-\textup{(b)} For \(A \in \mathrm{GL}_{r'}(\Oc)\) and rational \(\rho \ge 0\), \(v_\rho\bigl(\det((1 + Y)A - 1)\bigr) \le r'\rho\).  For \(A = \bigl(\begin{smallmatrix} 1 & 1 \\ 0 & 1 \end{smallmatrix}\bigr)\) the determinant is \(Y^2\).
+\textup{(b)} For \(A \in \mathrm{GL}_{r'}(\Oc)\) and rational \(\rho \ge 0\), with Gauss valuation \(v_\rho(\sum_i a_iY^i) = \min_i(\val(a_i) + i\rho)\) (Chapter~\ref{w1-chap}), \(v_\rho\bigl(\det((1 + Y)A - 1)\bigr) \le r'\rho\).  For \(A = \bigl(\begin{smallmatrix} 1 & 1 \\ 0 & 1 \end{smallmatrix}\bigr)\) the determinant is \(Y^2\).
 \end{problem}
 
 \begin{problem}\label{pr:generic}
@@ -184,7 +184,7 @@ Let \(G_1, \dots, G_k \in \Zl[Y]\) be nonzero and \(\rho > 0\) rational.  Some \
   D_{\mathrm{tie}}(Y) := \prod_{w \in Q,\ w \ne w_*}\ \prod_{\pm} \det\bigl((1 + Y)\,\TS(\Fr_w^{\pm}) - 1\bigr),
 \]
 and \(v_\rho(D_{\mathrm{tie}}) \le 2\rk \TS\,(\#Q - 1)\rho\) by Problem~\ref{pr:det-gauss}(b).
-At the origin \(\chi_0 = 1\), and \(\Sel'(0)\), taken over \(\Oc\), is the module of \(\TS\) tied at \(Q \smallsetminus \{w_*\}\) at level \(\ell^{\ctor}\).  Assume \(\TS(\Fr_{w_*}^{\pm}) \equiv \TS(g_0^{\pm}) \pmod{\ell^{\ctor}}\) for both signs.  If the tied module has \(\Oc\)-length at most \(\mathrm{glob}(\TS) + \mathrm{plc}(\TS)\), then \(\Sel'(0)\) has \(\Oc\)-length at most \(\mathrm{glob}(\TS) + \mathrm{plc}(\TS) + \mathrm{inr}(\TS)\): releasing the two ties at \(w_*\) costs at most \(\mathrm{inr}(\TS)\).  \emph{Status}: read from the proof \cite{GL}.  Under the same hypothesis on the tied module, there are a polynomial \(F\) over \(\Oc\) in the variables \(X_w\) and a \(y \in \Zl\) with \(\val(y) = \rho\) such that
+At the origin \(\chi_X|_{X=0} = 1\), and \(\Sel'(0)\), taken over \(\Oc\), is the module of \(\TS\) tied at \(Q \smallsetminus \{w_*\}\) at level \(\ell^{\ctor}\).  Assume \(\TS(\Fr_{w_*}^{\pm}) \equiv \TS(g_0^{\pm}) \pmod{\ell^{\ctor}}\) for both signs.  If the tied module has \(\Oc\)-length at most \(\mathrm{glob}(\TS) + \mathrm{plc}(\TS)\), then \(\Sel'(0)\) has \(\Oc\)-length at most \(\mathrm{glob}(\TS) + \mathrm{plc}(\TS) + \mathrm{inr}(\TS)\): releasing the two ties at \(w_*\) costs at most \(\mathrm{inr}(\TS)\).  \emph{Status}: read from the proof \cite{GL}.  Under the same hypothesis on the tied module, there are a polynomial \(F\) over \(\Oc\) in the variables \(X_w\) and a \(y \in \Zl\) with \(\val(y) = \rho\) such that
 \[
   \val F(x(y)) \le \bd(\TS) + 2\rk \TS\,(\#Q - 1)\rho .
 \]

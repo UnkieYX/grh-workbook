@@ -121,7 +121,7 @@ so that \(E_4 = 1 + 240 \sum \sigma_3(n) q^n\), \(E_6 = 1 - 504 \sum \sigma_5(n)
 \end{problem}
 
 \begin{problem}\label{pr:691}
-\(E_4^3 = E_{12} + \frac{432000}{691}\Delta\).  Hence \(\pi_\Delta(M_{12}(\Z)) = \frac{1}{691}\Z\Delta\), and \(\Cg(M_{12}(\Z); \Q\Delta) \cong \Z/691\Z\).
+\(E_4^3 = E_{12} + \frac{432000}{691}\Delta\).  Hence, for the projection \(\pi_\Delta\) onto \(\Q\Delta\) along \(\Q E_{12}\), \(\pi_\Delta(M_{12}(\Z)) = \frac{1}{691}\Z\Delta\), and \(\Cg(M_{12}(\Z); \Q\Delta) \cong \Z/691\Z\).
 \end{problem}
 
 The same computation for the Eisenstein line works in every weight.
@@ -235,7 +235,7 @@ For a Hecke-stable lattice \(\Lambda\) as in Section~\ref{sec:modules}, let \(V_
 The chapter serves one step of the proof: clearing the denominators of an orthogonal projection onto a space of theta lifts.  The corresponding statement of the Lean proof \cite{GL} is \texttt{ClearsProjection}, in \texttt{grh/src/New/Determinant/Twist/FitTwists.lean}; the corresponding bound is \texttt{denominatorLe\_clearingBound}, in \texttt{grh/src/New/Congruences/FirstOrder/DenominatorBound.lean}, with its specialization \texttt{denominatorLe\_range\_goodLift}, in \texttt{grh/src/New/Congruences/FitTwistsExist.lean}.
 
 \paragraph{Exercise.}
-For \(k = 16, 18, 20, 22, 26\) the space \(S_k\) is spanned by one normalized eigenform \(f_k\), and \(a_\ell(f_k) \equiv 1 + \ell^{k-1} \pmod{N_k}\) for every prime \(\ell\).
+For \(k = 16, 18, 20, 22, 26\) the space \(S_k\) is spanned by one normalized eigenform \(f_k\), and \(a_\ell(f_k) \equiv 1 + \ell^{k-1} \pmod{N_k}\) for every prime \(\ell\), where \(N_k\) is the numerator of \(B_k/(2k)\) in lowest terms.
 
 \section*{Hints}
 

@@ -3,6 +3,7 @@
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{xr-hyper}
 \usepackage[hidelinks]{hyperref}
+\externaldocument[sd-]{20261125T000000--slope-method__workbook}
 \externaldocument[da-]{20261126T030300--the-data__workbook}
 \externaldocument[ob-]{20261126T040100--spaces-forms-and-twists__workbook}
 \externaldocument[ta-]{20261126T030600--theorem-a-short-forms__workbook}
@@ -144,7 +145,7 @@ Let \(u, \mathcal C\) be nonnegative integers, \(\Rm\) and \(\mathbf e\) as abov
 
 Fix \(\vartheta \in \Tw\).  A \emph{tuple} on a path assigns to each of its edges a matrix over \(\Rm_\vartheta\) of the size of the edge, directed as in Section~\ref{sec:paths}.  A family \(\mathbf g\) of invertible matrices over \(\Rm_\vartheta\), one at each node, is \emph{admissible} if it lies in the level of the node at the two ends \(Y^0_m = Y_m\) and \(\Yt^m_0\) (trivial modulo \(\mathfrak m_\vartheta\) at \(Y_m\), the kernel of reduction modulo \((\pi_M)^b\) at \(\Yt^m_0\)), and if \(\mathbf g\) at \(\Yt^a_a\) is \(\mathbf g\) at \(Y^a_a\) extended by \(1\) on the line.  These families act on the right on tuples by \((S\cdot\mathbf g)_e := \mathbf g_{e^+}^{-1}S_e\mathbf g_{e^-}\), where \(e^-\) and \(e^+\) are the ends of \(e\) with the smaller and the larger coordinate.  For \(\mathcal C \in \mathbb N\), a \emph{path datum} of bound \(\mathcal C\) (in this sheet) is a function \(\dd\) of the tuples with: \(\dd(S\cdot\mathbf g)\prod_e \chi_e(\det \mathbf g_{e^+}/\det \mathbf g_{e^-}) = \dd(S)\) for admissible \(\mathbf g\), \(\chi_e\) the character of the edge modulo \(\mathfrak m_\vartheta\); \(\dd(S) = 0\) unless the matrices on the up edges have left inverses; and every value is a sum of at most \(\mathcal C\) roots of unity.
 
-In this sheet \(\Gamma\) denotes a path.  For a family \(\dd = (\dd_\vartheta)\) of complex-valued functions of the tuples on \(\Gamma\), with diagonal node \((l, l)\), and a real point \(g\) of \(U(\Yt^l_l)\), define the \emph{period} to be the following function of triples \((\vartheta, \varphi', \varphi)\), where \(\varphi'\) is a conjugate form on \(Y_m\) and \(\varphi\) a form on \(\Yt^m_0\), of arbitrary finite levels.  For each tuple \(S\), the maps along the two halves give \(F_S\) on \(Y^l_l\) and \(\widetilde F_S\) on \(\Yt^l_l\); the period is the sum over \(S\) of \(\dd_\vartheta(S)\) times the integral over the adelic quotient of \(U(Y^l_l)\) of \(F_S(x)\,\widetilde F_S\bigl(\mathrm{diag}(x, \mathfrak u_\vartheta^l)(g, 1)\bigr)\), the second entry acting on the added line at the finite places.  For a function \(\mathcal X\) of triples (in this sheet) we write \(\dd \propto_\Gamma \mathcal X\) if for every \(g\) the period is \(\mathfrak c\,\mathcal X\) for some \(\mathfrak c \in \C\) independent of the triple.
+In this sheet \(\Gamma\) denotes a path.  For a family \(\dd = (\dd_\vartheta)\) of complex-valued functions of the tuples on \(\Gamma\), with diagonal node \((l, l)\), and a real point \(g\) of \(U(\Yt^l_l)\), define the \emph{period} to be the following function of triples \((\vartheta, \varphi', \varphi)\), where \(\varphi'\) is a conjugate form on \(Y_m\) and \(\varphi\) a form on \(\Yt^m_0\), of arbitrary finite levels.  For each tuple \(S\), the maps along the two halves give \(F_S\) on \(Y^l_l\) and \(\widetilde F_S\) on \(\Yt^l_l\); the period is the sum over \(S\) of \(\dd_\vartheta(S)\) times the integral over the adelic quotient of \(U(Y^l_l)\) of \(F_S(x)\,\widetilde F_S\bigl(\mathrm{diag}(x, \mathfrak u_\vartheta^l)(g, 1)\bigr)\), with the diagonal-turn idele \(\mathfrak u_\vartheta = \bar{\mathfrak a}_\vartheta/\mathfrak a_\vartheta\) acting by its \(l\)-th power on the added line at the finite places.  For a function \(\mathcal X\) of triples (in this sheet) we write \(\dd \propto_\Gamma \mathcal X\) if for every \(g\) the period is \(\mathfrak c\,\mathcal X\) for some \(\mathfrak c \in \C\) independent of the triple.
 
 For \(k\colon\Tw\to\mathbb N\) and \(c\colon\Tw\to\C^\times\), we say that \(\Gamma'\) \emph{transfers to} \(\Gamma\) with factors \((k, c)\) if for every bound \(\mathcal C\colon\Tw\to\mathbb N\) and all path data \(\dd'_\vartheta\) on \(\Gamma'\) of bound \(\mathcal C(\vartheta)\) there are path data \(\dd_\vartheta\) on \(\Gamma\) of bound \(k(\vartheta)\mathcal C(\vartheta)\) such that for every \(\mathcal X\), \(\dd \propto_\Gamma \mathcal X\) implies \(\dd' \propto_{\Gamma'} \mathcal X/c\).
 
@@ -162,7 +163,7 @@ If \(\Gamma_1\) transfers to \(\Gamma_2\) with factors \((k, c)\) and \(\Gamma_2
 
 \begin{definition}\label{def:aux}
 Let \(\gamma\colon\Tw\to\C\).  A form \(y \in T\) is \emph{auxiliary for \(\gamma\)} if
-(i) for every prime \(\ell\), every \(\iota \mid \ell\) and every \(\vartheta \in \Tw\) with \(\gcd(\ell, \Nm Q_\vartheta) = 1\), the form \(\gamma(\vartheta)\Theta_\vartheta y\) lies in \(\mathfrak L_{\vartheta,\iota}\), that is, is integral at \(\iota\); and
+(i) for every prime \(\ell\), every field isomorphism \(\iota\colon\C\to\overline{\mathbb Q}_\ell\) (Section~\ref{sd-sec:heights}) and every \(\vartheta \in \Tw\) with \(\gcd(\ell, \Nm Q_\vartheta) = 1\), the form \(\gamma(\vartheta)\Theta_\vartheta y\) lies in the target lattice \(\mathfrak L_{\vartheta,\iota}\) of Definition~\ref{ob-def:target-lattice}, that is, is integral at \(\iota\); and
 (ii) \(\lVert y\rVert_\sigma^2 \le \exp(2x_1^2b^2)\) for every \(\sigma \in \operatorname{Aut}(\C)\), with \(\lVert\cdot\rVert_\sigma\) the length of Definition~\ref{ob-def:target-lattice}, computed from \(\Theta_1 y\).
 \end{definition}
 
@@ -173,7 +174,7 @@ In the rest of this section \(c\) is the function of the statement on short lift
 \end{problem}
 
 \begin{problem}\label{pr:onto}
-The map \(z \mapsto \#\Gb\,\rho(e_0)z\) sends \(H(Y_0)\) onto \(T\).  The image of a spanning set of \(H(Y_0)\) spans \(T\).
+The map \(z \mapsto \#\Gb\,\rho(e_0)z\) sends \(H(Y_0)\) onto \(T\), with \(\rho\) the action of the chosen-place group \(\Gb\) and \(\rho(e_0)\) its projection onto good forms (Sections~\ref{ob-sec:chosen} and~\ref{ob-sec:forms}).  The image of a spanning set of \(H(Y_0)\) spans \(T\).
 \end{problem}
 
 \begin{problem}\label{pr:exponent}

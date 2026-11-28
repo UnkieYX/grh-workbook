@@ -45,7 +45,7 @@
 \paragraph{Prerequisites.}
 Modules over a discrete valuation ring and the elementary divisor theorem \cite[Ch.~III, \S7]{La}.  Unramified extensions of \(\Q_p\) and Teichm\"uller representatives (the lifts of residue field elements that are zero or roots of unity of order prime to \(p\)).  The tree of \(\GL_2\) over a local field \cite[Ch.~II, \S1]{SeT}.  Legendre's formula \(v_p(m!) = (m - s_p(m))/(p-1)\), where \(s_p(m)\) is the sum of the base-\(p\) digits of \(m\).  From Chapter~\ref{sm-chap}, \emph{Size against divisibility}: Problem~\ref{sm-pr:fock}, and the colength of a submodule, defined before Theorem~\ref{sm-thm:colength}.  Section~\ref{sec:general} uses the notation of Chapter~\ref{c32-chap} and the collisions and exceptional primes of Chapter~\ref{c35-chap}.
 
-In Chapter~\ref{sm-chap} an index was bounded by colengths of submodules (Theorem~\ref{sm-thm:colength}).  When a gain at a prime holds on a submodule spanned by images of a Hecke operator, how large is that colength?  For \(\GL_2\) and weight \(k\) we compute, at one fixed lattice, the image of the normalized sum of the values at the neighbouring lattices.  When \(Q > k\) its elementary divisors are expressed by binomial coefficients, and Kummer's theorem bounds them.
+In Chapter~\ref{sm-chap} an index was bounded by colengths of submodules (Theorem~\ref{sm-thm:colength}).  When a gain at a prime holds on a submodule spanned by images of a Hecke operator, how large is that colength?  For \(\GL_2\) and weight \(k\) we compute, at one fixed lattice, the image of the normalized sum of the values at the neighbouring lattices.  When the residue field has size \(Q > k\), its elementary divisors are expressed by binomial coefficients, and Kummer's theorem bounds them.
 
 Why Hecke operators?  The proof passes through a chain of theta lifts.  At an exceptional prime \(p < x_1\), let \(S_\eta\) denote the module of integral source forms and \(Y_{\mathfrak M}\) the product of the scaled Hecke operators at a full mark \(\mathfrak M\), as in Chapter~\ref{c35-chap}.  Chapter~\ref{c35-chap} obtains the valuation bound for the composite lift on \(Y_{\mathfrak M}^m S_\eta + p^{j_p} S_\eta\), where \(m\) is the number of lifts; Section~\ref{c35-sec:exceptional} gives the hypotheses on the lift and the exponent \(j_p\).  Theorem~\ref{d4-thm:elementary-divisors} gives a colength bound for each factor modulo \(p^{j_p}\).  Adding these bounds over the \(m\) copies of the product and estimating their sum bounds the colength of \(Y_{\mathfrak M}^m S_\eta + p^{j_p} S_\eta\) in \(S_\eta\).  The computation at one vertex is a model for this bound.  Chapter~\ref{ho-chap}, \emph{Hecke operators and theta lifts}, relates a sum over the neighbours of a lattice on a class set to a Hecke operator on modular forms through the theta lift.  This chapter uses nothing from Chapter~\ref{ho-chap}.
 
@@ -125,7 +125,7 @@ Problem~\ref{pr:trunc} lets one compute exponents below \(T\) modulo \(p^T\); Se
 Valuations of binomial coefficients enter the formula for the exponents.
 
 \begin{problem}\label{pr:kummer}
-For \(0 \le j \le n\), \(v_p\binom{n}{j} = \bigl(s_p(j) + s_p(n-j) - s_p(n)\bigr)/(p-1)\), and this is the number of carries in the addition of \(j\) and \(n - j\) in base \(p\).
+For \(0 \le j \le n\), \(v_p\binom{n}{j} = \bigl(s_p(j) + s_p(n-j) - s_p(n)\bigr)/(p-1)\), and this is the number of carries in the addition of \(j\) and \(n - j\) in base \(p\), where \(s_p\) is the base-\(p\) digit sum.
 \end{problem}
 
 This is due to Kummer \cite{Ku}; see \cite{Gra} for a survey.
@@ -179,7 +179,7 @@ Fix \(L\) and a basis \(x, y\) of \(L^\vee\), so that \(H(L) = H\) and \(H(L)^\s
 Problems~\ref{pr:dual-side} and~\ref{pr:span-i} give the following theorem.  Problem~\ref{pr:kummer-bound} gives its last two sentences.
 
 \begin{theorem}\label{thm:vertex}
-Suppose \(Q > k\).  Then \(S(L) = \bigoplus_{j=0}^k p^{\varepsilon_j} W x^{k-j} y^j\), where the exponent \(\varepsilon_j\) of the monomial \(x^{k-j}y^j\) is
+Suppose \(Q > k\).  For the image \(S(L)\) of the scaled operator \(Y\) on integral forms evaluated at \(L\), one has \(S(L) = \bigoplus_{j=0}^k p^{\varepsilon_j} W x^{k-j} y^j\), where the exponent \(\varepsilon_j\) of the monomial \(x^{k-j}y^j\) is
 \[
   \varepsilon_j = \min\Bigl(k - j,\ \min_{0 \le i \le j} \Bigl(i + v_p\binom{k-i}{j-i}\Bigr)\Bigr) .
 \]

@@ -6,6 +6,7 @@
 \externaldocument[ip-]{20261124T214600--the-isotropic-plane__workbook}
 \externaldocument[pf-]{20261125T013700--pairings-on-a-formal-group-of-height-two__workbook}
 \externaldocument[ob-]{20261126T040100--spaces-forms-and-twists__workbook}
+\externaldocument[da-]{20261126T030300--the-data__workbook}
 \externaldocument[dl-]{20261126T030500--divisibility-of-the-composite-lift__workbook}
 \externaldocument[d2-]{20261126T050200--one-lift-at-a-small-non-split-prime__workbook}
 
@@ -178,7 +179,7 @@ the case of Problem~\ref{pr:rescale} with matrices in place of scalars.  Second,
 \[
   \mathrm{ded}_{e, \tau}(\beta) := \min\Bigl(\frac{\beta_1(\tau)}{p^e},\ \beta_1(\tau') + \beta_{>1}(\tau')\Bigr) + \frac{\beta_{>1}(\tau)}{p^e} + \min\Bigl(\frac{\nb{\beta}_{>1}(\tau)}{p^e},\ \nb{\beta}_{>1}(\tau')\Bigr) .
 \]
-The proof chooses the \(g_{\tau h}\) so that \(\pi_p\) divides \(\sum_l y'^{\,p^e}_{\tau h k, l}\, y'_{\tau' h' k', l}\) for all \(e \in I_p^\circ\) with \(e \le \lfloor \log_p \lvert\beta\rvert \rfloor\), all places, heights and directions, and so that
+With \(\pi_p=p\) at inert \(p\) and \(\pi_d=\eta(\sqrt{-d})\), the proof chooses the \(g_{\tau h}\) so that \(\pi_p\) divides \(\sum_l y'^{\,p^e}_{\tau h k, l}\, y'_{\tau' h' k', l}\) for all \(e \in I_p^\circ\) with \(e \le \lfloor \log_p \lvert\beta\rvert \rfloor\), all places, heights and directions, and so that
 \[
   \sum_{\tau \in \Phi} \sum_{h < n} \beta(\tau, h) \val(\det g_{\tau h}) \ \le\ c_p \sum_{e \in I_p^\circ,\ e \le \lfloor \log_p \lvert\beta\rvert \rfloor}\ \sum_{\tau \in \Phi} \mathrm{ded}_{e, \tau}(\beta) .
 \]
@@ -196,7 +197,7 @@ Let \(p = d\) and \(n \ge 2\), let \(\sigma_1\) and \(\sigma_2 = [-1]\sigma_1\) 
 
 \section{Charges}\label{sec:charges}
 
-At an exceptional prime \(p < x_1\) the loss allowed in Section~\ref{dl-sec:collisions} need not cover the collisions between \(a\)-places.  The proof then removes the columns of height one at a set \(\Phi'\) of places from the prediction and pays for their pairings with factors \(p\) on rows.
+At an exceptional prime \(p < x_1\) the loss allowed in Section~\ref{dl-sec:collisions} need not cover the collisions between places in \(\Phi_a\), those of class \(1\) modulo \(q_0\) (Section~\ref{da-sec:field}).  The proof then removes the columns of height one at a set \(\Phi'\) of places from the prediction and pays for their pairings with factors \(p\) on rows.
 
 \begin{definition}\label{def:charges}
 Let \(\beta\) be a diagram and \(\Phi' \subseteq \Phi\).  \emph{Charges} for \((\beta, \Phi')\) are numbers \(\ch(\tau, h, i) \in \N\) (\(\tau \in \Phi\), \(h \ge 1\), \(0 \le i < n\)) such that, for all \(e \in I_p^\circ\), \(\tau \in \Phi\), \(h \ge 1\) and rows \(i\), with \(\tau' = [-p^e]\tau\):
@@ -208,7 +209,7 @@ For a filling \(\bi\), the sum of the charges over the boxes is
 \end{definition}
 
 \begin{problem}\label{pr:model-charges}
-In the two-place model let \(F\) have the normal form.
+In the two-place model let \(F\) have the normal form, with \(a\) and \(w\) the derivative orders in \(z_1\) and \(z_2\).
 (i) \(\val\bigl((\partial_1^a \partial_2^w F)(0)\bigr) \ge \gamma_p(a + w) - w - 2(1 + \lfloor \log_p(a+w) \rfloor)\).
 (ii) With a second, empty row (\(n = 2\)), \(\beta(1,1) = a\), \(\beta(2,1) = w\), \(\beta = 0\) otherwise, \(\Phi' = \{1\}\), \(\ch(2, 1, i) = 1\) for both rows \(i\) and \(\ch = 0\) otherwise, the numbers \(\ch\) are charges for \((\beta, \Phi')\) for the partner rule of the model, and for the filling with all boxes in row \(0\) the main term \(\Dc(\beta \smallsetminus \Phi') + \gamma_p(\lvert\beta\rvert - \lvert\beta \smallsetminus \Phi'\rvert) - \sum_{\text{boxes}} \ch\) equals \(\gamma_p(a + w) - w\).
 [Check the main term in (ii) at \(p = 3\): \(719/8\) at \((243, 2)\), against \(\Dc(243, 2) = 86\); \(2177/8\) at \((729, 2)\), against \(\Dc(729, 2) = 267\).]

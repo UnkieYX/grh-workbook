@@ -100,7 +100,7 @@ How many theta functions does \(\Z[\ii]\) carry?  For \(\operatorname{Im}\tau > 
 \]
 
 \begin{problem}\label{pr:G-line}
-\(\mathcal{T}(\Z[\ii], \alpha_0) = \C G\).
+For \(\alpha_0(m + n\ii) = (-1)^{mn}\), one has \(\mathcal{T}(\Z[\ii], \alpha_0) = \C G\).
 \end{problem}
 
 \begin{problem}\label{pr:G-rot}
@@ -136,7 +136,7 @@ Each summand of \(I_{12}G\) depends only on the class of \(y\) modulo \(\Lambda_
 \end{problem}
 
 \begin{problem}\label{pr:I-isometry}
-\(\lVert I_{12}G\rVert_{\Lambda_2} = \lVert G\rVert_{\Lambda_1}\).
+For the Gaussian norms on \(\C/\Lambda_1\) and \(\C/\Lambda_2\) of Section~\ref{sec:fock}, one has \(\lVert I_{12}G\rVert_{\Lambda_2} = \lVert G\rVert_{\Lambda_1}\).
 \end{problem}
 
 By Problems~\ref{pr:G-line} and~\ref{pr:I-inverse}, \(\mathcal{T}(\Lambda,\alpha)\) is a line, spanned by \(I G\) for the intertwiner \(I\) from \(\Z[\ii]\), whenever \((\Lambda,\alpha)\) is compatible with \((\Z[\ii],\alpha_0)\).
@@ -151,7 +151,7 @@ and Problem~\ref{pr:I-inverse} for this pair is the splitting of \(\vartheta_\ii
 
 \section{Composition}\label{sec:composition}
 
-Is \(I_{23}I_{12}\) equal to \(I_{13}\)?  Let \((\Lambda_i,\alpha_i)\), \(i = 1, 2, 3\), be pairwise compatible pairs, each compatible with \((\Z[\ii],\alpha_0)\).  For \(z \in \Lambda_3\) and \(y \in \Lambda_2\) with \(z + y \in \Lambda_1\) put
+Is \(I_{23}I_{12}\) equal to \(I_{13}\)?  Let \((\Lambda_i,\alpha_i)\), \(i = 1, 2, 3\), be pairwise compatible pairs, each compatible with \((\Z[\ii],\alpha_0)\).  For \(z \in \Lambda_3\) and \(y \in \Lambda_2\) with \(z + y \in \Lambda_1\) and \(E(z,y) = \operatorname{Im}(z\bar y)\), put
 \[
   \psi(z,y) := \alpha_3(z)\,\alpha_2(y)\,\alpha_1(z+y)\, e^{-\pi\ii E(z,y)} .
 \]
@@ -201,9 +201,9 @@ The self-dual lattices \(\Lambda\) with \(N \subset \Lambda\) are \(\Lambda^{(\i
 \begin{problem}\label{pr:mu-p}
 For \(b \ne c\) in \(\Z/p\), with \(\bar 2 := (p+1)/2\),
 \[
-  \mu(\Lambda^{(\infty)}, \Lambda^{(b)}, \Lambda^{(c)}) = \frac{1}{\sqrt p} \sum_{t \bmod p} e^{2\pi\ii\, \bar2 (c-b) t^2/p} = \leg{2(c-b)}{p}\, \varepsilon_p .
+  \mu(\Lambda^{(\infty)}, \Lambda^{(b)}, \Lambda^{(c)}) = \frac{1}{\sqrt p} \sum_{t \bmod p} e^{2\pi\ii\, \bar2 (c-b) t^2/p} = \leg{2(c-b)}{p}\, \varepsilon_p ,
 \]
-For \(p = 3\), \(b = 0\), \(c = 1\) this is \(-\ii\).
+where \(\varepsilon_p = 1\) for \(p \equiv 1 \pmod 4\) and \(\varepsilon_p = \ii\) for \(p \equiv 3 \pmod 4\).  For \(p = 3\), \(b = 0\), \(c = 1\) this is \(-\ii\).
 \end{problem}
 
 \begin{problem}\label{pr:mu-p-gen}

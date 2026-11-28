@@ -122,7 +122,7 @@ The unitary upper unitriangular matrices for \(J_V\) are the \(27\) matrices \(u
 
 \section{The survival test}\label{sec:survival}
 
-Over the adeles, let \(E\) be a CM field with the CM type and Weil data of \cite{GL}, \(F\) its maximal totally real subfield and \(\A_E\) its adeles; \(\psi_E\) is the standard additive character of \(\A_E/E\), and \(j_E\in E^\times\), with \(\bar j_E=-j_E\), is the element given by the Weil data.  In the proof the character used on the unitary \(n\) with \(n-1\) of degree \(\ge2\) is \(\psi_\Uc(n)=\psi_E\bigl(\tfrac12j_E\tr(\st^*\st\,n)\bigr)\); the matrix \(\st^*\st\) is the shift of the string of \(V\) and depends on \(c_V\), and \(\psi_\Uc(nn')=\psi_\Uc(n)\psi_\Uc(n')\) for two such \(n,n'\).  Over \(\F_9\) we use the same formulas with \(\psi_E(x)=\zeta_3^{\Tr_{\F_9/\F_3}x}\) and \(j_E=\ii\) (and \(\frac12=-1\) in \(\F_3\)), and \(u\) runs over \(\Uc(\F_3)\).
+Over the adeles, let \(E\) be a CM field with the CM type and Weil data of \cite{GL}, \(F\) its maximal totally real subfield and \(\A_E\) its adeles; \(\psi_E\) is the standard additive character of \(\A_E/E\), and \(j_E\in E^\times\), with \(\bar j_E=-j_E\), is the element given by the Weil data.  In the proof the character used on the unitary \(n\) with \(n-1\) of degree \(\ge2\) is \(\psi_\Uc(n)=\psi_E\bigl(\tfrac12j_E\tr(\st^*\st\,n)\bigr)\); the matrix \(\st^*\st\) is the shift of the string of \(V\) and depends on \(c_V\), and \(\psi_\Uc(nn')=\psi_\Uc(n)\psi_\Uc(n')\) for two such \(n,n'\).  Over \(\F_9\) we use the same formulas with \(\psi_E(x)=\zeta_3^{\Tr_{\F_9/\F_3}x}\), \(\zeta_3=e^{2\pi\ii/3}\) and \(j_E=\ii\) (and \(\frac12=-1\) in \(\F_3\)), and \(u\) runs over \(\Uc(\F_3)\).
 
 \begin{definition}\label{def:survive}
 Let \(d\) be weights on the basis of \(V'\).  A rational map \(w\colon V\to V'\) \emph{survives} for \(d\) if
@@ -174,7 +174,7 @@ In the proof, for rational \(w\), \(\CT^d_w\) depends only on \(w\) modulo ratio
 the sums over the classes of rational maps modulo maps of degree \(\ge0\), with the norm of \(\Sc\).  This is the Fourier expansion along \(\WW^d_{>0}\) in a mixed model; compare \cite{We}.  \emph{Status}: classical; the norm estimate is used in the form proved in the argument.
 
 \begin{definition}\label{def:transfer}
-Let \(\phi\in\Sc\), and let \(\Wc\) be a continuous function on \(R(\A)\), left invariant under \(R(F)\), with \(\Wc(nr)=\psi_\Uc(n)\Wc(r)\) for all \(n\in R(\A)\) such that \(n-1\) has degree \(\ge2\).  Define the \emph{transfer} of \(\Wc\) on \(U(V')(\A)\) by
+Let \(\phi\in\Sc\), and let \(\Wc\) be a continuous function on \(R(\A)\), left invariant under \(R(F)\), with \(\Wc(nr)=\psi_\Uc(n)\Wc(r)\) for all \(n\in R(\A)\) such that \(n-1\) has degree \(\ge2\).  With \(\st\colon V\to V'\) the string map of Definition~\ref{def:stringmap}, define the \emph{transfer} of \(\Wc\) on \(U(V')(\A)\) by
 \[
   \Wc'(h):=\int_{[R]}\Wc(r)\,\CT_\st\bigl(\omega(r,h)\phi\bigr)\,dr .
 \]

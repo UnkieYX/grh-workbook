@@ -67,7 +67,7 @@ Recall (Definitions~\ref{d1-def:diagram} and~\ref{d1-def:erase}) that a diagram 
   &\qquad - \frac{\bl(\tau)}{p^e} \Bigr] - [p = d]\, \frac12 \sum_{\tau \in \Phi} \operatorname{rc}(\tau) ,
 \end{aligned}
 \]
-with (a notation of this chapter) \(\operatorname{rc}(\tau) := \min(\bo(\tau), \bo(\tau_0) + \bl(\tau_0)) + \bl(\tau) + \min(\bb(\tau), \bb(\tau_0))\) (Definition~\ref{d1-def:predicted}).  The diagram of the data (Definition~\ref{ob-def:diagram}) has
+with (a notation of this chapter) \(\operatorname{rc}(\tau) := \min(\bo(\tau), \bo(\tau_0) + \bl(\tau_0)) + \bl(\tau) + \min(\bb(\tau), \bb(\tau_0))\) (Definition~\ref{d1-def:predicted}).  Let \(\Phi_a\) be the places of class \(1\) modulo \(q_0\) (Section~\ref{da-sec:field}).  The diagram of the data (Definition~\ref{ob-def:diagram}) has
 \[
   \beta(\tau, 1) = a\,\mathbf 1_{\Phi_a}(\tau), \qquad \beta(\tau, k) = \kappa_1(\tau) - \Bigl\lfloor \frac{k + t + 1}{2} \Bigr\rfloor,
 \]
@@ -75,7 +75,7 @@ with (a notation of this chapter) \(\operatorname{rc}(\tau) := \min(\bo(\tau), \
 and \(\beta(\tau, h) = 0\) otherwise.  At an \(a\)-place the \emph{long row} means the \(a\) boxes contributed by the height-one columns.  For \(0 \le j < m\) we read the diagram at heights below \(n_{j+1}\) and keep the letter \(\beta\).
 
 \begin{definition}\label{def:stage}
-Let \(p\) be a prime with \(\chi_K(p) \ne 1\), \(j \ge 0\), \(\Phi' \subseteq \Phi\), and \(\beta\) the diagram of the data read at heights below \(n_{j+1}\).  Define the \emph{stage bound} by
+Let \(p\) be a prime with \(\chi_K(p) \ne 1\), \(j \ge 0\), \(\Phi' \subseteq \Phi\), and \(\beta\) the diagram of the data read at heights below \(n_{j+1}\).  With the per-box credit \(\gamma_p=c_p\sum_{e\in I_p}p^{-e}\) of Section~\ref{dl-sec:chain}, define the \emph{stage bound} by
 \[
   \Dc_j(\Phi') := \Dc(\beta \smallsetminus \Phi') + \gamma_p\bigl(\lvert\beta\rvert - \lvert\beta \smallsetminus \Phi'\rvert\bigr) - f n_{j+1}^3 \bigl(1 + \log_p \max(\lvert\beta\rvert, 1)\bigr) .
 \]
@@ -96,7 +96,7 @@ In the model, \(-3\) has order \(2\) modulo \(8\), and at \(p = 3\) no pair is a
 \end{problem}
 
 \begin{problem}\label{pr:toy-gain}
-In the model, \(\gain(3)/m = 25718/9\) and \(\gain(7)/m = 1022\); moreover \(C_7(\varnothing) = 2401/2\) and \(C_7(\{1, 9\}) = 0\).
+In the model, \(\gain(3)/m = 25718/9\) and \(\gain(7)/m = 1022\).  For the collision sum \(C_p(\Phi')\) of \(a/p^e\) over collisions outside \(\Phi'\) (Section~\ref{dl-sec:collisions}), \(C_7(\varnothing) = 2401/2\) and \(C_7(\{1, 9\}) = 0\).
 \end{problem}
 
 In the next three problems \(\beta\) is any diagram with \(\bo = a\,\mathbf 1_{\Phi_a}\) and, for some real \(\varepsilon \ge 0\) (a letter of this chapter only) and every \(\tau\), \(\bl(\tau) \le \kappa(\tau) + \varepsilon\) and \(k\kappa(\tau) \le \bb(\tau) \le k\kappa(\tau) + \varepsilon\); \(\Phi' \subseteq \Phi\), and \(\bo\), \(\bl\), \(\bb\) in the terms of \(\Dc(\beta \smallsetminus \Phi')\) are those of \(\beta \smallsetminus \Phi'\) (only \(\bo\) changes).  The model diagram is the case \(\varepsilon = 0\) with equalities.

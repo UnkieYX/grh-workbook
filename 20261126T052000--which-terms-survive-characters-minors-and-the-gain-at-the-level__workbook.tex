@@ -92,7 +92,7 @@ On \(\F_p^2\) put \(h(y,y'):=y_1y'_2+y_2y'_1\), and for \(g\in\GL_2(\F_p)\) let 
 
 \section{The Bessel tuple, discriminants and links}\label{sec:frames}
 
-In the proof the roles of \(U\), \(\psi_U\) and \(\be_1\) are played by \(\Uc\), the character \(\psi_{\Uc}\) and the flag of \(v_1,\dots,v_\varrho\).  The group \(U(Y_0)(F)\) of rational points contains the rational Bessel subgroup \(R(F)\).
+In the proof the roles of \(U\), \(\psi_U\) and \(\be_1\) are played by \(\Uc\), the Bessel character \(\psi_{\Uc}\) of Section~\ref{bp-sec:poincare} and the flag of \(v_1,\dots,v_\varrho\).  The group \(U(Y_0)(F)\) of rational points contains the rational Bessel subgroup \(R(F)\).
 
 \begin{definition}\label{def:frame}
 The \emph{Bessel tuple} is \((v_1,\dots,v_\varrho,v_{\varrho+1})\) with \(v_{\varrho+1}:=z\).  For \(\gamma\in U(Y_0)(F)\) the \emph{pairing matrix} is \(\bigl(h(\gamma v_b,v_a)\bigr)_{1\le a,b\le\varrho+1}\).  Its entries are the \emph{Bessel pairings}.  For \(a\le\varrho\), the entry in row \(a\) and column \(b\) is the coefficient of \(v'_a\) in \(\gamma v_b\), and for \(a=\varrho+1\) it is \(-N\) times the coefficient of \(z\).  Its leading minors are \(\langle\gamma\rangle_j:=\det\bigl(h(\gamma v_b,v_a)\bigr)_{1\le a,b\le j}\) for \(1\le j\le\varrho+1\), and \(\langle\gamma\rangle_0:=1\).
@@ -191,7 +191,7 @@ By Definition~\ref{bp-def:bessel-rep}, \(\langle e_{c,i},\rB(s)e_{c',i'}\rangle=
 For vectors \(q_\Lambda\) of an inner product space, finitely many nonzero, \(\lVert\sum_\Lambda q_\Lambda\rVert^2\le\sum_\Lambda\lVert q_\Lambda\rVert^2+\sum_{\Lambda\ne\Lambda'}\lvert\langle q_\Lambda,q_{\Lambda'}\rangle\rvert\).
 \end{problem}
 
-The next two theorems hold for every admissible filling of Definition~\ref{bp-def:filling} over a CM field equipped with a CM type and containing a primitive \(5040\)-th root of unity.  The \emph{truncation bound} uses the link second moment formed with \(W^\flat\) to bound the second moment formed with \(W\).
+The next two theorems hold for every admissible filling of Definition~\ref{bp-def:filling} over a CM field equipped with a CM type and containing a primitive \(5040\)-th root of unity.  The \emph{truncation bound} uses the link second moment formed with \(W^\flat\) to bound the second moment formed with \(W\).  The main and identity scales \(\Dmain\) and \(\Did\) are those of Definition~\ref{m1-def:two-sizes}.
 
 \begin{theorem}[links at meeting reductions]\label{thm:link-bound}
 If \(z_0\ge1\) is an integer with \(z_0\le\mt(s)\) for every \(s\in\Bc\), then the link second moment of \(\{\gamma:\disc(\gamma)\ne0\}\) over \(\Bc\) is at most \((b^{2f}/z_0)^k\Dmain\,\nu^2\).

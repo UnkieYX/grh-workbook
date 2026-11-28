@@ -6,6 +6,7 @@
 \externaldocument[tt-]{20261125T004100--tate-twists-and-sha__workbook}
 \externaldocument[ds-]{20261125T004000--denominators-and-sha__workbook}
 \externaldocument[da-]{20261126T030300--the-data__workbook}
+\externaldocument[sp-]{20261125T005500--columns-from-a-sphere__workbook}
 \externaldocument[dp-]{20261126T030900--denominators-of-projections-to-lifts__workbook}
 
 \newcounter{chap}
@@ -82,7 +83,7 @@ The next problem describes the kind of field used in the proof.
 Let \(d\equiv3\pmod4\) be prime and \(q\ge1\).  Then \(\Q(\sqrt{-d})\subseteq\Q(\mu_d)\), and \(\Q(\sqrt{-d},\mu_q)\) is a CM field contained in \(\Q(\mu_{qd})\).
 \end{problem}
 
-The proof specializes the theorem of this chapter to \(E=\Q(\sqrt{-d},\mu_{q_1})\), \(N=q_1d\), and the integer \(t\) of its admissible data; the chosen embedding of \(E\) has image in \(\Q(\mu_N)\) \cite{GL}.
+The proof specializes the theorem of this chapter to \(E=\Q(\sqrt{-d},\mu_{q_1})\), \(N=q_1d\), and the twist cutoff \(t=5r\) with \(r\) the target rank (Section~\ref{sp-sec:two}); the chosen embedding of \(E\) has image in \(\Q(\mu_N)\) \cite{GL}.
 
 \section{One integer for all characters}\label{sec:bernoulli}
 
@@ -163,7 +164,7 @@ For \(N=3\) and \(e=1\) this \(X\) is \(311040\).
 
 \section{Gauss sums and the Euler system}\label{sec:euler}
 
-How does an integer such as \(X\) bound a module of cocycles from above, without the main conjecture?  The proof uses Kolyvagin's method for Gauss sums, in Rubin's version for class groups \cite{Ru91}, \cite[Appendix]{La}, \cite{Gr}, with a Tate twist as in \cite{BG}.  At level \(\ell^n\), let \(u\ge1\) be an auxiliary exponent, \(P\) a finite set of primes \(q\equiv1\pmod{uN\ell^n}\), and \(p\) a prime congruent to \(1\) modulo \(N\ell^n\prod_{q\in P}q\).  The Gauss sums at \(p\) give elements of known valuation.  For \(S\subseteq P\) the derivative cocycle \(\kappa_S\) has character \(\chi_\ell^{e+1}(\psi\circ\chi_N)\); over \(\Q(\mu_N)\) it is unramified outside \(\ell\), \(p\) and \(S\); and at \(q\in P\setminus S\) its value at a Frobenius is a value of \(\kappa_{S\cup\{q\}}\) on inertia at the same place.
+How does an integer such as \(X\) bound a module of cocycles from above, without the main conjecture?  The proof uses Kolyvagin's method for Gauss sums, in Rubin's version for class groups \cite{Ru91}, \cite[Appendix]{La}, \cite{Gr}, with a Tate twist as in \cite{BG}.  At level \(\ell^n\), let \(u\ge1\) be an auxiliary exponent, \(P\) a finite set of primes \(q\equiv1\pmod{uN\ell^n}\), and \(p\) a prime congruent to \(1\) modulo \(N\ell^n\prod_{q\in P}q\).  The Gauss sums at \(p\) give elements of known valuation.  For a Dirichlet character \(\psi\) modulo \(N\) and \(S\subseteq P\), the derivative cocycle \(\kappa_S\) has character \(\chi_\ell^{e+1}(\psi\circ\chi_N)\); over \(\Q(\mu_N)\) it is unramified outside \(\ell\), \(p\) and \(S\); and at \(q\in P\setminus S\) its value at a Frobenius is a value of \(\kappa_{S\cup\{q\}}\) on inertia at the same place.
 
 For \(x\in\Q/\Z\) let \(\langle x\rangle\in[0,1)\) be its representative, and for an integer \(u\ge0\) put
 \[

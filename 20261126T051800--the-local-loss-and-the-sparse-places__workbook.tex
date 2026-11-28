@@ -82,7 +82,7 @@ Let \(\Oc\) be a coefficient ring, \(\mathcal C\) a class of \(\Oc\)-lattices wi
 
 Fix \(v,\jmath\) as above and a family \(\HT\) admissible for \((r',t')\) in the sense of Definition~\ref{dp-def:jumps}.  For all sufficiently large coefficient rings \(\Oc\), take any local \(\Oc\)-lattices with a main row \(L_0\) of rank \(r'\) and rows \(L^{(e)}\) indexed by \(0\le e<t'\).  For every \(g\in\Gl\), the jump multisets at the coefficient embedding \(z\mapsto g(z)\) are \(\HT_{\iota^{-1}g^{-1}\jmath}\) for \(L_0\) and \(\{e\}\) for \(L^{(e)}\).  In the application \(L_0\) is the restriction of a lattice of a main-summand-like representation and \(L^{(e)}=\Oc(-e)\).
 
-Choose a filter \(F\) on \(\Gamma_v\), a predicate \(K_s\) on \(\Oc[X]\) for each \(s\in\Gamma_v\), and a finite set \(U_\gamma\subset\Z\) for each coefficient embedding \(\gamma\colon\Oc\to\C_\ell\) over \(\Z_\ell\).  Let \(\mathcal C\) consist of the lattices \(Y\) whose periods fixed by almost all elements for the supremum of \(F\) and the neighborhood filter of \(1\) span \(B_{\max}\otimes_{\Z_\ell}Y\) over \(B_{\max}\), whose jumps at \(\gamma\) lie in \(U_\gamma\), and with the following property.  For each inertia element \(s\), let \(T_s\) be the \(B_{\max}\)-linear endomorphism of \(B_{\max}\otimes_{\Z_\ell}Y\) agreeing with the diagonal action of \(s\) on the periods fixed by some neighborhood of \(1\) in \(\Gamma_v\).  Require \(P(T_s)=0\) for every \(P\in\Oc[X]\) satisfying \(K_s\), with coefficients acting through \(Y\).  Require each \(u\in U_\gamma\) to occur as a jump of some row at \(\gamma\).
+Choose a filter \(F\) on \(\Gamma_v\), a predicate \(K_s\) on \(\Oc[X]\) for each \(s\in\Gamma_v\), and a finite set \(U_\gamma\subset\Z\) for each coefficient embedding \(\gamma\colon\Oc\to\C_\ell\) over \(\Z_\ell\).  With \(B_{\max}\) Colmez's crystalline period ring (Section~\ref{bk-sec:cocycles}), let \(\mathcal C\) consist of the lattices \(Y\) whose periods fixed by almost all elements for the supremum of \(F\) and the neighborhood filter of \(1\) span \(B_{\max}\otimes_{\Z_\ell}Y\) over \(B_{\max}\), whose jumps at \(\gamma\) lie in \(U_\gamma\), and with the following property.  For each inertia element \(s\), let \(T_s\) be the \(B_{\max}\)-linear endomorphism of \(B_{\max}\otimes_{\Z_\ell}Y\) agreeing with the diagonal action of \(s\) on the periods fixed by some neighborhood of \(1\) in \(\Gamma_v\).  Require \(P(T_s)=0\) for every \(P\in\Oc[X]\) satisfying \(K_s\), with coefficients acting through \(Y\).  Require each \(u\in U_\gamma\) to occur as a jump of some row at \(\gamma\).
 
 In the crystalline case take \(F=\top\) and every \(K_s\) empty.  In the tame case require \(\ell\in\{p_0,p_1\}\).  Write \(A=\operatorname{lcm}_{1\le j\le r}(\ell^j-1)\).  For each inertia element \(s\), require that \(K_s\) hold for \(X^A-1\) and for some monic \(P_s\in\Z_\ell[X]\) of degree at most \((r+t)r\), viewed over \(\Oc\).  Under either set of hypotheses, every indexed row \(L\) belonging to \(\mathcal C\) has normalized dual defect at \(v\) at most
 \begin{equation}\label{eq:dual-defect}
@@ -127,7 +127,7 @@ For \(\ell=101\), \(\lambda=\lambda_0=\lambda_1=1\), and \(\mathrm{fs}_i=42\) fo
 
 \section{Thick letters}\label{sec:letters}
 
-For \(\ell\le kt\), the estimate uses the spacing of the places of weight \(b\), together with either an unramified chart with \(\ell\ge7\) or a constant chart sign and a bound on the ramification index.  Fix \(\jmath\colon E \to \overline{\Q}_\ell\).  For \(g \in \Gl\) let \(\sigma_g := \iota^{-1}\circ g^{-1}\circ \jmath\), a complex embedding of \(E\), with place \([\sigma_g] \in \Phi\).  For a complex embedding \(\sigma\) its sign \(s_\sigma = \pm 1\) for the CM type (as in Definition~\ref{dp-def:jumps}) is given by \(\sigma(\sqrt{-d}) = s_\sigma\sqrt{-d}\), with \(K \subset \C\) as in Chapter~\ref{da-chap}; if \(\zeta \in \C\) is the image of \(\zeta_{q_1}\) under the fixed embedding \(E \to \C\) over \(K\), the class of \([\sigma]\) in \((\Z/q_1)^\times\) is the \(u\) with \(\sigma(\zeta_{q_1}) = \zeta^{s_\sigma u}\).
+For \(\ell\le kt\), the estimate uses the spacing of the places of weight \(b\), together with either an unramified chart with \(\ell\ge7\) or a constant chart sign and a bound on the ramification index.  With \(\iota\colon\C\simeq\overline{\Q}_\ell\) and \(\Gl = \mathrm{Gal}(\overline{\Q}_\ell/\Q_\ell)\), fix \(\jmath\colon E \to \overline{\Q}_\ell\).  For \(g \in \Gl\) let \(\sigma_g := \iota^{-1}\circ g^{-1}\circ \jmath\), a complex embedding of \(E\), with place \([\sigma_g] \in \Phi\).  For a complex embedding \(\sigma\) its sign \(s_\sigma = \pm 1\) for the CM type (as in Definition~\ref{dp-def:jumps}) is given by \(\sigma(\sqrt{-d}) = s_\sigma\sqrt{-d}\), with \(K \subset \C\) as in Chapter~\ref{da-chap}; if \(\zeta \in \C\) is the image of \(\zeta_{q_1}\) under the fixed embedding \(E \to \C\) over \(K\), the class of \([\sigma]\) in \((\Z/q_1)^\times\) is the \(u\) with \(\sigma(\zeta_{q_1}) = \zeta^{s_\sigma u}\).
 
 \begin{definition}\label{def:thick}
 Call \(\sigma_g\) \emph{thick} if its place lies in \(\Phi_b\).  For all sufficiently large \(\Oc\), the proof chooses a chart and a primitive \((\ell^{f_v}-1)\)-th root \(\xi\in\Oc\).  A chart letter \(i\) is \emph{thick} if its Teichmüller root equals \(g(\xi)\) for some \(g\in\Gl\) with \(\sigma_g\) thick.
@@ -168,14 +168,14 @@ For an integer \(n \ge 1\) and a finite set \(P_0\) of primes, \(\sum_{\ell \in 
 \end{problem}
 
 \begin{problem}\label{pr:int-bound}
-\(\Int_b \le (b + 30\half^3)^{60\half^3}\).  For data,
+For the product \(\Int_b\) over the integers \(i\) with \(\max(0,b-30\half^3)<i\le b+30\half^3\), we have \(\Int_b \le (b + 30\half^3)^{60\half^3}\).  For data,
 \[
   b\log M + \log\Bigl((2b)!\,(b + 30\half^3)^{60\half^6}\Bigr) \le 26\, b\log b .
 \]
 \end{problem}
 
 \begin{problem}\label{pr:defect-sum}
-For every finite set \(P_0\) of primes, \(\sum_{\ell \in P_0}\defect_\ell\log\ell \le 26\cdot 10^6\,(m/k)\,b\log b\).
+With \(\defect_\ell = 10^6(m/k)(b\,\val_\ell(M) + \crys_\ell)\) and \(\crys_\ell\) as in Definition~\ref{def:loss}, for every finite set \(P_0\) of primes, \(\sum_{\ell \in P_0}\defect_\ell\log\ell \le 26\cdot 10^6\,(m/k)\,b\log b\).
 \end{problem}
 
 Problems~\ref{pr:sum-log}--\ref{pr:defect-sum} give the following theorem.

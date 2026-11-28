@@ -4,6 +4,7 @@
 \usepackage{xr-hyper}
 \usepackage[hidelinks]{hyperref}
 \externaldocument[at-]{20261126T030100--a-twist-for-each-prime__workbook}
+\externaldocument[sd-]{20261125T000000--slope-method__workbook}
 \externaldocument[dt-]{20261125T002000--definite-theta-lifts__workbook}
 \externaldocument[da-]{20261126T030300--the-data__workbook}
 \externaldocument[ob-]{20261126T040100--spaces-forms-and-twists__workbook}
@@ -97,7 +98,7 @@ At the level \(\Ko\) of \(\Z[i]^2\) (not free), write \(\Sym^d\) as forms of deg
 For forms \(F,F'\) of the same weight and level \(K\) put \(\langle F,F'\rangle:=\sum_c\#(\Gamma\cap g_cKg_c^{-1})^{-1}\langle F(g_c),F'(g_c)\rangle_W\), with the Weyl inner product, conjugate-linear in the first argument.  We use one fact read from the proof \cite{GL}: if \(u\) has gauge at most \(1\) at \(g\) for \(\eta\circ(z\mapsto\bar z)\) and \(v\) has gauge at most \(1\) at \(g\) for \(\eta\), then \(\lvert\eta\langle u,v\rangle_W\rvert\le1\).  \emph{Status}: read from the proof; not proved here.
 
 \begin{problem}\label{pr:pairing}
-At a free level, \(\langle F,F'\rangle=\sum_c\langle F(g_c),F'(g_c)\rangle_W\).  If \(F\) is integral at \(\bar\iota\) and \(F'\) at \(\iota\), then \(\langle F,F'\rangle\in\Oc_\iota\).  The same conclusions hold for two forms transforming on the right under the same character \(\chi\) of \(K\) with \(\lvert\chi\rvert=1\).  Hence the target lattice satisfies the pairing condition of a twisted lattice (Chapter~\ref{at-chap}, Section~\ref{at-sec:toy}).
+At a free level, \(\langle F,F'\rangle=\sum_c\langle F(g_c),F'(g_c)\rangle_W\).  For a field isomorphism \(\iota\colon\C\to\overline{\Q}_\ell\), write \(\bar\iota(z)=\iota(\bar z)\) and \(\Oc_\iota=\{z\in\C:\lvert\iota(z)\rvert_\ell\le1\}\) as in Sections~\ref{sd-sec:heights} and~\ref{sd-sec:index}.  If \(F\) is integral at \(\bar\iota\) and \(F'\) at \(\iota\), then \(\langle F,F'\rangle\in\Oc_\iota\).  The same conclusions hold for two forms transforming on the right under the same character \(\chi\) of \(K\) with \(\lvert\chi\rvert=1\).  Hence the target lattice satisfies the pairing condition of a twisted lattice (Chapter~\ref{at-chap}, Section~\ref{at-sec:toy}).
 \end{problem}
 
 \section{Short bases}\label{sec:short}
@@ -181,7 +182,7 @@ Fix short bases, and read \(\mathsf X^{(\tau)}\) with \(j\) the identity.  For \
 \end{problem}
 
 \begin{problem}\label{pr:data-bound}
-For the data, \(N'=q_1d\) lies in the different of \(E\), and with \(n=k\), \(4^f\csb^{6(kf+fa)}\le e^U\).
+For the data, \(N'=q_1d\) lies in the different of \(E\), and with \(n=k\), \(4^f\csb^{6(kf+fa)}\le e^U\) with \(U=fa\log^3 b\) from Section~\ref{da-sec:amounts}.
 \end{problem}
 
 The following theorem gives the short-spanning bound for a free level and its specialization to \(S\).

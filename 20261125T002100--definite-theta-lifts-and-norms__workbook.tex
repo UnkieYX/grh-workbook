@@ -77,7 +77,7 @@ In bases, \(\Theta_\lambda\) is a finite matrix whose block in row \(L'\) and co
 Thus \(\Theta_{L,L'}\) is a theta function of the Hermitian lattice \(\Hom_\Oc(L,L')\), which is unimodular of rank \(nn'\) by Problem~\ref{pr:hom} below.  Chapter~\ref{fm-chap}, \emph{The Fock model and theta intertwiners}, treats one-variable theta functions of self-dual lattices with semicharacters; for commensurable lattices whose semicharacters agree on their intersection it defines an intertwiner, and for the neighbours of \(\Z[\ii]\) studied there the composition scalar is a root of unity given by a Gauss sum.  The problems of this chapter use only the series itself.
 
 \begin{problem}\label{pr:hom}
-If \(L\) and \(L'\) are unimodular, then with \(h(x,y) = \tr(y^*x)\), \(\Hom_\Oc(L, L')\) is a unimodular Hermitian lattice of rank \(nn'\), and \(\Hom_\Oc(I_n, I_{n'}) \cong I_{nn'}\).
+If \(L\) and \(L'\) are unimodular, then with \(h(x,y) = \tr(y^*x)\), \(\Hom_\Oc(L, L')\) is a unimodular Hermitian lattice of rank \(nn'\), and \(\Hom_\Oc(I_n, I_{n'}) \cong I_{nn'}\), where \(I_r = \Oc^r\) carries the standard Hermitian form from Section~\ref{dt-sec:lattices}.
 \end{problem}
 
 \begin{problem}\label{pr:jet}
@@ -163,8 +163,9 @@ By Problems~\ref{dt-pr:sym-norm} and~\ref{sm-pr:fock}, sending \(e^\nu\) to \(z^
 \begin{problem}\label{pr:CS}
 If \(\Theta(Z) = \sum_\nu b_\nu Z^\nu\) and \(P = \sum_\nu P_\nu x^\nu\), then
 \[
-  \lvert P(\partial)\Theta(0) \rvert^2 \le \lVert P \rVert_{\Fc}^2 \sum_{\nu \in \operatorname{supp} P} \nu!\, \lvert b_\nu \rvert^2 .
+  \lvert P(\partial)\Theta(0) \rvert^2 \le \lVert P \rVert_{\Fc}^2 \sum_{\nu \in \operatorname{supp} P} \nu!\, \lvert b_\nu \rvert^2 ,
 \]
+where \(P(\partial)\) is obtained by replacing \(x_{\beta\alpha}\) with \(\partial/\partial Z_{\alpha\beta}\).
 \end{problem}
 
 What is the squared norm of the lift from \(\mathrm{U}(1)\) to \(\mathrm{U}(2)\)?
@@ -249,8 +250,9 @@ How do kernels and norms behave under composition?
 \begin{problem}\label{pr:compose}
 The composite \(\Ac_\lambda(n) \to \Ac_\lambda(n') \to \Ac_\lambda(n'')\) of two lifts is \(\varphi \mapsto \bigl(L'' \mapsto \sum_{L \in \Cl_n} \lvert\Gamma_L\rvert^{-1} K(L, L'')\,\varphi(L)\bigr)\), with the kernel
 \[
-  K(L, L'') = \sum_{L' \in \Cl_{n'}} \frac{1}{\lvert\Gamma_{L'}\rvert}\, \vartheta_\lambda(L', L'')\, \vartheta_\lambda(L, L') .
+  K(L, L'') = \sum_{L' \in \Cl_{n'}} \frac{1}{\lvert\Gamma_{L'}\rvert}\, \vartheta_\lambda(L', L'')\, \vartheta_\lambda(L, L') ,
 \]
+where \(\vartheta_\lambda\) is the unweighted kernel of Section~\ref{sec:kernel}.
 \end{problem}
 
 \begin{problem}\label{pr:rational}

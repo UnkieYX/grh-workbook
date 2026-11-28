@@ -159,7 +159,7 @@ Let \(c'_\vt\ne0\) and \(\lvert c'_\vt\rvert^2 = C/\Hc_j(\vt)\) for every twist,
 \end{problem}
 
 \begin{problem}\label{pr:clause2}
-Let \(h>0\), \(\per_j\) be injective, and for every twist let \eqref{eq:period-lift} hold with \(c'_\vt\ne0\) and \(\Hc_j(\vt)/\Hc_j(1)=\lvert c'_1\rvert^2/\lvert c'_\vt\rvert^2\) (Problem~\ref{pr:ratio}).  Then the family \(\Upsilon_\vt := \Nc h^2 g_\vt g_\vt^*\) satisfies clause (2) with \(\Upsilon^\circ = \Nc h^2\lvert c'_1\rvert^{-2}\per_j^*\per_j\), and \(\Upsilon_\vt u_{\vt,j}y = \Nc h^2 c'_\vt{}^{-1}\, g_\vt\per_j y\) for every twist and good form \(y\).
+Let \(h>0\), \(\per_j\) be injective, and for every twist let \eqref{eq:period-lift} hold with \(c'_\vt\ne0\) and \(\Hc_j(\vt)/\Hc_j(1)=\lvert c'_1\rvert^2/\lvert c'_\vt\rvert^2\) (Problem~\ref{pr:ratio}).  Then, with \(\Nc = \prod_{w\in\Mch}\#\mathrm{GL}_{rt}(k_w)\) (Section~\ref{ob-sec:chosen}), the family \(\Upsilon_\vt := \Nc h^2 g_\vt g_\vt^*\) satisfies clause (2) with \(\Upsilon^\circ = \Nc h^2\lvert c'_1\rvert^{-2}\per_j^*\per_j\), and \(\Upsilon_\vt u_{\vt,j}y = \Nc h^2 c'_\vt{}^{-1}\, g_\vt\per_j y\) for every twist and good form \(y\).
 \end{problem}
 
 \section{Periods of false lifts}\label{sec:false}
@@ -171,7 +171,7 @@ For clause (3) we need \(g_\vt\per_jy\) orthogonal to the false lifts (Problem~\
 \end{problem}
 
 \begin{problem}\label{pr:small-roots}
-Let \(q\) be a prime power, \(F\) a bounded function on a group \(G\), elements \(g_U\in G\) indexed by the subspaces of \(\F_q^n\), and \(\sum_U a_U F(gg_U) = 0\) for all \(g\), with \(a_{\{0\}} = 1\) and \(\lvert a_U\rvert = q^{\binom{\dim U}2}\lvert X\rvert^{\dim U}\).  If \(q^{n+1}\lvert X\rvert\le1\), then \(\sum_U\lvert a_U\rvert\le e^{1/2}\), so \(\sum_{U\ne\{0\}}\lvert a_U\rvert<1\), and \(F = 0\).
+Let \(q\) be a prime power, \(X\in\C\), \(F\) a bounded function on a group \(G\), elements \(g_U\in G\) indexed by the subspaces of \(\F_q^n\), and \(\sum_U a_U F(gg_U) = 0\) for all \(g\), with \(a_{\{0\}} = 1\) and \(\lvert a_U\rvert = q^{\binom{\dim U}2}\lvert X\rvert^{\dim U}\).  If \(q^{n+1}\lvert X\rvert\le1\), then \(\sum_U\lvert a_U\rvert\le e^{1/2}\), so \(\sum_{U\ne\{0\}}\lvert a_U\rvert<1\), and \(F = 0\).
 \label{pr:hecke-toy}
 For \(q = 2\), \(n = 2\), \(\lvert X\rvert = 1/8\): \(\sum_U\lvert a_U\rvert=45/32\), and \(\sup\lvert F\rvert\le\frac{13}{32}\sup\lvert F\rvert\).
 \end{problem}
@@ -204,7 +204,7 @@ For the Weyl modules of the proof, \(G\) is the integral Gram matrix and \(H\) t
 For \(\Sym^a(\C^n)\) with \(n\ge2\), let \(H\) be the matrix of Fock pairings of the monomials \(z^\alpha\), and take the basis \(m_\alpha\), \(\lvert\alpha\rvert = a\), with \(m_\alpha\) the sum of the distinct tensors \(e_{w_1}\otimes\dots\otimes e_{w_a}\) of content \(\alpha\) (so \(m_\alpha = (a!/\alpha!)e^\alpha\) in the notation of Chapter~\ref{dt-chap}), and \(F\) the inclusion into tensors.  Then \(G = \operatorname{diag}(a!/\alpha!)\), \(H = \operatorname{diag}(\alpha!)\) and \(h = a!\).  For \(\Sym^2\C^2\) (basis \(11,12,22\)): \(G = \operatorname{diag}(1,2,1)\), \(h = 2\), the frame is \(2e_{11}, e_{12}, e_{12}, 2e_{22}\), with squared \(G\)-norms \(4,2,2,4\), and \(\sum_T\eta_T\eta_T^tG = 4I\).
 \end{problem}
 
-For each class \(c\) fix a rational unitary \(\delta_c\) of \(V^\circ\).  For the representation \(\rho\) of weight \(\mu^-\), place \(\overline{\rho(\delta_c^{-1})\eta_T}\) in slot \((i,c)\) and zero elsewhere.  The tuples \(f_a\), indexed by \(a=((i,c),T)\) with \(T\) a filling of \(\mu^-\) with strictly increasing columns, satisfy \(\sum_a\langle f_a,\zeta\rangle f_a=h^2\zeta\) for every tuple.  In each slot \(\rho(\delta_c)\overline{f_a(i,c)}\) is integral in the Weyl basis, and \(N_\sigma(f_a)\le h^2\) for every \(\sigma\in\Aut(\C)\).  Here \(N_\sigma\) sums the squared Gram norms after \(\sigma\) over the slots.  \emph{Status}: read from the code \cite[LiftVolumeHeight, line 350]{GL}.
+For each class \(c\) fix a rational unitary \(\delta_c\) of \(V^\circ\).  For the representation \(\rho\) on the Weyl module of the minus diagram \(\mu^-\), place \(\overline{\rho(\delta_c^{-1})\eta_T}\) in slot \((i,c)\) of the gluing tuple (Definition~\ref{def:glue}) and zero elsewhere.  The tuples \(f_a\), indexed by \(a=((i,c),T)\) with \(T\) a filling of \(\mu^-\) with strictly increasing columns, satisfy \(\sum_a\langle f_a,\zeta\rangle f_a=h^2\zeta\) for every tuple.  In each slot \(\rho(\delta_c)\overline{f_a(i,c)}\) is integral in the Weyl basis, and \(N_\sigma(f_a)\le h^2\) for every \(\sigma\in\Aut(\C)\).  Here \(N_\sigma\) sums the squared Gram norms after \(\sigma\) over the slots.  \emph{Status}: read from the code \cite[LiftVolumeHeight, line 350]{GL}.
 
 \begin{problem}\label{pr:rank-one-sum}
 Then \(\Upsilon_\vt\phi = \sum_a\Nc\,\langle g_\vt f_a,\phi\rangle\, g_\vt f_a\).
@@ -226,7 +226,7 @@ Let \(\lambda>0\) and suppose \(N_\sigma(g_1\zeta)\le e^{2\lambda}N_\sigma(\zeta
 Problems~\ref{pr:nonzero}, \ref{pr:ratio}, \ref{pr:clause2}, \ref{pr:clause3}, \ref{pr:rank-one-sum}, \ref{pr:clause4} and~\ref{pr:clause5}, with the inputs of Sections~\ref{sec:general}--\ref{sec:frames}, prove the following theorem.
 
 \begin{theorem}\label{thm:operator}
-For every \(1\le j\le m\) the operators \(\Upsilon_\vt := \Nc h^2\,g_\vt g_\vt^*\), one for each twist \(\vt\), form a comparison operator in the sense of Definition~\ref{l1-def:comparison}.  Here \(g_\vt\) is the gluing map of Definition~\ref{def:glue}, from tuples of forms on the definite space \(V^\circ\) of rank \(t-9m-1\) to the target space of \(u_{\vt,j}\), \(h\) is the hook number of the weight \(\mu^-\) of those forms, and \(\Nc = \prod_{w\in\Mch}\#\mathrm{GL}_{rt}(k_w)\).
+For every \(1\le j\le m\) the operators \(\Upsilon_\vt := \Nc h^2\,g_\vt g_\vt^*\), one for each twist \(\vt\), form a comparison operator in the sense of Definition~\ref{l1-def:comparison}.  Here \(g_\vt\) is the gluing map of Definition~\ref{def:glue}, from tuples of forms on the definite space \(V^\circ\) of rank \(t-9m-1\) to the target space of \(u_{\vt,j}\), \(h\) is the hook number of the weight \(\mu^-\) of those forms.
 \end{theorem}
 
 The inputs are the scalar and period identities, injectivity, \(d_T>0\) and hook positivity \cite[WeylKernel, line 57]{GL}, vanishing for false lifts, the frame, the gluing and pairing bounds and the index counts.  For the ratio and pullback see \cite[LiftVolumeHeight, lines 207--243]{GL}.  Chapter~\ref{l3-chap} treats the factors of the inverse ratio \(\Hc_j(1)/\Hc_j(\vt)\).

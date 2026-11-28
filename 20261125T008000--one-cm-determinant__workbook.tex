@@ -182,7 +182,7 @@ For \(r = 1, 2, 3\) the new rows are \(\{2\}\), \(\{2, 3\}\), \(\{3, 4, 6\}\), a
 
 \section{The size of the determinant}\label{sec:size}
 
-If \(\rho\) is the distance from \(0\) to the nearest pole of \(w\), then \(\limsup_{k\to\infty} (\lvert d_k\rvert/k!)^{1/k} = \rho^{-1}\).  To bound \(N_r\) we first remove the poles.
+If \(\rho\) is the distance from \(0\) to the nearest pole of \(w(z) = \wp(z + u_0)\), then \(\limsup_{k\to\infty} (\lvert d_k\rvert/k!)^{1/k} = \rho^{-1}\).  To bound \(N_r\) we first remove the poles.
 
 \begin{problem}\label{pr:triangular}
 Let \(H\) be holomorphic near \(0\) with \(H(0) = 1\).  Multiplying all the functions \eqref{eq:columns} by \(H\) does not change \(\det M_I = N_r\).
@@ -211,7 +211,7 @@ For every \(R > 0\), \(\lvert N_r \rvert \le (2r)!\,(4r/R)^L e^{2Cr(1 + R^2)}\).
 Problems~\ref{pr:Nr-div}, \ref{pr:Nr-size} and~\ref{pr:chebyshev} imply the following.
 
 \begin{theorem}\label{thm:inert}
-\(S_3(X) \le \frac12 \log X + O(1)\).
+\(S_3(X) = \sum_{p \le X,\ p \equiv 3 \ (4)} \frac{\log p}{p} \le \frac12 \log X + O(1)\).
 \end{theorem}
 
 Theorems~\ref{thm:mertens}, \ref{thm:split} and~\ref{thm:inert} prove Theorem~\ref{thm:mod4}.  This determinant proof does not use the nonvanishing of \(L(1, \chi_{-4})\).

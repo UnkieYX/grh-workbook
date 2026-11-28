@@ -184,7 +184,7 @@ In the lattice example \(E=\Q(\ii)\), \(\vol(\Oh)=1\), and \(\delta_E=2\ii\) gen
 
 \section{The sum over the frequencies}\label{sec:frequencies}
 
-Condition~\eqref{eq:eps} asks for a uniform bound over all finite sets of nonzero numbers integral outside \(\Pf\).  For \(\nu\in E\) let \(\mathfrak b_\nu:=\{a\in\Oc_E:a\nu\in\Oc_E\}\), the \emph{denominator ideal}.  For a unit \(z\) of \(\EP\), \([\OP:z\OP]:=\prod_{v\in\Pf}\lvert z\rvert_v^{-1}\) (normalized absolute values) is the index when \(z\in\OP\).  In the proof, at a unit \(l\) of \(\Cs\),
+Condition~\eqref{eq:eps} asks for a uniform bound over all finite sets of nonzero numbers integral outside the finite set \(\Pf\) of finite places.  Write \(\EP=\prod_{v\in\Pf}E_v\) with integers \(\OP\).  For \(\nu\in E\) let \(\mathfrak b_\nu:=\{a\in\Oc_E:a\nu\in\Oc_E\}\), the \emph{denominator ideal}.  For a unit \(z\) of \(\EP\), \([\OP:z\OP]:=\prod_{v\in\Pf}\lvert z\rvert_v^{-1}\) (normalized absolute values) is the index when \(z\in\OP\).  In the proof, at a unit \(l\) of \(\Cs\),
 \[
  \dec(l)=c'\prod_\tau\lvert l_\tau\rvert^{-k_1}\min\bigl(1,\lvert l_\tau\rvert^{-1}\bigr)^6\cdot\frac{[\OP:l_\Pf\OP]^{k_1/2}}{[\OP:\OP\cap l_\Pf^{-1}\OP]^3},\qquad k_1:=k-(\varrho+1)^7\ge0,
 \]
@@ -240,7 +240,7 @@ With \(64\cdot38\cdot e^4\le b^3\) and similar size bounds the proof enlarges th
 
 \section{Heads, weights and the sieve}\label{sec:heads}
 
-In the proof the weight of \(\hh\in\Ec^i\) is a product over its prefix products \(\delta_a:=\ee_0\cdots\ee_a\), \(a<i\).  At \(\tau\) the factor is \(\max(1,\lvert z\rvert^{-1})^{k_2}\) if \(\lvert z\rvert\le b^{60(\varrho+1)^2}\) and \(0\) otherwise, where \(z\) is the product of the first \(a+1\) entries of the head at \(\tau\); at \(\Pf\) it is \([\OP:\delta_a\OP]^{k_2/2}\) if \(\delta_a\in\OP\) and \(0\) otherwise; here \(k_2:=(\varrho+1)^6\).  A head is determined by its prefix products.
+In the proof the weight of \(\hh\in\Ec^i\) is a product over its prefix products \(\delta_a:=\ee_0\cdots\ee_a\), \(a<i\), with \(\ee_a\) in the finite set \(\Ec\subset E^\times\).  At \(\tau\) the factor is \(\max(1,\lvert z\rvert^{-1})^{k_2}\) if \(\lvert z\rvert\le b^{60(\varrho+1)^2}\) and \(0\) otherwise, where \(z\) is the product of the first \(a+1\) entries of the head at \(\tau\); at \(\Pf\) it is \([\OP:\delta_a\OP]^{k_2/2}\) if \(\delta_a\in\OP\) and \(0\) otherwise; here \(k_2:=(\varrho+1)^6\).  A head is determined by its prefix products.
 
 \begin{problem}\label{pr:prefix}
 Take \(\Ec=\{1,2,1/2\}\subset\Q(\ii)\), \(\Pf\) the prime above \(2\), all scales \(1\), the cutoff \(2\) in place of \(b^{60(\varrho+1)^2}\) and the exponent \(2\) in place of \(k_2\).  The heads of length two with nonzero weight are \((1,1),(1,2),(2,1),(2,1/2)\), with weights \(1,4,16,4\); so \(\lambda_2=25\).

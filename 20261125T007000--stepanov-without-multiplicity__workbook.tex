@@ -98,7 +98,7 @@ If \(I \ge \lvert D \rvert\), there are \(I\) distinct \(u \in \OF\) with \(\lve
 Without derivatives, \eqref{eq:star} gives nothing in a quadratic field \cite[Ex.~24]{N}.
 
 \begin{problem}\label{pr:no-derivatives}
-Distinct \(u_i \in \OF\) with \(\lvert u_i \rvert, \lvert \sigma(u_i) \rvert \le B\) number at most \(25B^2\).  Hence if \(J = 1\) and \(M\) has rank \(T\), then \(\log B \ge \log t - \frac12\log H - 3\).
+Distinct \(u_i \in \OF\) with \(\lvert u_i \rvert, \lvert \sigma(u_i) \rvert \le B\) number at most \(25B^2\).  Hence if \(J = 1\) and the jet matrix \(M\) has full column rank \(T = \lvert \T \rvert\), then \(\log B \ge \log t - \frac12\log H - 3\).
 \end{problem}
 
 So for \(J = 1\) the bound from~\eqref{eq:star} for \(\sum_{H \le p \le t,\, \chi_D(p) = -1} \log p/p\) is at least \(\log t - \frac12 \log H - 3\), worse than Mertens' \(\log(t/H) + O(1)\).  Derivatives let \(I\) be about \(T/J\) \cite{Gr}.  The interpolation input, by a Wronskian argument that \cite[proof of Thm.~1]{Ko} and \cite[Lemma~17]{N} credit to Barreto: if the \(u_i\) are distinct, \(I = 2t\) and \(J = 2\lfloor (t-1)/H \rfloor + 1\), then \(M\) has rank \(T\).  For \(t \ge 6\), \(1 \le H \le t/2\) one has \(T \le t^2/H\), \(A \ge t^3/(8H)\) and \(\sum_\T b \le 8A/H\).
@@ -131,7 +131,7 @@ This was first proved in \cite{OAI}, with three variables in a biquadratic field
 
 \section{One congruence per block}\label{sec:block}
 
-Alpöge called this argument ``Stepanov without multiplicity'' \cite[p.~2]{Alp}.  What does it lose?  For \(V_N\) both sides are exact.  Let \(r_n\) be the remainder of \(N\) modulo \(n\), and \(W(N) := \sum_{n \le N} \Lambda(n)\, r_n(n - r_n)/(2n)\).
+Alpöge called this argument ``Stepanov without multiplicity'' \cite[p.~2]{Alp}.  What does it lose?  For the Vandermonde determinant \(V_N = \det(u^a)_{1 \le u \le N,\, 0 \le a < N}\), both sides are exact.  Let \(r_n\) be the remainder of \(N\) modulo \(n\), and \(W(N) := \sum_{n \le N} \Lambda(n)\, r_n(n - r_n)/(2n)\).
 
 \begin{problem}\label{pr:sawtooth}
 \(\sum_{a < N} \lfloor a/n \rfloor = \frac N2 \bigl(\frac Nn - 1\bigr) + \frac{r_n(n - r_n)}{2n}\).  Hence \(\log V_N = \frac N2 \sum_{n \le N} \Lambda(n)\bigl(\frac Nn - 1\bigr) + W(N)\), with \(0 \le W(N) \le N\psi(N)/8\), where \(\psi(N) := \sum_{n \le N} \Lambda(n)\).
@@ -145,7 +145,7 @@ For \(N = 10^4\), \(G(N) = 1.749\ldots\) while \((\gamma - \frac12)N = 772.15\ld
 
 \section{Multiplicity in Bombieri's form}\label{sec:bombieri}
 
-Stepanov's polynomial vanishes to order about \(\sqrt q\) (Theorem~\ref{ch-thm:stepanov}); order one gives nothing (Problem~\ref{ch-pr:order-one}).  Bombieri gets multiplicity from a power of Frobenius \cite{Bom74}, \cite[App.~D]{N}.
+Stepanov's polynomial over a field of \(q\) elements vanishes to order about \(\sqrt q\) (Theorem~\ref{ch-thm:stepanov}); order one gives nothing (Problem~\ref{ch-pr:order-one}).  Bombieri gets multiplicity from a power of Frobenius \cite{Bom74}, \cite[App.~D]{N}.
 
 Let \(k\) be a finite field of odd characteristic, \(f \in k[X]\) of degree \(d = 2g + 1\), \(g \ge 1\), and \(R := k[x, y]\) with \(y^2 = f(x)\).  For \(\phi = a(x) + b(x)y\) let \(\lambda(\phi) := \deg(a^2 - b^2 f)\), and \(R_\ell := \{\phi : \lambda(\phi) \le \ell\}\).
 

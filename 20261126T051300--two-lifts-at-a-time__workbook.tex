@@ -58,7 +58,7 @@
 \paragraph{Prerequisites.}
 Chapter~\ref{ss-chap}, Sections~\ref{ss-sec:toy}--\ref{ss-sec:chain} and Definitions~\ref{ss-def:lower}, \ref{ss-def:definite}: the lattice model, the Bessel function \(\Wc_{\lambda,\varphi}\), the lower lifts \(\Theta_{\xi,j}\) with actions \(\omega_j\), data \(\phi_j(\xi)\) and finite factors \(\mathbf1_j(\xi)\), their levels \(K^Y_j(\xi)\subseteq K^{Y\circ}_j\), and the definite lifts \(\Theta^X_{\xi,j}(v)\) and pair tensors.  Chapter~\ref{s1-chap}, Definitions~\ref{s1-def:string}--\ref{s1-def:transfer}: strings, \(R=\Uc\rtimes U(X)\) and transfer.  Use the adelic frames of Section~\ref{ob-sec:spaces}.  For the moments \(c_a\) see Problems~\ref{tn-pr:ca}, \ref{tn-pr:U1U1} and~\ref{tn-pr:U1U2}.  In this sheet \(A,s,b,w,u,l\) are local letters.
 
-The proof of the seesaw identity (Chapter~\ref{ss-chap}) transfers the Bessel period along \(Y_0\to\dots\to Y_m\) one lift at a time (Theorem~\ref{s1-thm:transfer}).  How does the resulting function become a lift between definite spaces?  Take lifts \(2i+1,2i+2\) together, \(0\le i\le\varrho\).  In the last pair the three string lengths are \(1,0,0\).  We model this pair first.
+The proof of the seesaw identity (Chapter~\ref{ss-chap}) transfers the Bessel period along \(Y_0\to\dots\to Y_m\) one lift at a time (Theorem~\ref{s1-thm:transfer}).  How does the resulting function become a lift between definite spaces?  Take lifts \(2i+1,2i+2\) together, \(0\le i\le\varrho\), with \(\varrho=m/2-1\) as in Section~\ref{da-sec:data}.  In the last pair the three string lengths are \(1,0,0\).  We model this pair first.
 
 
 \section{The last pair in the lattice model}\label{sec:model}
@@ -96,7 +96,7 @@ The definite chain lifts from \(X\) in weight four, multiplies by \(e'^8\), lift
 For \(j<m\), \(Y_j\) has definite part \(X_j\), string length \(m-1-j\) and Bessel subgroup \(R_j\).  The terminal \(Y_m\) is definite of rank \(n_m-1\), with \(R_m=U(Y_m)\).  Fix \(\varphi\in S\), a linear form \(\lambda\) on its values, a tame \(\xi\), and points \((g_j,y_j)\in U(Y_j)(\A_\infty)\times U(Y_j)(\A_f)\) for \(j\ge0\).
 
 \begin{definition}\label{def:stage}
-Let \(\Wtr_0 := \Wc_{\lambda,\varphi}\) on \(R_0(\A)\).  For \(0 \le j \le m - 1\) let
+Let \(\Wtr_0 := \Wc_{\lambda,\varphi}\) on \(R_0(\A)\).  For \(0 \le j \le m - 1\), use the graded constant term \(\CT_{\st_{j+1}}\) at the string map \(Y_j\to Y_{j+1}\) (Definitions~\ref{s1-def:ct} and~\ref{s1-def:stringmap}) and let
 \[
   \Wc_{j+1}(h) := \int_{[R_j]} \Wtr_j(r)\,\CT_{\st_{j+1}}\bigl(\omega_{j+1}(r\,(g_j, y_j), h)\,\phi_{j+1}(\xi)\bigr)\,dr
 \]
@@ -182,7 +182,7 @@ For the adelic identities use the frames and Weil data of Chapter~\ref{s1-chap}.
 Let \(s \ge 1\) and \(c_V = c_{V'}\).  Then \(\st_1\st_1^* = \st_2^*\st_2\); this map kills the definite part and \(f'_{s-1}\) and sends \(f'_q\) to a multiple of \(f'_{q+1}\) for \(q < s - 1\).  Also \(A^*A = -\st_1\st_1^* + \st_2^*\st_2 = 0\).
 \end{problem}
 
-The constants of \(Y_j\) agree for \(j<m\), and \(c_{Y_m}=1\) \cite[EdgePairEvaluation, lines 1144--1162]{GL}.  For adelic maps between two framed spaces, \(\Heis(w)\Heis(w')=\psi_E\bigl(\tfrac12j_E\operatorname{tr}(w'^*w)\bigr)\Heis(w+w')\) \cite[HeisenbergModel, line 74, and WeilAction, line 775]{GL}.
+The constants of \(Y_j\) agree for \(j<m\), and \(c_{Y_m}=1\) \cite[EdgePairEvaluation, lines 1144--1162]{GL}.  With \(\psi_E\) the standard additive character of \(\mathbb A_E/E\) and \(j_E\) the purely imaginary element of the Weil data (Section~\ref{s1-sec:survival}), the Heisenberg law for adelic maps between two framed spaces is \(\Heis(w)\Heis(w')=\psi_E\bigl(\tfrac12j_E\operatorname{tr}(w'^*w)\bigr)\Heis(w+w')\) \cite[HeisenbergModel, line 74, and WeilAction, line 775]{GL}.
 
 \begin{problem}\label{pr:commute}
 Under the hypotheses of Problem~\ref{pr:isotropic}, \((An')^*(An) = 0\) and \(\Heis(An)\Heis(An') = \Heis(A(n + n'))\) on \(\Hom(V', V^- \oplus V'')\), for all adelic endomorphisms \(n, n'\) of \(V'\).
@@ -248,7 +248,7 @@ for all tame \(\xi\) and all finite \(y\).  Each \(\xi\) has weight zero \cite[L
 In Problem~\ref{pr:model-l} each linear form \(d\) on \(\Sym^8(Y''_\C)\) gives the scalar analogue \(d\circ l\).  For polynomial Fock vectors (E) applies the definite theta lift twice \cite{Gr,KV,Ho}.  The proof passes to all vectors by density and continuity \cite[UnfoldingStages, lines 157--231]{GL}.
 
 \begin{problem}\label{pr:pair-step}
-Suppose \(\Wtr_{2i}=\Wc_{l,\psi}\), with \(\psi\) a form on \(X_{2i}\).  Use \(l''\) from (E) for \(l\) and \(\bu=(c_Rc_{R'}/z_\theta)\bu_i\).  For all \(h\in U(X''_0)(\A)\),
+Suppose \(\Wtr_{2i}=\Wc_{l,\psi}\), with \(\psi\) a form on \(X_{2i}\).  Use \(l''\) from (E) for \(l\) and \(\bu=(c_Rc_{R'}/z_\theta)\bu_i\), with the factor from the two-period identity~\eqref{eq:two-periods}.  For all \(h\in U(X''_0)(\A)\),
 \[
   \Wc_{2i+2}\bigl(h\,(g_{2i+2}, y_{2i+2})\bigr) = \coeff_{l''}\Bigl(\sum\Theta^X_{\xi,2i+2}(v')\,\Theta^X_{\xi,2i+1}(v)\,\psi\Bigr)(\bar h)
 \]

@@ -10,6 +10,10 @@ Proved here in general are the deductions: the theorem from A, B and C; Theorem 
 
 ## What changed
 
+### 29 November 2026. Notation recalled where it is used
+
+In 87 sheets, symbols that were used before their definition, or in a section far from it, now carry a short reminder at the point of use, with a reference when the definition is in another chapter. In Chapter 1 the Dirichlet characters modulo $q$ are written $\nu$. No statements or labels changed.
+
 ### 29 November 2026. Facts stated before the problems that use them
 
 In twelve sheets (Chapters 2, 11, 15, 20, 22, 24, 27, 28, 36, 55, 60, 85), a formula, constant or cited theorem that a problem needs, and that was given only in its hint, is now stated in the text before the problem, with its source. Hints that only repeated the fact were shortened or removed. No labels changed.

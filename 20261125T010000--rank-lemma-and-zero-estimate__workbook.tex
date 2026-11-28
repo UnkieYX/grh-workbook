@@ -77,7 +77,7 @@ For lines this is a form of Welch's bound \cite{We}.  Unlike the left side, the 
 Let \(v, w \in \C^2\) be unit vectors, \(X_1 = X_2 = \C\), \(B_1(1) = v\), \(B_2(1) = w\) and \(\gamma_1 = \gamma_2 = 1\).  The right side of Theorem~\ref{thm:gram} is \(2/(1 + \lvert \langle v, w \rangle \rvert^2)\).
 \end{problem}
 
-So two nearly parallel lines count as about one direction.  In the proof a finite group acts on the target of one map \(B\).  The moment hypothesis bounds the dimension of the projected target times the sum of the squared overlaps \(\lVert B^*\rho(s)B \rVert_\HS^2\) over all group elements, including the identity (Theorem~\ref{thm:spread} below).
+So two nearly parallel lines count as about one direction.  In the proof a finite group acts on the target of one map \(B\), with action operators \(\rho(s)\).  The moment hypothesis bounds the dimension of the projected target times the sum of the squared overlaps \(\lVert B^*\rho(s)B \rVert_\HS^2\) over all group elements, including the identity (Theorem~\ref{thm:spread} below).
 
 \section{Translates and the second moment}\label{sec:translates}
 
@@ -199,7 +199,7 @@ In the Lean proof \cite{GL}, file \tl{grh/src/New/Spanning/SecondMoment/FewTrans
 Let \(\Gamma = \Z/N\Z\), \(T = \C^{\Gamma}\) with \(\langle f, g \rangle = \sum_x \overline{f(x)} g(x)\), \((\rho(s)f)(x) = f(x - s)\), and \(1 \le M \le N\).  Let \(S = \C^M\) with standard basis \(e_0, \dots, e_{M-1}\), and \(I := \{0, 1, \dots, M-1\} \subseteq \Z/N\Z\).
 
 \begin{problem}\label{pr:points}
-Let \(Be_j := \delta_j\), the indicator function of \(\{j\}\).  Then \(\lVert B^*\rho(s)B \rVert_\HS^2 = \#(I \cap (I + s))\), and the second moment is \(M^2\).  Hence, with \(p = 1\),~\eqref{eq:moment} holds with \(\varepsilon = 0\), with equality.
+Let \(Be_j := \delta_j\), the indicator function of \(\{j\}\).  Then \(\lVert B^*\rho(s)B \rVert_\HS^2 = \#(I \cap (I + s))\), and the second moment \(\sum_{s \in \Gamma} \lVert B^*\rho(s)B \rVert_\HS^2\) is \(M^2\).  Hence, with \(p = 1\),~\eqref{eq:moment} holds with \(\varepsilon = 0\), with equality.
 \end{problem}
 
 \begin{problem}\label{pr:points-count}
