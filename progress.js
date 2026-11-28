@@ -237,13 +237,25 @@
     if (math.length) typesetSolution(math, () => container.isConnected).catch(() => {});
   }
 
+  // \ref{pr:label} in a solution names an item of this sheet by its label,
+  // which stays the same when the sheet is renumbered.
+  function reference(label) {
+    const target = document.getElementById(label);
+    const number = target?.querySelector(":scope > p:first-of-type > strong:first-child")
+      ?.textContent.match(/\d+(?:\.\d+)*/)?.[0];
+    if (!number) return make("code", "", `\\ref{${label}}`);
+    const link = make("a", "", number);
+    link.href = "#" + label;
+    return link;
+  }
+
   function inlineMarkdown(parent, source, math) {
     const literals = [];
     // Reader and model text only enter the DOM as text nodes.
     // Protect math and code before interpreting Markdown punctuation.
     const text = source.replace(/\0/g, "�").replace(
-      /`([^`\n]+)`|(\$\$([\s\S]+?)\$\$|\\\[([\s\S]+?)\\\])|(\\\(([\s\S]+?)\\\)|\$((?:\\.|[^$\\\n])+)\$)|(\\\$)/g,
-      (_, code, display, doubled, brackets, formula, parens, dollars) => {
+      /`([^`\n]+)`|(\$\$([\s\S]+?)\$\$|\\\[([\s\S]+?)\\\])|(\\\(([\s\S]+?)\\\)|\$((?:\\.|[^$\\\n])+)\$)|(\\\$)|\\ref\{([\w:.-]+)\}/g,
+      (_, code, display, doubled, brackets, formula, parens, dollars, dollar, ref) => {
         if (display) {
           const span = make("span", "solution-math solution-display", display);
           math.push([span, doubled ?? brackets, true]);
@@ -252,6 +264,8 @@
           const span = make("span", "solution-math", formula);
           math.push([span, parens ?? dollars]);
           literals.push(span);
+        } else if (ref) {
+          literals.push(reference(ref));
         } else {
           literals.push(code ? make("code", "", code) : document.createTextNode("$"));
         }
@@ -284,6 +298,9 @@
     let paragraph = [];
     let list;
     let code;
+    let definitions;
+    const macros = [];
+    const definition = /^\s*\\(?:def|newcommand|renewcommand|providecommand|DeclareMathOperator)\b/;
 
     function flushParagraph() {
       if (!paragraph.length) return;
@@ -294,6 +311,7 @@
     }
 
     for (const line of source.split("\n")) {
+      if (definitions && !definition.test(line)) definitions = null;
       if (/^\s*```/.test(line)) {
         flushParagraph();
         list = null;
@@ -306,6 +324,19 @@
         }
       } else if (code) {
         code.append(line + "\n");
+      } else if (definition.test(line)) {
+        // A line of TeX definitions applies to the formulas of this text.
+        flushParagraph();
+        list = null;
+        if (!definitions) {
+          definitions = document.createElement("code");
+          const pre = make("pre", "solution-macros", "");
+          pre.append(definitions);
+          fragment.append(pre);
+        }
+        definitions.append(line.trim() + "\n");
+        macros.push(line.trim());
+        continue;
       } else if (!line.trim()) {
         flushParagraph();
         list = null;
@@ -329,6 +360,7 @@
       }
     }
     flushParagraph();
+    if (macros.length && math.length) math.unshift([document.createElement("span"), macros.join("\n")]);
     return {fragment, math};
   }
 
@@ -377,6 +409,12 @@
     } catch {
       // The formulas stay in place even if the stylesheet cannot be refreshed.
     }
+  }
+
+  // Hovering over the number of a problem or theorem shows the label to cite.
+  for (const item of document.querySelectorAll(".problem[id], .theorem[id]")) {
+    const number = item.querySelector(":scope > p:first-of-type > strong:first-child");
+    if (number) number.title = `\\ref{${item.id}}`;
   }
 
   const solutionEditors = [];
