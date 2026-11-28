@@ -310,7 +310,18 @@
       paragraph = [];
     }
 
+    // True while the paragraph so far ends inside \[ … \] or $$ … $$.
+    function inDisplay() {
+      return /\\\[|\$\$/.test(paragraph.join(" ")
+        .replace(/`[^`\n]+`|\$\$[\s\S]+?\$\$|\\\[[\s\S]+?\\\]/g, ""));
+    }
+
     for (const line of source.split("\n")) {
+      if (inDisplay()) {
+        // Lines of a displayed formula are TeX, not Markdown.
+        if (line.trim()) paragraph.push(line.trim());
+        continue;
+      }
       if (definitions && !definition.test(line)) definitions = null;
       if (/^\s*```/.test(line)) {
         flushParagraph();
@@ -376,7 +387,7 @@
     // math packages without the HTML and dynamic package-loading commands.
     mathDocument ??= engine.document(document, {
       InputJax: new main.inputJax[0].constructor({
-        macros: {eps: "\\varepsilon", ...(mj.config.tex?.macros ?? {})},
+        macros: {eps: "\\varepsilon", O: "\\operatorname{O}", ...(mj.config.tex?.macros ?? {})},
         packages: ["base", "ams", "newcommand", "configmacros", "noundefined"],
       }),
       OutputJax: main.outputJax,
