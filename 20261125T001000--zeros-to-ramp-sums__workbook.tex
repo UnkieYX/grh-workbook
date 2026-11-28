@@ -132,15 +132,19 @@ Fix $0 < \theta < 1$, suppose that $G(x) \le x^\theta$ for all large $x$, and le
 $-\infty < \sigma_c \le 1$, and $H(s) = 1/(s - \theta) - F(s)$ for $\Re s > 1$.
 \end{problem}
 
-\begin{problem}\label{pr:zeta-negative}
-$\zeta(\sigma) < 0$ for $0 < \sigma < 1$.
-\end{problem}
+The next problem uses no information about real zeros of $\zeta$: in \S\ref{sec:dirichlet} the same argument is applied to $L$-functions whose real zeros cannot be excluded in advance, and there the sign of the residue at a real zero is what makes it work.
 
 \begin{problem}\label{pr:real-zero}
 If $\sigma_c > \theta$, then $\sigma_c$ is a real zero of $\zeta$, and $H(\sigma) \to -\infty$ as $\sigma \downarrow \sigma_c$.  Hence $\sigma_c \le \theta$.
 \end{problem}
 
-By Problem~\ref{pr:zeta-negative} $\zeta$ has no real zero in $(0,1)$, but Problem~\ref{pr:real-zero} does not use this, and in \S\ref{sec:dirichlet} the same argument will be applied where real zeros cannot be excluded in advance.  By Problem~\ref{pr:real-zero}, $F = 1/(s-\theta) - H$ is holomorphic in $\Re s > \theta$, and by Problem~\ref{pr:F-poles} this excludes zeros there.
+In fact $\zeta$ has no real zero in $(0, 1)$.  Problem~\ref{pr:real-zero} does not need this; the triangle weight of \S\ref{sec:smoothing} does (Problem~\ref{pr:triangle-one-sided}).
+
+\begin{problem}\label{pr:zeta-negative}
+$\zeta(\sigma) < 0$ for $0 < \sigma < 1$.
+\end{problem}
+
+By Problem~\ref{pr:real-zero}, $F = 1/(s-\theta) - H$ is holomorphic in $\Re s > \theta$, and by Problem~\ref{pr:F-poles} this excludes zeros there.
 
 \begin{theorem}\label{thm:one-sided}
 Let $0 < \theta < 1$.  If $G(x) \le x^\theta$ for all large $x$, then $\zeta$ has no zeros in $\Re s > \theta$.
@@ -316,8 +320,8 @@ In the Lean proof \cite{GL} (readable edition), Theorem~\ref{thm:dirichlet} is \
 \begin{description}
 \item[\ref{pr:below}] Split the integral at $X_0$.
 \item[\ref{pr:H}] Use Problem~\ref{pr:S-integral} for $\sigma_c \le 1$ and Problem~\ref{pr:F} for the formula for $H$.  For $\sigma_c > -\infty$ use Problem~\ref{pr:F-poles}: $\zeta$ has infinitely many zeros in the critical strip \cite[Ch.~12]{Dav}, so it has nonreal ones.
-\item[\ref{pr:zeta-negative}] Consider $(1 - 2^{1-\sigma})\zeta(\sigma) = \sum_{n \ge 1} (-1)^{n-1} n^{-\sigma}$.
 \item[\ref{pr:real-zero}] By Landau's theorem $\sigma_c$ is a singularity of $H$.  Of the real points in $(\theta, 1]$, only real zeros of $\zeta$ can be singular (Problem~\ref{pr:F-poles}).  Find the sign of the residue of $F$ at a real zero $\beta \in (0,1)$, and compare with Problem~\ref{pr:below}.
+\item[\ref{pr:zeta-negative}] Consider $(1 - 2^{1-\sigma})\zeta(\sigma) = \sum_{n \ge 1} (-1)^{n-1} n^{-\sigma}$.
 \item[\ref{pr:rh-from}] Use Theorem~\ref{thm:one-sided} and the symmetry $\rho \mapsto 1 - \rho$.
 \item[\ref{pr:two-poles}] $2\cos(t\log x) = x^{it} + x^{-it}$.
 \item[\ref{pr:landau-taylor}] The bounded initial interval contributes an entire function.  On the tail, the exponential series for $x^{c-b}$ has nonnegative terms, so Tonelli's theorem applies.  A Taylor disk centered just to the right of $\sigma_c$ in a holomorphic continuation would reach a real point to its left.
