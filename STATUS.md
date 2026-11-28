@@ -10,6 +10,10 @@ Proved here in general are the deductions: the theorem from A, B and C; Theorem 
 
 ## What changed
 
+### 28 November 2026. Chapter 1 states the facts it uses
+
+Chapter 1 now recalls, before the problems that need them, the expansion of \(-\zeta'/\zeta\) at \(s = 1\) (the source of \(\gamma\) in \(G\)), the value \(\zeta'/\zeta(0) = \log 2\pi\), the Hadamard formula with the value of \(B\), and the class number value \(L(1, \chi_7) = \pi/\sqrt 7\).  The problems on \(\sum_\rho 1/(\rho(1-\rho))\) are marked as calibration, not used later.
+
 ### 28 November 2026. Partners defined visibly
 
 Chapter 3 (*The places, the weights and the remainder*) now states the partner notation \([-n]\tau\) as a marked definition, with the label rule displayed; *The data* repeats it, and later sheets point back to it at first use.

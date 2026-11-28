@@ -49,7 +49,11 @@ Write $v_+ := \max(v, 0)$ for real $v$, and let $\Lambda$ be the von Mangoldt fu
   \qquad
   G(x) := S(x) - x \log x + (1 + \gamma) x ,
 \end{equation}
-where $\gamma$ is Euler's constant, and let $\psi(x) := \sum_{n \le x} \Lambda(n)$ be Chebyshev's function.  In \S\ref{sec:dirichlet}, $\psi$ denotes a Dirichlet character.  The two subtracted terms are the main term of $S$, as the problems show.
+where $\gamma$ is Euler's constant, and let $\psi(x) := \sum_{n \le x} \Lambda(n)$ be Chebyshev's function.  In \S\ref{sec:dirichlet}, $\psi$ denotes a Dirichlet character.  Euler's constant enters through the Laurent expansion $\zeta(s) = 1/(s-1) + \gamma + O(s-1)$ at $s = 1$, equivalently
+\[
+  -\frac{\zeta'}{\zeta}(s) = \frac{1}{s-1} - \gamma + O(s-1) .
+\]
+The two subtracted terms are the main term of $S$: they are what makes the transform $F$ of $G$ regular at $s = 1$ (Problems~\ref{pr:F} and~\ref{pr:F-poles}).
 
 \begin{problem}\label{pr:ramp-mellin}
 For $n \ge 1$ and $\Re s > 1$,
@@ -74,6 +78,8 @@ For $\Re s > 1$,
 $F$ is meromorphic in $\C$ and regular at $s = 1$.  Its poles in $\Re s > 0$ are the zeros $\rho$ of $\zeta$ in the critical strip $0 \le \Re s \le 1$, and a zero of multiplicity $m$ gives residue $-m/\bigl(\rho(\rho - 1)\bigr)$.
 \end{problem}
 
+The functional equation gives $\frac{\zeta'}{\zeta}(0) = \log 2\pi$ \cite[Ch.~12]{Dav}.
+
 \begin{problem}\label{pr:residue-zero}
 The residue of $F(s) x^s$ at $s = 0$ is $\log 2\pi$.
 \end{problem}
@@ -87,6 +93,14 @@ For $x > 1$,
 \]
 where $\rho$ runs over the zeros of $\zeta$ in the critical strip with multiplicity, and the sum converges absolutely.
 \end{theorem}
+
+The next two problems calibrate the numerical values that follow them; they are not used later.  They need the Hadamard product formula \cite[Ch.~12]{Dav}: for $\xi(s) := \frac12 s(s-1)\pi^{-s/2}\Gamma(s/2)\zeta(s)$, which is entire and satisfies $\xi(s) = \xi(1-s)$,
+\[
+  \frac{\xi'}{\xi}(s) = B + \sum_\rho \Bigl( \frac{1}{s - \rho} + \frac{1}{\rho} \Bigr) ,
+  \qquad
+  B = \frac{\xi'}{\xi}(0) = -\frac{\gamma}{2} - 1 + \frac12 \log 4\pi ,
+\]
+where the sum over the zeros converges absolutely.
 
 \begin{problem}\label{pr:sum-rho}
 $\sum_\rho 1/\bigl(\rho(1 - \rho)\bigr) = 2 + \gamma - \log 4\pi = 0.0461\ldots$, with multiplicity.
@@ -240,8 +254,10 @@ For $\Re s > 1$,
 
 At $\rho \ne 0, 1$ the residue depends on the difference between the total untwisted and twisted orders.  A common zero can therefore reduce or cancel the contribution of an untwisted factor, and at a real point $0 < \rho < 1$ a twisted zero alone gives a negative residue.  Neither happens where no twist vanishes.
 
+For $d = 7$ the class number formula \cite[Ch.~6]{Dav} gives $L(1, \chi_7) = \pi/\sqrt 7 = 1.1874104\ldots$, since $\Q(\sqrt{-7})$ has class number $1$; numerically, $\frac{L'}{L}(1, \chi_7) \approx 0.0156357$.
+
 \begin{problem}\label{pr:c-value}
-$c_{d,1} = -1 - \gamma + \frac{L'}{L}(1, \chi_d)$.  For $d = 7$, $L(1, \chi_7) = \pi/\sqrt 7 = 1.1874104\ldots$; with $\frac{L'}{L}(1, \chi_7) \approx 0.0156357$ this gives $c_{7,1} \approx -1.56158$.
+$c_{d,1} = -1 - \gamma + \frac{L'}{L}(1, \chi_d)$.  Hence $c_{7,1} \approx -1.56158$.
 \end{problem}
 
 \begin{problem}\label{pr:G-difference}
@@ -292,9 +308,8 @@ In the Lean proof \cite{GL} (readable edition), Theorem~\ref{thm:dirichlet} is \
 \begin{description}
 \item[\ref{pr:S-integral}] Integrate each step of $\psi$.  For the bound use Chebyshev's estimate.
 \item[\ref{pr:F}] Use Problem~\ref{pr:ramp-mellin} termwise, and compute the transforms of $x \log x$ and $x$.
-\item[\ref{pr:F-poles}] Use $-\zeta'/\zeta(s) = 1/(s-1) - \gamma + O(s - 1)$ and expand $1/(s(s-1))$ at $s = 1$.
-\item[\ref{pr:residue-zero}] The functional equation gives $\zeta'/\zeta(0) = \log 2\pi$.
-\item[\ref{pr:sum-rho}] Write $1/(\rho(1-\rho)) = 1/\rho + 1/(1 - \rho)$ and use the value of $B$ in \cite[Ch.~12]{Dav}.
+\item[\ref{pr:F-poles}] Use the expansion of $-\zeta'/\zeta$ at $s = 1$ and expand $1/(s(s-1))$ there.
+\item[\ref{pr:sum-rho}] Write $1/(\rho(1-\rho)) = 1/\rho + 1/(1 - \rho)$ and evaluate the Hadamard formula at $s = 1$.
 \end{description}
 
 \subsection*{\S\ref{sec:landau}}
@@ -320,7 +335,7 @@ In the Lean proof \cite{GL} (readable edition), Theorem~\ref{thm:dirichlet} is \
 \item[\ref{pr:dirichlet-series}] Problem~\ref{pr:coef} and $-\frac{L'}{L}(s, \chi) = \sum_n \chi(n)\Lambda(n) n^{-s}$; for the principal $\psi$, $E_\psi'/E_\psi$ and $L'/L$ differ by $1/(s-1)$.
 \item[\ref{pr:R-transform}] As Problem~\ref{pr:F}: $(1/n - 1/y)_+ y^{-s} = (y/n - 1)_+ y^{-s-1}$, so Problem~\ref{pr:ramp-mellin} applies; then Problem~\ref{pr:dirichlet-series}.
 \item[\ref{pr:product}] (i) A zero of order $m$ of an entire function at $\rho$ is a simple pole of its logarithmic derivative, with residue $m$.  At $s = 1$: the characters modulo $q$ are closed under complex conjugation, so $G_{d,q}(1)$ is real.
-\item[\ref{pr:c-value}] For $q = 1$ the untwisted factor is $(s-1)\zeta(s) = 1 + \gamma(s - 1) + \cdots$.  For $d = 7$ use the class number formula.
+\item[\ref{pr:c-value}] For $q = 1$ the untwisted factor is $(s-1)\zeta(s) = 1 + \gamma(s - 1) + \cdots$.
 \item[\ref{pr:G-difference}] Problem~\ref{pr:c-value}; for $n \le y$ the ramp is $y(1/n - 1/y)$.
 \item[\ref{pr:R-limit}] (i) Partial summation, as in Problem~\ref{pr:S-integral}, with the prime number theorem with error term for the characters modulo $qd$ \cite[Ch.~20]{Dav}.  (ii) If $R_{d,q} \to \ell$, compare the behaviour of the two sides of Problem~\ref{pr:R-transform} as $s \downarrow 1$, using Problem~\ref{pr:product}.
 \item[\ref{pr:R-tail}] Apply partial summation to the ramp and to Problem~\ref{pr:dirichlet-series}.  Use dominated convergence in the resulting integral for $G_{d,q}(s)$ as real $s \downarrow 1$.
