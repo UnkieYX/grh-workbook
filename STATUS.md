@@ -10,6 +10,10 @@ Proved here in general are the deductions: the theorem from A, B and C; Theorem 
 
 ## What changed
 
+### 28 November 2026. Landau's theorem for polar transforms in the variable x
+
+Theorem 1.2.2 (`thm:landau-polar`) is now stated for a function on \([1,\infty)\) and its transform \(\int_1^\infty A(x)x^{-s-1}\,dx\), as in the rest of \S1.2, instead of in the Lean variable \(v=\log x\).  The Lean paragraph records the change of variables.
+
 ### 28 November 2026. Chapter 1 states the facts it uses
 
 Chapter 1 now recalls, before the problems that need them, the expansion of \(-\zeta'/\zeta\) at \(s = 1\) (the source of \(\gamma\) in \(G\)), the value \(\zeta'/\zeta(0) = \log 2\pi\), the Hadamard formula with the value of \(B\), and the class number value \(L(1, \chi_7) = \pi/\sqrt 7\).  The problems on \(\sum_\rho 1/(\rho(1-\rho))\) are marked as calibration, not used later.
