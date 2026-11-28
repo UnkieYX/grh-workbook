@@ -304,6 +304,8 @@ export function startFeedback({
       const nextRecord = text && readFeedback(ids);
       const nextKey = nextRecord ? JSON.stringify(nextRecord) : "";
       if (nextKey !== recordKey) {
+        // Stored feedback starts hidden when the page loads; "Show feedback" reveals it.
+        if (recordKey === undefined) dismissed = nextKey;
         record = nextRecord;
         recordKey = nextKey;
       }
