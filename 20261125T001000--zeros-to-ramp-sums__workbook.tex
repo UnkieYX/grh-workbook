@@ -138,7 +138,7 @@ The next problem uses no information about real zeros of $\zeta$: in \S\ref{sec:
 If $\sigma_c > \theta$, then $\sigma_c$ is a real zero of $\zeta$, and $H(\sigma) \to -\infty$ as $\sigma \downarrow \sigma_c$.  Hence $\sigma_c \le \theta$.
 \end{problem}
 
-In fact $\zeta$ has no real zero in $(0, 1)$.  Problem~\ref{pr:real-zero} does not need this; the triangle weight of \S\ref{sec:smoothing} does (Problem~\ref{pr:triangle-one-sided}).
+In fact $\zeta$ has no real zero in $(0, 1)$.  Problem~\ref{pr:real-zero} does not need this; the weight $(1 - n/x)_+$ of \S\ref{sec:smoothing} does (Problem~\ref{pr:triangle-one-sided}).
 
 \begin{problem}\label{pr:zeta-negative}
 $\zeta(\sigma) < 0$ for $0 < \sigma < 1$.
@@ -170,7 +170,7 @@ The hypothesis on $\Phi$ says that its poles in $\Re s > 0$ are simple, with res
 Under the hypotheses of Landau's theorem at the start of this section, convergence at a real $b < c$ of the Taylor series of $H$ centered at a real $c > \sigma_c$ implies absolute convergence of the defining integral at $b$.  In particular, $H$ has a singularity at $\sigma_c$.
 \end{problem}
 
-\section{Smoothing, and the triangle weight}\label{sec:smoothing}
+\section{Smoothing, and the Ces\`aro weight}\label{sec:smoothing}
 
 Why the ramp, and not another weight?  Let $\phi \colon (0, \infty) \to \R$ be measurable, vanish on $(1, \infty)$, be bounded on compact subsets of $(0, 1]$, and satisfy $\phi(t) = O(1/t)$ as $t \to 0$.  Let
 \[
@@ -178,14 +178,14 @@ Why the ramp, and not another weight?  Let $\phi \colon (0, \infty) \to \R$ be m
   \qquad
   \tilde\phi(s) := \int_0^\infty \phi(t) t^{s-1} \, d t \quad (\Re s > 1) .
 \]
-We use $\tilde\phi$ on its half-plane of absolute convergence and, for the three weights below, also for the meromorphic continuation given by their rational formulas.  The sharp cutoff $\phi = \one_{(0,1]}$ gives $\psi_\phi = \psi$ and $\tilde\phi(s) = 1/s$.  The ramp is $\phi(t) = (1/t - 1)_+$, with $\tilde\phi(s) = 1/(s(s-1))$ by Problem~\ref{pr:ramp-mellin}.  We define the \emph{triangle weight} by $\phi(t) = (1 - t)_+$, with $\psi_\phi(x) = x^{-1}\int_0^x \psi(t) \, d t$.
+We use $\tilde\phi$ on its half-plane of absolute convergence and, for the three weights below, also for the meromorphic continuation given by their rational formulas.  The sharp cutoff $\phi = \one_{(0,1]}$ gives $\psi_\phi = \psi$ and $\tilde\phi(s) = 1/s$.  The ramp is $\phi(t) = (1/t - 1)_+$, with $\tilde\phi(s) = 1/(s(s-1))$ by Problem~\ref{pr:ramp-mellin}.  We call $\phi(t) = (1 - t)_+$ the \emph{Ces\`aro weight}: then $\psi_\phi(x) = x^{-1}\int_0^x \psi(t) \, d t$ is the Ces\`aro mean of $\psi$.
 
 \begin{problem}\label{pr:smooth-mellin}
 For $\Re s > 1$, $\int_0^\infty \psi_\phi(x) x^{-s-1} \, d x = -\frac{\zeta'}{\zeta}(s) \, \tilde\phi(s)$.
 \end{problem}
 
 \begin{problem}\label{pr:triangle-mellin}
-For the triangle weight $\tilde\phi(s) = 1/(s(s+1))$ for $\Re s > 0$.  If $\phi_1(t) := \phi(t)/t$, then $\tilde\phi_1(s) = \tilde\phi(s - 1)$ wherever either integral converges absolutely; for the triangle weight $\phi_1$ is the ramp.
+For the Ces\`aro weight $\tilde\phi(s) = 1/(s(s+1))$ for $\Re s > 0$.  If $\phi_1(t) := \phi(t)/t$, then $\tilde\phi_1(s) = \tilde\phi(s - 1)$ wherever either integral converges absolutely; for the Ces\`aro weight $\phi_1$ is the ramp.
 \end{problem}
 
 The following theorem is proved as Theorem~\ref{thm:explicit}: by Problem~\ref{pr:smooth-mellin} with $\tilde\phi(s) = 1/(s(s+1))$, shift the line of integration to $\Re s = -3/2$ as in \cite[Ch.~17]{Dav}, along horizontal segments at heights $T$ where $\zeta'/\zeta \ll \log^2 T$.  The factor $1/(s(s+1))$ makes every integral converge absolutely, and the poles of $-\frac{\zeta'}{\zeta}(s)\, x^s/(s(s+1))$ to the right of $-3/2$ are at $1$, $0$, $-1$ and the zeros $\rho$.
@@ -197,7 +197,7 @@ For $x > 1$,
 \]
 \end{theorem}
 
-As a check, the left side minus $(x/2 - \log 2\pi)$ is approximately $0.106$, $7.975$ and $-12.115$ at $x = 10^4$, $10^6$ and $2 \cdot 10^6$.  For the ramp and the triangle weight $\lvert \tilde\phi(\rho) \rvert \ll \lvert \rho \rvert^{-2}$, so the sums over zeros converge absolutely.  For the sharp cutoff they do not, since $\sum_\rho 1/\lvert \rho \rvert$ diverges.
+As a check, the left side minus $(x/2 - \log 2\pi)$ is approximately $0.106$, $7.975$ and $-12.115$ at $x = 10^4$, $10^6$ and $2 \cdot 10^6$.  For the ramp and the Ces\`aro weight $\lvert \tilde\phi(\rho) \rvert \ll \lvert \rho \rvert^{-2}$, so the sums over zeros converge absolutely.  For the sharp cutoff they do not, since $\sum_\rho 1/\lvert \rho \rvert$ diverges.
 
 \begin{problem}\label{pr:triangle-one-sided}
 Let $0 < \theta < 1$.  If $\sum_{n \le x} \Lambda(n)(1 - n/x) \le x/2 + x^\theta$ for all large $x$, then $\zeta$ has no zeros in $\Re s > \theta$.
