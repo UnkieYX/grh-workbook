@@ -277,9 +277,11 @@ The hypothesis concerns every prime of one class modulo $q_0$, and the point $Y$
 Let $M \ge 1$.  If for every $\beta > 1/2$ the hypothesis of Theorem~\ref{thm:dirichlet} holds for $q_0 = 8M$ and $d_0 = 8M - 1$, then $L(s, \chi) \ne 0$ for every character $\chi$ modulo $M$ and every $s \ne 1$ with $\Re s > 1/2$.
 \end{problem}
 
-\section{Smoothing, and the Ces\`aro weight}\label{sec:smoothing}
+\section{Other weights}\label{sec:smoothing}
 
-Nothing later depends on this section.  Why the ramp, and not another weight?  Let $\phi \colon (0, \infty) \to \R$ be measurable, vanish on $(1, \infty)$, be bounded on compact subsets of $(0, 1]$, and satisfy $\phi(t) = O(1/t)$ as $t \to 0$.  Let
+Sections~\ref{sec:ramp} and~\ref{sec:landau} used two properties of the ramp.  The sum over zeros in Theorem~\ref{thm:explicit} converges absolutely.  A real zero $\beta \in (0, 1)$ of $\zeta$ would contribute the positive term $-x^\beta/(\beta(\beta - 1))$ to $G$, and this sign is what Problem~\ref{pr:real-zero} needs.  This section compares the ramp with two other weights: the sharp cutoff lacks the first property, and the weight $(1 - n/x)_+$ lacks the second.  Nothing later depends on this section.
+
+Let $\phi \colon (0, \infty) \to \R$ be measurable, vanish on $(1, \infty)$, be bounded on compact subsets of $(0, 1]$, and satisfy $\phi(t) = O(1/t)$ as $t \to 0$.  Let
 \[
   \psi_\phi(x) := \sum_n \Lambda(n) \phi(n/x) ,
   \qquad
@@ -305,6 +307,8 @@ For $x > 1$,
 \end{theorem}
 
 For the ramp and the Ces\`aro weight $\lvert \tilde\phi(\rho) \rvert \ll \lvert \rho \rvert^{-2}$, so the sums over zeros converge absolutely.  For the sharp cutoff they do not, since $\sum_\rho 1/\lvert \rho \rvert$ diverges.
+
+In Theorem~\ref{thm:triangle} a real zero $\beta \in (0, 1)$ would contribute the negative term $-x^\beta/(\beta(\beta + 1))$, and the argument of Problem~\ref{pr:real-zero} fails for this sign.  By Problem~\ref{pr:zeta-negative} there is no such zero.
 
 \begin{problem}\label{pr:triangle-one-sided}
 Let $0 < \theta < 1$.  If $\sum_{n \le x} \Lambda(n)(1 - n/x) \le x/2 + x^\theta$ for all large $x$, then $\zeta$ has no zeros in $\Re s > \theta$.
@@ -352,7 +356,7 @@ In the Lean proof \cite{GL} (readable edition), Theorem~\ref{thm:dirichlet} is \
 \subsection*{\S\ref{sec:smoothing}}
 \begin{description}
 \item[\ref{pr:smooth-mellin}] Substitute $x = n/t$ in each term.
-\item[\ref{pr:triangle-one-sided}] Theorem~\ref{thm:landau-polar} for $A(x) := \sum_{n \le x} \Lambda(n)(1 - n/x) - x/2$ and $\beta = \theta$, with Problem~\ref{pr:smooth-mellin} for $\tilde\phi(s) = 1/(s(s+1))$.  The residue at a real zero would be negative; by Problem~\ref{pr:zeta-negative} there is none.
+\item[\ref{pr:triangle-one-sided}] Theorem~\ref{thm:landau-polar} for $A(x) := \sum_{n \le x} \Lambda(n)(1 - n/x) - x/2$ and $\beta = \theta$, with Problem~\ref{pr:smooth-mellin} for $\tilde\phi(s) = 1/(s(s+1))$.
 \end{description}
 
 \begin{thebibliography}{Alp}
