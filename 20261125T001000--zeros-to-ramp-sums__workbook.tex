@@ -164,13 +164,11 @@ Let $0<\alpha<1$ and $t>0$.  For $\Re s>\alpha$,
 The function $x^{\alpha-1}(1 + \cos(t\log x))$ is nonnegative, and its transform has, besides the poles $\alpha \pm it$, a pole at the real point $\alpha$.  Without the summand $1$ the real pole disappears, and the function takes both signs.
 \end{problem}
 
-The transform $F$ continues meromorphically, with at most simple poles in $\Re s > 0$.  This, the sign of its residues at real points to the right of $\theta$, and the eventual upper bound for $G$ are what the argument of Problem~\ref{pr:real-zero} uses, so it proves the following.
+The argument of Problem~\ref{pr:real-zero} proves the following generalization of Theorem~\ref{thm:one-sided}.
 
 \begin{theorem}\label{thm:landau-polar}
 Let $A \colon [1, \infty) \to \R$ be measurable with $\lvert A(x) \rvert \le C x^2$ for some $C$, and let $\beta > 0$.  Suppose that $\int_1^\infty A(x) x^{-s-1} \, d x$, which converges for $\Re s > 2$, continues to a meromorphic function $\Phi$ on $\C$ whose poles in $\Re s > 0$ are at most simple.  Suppose that the residue of $\Phi$ at every real $x > \beta$ has real part $\ge 0$, and that $A(x) \le x^\beta$ for all large $x$.  Then $\Phi$ has no poles in $\Re s > \beta$.
 \end{theorem}
-
-Only the sign of the residues is assumed, and only at real points.  For $A = G$ and $\beta = \theta$ it gives Theorem~\ref{thm:one-sided} again, since the residues of $F$ at real points in $(0, 1)$ are positive (Problem~\ref{pr:F-poles}); in \S\ref{sec:dirichlet} it is applied to $A(x) = x R_{d,q}(x)$.
 
 \begin{problem}[Optional]\label{pr:landau-taylor}
 Under the hypotheses of Landau's theorem at the start of this section, convergence at a real $b < c$ of the Taylor series of $H$ centered at a real $c > \sigma_c$ implies absolute convergence of the defining integral at $b$.  In particular, $H$ has a singularity at $\sigma_c$.
