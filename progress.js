@@ -206,7 +206,7 @@
   function sourceText(node, heading) {
     if (node.nodeType === Node.TEXT_NODE) return node.textContent.replace(/\s+/g, " ");
     if (node.nodeType !== Node.ELEMENT_NODE || node === heading ||
-        node.matches(".stable-tag, .used-in, .leanremark, .problem-solution, .reading-toggle, .reading-position, .progress-count")) return "";
+        node.matches(".stable-tag, .item-tools, .used-in, .leanremark, .problem-solution, .reading-toggle, .reading-position, .progress-count")) return "";
     if (node.matches("mjx-container")) {
       if (!mathSources) {
         mathSources = new WeakMap();
@@ -422,10 +422,61 @@
     }
   }
 
-  // Hovering over the number of a problem or theorem shows the label to cite.
-  for (const item of document.querySelectorAll(".problem[id], .theorem[id]")) {
-    const number = item.querySelector(":scope > p:first-of-type > strong:first-child");
-    if (number) number.title = `\\ref{${item.id}}`;
+  // Each numbered box carries a small control that copies its \ref{label},
+  // the form a solution uses to cite it (see reference above).
+  const NS = "http://www.w3.org/2000/svg";
+  function glyph(...paths) {
+    const svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("viewBox", "0 0 16 16");
+    svg.setAttribute("aria-hidden", "true");
+    for (const d of paths) {
+      const path = document.createElementNS(NS, "path");
+      path.setAttribute("d", d);
+      svg.append(path);
+    }
+    return svg;
+  }
+  async function copyText(text) {
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      const area = make("textarea", "", text);
+      area.style.position = "fixed";
+      area.style.opacity = "0";
+      document.body.append(area);
+      area.select();
+      document.execCommand("copy");
+      area.remove();
+    }
+  }
+  for (const item of document.querySelectorAll(
+    "div:is(.problem, .theorem, .lemma, .proposition, .corollary, .definition, .remark)[id]")) {
+    const heading = item.querySelector(":scope > p:first-of-type > strong:first-child");
+    if (!/\d/.test(heading?.textContent ?? "")) continue;
+    const ref = `\\ref{${item.id}}`;
+    const tools = make("span", "item-tools");
+    const note = make("span", "item-note");
+    note.setAttribute("role", "status");
+    const copy = make("button", "item-tool item-ref");
+    copy.type = "button";
+    copy.title = `Copy ${ref}`;
+    copy.setAttribute("aria-label", `Copy ${ref}, to cite ${heading.textContent.trim()} in a solution`);
+    // A label tag: this copies the label, not the statement.
+    copy.append(glyph("M2.5 2.5h5l6 6-5 5-6-6z", "M5.2 5.2h.01"));
+    let timer;
+    copy.addEventListener("click", async () => {
+      await copyText(ref);
+      note.textContent = `Copied ${ref}`;
+      tools.classList.add("item-tools-active");
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        note.textContent = "";
+        tools.classList.remove("item-tools-active");
+      }, 1600);
+    });
+    tools.append(note, copy);
+    item.classList.add("has-item-tools");
+    item.append(tools);
   }
 
   const solutionEditors = [];
@@ -1446,6 +1497,31 @@
     document.body.removeAttribute("data-reading-cards");
     toggle.textContent = "One at a time";
     position.hidden = true;
+  }
+
+  // In the full page, a problem's corner control opens it alone.
+  for (const problem of document.querySelectorAll("body > div.problem")) {
+    const tools = problem.querySelector(":scope > .item-tools");
+    if (!tools) continue;
+    const focus = button("item-tool item-focus", undefined, "Show this problem alone");
+    focus.title = "One at a time, from here";
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", "0 0 16 16");
+    svg.setAttribute("aria-hidden", "true");
+    const path = document.createElementNS(svg.namespaceURI, "path");
+    path.setAttribute("d", "M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10");
+    svg.append(path);
+    focus.append(svg);
+    focus.addEventListener("click", () => {
+      if (deck) return;
+      save(modeKey, "cards");
+      startCards(null);
+      const index = cardFor(problem);
+      if (index < 0) return;
+      show(index, problem);
+      remember(location.pathname + location.search);
+    });
+    tools.append(focus);
   }
 
   toggle.addEventListener("click", () => {
