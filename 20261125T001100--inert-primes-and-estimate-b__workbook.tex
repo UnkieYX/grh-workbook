@@ -52,11 +52,7 @@ The ramp sum over odd powers of inert primes, with weight $2$, and over powers o
 \[
   S_d(x) := \sum_r \Lambda(r) \bigl(1 - \chi_d(r)\bigr) \Bigl(\frac{x}{r} - 1\Bigr)_+ .
 \]
-By the definition \eqref{zr-eq:R} of $R_{d,1}$ and Problem~\ref{zr-pr:G-difference}, the centered sum is $S_d(x) - x \log x - c_{d,1} x = x R_{d,1}(x) = G(x) - G_{\chi_d}(x)$, with $G$ and $G_{\chi_d}$ as in \eqref{zr-eq:G} and \eqref{zr-eq:Gchi}.  In the residue formula of Problem~\ref{zr-pr:product} for $q = 1$, a common zero of $\zeta$ and $L(s, \chi_d)$ of equal multiplicity cancels.  We therefore choose $d$ so that $L(s, \chi_d)$ has no zero in a box $\Bx(\beta, t_0)$ as in \eqref{zr-eq:box}, and apply Problem~\ref{zr-pr:fixed-d}.  Section~\ref{sec:choice} shows that such a prime $d \equiv 7 \pmod 8$ exists for every $\beta > \frac12$.  This class is used for the following reason.
-
-\begin{problem}\label{pr:congruences}
-Let $d \equiv 7 \pmod 8$.  Then $\chi_d(2) = 1$ and $\chi_d(-1) = -1$.  Hence $2$ splits in $K$, $1 - \chi_d(r)$ vanishes at every power of $2$, and $\chi_d$ is an odd character.
-\end{problem}
+By the definition \eqref{zr-eq:R} of $R_{d,1}$ and Problem~\ref{zr-pr:G-difference}, the centered sum is $S_d(x) - x \log x - c_{d,1} x = x R_{d,1}(x) = G(x) - G_{\chi_d}(x)$, with $G$ and $G_{\chi_d}$ as in \eqref{zr-eq:G} and \eqref{zr-eq:Gchi}.  In the residue formula of Problem~\ref{zr-pr:product} for $q = 1$, a common zero of $\zeta$ and $L(s, \chi_d)$ of equal multiplicity cancels.  We therefore choose $d$ so that $L(s, \chi_d)$ has no zero in a box $\Bx(\beta, t_0)$ as in \eqref{zr-eq:box}, and apply Problem~\ref{zr-pr:fixed-d}.  Section~\ref{sec:choice} shows that such a prime $d \equiv 7 \pmod 8$ exists for every $\beta > \frac12$.  This class is used because, by the supplementary laws, $\chi_d(2) = 1$ and $\chi_d(-1) = -1$ for $d \equiv 7 \pmod 8$: so $2$ splits in $K$, $1 - \chi_d(r)$ vanishes at every power of $2$, and $\chi_d$ is an odd character.
 
 In the proof the weight is restricted further, to prime powers $n \equiv 1 \pmod{q_0}$ with $q_0$ as in Theorem~\ref{zr-thm:dirichlet}, and the characters that occur are all $\nu$ modulo $q_0$ and their twists $\nu\chi_d$.  Given $\rho$, the proof of Theorem~\ref{zr-thm:dirichlet} applies Theorem~\ref{thm:choice} below with $t_0 = \lvert \Im\rho \rvert$.
 
@@ -137,7 +133,7 @@ Let $\delta > 0$, $T > 0$ and $u \ge 1/T$.  Then $\sum_{1 \le v \le T^2} \lvert 
 Let $\delta > 0$.  For $T > 0$ and every $\alpha$ with $\lvert \alpha(n) \rvert \le 1$, $\sum_{1 \le v \le T^2} J(c_v, T) \le C_\delta\, T^{2 + \delta}$, with $C_\delta$ depending only on $\delta$ and $j$.
 \end{problem}
 
-We return to the primes.  Let $\nu$ run over the characters modulo $q_0$, as at the end of Section~\ref{sec:inert}.  Here $\nu\chi_d$ denotes the character $n \mapsto \nu(n)\leg{n}{d}$ modulo $q_0 d$; for an odd prime $d \nmid q_0$ it is not principal, so $L(s, \nu\chi_d)$ is entire.  The character $\nu$ is induced by a primitive character $\nu^*$ of conductor $f \mid q_0$.  For a prime $d \equiv 7 \pmod 8$ with $d \nmid q_0$, $\chi_d$ is primitive modulo $d$ and odd (Problem~\ref{pr:congruences}), and the twist $\nu^*\chi_d$ is primitive modulo $fd$, with parity opposite to that of $\nu^*$.  The functions $L(s, \nu\chi_d)$ and $L(s, \nu^*\chi_d)$ have the same zeros in $\Re s > 0$, since the Euler factors removed on passing to level $q_0 d$ are nonzero there; for instance, for $q_0 = 8$ and $\nu$ principal, $L(s, \nu\chi_d) = (1 - 2^{-s}) L(s, \chi_d)$.
+We return to the primes.  Let $\nu$ run over the characters modulo $q_0$, as at the end of Section~\ref{sec:inert}.  Here $\nu\chi_d$ denotes the character $n \mapsto \nu(n)\leg{n}{d}$ modulo $q_0 d$; for an odd prime $d \nmid q_0$ it is not principal, so $L(s, \nu\chi_d)$ is entire.  The character $\nu$ is induced by a primitive character $\nu^*$ of conductor $f \mid q_0$.  For a prime $d \equiv 7 \pmod 8$ with $d \nmid q_0$, $\chi_d$ is primitive modulo $d$ and odd (Section~\ref{sec:inert}), and the twist $\nu^*\chi_d$ is primitive modulo $fd$, with parity opposite to that of $\nu^*$.  The functions $L(s, \nu\chi_d)$ and $L(s, \nu^*\chi_d)$ have the same zeros in $\Re s > 0$, since the Euler factors removed on passing to level $q_0 d$ are nonzero there; for instance, for $q_0 = 8$ and $\nu$ principal, $L(s, \nu\chi_d) = (1 - 2^{-s}) L(s, \chi_d)$.
 
 \begin{problem}\label{pr:count-twist}
 Let $\delta > 0$ and $t_0 \ge 0$, and let $\nu^*$ be a primitive character of conductor $f$.  For all large $X$, at most $C X^{1 - \delta/2}$ primes $d \le X$ with $d \equiv 7 \pmod 8$ and $d \nmid f$ have a zero of $L(s, \nu^*\chi_d)$ on $\Bx(\frac12 + 9\delta, t_0)$; here $C$ depends on $\delta$, $t_0$ and $f$.
@@ -162,11 +158,6 @@ In the readable edition of the Lean proof \cite{GL}, the file \tl{grh/src/Lib/An
 \end{leanremark}
 
 \section*{Hints}
-
-\subsection*{\S\ref{sec:inert}}
-\begin{description}
-\item[\ref{pr:congruences}] The supplementary laws.
-\end{description}
 
 \subsection*{\S\ref{sec:choice}}
 \begin{description}
