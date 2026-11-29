@@ -44,7 +44,7 @@
 2238	20261125T001000	thm:dirichlet-intervals	retired; item removed in the redesign of 26 Nov 2026
 2239	20261125T001100	
 223A	20261125T001100	sec:inert
-223B	20261125T001100	pr:kronecker
+223B	20261125T001100	pr:kronecker	retired; now stated in the text of sec:inert
 223C	20261125T001100	pr:Gchi-min	retired
 223D	20261125T001100	pr:G-minus	retired; replaced by a reference to Chapter 1
 223E	20261125T001100	pr:fixed-d	retired; replaced by a reference to Chapter 1

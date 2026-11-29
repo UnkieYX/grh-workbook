@@ -46,12 +46,7 @@ The criterion of Theorem~\ref{zr-thm:dirichlet} assumes a one-sided bound for a 
 
 \section{Inert primes and a quadratic character}\label{sec:inert}
 
-Let $d \equiv 3 \pmod 4$ be a prime and let $K := \Q(\sqrt{-d})$.
-
-\begin{problem}\label{pr:kronecker}
-(i) For every prime $p$, $\chi_d(p)$ is $1$, $-1$ or $0$ according as $p$ splits, is inert, or ramifies in $K$.
-(ii) For a prime power $r = p^h$, $1 - \chi_d(r)$ is $2$ if $p$ is inert and $h$ is odd, $1$ if $p = d$, and $0$ otherwise.
-\end{problem}
+Let $d \equiv 3 \pmod 4$ be a prime and let $K := \Q(\sqrt{-d})$.  For such $d$ the character $\chi_d$ is the character of $K$: a prime $p$ splits, is inert or ramifies in $K$ according as $\chi_d(p) = 1$, $-1$ or $0$ (since $K$ is the quadratic subfield of $\Q(\zeta_d)$, and a prime $p \ne d$ acts on $\Q(\zeta_d)$ by $\zeta_d \mapsto \zeta_d^p$; see \cite[Ch.~I, \S8 and~\S10]{Ne}).  Hence for a prime power $r = p^h$, $1 - \chi_d(r)$ is $2$ if $p$ is inert and $h$ is odd, $1$ if $p = d$, and $0$ otherwise.
 
 The ramp sum over odd powers of inert primes, with weight $2$, and over powers of $d$, with weight $1$, is therefore
 \[
@@ -170,7 +165,6 @@ In the readable edition of the Lean proof \cite{GL}, the file \tl{grh/src/Lib/An
 
 \subsection*{\S\ref{sec:inert}}
 \begin{description}
-\item[\ref{pr:kronecker}] For odd $p \ne d$ compare $\bigl(\frac{-d}{p}\bigr)$ with $\bigl(\frac{p}{d}\bigr)$ by reciprocity.  For $p = 2$, reduce the minimal polynomial $X^2 - X + (d+1)/4$ of $(1 + \sqrt{-d})/2$ modulo $2$, using $\mathcal{O}_K = \Z[(1 + \sqrt{-d})/2]$, and compare with $\bigl(\frac{2}{d}\bigr)$.
 \item[\ref{pr:congruences}] The supplementary laws.
 \end{description}
 
