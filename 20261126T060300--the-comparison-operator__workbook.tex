@@ -121,7 +121,7 @@ In the proof, \(X\) consists of matrices modulo \(\pi_M^2\), where \((\pi_M)\) i
 
 \section{The general statement}\label{sec:general}
 
-Fix \(1\le j\le m\).  Write \(V_j=V''\oplus V^\circ\) with definite summands of ranks \(r+9m+1\) and \(t-9m-1\).  A choice \(i\) specifies a \(3m\times(r+9m+1)\) matrix modulo \(\pi_M^2\), a class of the standard definite space of rank \(6m+1\) at principal level \(\pi_M^2\), and at each infinite place \(r^8-(t+1)/2\) lists of \(2m\) row indices of that space.  Let \(c\) range over the classes of \(V^\circ\) at principal level \(\pi_M^2\).  Write \(\mu^-\) for the minus diagram of the untwisted \(j\)-th descent pair and \(h\) for its hook number.  Tuples \(\zeta=(\zeta_{i,c})\) carry one Weyl module of weight \(\mu^-\) per slot \((i,c)\), with the sum of the Gram pairings \cite[ExchangeData, lines 169--193, 294, 444--449 and GluingMaps, lines 58--88]{GL}.
+Fix \(1\le j\le m\).  Write \(V_j=V''\oplus V^\circ\) with definite summands of ranks \(r+9m+1\) and \(t-9m-1\).  A choice \(i\) specifies a \(3m\times(r+9m+1)\) matrix modulo \(\pi_M^2\), a class of the standard definite space of rank \(6m+1\) at principal level \(\pi_M^2\), and at each infinite place \(r^8-(t+1)/2\) lists of \(2m\) row indices of that space.  Let \(c\) range over the classes of \(V^\circ\) at principal level \(\pi_M^2\).  Write \(\mu^-\) for the minus diagram of the untwisted \(j\)-th descent pair and \(h>0\) for its hook number.  Tuples \(\zeta=(\zeta_{i,c})\) carry one Weyl module of weight \(\mu^-\) per slot \((i,c)\), with the sum of the Gram pairings \cite[ExchangeData, lines 169--193, 294, 444--449 and GluingMaps, lines 58--88]{GL}.
 
 \begin{definition}\label{def:glue}
 For a twist \(\vt\), define the \emph{gluing map} from tuples \(\zeta\) to the target of \(u_{\vt,j}\) by
@@ -204,7 +204,7 @@ For the Weyl modules of the proof, \(G\) is the integral Gram matrix and \(H\) t
 For \(\Sym^a(\C^n)\) with \(n\ge2\), let \(H\) be the matrix of Fock pairings of the monomials \(z^\alpha\), and take the basis \(m_\alpha\), \(\lvert\alpha\rvert = a\), with \(m_\alpha\) the sum of the distinct tensors \(e_{w_1}\otimes\dots\otimes e_{w_a}\) of content \(\alpha\) (so \(m_\alpha = (a!/\alpha!)e^\alpha\) in the notation of Chapter~\ref{dt-chap}), and \(F\) the inclusion into tensors.  Then \(G = \operatorname{diag}(a!/\alpha!)\), \(H = \operatorname{diag}(\alpha!)\) and \(h = a!\).  For \(\Sym^2\C^2\) (basis \(11,12,22\)): \(G = \operatorname{diag}(1,2,1)\), \(h = 2\), the frame is \(2e_{11}, e_{12}, e_{12}, 2e_{22}\), with squared \(G\)-norms \(4,2,2,4\), and \(\sum_T\eta_T\eta_T^tG = 4I\).
 \end{problem}
 
-For each class \(c\) fix a rational unitary \(\delta_c\) of \(V^\circ\).  For the representation \(\rho\) on the Weyl module of the minus diagram \(\mu^-\), place \(\overline{\rho(\delta_c^{-1})\eta_T}\) in slot \((i,c)\) of the gluing tuple (Definition~\ref{def:glue}) and zero elsewhere.  The tuples \(f_a\), indexed by \(a=((i,c),T)\) with \(T\) a filling of \(\mu^-\) with strictly increasing columns, satisfy \(\sum_a\langle f_a,\zeta\rangle f_a=h^2\zeta\) for every tuple.  In each slot \(\rho(\delta_c)\overline{f_a(i,c)}\) is integral in the Weyl basis, and \(N_\sigma(f_a)\le h^2\) for every \(\sigma\in\Aut(\C)\).  Here \(N_\sigma\) sums the squared Gram norms after \(\sigma\) over the slots.  \emph{Status}: read from the code \cite[LiftVolumeHeight, line 350]{GL}.
+For each class \(c\) fix a rational unitary \(\delta_c\) of \(V^\circ\).  For the representation \(\rho\) on the Weyl module of the minus diagram \(\mu^-\), place \(\overline{\rho(\delta_c^{-1})\eta_T}\) in slot \((i,c)\) of the gluing tuple (Definition~\ref{def:glue}) and zero elsewhere.  The tuples \(f_a\), indexed by \(a=((i,c),T)\) with \(T\) a filling of \(\mu^-\) with strictly increasing columns, satisfy \(\sum_a\langle f_a,\zeta\rangle f_a=h^2\zeta\) for every tuple.  In each slot \(\rho(\delta_c)\overline{f_a(i,c)}\) is integral in the Weyl basis.  \emph{Status}: read from the code \cite[LiftVolumeHeight, line 350]{GL}.
 
 \begin{problem}\label{pr:rank-one-sum}
 Then \(\Upsilon_\vt\phi = \sum_a\Nc\,\langle g_\vt f_a,\phi\rangle\, g_\vt f_a\).
@@ -217,10 +217,30 @@ Let \(\ell\) be a prime, \(\C_\ell\) the completion of an algebraic closure of \
 A tuple \(\zeta\) is integral at \(\eta\) if, in every slot
 \((i,c)\), the Weyl gauge of \(\overline{\zeta_{i,c}}\) at the chosen
 representative of \(c\), taken at \(\eta\circ\mathrm{conj}\), is at
-most \(1\) \cite[GluingMaps, line 82]{GL}.  For \(\ell\nmid\Nm Q_\vt\) one can choose the \(\delta_c\) to make the frame integral at every \(\eta\) above \(\ell\).  Gluing preserves integrality there and every target stabilizer order divides \(\Nc\) (compare Problem~\ref{l3-pr:class-sum}), giving the hypotheses above.  \emph{Status}: read from the code \cite[LiftVolumeHeight, lines 407--433, GluingMaps, line 552, LiftChains, line 548 and PAdicGauge, line 750]{GL}.  For the size bound use \(N_\sigma\) on target forms as in Chapter~\ref{l1-chap} and \(\sigma':=\mathrm{conj}\circ\sigma\circ\mathrm{conj}\).
+most \(1\) \cite[GluingMaps, line 82]{GL}.  For \(\ell\nmid\Nm Q_\vt\) one can choose the \(\delta_c\) to make the frame integral at every \(\eta\) above \(\ell\).  Gluing preserves integrality there and every target stabilizer order divides \(\Nc\) (compare Problem~\ref{l3-pr:class-sum}), giving the hypotheses above.  \emph{Status}: read from the code \cite[LiftVolumeHeight, lines 407--433, GluingMaps, line 552, LiftChains, line 548 and PAdicGauge, line 750]{GL}.
+
+Liu uses the adjoint on class coordinates for the size estimate
+\cite[The norm at the trivial twist]{Liu}.  Write \(C_S,C_T\) for
+the Gram matrices of the full tuple space and the ambient target
+space of class values.  Their blocks are integral Weyl Gram matrices
+divided by stabilizer orders, which are \(1\) for the tuple space.
+For either space, \(N_\sigma(v)\) is the squared Gram norm after
+applying \(\sigma\) to the coordinates, as in Chapter~\ref{l1-chap}
+for target forms.
+
+With \(\lambda := fmb\log^2 b\), the gluing estimate gives
+\(N_\sigma(g_1\zeta) \le e^{2\lambda}N_\sigma(\zeta)\) for every tuple
+\(\zeta\) and every \(\sigma\) \cite[GluingMaps, line 755]{GL}.
+Also \(\Nc h^2 \le e^\lambda\), since
+\(\log \Nc + 2\log h \le x^{32} + 2x^{999} < \lambda\)
+(Problem~\ref{ob-pr:group-order}, \cite[GluingMaps, line 599]{GL},
+and \(b \ge x^{10^6}\)).
 
 \begin{problem}\label{pr:clause5}
-Let \(\lambda>0\) and suppose \(N_\sigma(g_1\zeta)\le e^{2\lambda}N_\sigma(\zeta)\) for all tuples and all \(\sigma\), \(\lvert\sigma\langle\phi',\phi\rangle\rvert\le N_\sigma(\phi)^{1/2}N_{\sigma'}(\phi')^{1/2}\), \(N_\sigma(f_a)\le h^2\) for all \(a,\sigma\), and (number of slots \((i,c)\))\(\cdot(\#\{a\}\cdot\Nc h^2)^2\le e^{2\lambda}\).  Then \(N_\sigma(\Upsilon_1\phi)\le e^{6\lambda}N_\sigma(\phi)\).  The bounds hold with \(\lambda=fmb\log^2b\) (\emph{Status}: read from the code \cite[GluingMaps, line 755, PAdicGauge, line 673 and LiftVolumeHeight, line 443]{GL}), giving clause (5).
+In ambient class coordinates, \(C_S^{-1}\overline{g_1}^{\,t}C_T\)
+restricts to \(g_1^*\) on target forms.  Hence
+\(N_\sigma(\Upsilon_1\phi) \le e^{6\lambda}N_\sigma(\phi)\) for every
+target form \(\phi\) and every \(\sigma\), which is clause (5).
 \end{problem}
 
 Problems~\ref{pr:nonzero}, \ref{pr:ratio}, \ref{pr:clause2}, \ref{pr:clause3}, \ref{pr:rank-one-sum}, \ref{pr:clause4} and~\ref{pr:clause5}, with the inputs of Sections~\ref{sec:general}--\ref{sec:frames}, prove the following theorem.
@@ -229,7 +249,8 @@ Problems~\ref{pr:nonzero}, \ref{pr:ratio}, \ref{pr:clause2}, \ref{pr:clause3}, \
 For every \(1\le j\le m\) the operators \(\Upsilon_\vt := \Nc h^2\,g_\vt g_\vt^*\), one for each twist \(\vt\), form a comparison operator in the sense of Definition~\ref{l1-def:comparison}.  Here \(g_\vt\) is the gluing map of Definition~\ref{def:glue}, from tuples of forms on the definite space \(V^\circ\) of rank \(t-9m-1\) to the target space of \(u_{\vt,j}\), \(h\) is the hook number of the weight \(\mu^-\) of those forms.
 \end{theorem}
 
-The inputs are the scalar and period identities, injectivity, \(d_T>0\) and hook positivity \cite[WeylKernel, line 57]{GL}, vanishing for false lifts, the frame, the gluing and pairing bounds and the index counts.  For the ratio and pullback see \cite[LiftVolumeHeight, lines 207--243]{GL}.  Chapter~\ref{l3-chap} treats the factors of the inverse ratio \(\Hc_j(1)/\Hc_j(\vt)\).
+Chapter~\ref{l3-chap} treats the factors of the inverse ratio
+\(\Hc_j(1)/\Hc_j(\vt)\).
 
 \begin{leanremark}
 \raggedright In \cite{GL}, \tl{LiftVolumeHeight.lean}, Theorem~\ref{thm:operator} is \tl{New.Data.isComparisonOperator\_comparisonOp}.  Problem~\ref{pr:rank-one-sum} applies \tl{comparisonOp\_eq\_sum} to the frame above.  In \tl{GluingMaps.lean}, Definition~\ref{def:glue} gives \tl{New.Rows.glue}, the period integral is \tl{twistFactor\_mul\_inner\_adjoint\_glue}, and line 1068 gives injectivity.  At the bottom of the tower, \tl{normalizedDescent\_eq\_zero\_of\_mem\_orthogonal} gives vanishing of the normalized descent, \tl{hyperplaneSum\_apply\_eq\_zero} gives annihilation by the hyperplane sums, and \tl{tamePart\_twistPlace\_ne\_one} gives nontriviality of the tame part at each twist place.  The proof of \tl{descentsVanish\_hyperbolicSum} obtains vanishing for all the prescribed Schwartz data at the highest vector by \tl{lift\_polyVector\_blockDatum\_eq\_zero} and \tl{descentsVanish\_of\_hyperplaneSumsAnnihilate}.
@@ -254,13 +275,16 @@ The inputs are the scalar and period identities, injectivity, \(d_T>0\) and hook
 \item[\ref{pr:sym-frame}] Evaluate \(\partial^\alpha z^\beta\) at zero.
 \item[\ref{pr:rank-one-sum}] Apply the frame identity to \(\zeta = g_\vt^*\phi\).
 \item[\ref{pr:clause4}] Problem~\ref{pr:rank-one-sum}: each coefficient is integral.
-\item[\ref{pr:clause5}] By Problem~\ref{pr:rank-one-sum}, \(\Upsilon_1\phi = g_1\bigl(\sum_a x_af_a\bigr)\); bound \(\lvert\sigma(x_a)\rvert\), then each slot, then glue.
+\item[\ref{pr:clause5}] Use the defining identity for the adjoint with
+the two Gram pairings.  Compare \(\sigma(g_1^*)\) with
+the ambient adjoint of \((\mathrm{conj}\circ\sigma\circ\mathrm{conj})(g_1)\).
 \end{description}
 
 {\small
 \begin{thebibliography}{Li92}
 \bibitem[GL]{GL} L.~Sernau, \emph{GRH for Dirichlet \(L\)-functions, in Lean~4}, a shorter rewriting of the Lean proof, text by Claude, \url{https://github.com/lsernau/grh-lean}, commit \texttt{72fead1}, readable edition \texttt{grh/}.
 \bibitem[Li92]{Li92} J.-S.~Li, \emph{Non-vanishing theorems for the cohomology of certain arithmetic quotients}, J. reine angew. Math. \textbf{428} (1992), 177--217.
+\bibitem[Liu]{Liu} B.~Liu, \emph{On a complete written proof of the Generalized Riemann Hypothesis for Dirichlet \(L\)-functions}, Hexagon preprint 2611.01218v1, 2026, \url{https://hexagonmath.org/2611.01218v1}.
 \bibitem[Ra84]{Ra84} S.~Rallis, \emph{On the Howe duality conjecture}, Compositio Math. \textbf{51} (1984), 333--399.
 \bibitem[St]{St} R.~P.~Stanley, \emph{Enumerative Combinatorics}, Vol.~1, 2nd ed., Cambridge Univ. Press, 2012.
 \end{thebibliography}
