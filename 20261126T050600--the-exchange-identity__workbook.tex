@@ -19,6 +19,8 @@
 \newtheorem{definition}[problem]{Definition}
 \theoremstyle{plain}
 \newtheorem{theorem}{Theorem}[section]
+\theoremstyle{remark}
+\newtheorem*{leanremark}{In the Lean formalization}
 
 \newcommand{\Z}{\mathbb Z}
 \newcommand{\Q}{\mathbb Q}
@@ -200,9 +202,9 @@ Let \(S\) and \(Q\) be disjoint finite sets of finite places, \(h \in \mathbb N\
 
 So \(\lvert c\rvert^2 = C\prod_{j=1}^h\hat L_{S}(j,\nu)^2\): the index drops by one with each plane removed, and, when a character exists, the equal-rank value and the comparison coefficient give \(C = C_0/\lambda\).  Chapter~\ref{c4-chap} applies Theorem~\ref{thm:exchange} to the squares of a triangle of lifts, with \(S = \mathcal M \cup Q_\vartheta\), and uses Problem~\ref{pr:ex-ratio} to divide by the untwisted value.
 
-{\raggedright
-\paragraph{In the Lean formalization.}
-In the Lean proof \cite{GL} (readable edition; names relative to \tl{New}): Theorem~\ref{thm:exchange} is \tl{Exchange.exchange\_identity} in \tl{New/Determinant/Exchange/TheoremForPartners.lean}; Definitions~\ref{def:modulus} and~\ref{def:matched} are \tl{Modulus}, \tl{Exchange.IsTameFor} and \tl{AreMatched}; \(\ex_h\), \(\ex_{-h}\) and \(\hat L_S\) are \tl{Exchange.lValueProd}, \tl{Exchange.lValueProdInt} and \tl{Exchange.lSharp}, the last two on an \tl{Exchange.SplitTameChar}.  In \tl{New.Exchange}: the top comparison is \tl{exists\_rowColExchangeIdentity\_sum}; the large side of the one-plane formula is \tl{exists\_planeConstantTerm\_eq\_thetaLarge\_cone} with its \tl{\_dualCone} variant, and plane removal is \tl{exists\_rowColExchangeIdentity\_removing\_plane}; the continuation is \tl{exists\_analytic\_extension\_ne\_zero}; the equal-rank constant is \tl{exists\_equalRankThetaRatio\_eq\_const}.  The Fourier test in Section~\ref{sec:plane} uses \tl{IsEquivariantLift.apply\_eq\_zero\_of\_areMatched} in \tl{New/Determinant/Exchange/StableSpacesStandardData.lean} and \tl{centreCoeff\_eq\_zero\_of\_unimodular} in \tl{Lib/SiegelWeil/SingularForms/UnimodularCoefficients.lean}.\par}
+\begin{leanremark}
+\raggedright In the Lean proof \cite{GL} (readable edition; names relative to \tl{New}): Theorem~\ref{thm:exchange} is \tl{Exchange.exchange\_identity} in \tl{New/Determinant/Exchange/TheoremForPartners.lean}; Definitions~\ref{def:modulus} and~\ref{def:matched} are \tl{Modulus}, \tl{Exchange.IsTameFor} and \tl{AreMatched}; \(\ex_h\), \(\ex_{-h}\) and \(\hat L_S\) are \tl{Exchange.lValueProd}, \tl{Exchange.lValueProdInt} and \tl{Exchange.lSharp}, the last two on an \tl{Exchange.SplitTameChar}.  In \tl{New.Exchange}: the top comparison is \tl{exists\_rowColExchangeIdentity\_sum}; the large side of the one-plane formula is \tl{exists\_planeConstantTerm\_eq\_thetaLarge\_cone} with its \tl{\_dualCone} variant, and plane removal is \tl{exists\_rowColExchangeIdentity\_removing\_plane}; the continuation is \tl{exists\_analytic\_extension\_ne\_zero}; the equal-rank constant is \tl{exists\_equalRankThetaRatio\_eq\_const}.  The Fourier test in Section~\ref{sec:plane} uses \tl{IsEquivariantLift.apply\_eq\_zero\_of\_areMatched} in \tl{New/Determinant/Exchange/StableSpacesStandardData.lean} and \tl{centreCoeff\_eq\_zero\_of\_unimodular} in \tl{Lib/SiegelWeil/SingularForms/UnimodularCoefficients.lean}.
+\end{leanremark}
 
 \section*{Hints}
 

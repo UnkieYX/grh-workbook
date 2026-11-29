@@ -14,6 +14,8 @@
 \newtheorem{problem}{Problem}[section]
 \theoremstyle{plain}
 \newtheorem{theorem}{Theorem}[section]
+\theoremstyle{remark}
+\newtheorem*{leanremark}{In the Lean formalization}
 
 \newcommand{\Z}{\mathbb{Z}}
 \newcommand{\Q}{\mathbb{Q}}
@@ -259,9 +261,9 @@ The bounds of Problem~\ref{pr:lattice-change} give equality.
 In the setting of Theorem~\ref{thm:minor}, let \(\Delta\) be a nonzero \(s \times s\) minor of the matrix of \(\mathrm{ev}\), and let \(g := \prod_{p \in P} p^{N_p}\), with \(N_p\) as in Problem~\ref{pr:minor-div}.  In the standard datum on \(\C^1\), the vector \(\Delta/g\) has index at most \(0\) and covolume at most \(2\log\lvert\Delta/g\rvert\).  Hence \(g \le \lvert\Delta\rvert\) by Theorem~\ref{thm:one}, and with \(\lvert\Delta\rvert \le s!\,A_*^{s(J-1)}\beta^D\) this gives Theorem~\ref{thm:minor}.
 \end{problem}
 
-\paragraph{In the Lean formalization.}  In the Lean proof \cite{GL}, the height bound \(\mathrm{ht}(y) \le c\) is \texttt{HeightLe}, Problem~\ref{pr:one} is \texttt{HeightLe.nonneg\_of\_one} and Theorem~\ref{thm:product} is \texttt{HeightLe.neg\_le\_of\_norm\_map\_le} (file \texttt{New/Reduction/Lattices/Heights.lean}).  In \texttt{HeightLe} and \texttt{TwistedLattice.IndexLe}, respectively, the functions \(h\) and \(e\) are defined on all natural numbers and are nonnegative everywhere.  Only their values at primes occur in the local bounds and finite sums.  A lattice datum is a \texttt{TwistedLattice} with a single twist, allowed at every \(m \in \mathbb{N}\); index and covolume are \texttt{TwistedLattice.IndexLe} and \texttt{TwistedLattice.CovolumeLe}, Theorems~\ref{thm:colength} and~\ref{thm:hadamard} are \texttt{TwistedLattice.indexLe\_of\_colengthDvd} and \texttt{TwistedLattice.covolumeLe\_of\_normSqAt\_le}, and Theorem~\ref{thm:one} is, with \(V\) replaced by the span of the \(y_i\), the case of \texttt{TwistedLattice.covolume\_add\_index\_nonneg} with this single twist, no completing vectors, the auxiliary scalar \(1\) and the three auxiliary bounds \(0\), for any inner product on \(V\) (file \texttt{New/Reduction/Lattices/TwistedLattice.lean}).  The pairs \(\iota \mid \ell\) are \texttt{PrimePadicIso} in the height file.  In the lattice file the integral vectors are \texttt{TwistedLattice.integralVectors}, the local matrices in the index bound satisfy \texttt{PrimePadicIso.Carries}.
-
-
+\begin{leanremark}
+\raggedright In the Lean proof \cite{GL}, the height bound \(\mathrm{ht}(y) \le c\) is \texttt{HeightLe}, Problem~\ref{pr:one} is \texttt{HeightLe.nonneg\_of\_one} and Theorem~\ref{thm:product} is \texttt{HeightLe.neg\_le\_of\_norm\_map\_le} (file \texttt{New/Reduction/Lattices/Heights.lean}).  In \texttt{HeightLe} and \texttt{TwistedLattice.IndexLe}, respectively, the functions \(h\) and \(e\) are defined on all natural numbers and are nonnegative everywhere.  Only their values at primes occur in the local bounds and finite sums.  A lattice datum is a \texttt{TwistedLattice} with a single twist, allowed at every \(m \in \mathbb{N}\); index and covolume are \texttt{TwistedLattice.IndexLe} and \texttt{TwistedLattice.CovolumeLe}, Theorems~\ref{thm:colength} and~\ref{thm:hadamard} are \texttt{TwistedLattice.indexLe\_of\_colengthDvd} and \texttt{TwistedLattice.covolumeLe\_of\_normSqAt\_le}, and Theorem~\ref{thm:one} is, with \(V\) replaced by the span of the \(y_i\), the case of \texttt{TwistedLattice.covolume\_add\_index\_nonneg} with this single twist, no completing vectors, the auxiliary scalar \(1\) and the three auxiliary bounds \(0\), for any inner product on \(V\) (file \texttt{New/Reduction/Lattices/TwistedLattice.lean}).  The pairs \(\iota \mid \ell\) are \texttt{PrimePadicIso} in the height file.  In the lattice file the integral vectors are \texttt{TwistedLattice.integralVectors}, the local matrices in the index bound satisfy \texttt{PrimePadicIso.Carries}.
+\end{leanremark}
 
 \section*{Hints}
 

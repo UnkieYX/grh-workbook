@@ -21,6 +21,8 @@
 \newtheorem{definition}{Definition}[section]
 \theoremstyle{plain}
 \newtheorem{theorem}{Theorem}[section]
+\theoremstyle{remark}
+\newtheorem*{leanremark}{In the Lean formalization}
 \newcommand{\Z}{\mathbb{Z}}
 \newcommand{\Q}{\mathbb{Q}}
 \newcommand{\F}{\mathbb{F}}
@@ -281,8 +283,8 @@ gives the bound by Problems~\ref{pr:selmer-bound}
 and~\ref{pr:selmer-diagonal}--\ref{pr:dual-maps}.
 This proves the theorem with \(n_Q=1+\tot_\varnothing\).
 
-\paragraph{In the Lean formalization.}
-\begin{sloppypar}
+\begin{leanremark}
+\raggedright \begin{sloppypar}
 In the Lean proof \cite{GL}, Theorem~\ref{thm:tied} is the
 coefficient-ring case of
 \nolinkurl{New.Selmer.exists_isTiedPrimes_card_le_and_length_le}
@@ -292,6 +294,7 @@ Problem~\ref{pr:tilting} is the coefficient-ring case of
 is the case of \nolinkurl{New.Selmer.IsNewAuxiliaryPrime} with
 trivial action at both Frobenius elements modulo \(\ell^c\).
 \end{sloppypar}
+\end{leanremark}
 
 \section*{Hints}
 

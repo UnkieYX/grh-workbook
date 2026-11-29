@@ -21,6 +21,8 @@
 \newtheorem{theorem}{Theorem}[section]
 \theoremstyle{definition}
 \newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{leanremark}{In the Lean formalization}
 
 \newcommand{\Z}{\mathbb{Z}}
 \newcommand{\Q}{\mathbb{Q}}
@@ -151,8 +153,9 @@ In the proof of Theorem~\ref{bp-thm:B}, the chosen finite set \(J \subseteq \Gb\
 
 We have proved Theorem~A's inputs~3 and~5.  Taken as given: the compatibility of the lower chain with the action of \(\Gb\) (read from the proof), the integral Weyl modules (classical), the class count of Chapter~\ref{d6-chap} (read from the proof), and the freeness of the levels and the dimension of forms at free levels (Chapter~\ref{a1-chap}).  Input~1 of Theorem~A, that the \(e^U\)-short forms in \(\Sram\) span \(\Sram\), is deduced in Problem~\ref{ta-pr:ramify-short} from the statement that the \(4^{-f}e^U\)-short forms in \(S\) span \(S\), which Chapter~\ref{a1-chap} proves (Theorem~\ref{a1-thm:short-span}).
 
-\paragraph{In the Lean formalization.}
-{\raggedright In the Lean proof \cite{GL} (prefix \tl{New.Data.} omitted): Definition~\ref{def:good-translate} is \tl{goodProjTranslate}; the statement read in Section~\ref{sec:good} is \tl{lowerChain\_principalRep}; the coordinates used in the gauge are indexed by \tl{New.WeylIndexFamily}.  For the entries of the Weyl action matrix, see \tl{New.weylRep\_entry\_mem}.  The class count recalled from Chapter~\ref{d6-chap} is the level case of \tl{card\_stdClasses\_le\_exp}, which allows any subgroup containing the specified principal congruence subgroup.  Theorem~\ref{thm:good-part} is \tl{normSqAt\_goodProjTranslate\_le} with \tl{goodProjTranslate\_mem\_integralForms}.  Theorem~\ref{thm:ramified-dim} is \tl{le\_finrank\_ramifiedSourceForms} with \tl{f\_div\_N\_sub\_one\_le}.\par}
+\begin{leanremark}
+\raggedright In the Lean proof \cite{GL} (prefix \tl{New.Data.} omitted): Definition~\ref{def:good-translate} is \tl{goodProjTranslate}; the statement read in Section~\ref{sec:good} is \tl{lowerChain\_principalRep}; the coordinates used in the gauge are indexed by \tl{New.WeylIndexFamily}.  For the entries of the Weyl action matrix, see \tl{New.weylRep\_entry\_mem}.  The class count recalled from Chapter~\ref{d6-chap} is the level case of \tl{card\_stdClasses\_le\_exp}, which allows any subgroup containing the specified principal congruence subgroup.  Theorem~\ref{thm:good-part} is \tl{normSqAt\_goodProjTranslate\_le} with \tl{goodProjTranslate\_mem\_integralForms}.  Theorem~\ref{thm:ramified-dim} is \tl{le\_finrank\_ramifiedSourceForms} with \tl{f\_div\_N\_sub\_one\_le}.
+\end{leanremark}
 
 \section*{Hints}
 

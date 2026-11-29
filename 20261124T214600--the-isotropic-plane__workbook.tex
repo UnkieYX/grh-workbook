@@ -15,6 +15,8 @@
 \newtheorem{problem}{Problem}[section]
 \theoremstyle{plain}
 \newtheorem{theorem}{Theorem}[section]
+\theoremstyle{remark}
+\newtheorem*{leanremark}{In the Lean formalization}
 
 \newcommand{\Z}{\mathbb{Z}}
 \newcommand{\Q}{\mathbb{Q}}
@@ -190,8 +192,9 @@ Among the odd supersingular primes for \(E\), the choice of a global CM element 
 \paragraph{Which step this chapter serves.}
 This chapter gives a two-variable model for the partner terms in the divisibility estimate of the proof.  Theorem~\ref{pf-thm:count} of Chapter~\ref{pf-chap}, \emph{Pairings on a formal group of height two}, bounds the valuation of jets along products of minors for series in the prescribed normal form and at the prescribed scale.  Write \(r_e(\tau)\) for the partner of the infinite place \(\tau\) at level \(e\), as defined there.  Among the columns of height less than the number of rows, let \(a_\tau\) count the columns of height one at \(\tau\), and let \(a'_\tau\) count the other columns there.  In the positive-level sum for the predicted divisibility, the summand at \(\tau\) and \(e\) contains the positive part \(\bigl(a_\tau/p^e - a_{r_e(\tau)} - a'_{r_e(\tau)}\bigr)_+\).  The sum runs over all infinite places and over odd positive \(e\) if \(p\) is inert in \(\Q(\sqrt{-d})\), or all positive \(e\) if \(p = d\).  Its weight is \(1\) if \(p\) is inert and \(1/2\) if \(p = d\).  The order \(w\) along \(e_-\) in the first sum of Theorem~\ref{thm:main} plays the analogous role.  Theorem~\ref{pf-thm:count} assumes that the prime \(p\) does not split in \(\Q(\sqrt{-d})\), with no separate congruence condition on \(p\) modulo \(8\).  Theorems~\ref{thm:line} and~\ref{thm:main} give the estimates for the workbook moments.
 
-\paragraph{In the Lean formalization.}
-Theorem~\ref{pf-thm:count} is the valuation form of \texttt{Parameters.norm\_jet\_minorProd\_le\_of\_hasNormalForm} in \texttt{grh/src/New/Derivatives/Divisibility/Count.lean} of the Lean proof \cite{GL}.  Its predicted divisibility is \texttt{predictedDivisibility} in the same file.  The positive partner levels are \texttt{positivePartnerExponents} in \texttt{grh/src/Lib/CM/FormalGroup/PrimeNotation.lean}, and the partner map is \texttt{Parameters.partner} in \texttt{grh/src/New/Derivatives/FormalGroup/ThetaProducts.lean}.
+\begin{leanremark}
+\raggedright Theorem~\ref{pf-thm:count} is the valuation form of \texttt{Parameters.norm\_jet\_minorProd\_le\_of\_hasNormalForm} in \texttt{grh/src/New/Derivatives/Divisibility/Count.lean} of the Lean proof \cite{GL}.  Its predicted divisibility is \texttt{predictedDivisibility} in the same file.  The positive partner levels are \texttt{positivePartnerExponents} in \texttt{grh/src/Lib/CM/FormalGroup/PrimeNotation.lean}, and the partner map is \texttt{Parameters.partner} in \texttt{grh/src/New/Derivatives/FormalGroup/ThetaProducts.lean}.
+\end{leanremark}
 
 \section*{Hints}
 

@@ -29,6 +29,8 @@
 \newtheorem{definition}{Definition}[section]
 \theoremstyle{plain}
 \newtheorem{theorem}{Theorem}[section]
+\theoremstyle{remark}
+\newtheorem*{leanremark}{In the Lean formalization}
 \newcommand{\Z}{\mathbb{Z}}
 \newcommand{\Q}{\mathbb{Q}}
 \newcommand{\C}{\mathbb{C}}
@@ -255,9 +257,9 @@ For fixed \(\lambda\) the same multiplier \(\catt\) works for all the indicated 
 
 Taken as given: the normal form, the isotropic scalings, the tight frame, the six-copy span and coupling bounds, the twelve-copy bound, the vacuum bound, the theta realization of the product of series and~\eqref{eq:cell-coefficients}.  The next sheet needs Theorem~\ref{thm:attained} and \eqref{eq:stot}.
 
-{\raggedright
-\paragraph{In the Lean formalization.}
-In the Lean proof \cite{GL} (\tl{BoundAttained.lean}), Theorem~\ref{thm:attained} is \tl{Data.exists\_rpow\_neg\_localPrimeSumTotal\_le\_norm\_coeff}, stated with norms, \(\Jet_{y_0}\) being \tl{twelveTaylor} of \tl{indicatorDatum} and \(\stot\) \tl{Data.localPrimeSumTotal}.  Definitions~\ref{def:lv}, \ref{def:near}, normal form, isotropic scalings, tight frame, span and coupling bounds, twelve copies, vacuum bound: \tl{CMLattice.LeastValLE}, \tl{Data.IsNearPair}, \tl{Data.exists\_hasNormalForm\_resolutionForms}, \tl{CMLattice.expSubst\_sub\_rescale\_mem}, \tl{Data.exists\_isTightFrame}, \tl{Data.leastValLE\_six\_zero\_of\_inert}, \tl{CMLattice.leastValLE\_partnerDegree\_of\_isCouplingFamily}, \tl{Data.leastValLE\_twelve}, \tl{Parameters.norm\_ringEquiv\_intVacuum\_le}.  The theta realization is \tl{Data.exists\_integral\_isThetaFunction\_twelveTaylor\_eq}.  The Fourier expansion used in~\eqref{eq:cell-coefficients} is \tl{Space.exists\_fourier\_coefficients}, applied in \tl{Data.exists\_norm\_le\_norm\_indicatorDatum}.  The valuation bound of Problem~\ref{pr:one-column} is given by \tl{Data.exists\_le\_norm\_coeff\_indicatorDatum}; it and Theorem~\ref{thm:attained} are stated for every modulus with underlying ideal \((\pi_M)\).  In the theorem this quantifier follows the choice of \(\catt\) and precedes the choice of \(p\) and \(\eta\).\par}
+\begin{leanremark}
+\raggedright In the Lean proof \cite{GL} (\tl{BoundAttained.lean}), Theorem~\ref{thm:attained} is \tl{Data.exists\_rpow\_neg\_localPrimeSumTotal\_le\_norm\_coeff}, stated with norms, \(\Jet_{y_0}\) being \tl{twelveTaylor} of \tl{indicatorDatum} and \(\stot\) \tl{Data.localPrimeSumTotal}.  Definitions~\ref{def:lv}, \ref{def:near}, normal form, isotropic scalings, tight frame, span and coupling bounds, twelve copies, vacuum bound: \tl{CMLattice.LeastValLE}, \tl{Data.IsNearPair}, \tl{Data.exists\_hasNormalForm\_resolutionForms}, \tl{CMLattice.expSubst\_sub\_rescale\_mem}, \tl{Data.exists\_isTightFrame}, \tl{Data.leastValLE\_six\_zero\_of\_inert}, \tl{CMLattice.leastValLE\_partnerDegree\_of\_isCouplingFamily}, \tl{Data.leastValLE\_twelve}, \tl{Parameters.norm\_ringEquiv\_intVacuum\_le}.  The theta realization is \tl{Data.exists\_integral\_isThetaFunction\_twelveTaylor\_eq}.  The Fourier expansion used in~\eqref{eq:cell-coefficients} is \tl{Space.exists\_fourier\_coefficients}, applied in \tl{Data.exists\_norm\_le\_norm\_indicatorDatum}.  The valuation bound of Problem~\ref{pr:one-column} is given by \tl{Data.exists\_le\_norm\_coeff\_indicatorDatum}; it and Theorem~\ref{thm:attained} are stated for every modulus with underlying ideal \((\pi_M)\).  In the theorem this quantifier follows the choice of \(\catt\) and precedes the choice of \(p\) and \(\eta\).
+\end{leanremark}
 
 \section*{Hints}
 

@@ -15,6 +15,8 @@
 \newtheorem{problem}{Problem}[section]
 \theoremstyle{plain}
 \newtheorem{theorem}{Theorem}[section]
+\theoremstyle{remark}
+\newtheorem*{leanremark}{In the Lean formalization}
 
 \newcommand{\Z}{\mathbb{Z}}
 \newcommand{\Q}{\mathbb{Q}}
@@ -305,9 +307,9 @@ In Theorem~\ref{thm:triangle} a real zero $\beta \in (0, 1)$ would contribute th
 Let $0 < \theta < 1$.  If $\sum_{n \le x} \Lambda(n)(1 - n/x) \le x/2 + x^\theta$ for all large $x$, then $\zeta$ has no zeros in $\Re s > \theta$.
 \end{problem}
 
-{\raggedright
-\paragraph{In the Lean formalization.}
-In the Lean proof \cite{GL} (readable edition), Theorem~\ref{thm:dirichlet} is \path{New.LFunction_ne_zero_of_primeRemainder_le} in \path{New/Reduction/Zeros/Criterion.lean}; for $x > 0$, $R_{d,q}(x)$ is \path{New.primeRemainder} at $d, q, x$ in \path{New/Reduction/Zeros/PrimeError.lean}.  The finite-interval identity of Problem~\ref{pr:R-limit}(i) is \path{New.primeRemainder_eq_integral_countError_sub} in \path{New/Reduction/Zeros/PrimeNumberTheorem.lean}.  Theorem~\ref{thm:landau-polar} is \path{New.IsPolar.landau} in \path{Lib/Analytic/Landau.lean}, stated in the variable $v = \log x$ for $E(v) := e^{-v} A(e^v)$, so that the transform is $\int_0^\infty E(v) e^{(1-s)v} \, d v$ and the bound reads $E(v) \le e^{(\beta-1)v}$; the predicate \path{New.IsPolar} says that the poles in $\Re s > 0$ are at most simple, with residues given by a function $r$, and the conclusion is $r(\rho) = 0$.  Problem~\ref{pr:landau-taylor} and Theorem~\ref{thm:landau} are \path{New.mem_integrableExpSet_of_summable_taylor} and \path{New.exists_Ioi_subset_integrableExpSet_of_analyticAt} in the same file, in the variable $\log x$.\par}
+\begin{leanremark}
+\raggedright In the Lean proof \cite{GL} (readable edition), Theorem~\ref{thm:dirichlet} is \path{New.LFunction_ne_zero_of_primeRemainder_le} in \path{New/Reduction/Zeros/Criterion.lean}; for $x > 0$, $R_{d,q}(x)$ is \path{New.primeRemainder} at $d, q, x$ in \path{New/Reduction/Zeros/PrimeError.lean}.  The finite-interval identity of Problem~\ref{pr:R-limit}(i) is \path{New.primeRemainder_eq_integral_countError_sub} in \path{New/Reduction/Zeros/PrimeNumberTheorem.lean}.  Theorem~\ref{thm:landau-polar} is \path{New.IsPolar.landau} in \path{Lib/Analytic/Landau.lean}, stated in the variable $v = \log x$ for $E(v) := e^{-v} A(e^v)$, so that the transform is $\int_0^\infty E(v) e^{(1-s)v} \, d v$ and the bound reads $E(v) \le e^{(\beta-1)v}$; the predicate \path{New.IsPolar} says that the poles in $\Re s > 0$ are at most simple, with residues given by a function $r$, and the conclusion is $r(\rho) = 0$.  Problem~\ref{pr:landau-taylor} and Theorem~\ref{thm:landau} are \path{New.mem_integrableExpSet_of_summable_taylor} and \path{New.exists_Ioi_subset_integrableExpSet_of_analyticAt} in the same file, in the variable $\log x$.
+\end{leanremark}
 
 \section*{Hints}
 

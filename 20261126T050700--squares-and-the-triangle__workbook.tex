@@ -21,6 +21,8 @@
 \newtheorem{definition}{Definition}[section]
 \theoremstyle{plain}
 \newtheorem{theorem}{Theorem}[section]
+\theoremstyle{remark}
+\newtheorem*{leanremark}{In the Lean formalization}
 
 \newcommand{\Z}{\mathbb Z}
 \newcommand{\R}{\mathbb R}
@@ -267,10 +269,11 @@ Chapter~\ref{dch-chap} uses Theorem~\ref{thm:chain-gram} to factor
 \(Z(\vartheta)/Z(1)\), and Problem~\ref{pr:rho-pair} to bound the
 height of the inverse product of the ratios.
 
-\paragraph{In the Lean formalization.}
-\begin{sloppypar}
+\begin{leanremark}
+\raggedright \begin{sloppypar}
 In the Lean proof \cite{GL} (\tl{grh/\allowbreak src/\allowbreak New/\allowbreak Determinant/\allowbreak Chain/}), the Gram identity in Theorem~\ref{thm:chain-gram} is \tl{New.\allowbreak Data.\allowbreak exists\_\allowbreak inner\_\allowbreak chain\_\allowbreak eq}; \(\rho_{ij}\), \(\Rc_\vartheta\), \(\doteq\) are \tl{quotientRatio}, \tl{rallisProduct}, \tl{HasAbsUpToNormPower} (for the indices used here).  The realization is \tl{exists\_\allowbreak isTriangle} (flag \tl{false}), using \tl{exists\_\allowbreak triangleLift\_\allowbreak triangleTransposedLift\_\allowbreak comm} for (D) and \tl{exists\_\allowbreak triangleTransposedLift\_\allowbreak adjoint\_\allowbreak comm} for the identity in (A).  The first-edge identity is a step in the proof of \tl{exists\_\allowbreak inner\_\allowbreak weightedChain\_\allowbreak eq}.  The comparison at the last level is \tl{inner\_\allowbreak lowerChainAtLevel}, and the product formula for the index of \(\Klast(\vartheta)\) is \tl{stdLevelIndex\_\allowbreak lastLevel\_\allowbreak eq\_\allowbreak prod}, both in \tl{ChainNorms.lean}.
 \end{sloppypar}
+\end{leanremark}
 
 \section*{Hints}
 \begin{description}

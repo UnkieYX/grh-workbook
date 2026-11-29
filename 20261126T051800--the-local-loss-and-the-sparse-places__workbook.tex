@@ -22,6 +22,8 @@
 \newtheorem{definition}{Definition}[section]
 \theoremstyle{plain}
 \newtheorem{theorem}{Theorem}[section]
+\theoremstyle{remark}
+\newtheorem*{leanremark}{In the Lean formalization}
 \newcommand{\Z}{\mathbb{Z}}
 \newcommand{\Q}{\mathbb{Q}}
 \newcommand{\C}{\mathbb{C}}
@@ -180,10 +182,11 @@ The right side of Theorem~\ref{thm:local-loss} is at most \(16\cdot10^6 e^{180}\
 
 Problem~\ref{dp-pr:budget-sum} combines Theorem~\ref{thm:local-loss} with the bounds for the other terms of \(\cl_\ell\) and for \(\val_\ell(C_1)\).
 
-\paragraph{In the Lean formalization.}
-\begin{sloppypar}
+\begin{leanremark}
+\raggedright \begin{sloppypar}
 In the Lean proof \cite{GL}, the quantities in Definition~\ref{def:loss} are expressed using \texttt{New.Selmer.crystallineLoss}, \texttt{New.Selmer.defectBound} and \texttt{New.Selmer.localDefectBound}.  Definition~\ref{def:dual-defect} uses \texttt{New.Lift.dualDefect}.  The bound~\eqref{eq:dual-defect} is \texttt{New.Selmer.summand\_defect\_le\_at\_place}.  The estimate before Problem~\ref{pr:far-start} is the completion-group case of \texttt{New.Lift.KummerChart.dualDefect\_eq\_zero\_and\_dualDefect\_le}.  The passage from thick embeddings to chart letters uses \texttt{New.Selmer.eventually\_exists\_lettersReadThick}.  Theorem~\ref{thm:local-loss} is \texttt{New.Selmer.sum\_localDefectBound\_mul\_log\_le}.
 \end{sloppypar}
+\end{leanremark}
 
 \section*{Hints}
 

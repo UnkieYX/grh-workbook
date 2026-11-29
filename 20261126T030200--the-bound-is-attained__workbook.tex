@@ -18,6 +18,8 @@
 \newtheorem{problem}{Problem}[section]
 \theoremstyle{plain}
 \newtheorem{theorem}{Theorem}[section]
+\theoremstyle{remark}
+\newtheorem*{leanremark}{In the Lean formalization}
 
 \newcommand{\Z}{\mathbb{Z}}
 \newcommand{\Q}{\mathbb{Q}}
@@ -145,8 +147,9 @@ Let \(d \equiv 7 \pmod 8\) be prime, \(\Lambda\), \(t\), \(a_1\) as above, \(p\)
 \]
 \end{theorem}
 
-\paragraph{In the Lean formalization.}
-The Lean proof \cite{GL} states Theorem~\ref{thm:katz} in the form \(\lvert n!\,[z^n]g\rvert_p \ge (p^{-\gamma_p})^n\).  The declaration is \path{New.CMLattice.katz_divisibility_limit} in \path{grh/src/New/Derivatives/Sharpness/OneCurve.lean}.
+\begin{leanremark}
+\raggedright The Lean proof \cite{GL} states Theorem~\ref{thm:katz} in the form \(\lvert n!\,[z^n]g\rvert_p \ge (p^{-\gamma_p})^n\).  The declaration is \path{New.CMLattice.katz_divisibility_limit} in \path{grh/src/New/Derivatives/Sharpness/OneCurve.lean}.
+\end{leanremark}
 
 The proof uses Theorem~\ref{thm:katz} in many variables, along a linear form whose coefficients are units.
 

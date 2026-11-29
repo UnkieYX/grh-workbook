@@ -16,6 +16,8 @@
 \newtheorem{problem}{Problem}[section]
 \theoremstyle{plain}
 \newtheorem{theorem}{Theorem}[section]
+\theoremstyle{remark}
+\newtheorem*{leanremark}{In the Lean formalization}
 
 \newcommand{\Z}{\mathbb{Z}}
 \newcommand{\Q}{\mathbb{Q}}
@@ -210,8 +212,9 @@ Let \(\Lambda\) be a commutative noetherian ring, \(\alpha \in \Lambda\), \(G\) 
 
 If \(\Lambda\) is a discrete valuation ring and \(\alpha \ne 0\), the first projection identifies \(Y\) with a lattice in \(M_q(\Lambda)^X\): its image contains \(\alpha^\nu M_q(\Lambda)^X\).
 
-\paragraph{In the Lean formalization.}
-In the Lean proof \cite{GL}, Theorem~\ref{thm:graph} is \texttt{ribetCocycles.exists\_graph\_subrepresentation}, and the cocycles that obey the relations form \texttt{ribetCocycles}, both in \texttt{New/Congruences/LocalLoss/Basic.lean} of the readable edition.
+\begin{leanremark}
+\raggedright In the Lean proof \cite{GL}, Theorem~\ref{thm:graph} is \texttt{ribetCocycles.exists\_graph\_subrepresentation}, and the cocycles that obey the relations form \texttt{ribetCocycles}, both in \texttt{New/Congruences/LocalLoss/Basic.lean} of the readable edition.
+\end{leanremark}
 
 \section*{Hints}
 

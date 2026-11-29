@@ -16,6 +16,8 @@
 \newtheorem{problem}{Problem}[section]
 \newtheorem{definition}{Definition}[section]
 \newtheorem{theorem}{Theorem}[section]
+\theoremstyle{remark}
+\newtheorem*{leanremark}{In the Lean formalization}
 \setlength{\emergencystretch}{2em}
 
 \newcommand{\Q}{\mathbb Q}
@@ -222,8 +224,8 @@ Here \(x\) is a finite idele, \(s\in G_F\), and \(\rec_F\) is geometric reciproc
 \end{theorem}
 The formula follows from class field theory \cite{Ser}.  Above \(\ell\), the restriction of the avatar to \(G_{F_w}\) is potentially crystalline.  It is crystalline if \(\chi_f\) is trivial on the units at \(w\).  The classical rank-one criterion is \cite[Proposition~B.4]{Con}, in arithmetic reciprocity.
 
-\paragraph{In the Lean formalization.}
-In \cite{GL}, omitting the outer namespace \nolinkurl{New}, Theorem~\ref{thm:at-ell} is the above-\(\ell\) clause of \nolinkurl{GaloisRep.sphericalCompat_std}, with jump formula \nolinkurl{jumps} and period operator \nolinkurl{Period.linearFrob}.
+\begin{leanremark}
+\raggedright In \cite{GL}, omitting the outer namespace \nolinkurl{New}, Theorem~\ref{thm:at-ell} is the above-\(\ell\) clause of \nolinkurl{GaloisRep.sphericalCompat_std}, with jump formula \nolinkurl{jumps} and period operator \nolinkurl{Period.linearFrob}.
 The tame inputs are \nolinkurl{GaloisRep.Attached.local_global_of_eigencharacter} and
 \nolinkurl{Patching.isParahoricCompatible_galRep}.  The chain bounds are
 \nolinkurl{Patching.le_norm_sq_of_isRoot_of_not_isRoot_mul} and
@@ -248,6 +250,7 @@ For the construction of the comparison see the
 \leansrc{Lib/GaloisRep/Main/OddRank.lean}{418}{odd-rank gluing},
 \leansrc{Lib/GaloisRep/Main/SplitCase.lean}{567}{trace limit} and
 \leansrc{Lib/GaloisRep/BaseChange/PrimeDegreeTransfer.lean}{60}{weak base-change clauses}.
+\end{leanremark}
 
 \section*{Hints}
 

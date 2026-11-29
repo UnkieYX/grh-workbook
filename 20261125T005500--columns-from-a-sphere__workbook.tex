@@ -18,6 +18,8 @@
 \newtheorem{problem}{Problem}[section]
 \theoremstyle{plain}
 \newtheorem{theorem}{Theorem}[section]
+\theoremstyle{remark}
+\newtheorem*{leanremark}{In the Lean formalization}
 
 \newcommand{\Z}{\mathbb{Z}}
 \newcommand{\Q}{\mathbb{Q}}
@@ -153,8 +155,9 @@ Let \(D \ge 1\) be an integer and \(W \ge 1\) real, with \(W \le 2^s \le W^D\), 
 
 With Theorem~\ref{thm:progressions} this gives a set of places of class \(-1\) modulo \(q_0\), sparse for the primes up to \(L\), with \(q_1/q_0 \le \#\Pc\cdot W^6\), under the hypotheses of Problem~\ref{pr:count} and \(2l_0(L+1) < 2^s\).  If moreover \(W^6 \le \log b\), then \(\Pc\) satisfies~\eqref{eq:density} in place of \(\Phi_b\).
 
-\paragraph{In the Lean formalization.}
-In the Lean proof \cite{GL}, sparsity is the definition \texttt{New.Parameters.IsSparse} (file \texttt{New/Reduction/Data/AdmissibleData.lean}), and Theorems~\ref{thm:behrend} and~\ref{thm:progressions} are \texttt{New.exists\_three\_term\_free} and \texttt{New.Parameters.exists\_large\_isSparse}, stated there for all natural numbers \(D, H\), with \(H^D/(DH^2)\) read as \(0\) when \(DH = 0\) (file \texttt{New/Reduction/Data/Existence.lean}); the proof of the latter is the construction of Section~\ref{sec:places}.
+\begin{leanremark}
+\raggedright In the Lean proof \cite{GL}, sparsity is the definition \texttt{New.Parameters.IsSparse} (file \texttt{New/Reduction/Data/AdmissibleData.lean}), and Theorems~\ref{thm:behrend} and~\ref{thm:progressions} are \texttt{New.exists\_three\_term\_free} and \texttt{New.Parameters.exists\_large\_isSparse}, stated there for all natural numbers \(D, H\), with \(H^D/(DH^2)\) read as \(0\) when \(DH = 0\) (file \texttt{New/Reduction/Data/Existence.lean}); the proof of the latter is the construction of Section~\ref{sec:places}.
+\end{leanremark}
 
 \subsection*{Exercises}
 

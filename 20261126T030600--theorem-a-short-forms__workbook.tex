@@ -27,6 +27,8 @@
 \newtheorem{theorem}{Theorem}[section]
 \theoremstyle{definition}
 \newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{leanremark}{In the Lean formalization}
 
 \newcommand{\Z}{\mathbb{Z}}
 \newcommand{\Q}{\mathbb{Q}}
@@ -183,8 +185,9 @@ is \(\Sram\).
 
 Neither part asks the forms to be independent or the images to span; Theorem~B of Chapter~\ref{bp-chap} supplies few translates whose images span almost all of \(T\).  In the exponent of~(a) the gains have disappeared and the remainder appears with the factor \(m\).  For the independent family obtained using Theorem~B, Chapter~\ref{mi-chap} uses~(a) to bound the logarithmic covolume and~(b) to bound the index.  Theorem~C bounds the logarithmic covolume plus twice the index from below, with main term \((\dim T)\hm\) and no remainder term.
 
-\paragraph{In the Lean formalization.}
-In the Lean proof \cite{GL}, Theorem~\ref{thm:A} is \texttt{span\_short\_integralRamified\_eq\_top} (a) and \texttt{indexLe\_normalizedPoincare} (b), the union bound for~(b) being \texttt{TwistedLattice.indexLe\_card\_mul}, with \(c_B\), \(A_s\) and \(\Sram^{\mathrm{int}}\) the definitions \texttt{Data.invGainFactor}, \texttt{Data.normalizedPoincare} and \texttt{Data.integralRamified}.  Input~1 is \texttt{Data.span\_isShort\_ramifiedSourceForms\_eq\_top}, and Problem~\ref{pr:translate-short} applies \texttt{IsShort.sub\_translate} to a source form and the scalar matrix of \(z_w\); input~3 is \texttt{normSqAt\_goodProjTranslate\_le} with \texttt{goodProjTranslate\_mem\_integralForms}, input~5 is \texttt{le\_finrank\_ramifiedSourceForms} with \texttt{f\_div\_N\_sub\_one\_le}.  The definitions of \(c_B\) and \(A_s\) use the witnesses \texttt{Data.divisibilityError} for \(\err\) and \texttt{Data.seesawConst} for \(c_{\mathrm{ss}}\).
+\begin{leanremark}
+\raggedright In the Lean proof \cite{GL}, Theorem~\ref{thm:A} is \texttt{span\_short\_integralRamified\_eq\_top} (a) and \texttt{indexLe\_normalizedPoincare} (b), the union bound for~(b) being \texttt{TwistedLattice.indexLe\_card\_mul}, with \(c_B\), \(A_s\) and \(\Sram^{\mathrm{int}}\) the definitions \texttt{Data.invGainFactor}, \texttt{Data.normalizedPoincare} and \texttt{Data.integralRamified}.  Input~1 is \texttt{Data.span\_isShort\_ramifiedSourceForms\_eq\_top}, and Problem~\ref{pr:translate-short} applies \texttt{IsShort.sub\_translate} to a source form and the scalar matrix of \(z_w\); input~3 is \texttt{normSqAt\_goodProjTranslate\_le} with \texttt{goodProjTranslate\_mem\_integralForms}, input~5 is \texttt{le\_finrank\_ramifiedSourceForms} with \texttt{f\_div\_N\_sub\_one\_le}.  The definitions of \(c_B\) and \(A_s\) use the witnesses \texttt{Data.divisibilityError} for \(\err\) and \texttt{Data.seesawConst} for \(c_{\mathrm{ss}}\).
+\end{leanremark}
 
 \section*{Hints}
 

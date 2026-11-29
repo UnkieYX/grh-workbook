@@ -30,6 +30,8 @@
 \newtheorem{problem}{Problem}[section]
 \theoremstyle{plain}
 \newtheorem{theorem}{Theorem}[section]
+\theoremstyle{remark}
+\newtheorem*{leanremark}{In the Lean formalization}
 
 \newcommand{\Z}{\mathbb Z}
 \newcommand{\Q}{\mathbb Q}
@@ -197,10 +199,11 @@ Let \(\theta\) be a family of \(m\)-fold twists such that, for every \(1 \le n \
 Let \(\theta = (\theta_\iota)\) be a family of \(m\)-fold twists.  Suppose that for every prime \(\ell\) and every \(\iota \mid \ell\) one has \(\ell \nmid \Nm Q_{\theta_\iota}\).  Then for every integer \(e\) the family \(\iota \mapsto (\Nm Q_{\theta_\iota})^{-e/2}\) has height at most \(0\).  Deduce Theorem~\ref{thm:small-ratios}.
 \end{problem}
 
-\paragraph{In the Lean formalization.}
-\begin{sloppypar}
+\begin{leanremark}
+\raggedright \begin{sloppypar}
 The positivity assertions in Theorem~\ref{thm:main} are the first two conclusions of \texttt{New.Data.exists\_\allowbreak chainDeterminant\_\allowbreak pos\_\allowbreak and\_\allowbreak div\_\allowbreak chainDeterminant\_\allowbreak one\_\allowbreak eq} in \texttt{New/\allowbreak Determinant/\allowbreak Chain/\allowbreak NormOfChain.lean} of the readable edition \cite{GL}; Theorem~\ref{thm:small-ratios} is \texttt{HasSmallRatios.\allowbreak heightLe\_\allowbreak inv\_\allowbreak rpow\_\allowbreak mul\_\allowbreak prod\_\allowbreak quotientRatio} in \texttt{NormOfChain.lean} together with \texttt{HasSmallRatios.\allowbreak heightLe\_\allowbreak inv\_\allowbreak rpow\_\allowbreak mul\_\allowbreak prod\_\allowbreak turnRatio} in \texttt{New/\allowbreak Determinant/\allowbreak Twist/\allowbreak LongForms.lean}.  Theorem~C is \texttt{New.Data.integral\_\allowbreak forms\_\allowbreak long} in \texttt{LongForms.lean}.  The critical pairs for the turn ratios are supplied by \texttt{isRamifiedRatio\_\allowbreak turnRatio} in \texttt{New/\allowbreak Determinant/\allowbreak AuxiliaryForms/\allowbreak Turns.lean}, and their product formula by \texttt{CriticalPair.\allowbreak ofReal\_\allowbreak lRatioProd} in \texttt{New/\allowbreak Determinant/\allowbreak Chain/\allowbreak Moduli.lean}.  The single lifts and the lower chain are injective by \texttt{New.Data.\allowbreak singleLift\_\allowbreak injective} in \texttt{AdjointThetaLift.lean} and \texttt{New.Data.\allowbreak lowerChainAtLevel\_\allowbreak injective} in \texttt{ChainNorms.lean}, respectively.  The ratios \(R_P(\xi, \epsilon)\) of critical pairs are nonzero by \texttt{New.Data.\allowbreak CriticalPair.\allowbreak ratio\_\allowbreak ne\_\allowbreak zero} in \texttt{TwistedRatio.lean}, and the small-ratios condition is \texttt{New.Data.\allowbreak HasSmallRatios} in \texttt{FitTwists.lean}.
 \end{sloppypar}
+\end{leanremark}
 
 \section*{Hints}
 

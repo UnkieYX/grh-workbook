@@ -21,6 +21,8 @@
 \newtheorem{problem}{Problem}[section]
 \theoremstyle{plain}
 \newtheorem{theorem}{Theorem}[section]
+\theoremstyle{remark}
+\newtheorem*{leanremark}{In the Lean formalization}
 
 \newcommand{\Z}{\mathbb{Z}}
 \newcommand{\Q}{\mathbb{Q}}
@@ -244,8 +246,9 @@ If \(\ell\) is odd, \(e\) is odd and \((\ell-1)\nmid(e+1)\) (so \(\ell\ge5\)), t
 
 For the data of Chapter~\ref{da-chap}, the bound on \(X_{\mathrm{odd}}\) gives \(\log X_{\mathrm{odd}}\le x^{2000}\), using \(\log h_E\le x^{30}\) \cite{GL}.  The denominator error of Chapter~\ref{dp-chap} includes \(t\,v_\ell(X_{\mathrm{odd}})\).  Its sum with weights \(\log\ell\) is at most \(t\log X_{\mathrm{odd}}\le t\,x^{2000}\) by prime factorization.
 
-\paragraph{In the Lean formalization.}
-In \cite{GL}, \tl{New.\allowbreak{}exists\_\allowbreak{}length\_\allowbreak{}shaOdd\_\allowbreak{}le}, in \tl{Lib/\allowbreak{}Cyclotomic/\allowbreak{}OddSha.lean}, gives the bound before coefficient extension and descent.  Theorem~\ref{thm:stick} is \tl{New.\allowbreak{}OddPart.\allowbreak{}exists\_\allowbreak{}isStickelbergerBound}, in \tl{Lib/\allowbreak{}Cyclotomic/\allowbreak{}Voronoi.lean}.
+\begin{leanremark}
+\raggedright In \cite{GL}, \tl{New.\allowbreak{}exists\_\allowbreak{}length\_\allowbreak{}shaOdd\_\allowbreak{}le}, in \tl{Lib/\allowbreak{}Cyclotomic/\allowbreak{}OddSha.lean}, gives the bound before coefficient extension and descent.  Theorem~\ref{thm:stick} is \tl{New.\allowbreak{}OddPart.\allowbreak{}exists\_\allowbreak{}isStickelbergerBound}, in \tl{Lib/\allowbreak{}Cyclotomic/\allowbreak{}Voronoi.lean}.
+\end{leanremark}
 
 \section*{Hints}
 {\small

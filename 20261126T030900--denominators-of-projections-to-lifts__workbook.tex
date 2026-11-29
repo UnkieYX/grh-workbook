@@ -29,6 +29,8 @@
 \newtheorem{definition}{Definition}[section]
 \theoremstyle{plain}
 \newtheorem{theorem}{Theorem}[section]
+\theoremstyle{remark}
+\newtheorem*{leanremark}{In the Lean formalization}
 
 \newcommand{\Z}{\mathbb{Z}}
 \newcommand{\Q}{\mathbb{Q}}
@@ -221,8 +223,9 @@ Granting the five displayed inequalities, for every finite set \(P_0\) of primes
 
 Fix \(1\le j\le m\).  By Theorem~\ref{l1-thm:compression}(b), for a twist \(\vartheta\) of modulus prime to \(\ell\), a real \(\cl(\ell)\) that clears the projection at \((\iota,\vartheta,j)\) bounds the \(\ell\)-adic norm, through \(\iota\), of the determinant of the compression of a comparison operator to the image of \(u_{\vartheta,j}\) by \(\exp(\dim_{\C} H_g(W_j)\cdot r\cdot\cl(\ell))\).  For \(1 \le j \le m\), \(e_1 = e_0\) and \(\mathcal F\) the image of \(u_{\vartheta,j}\), so that \(r' = r\), the proof deduces from Theorem~\ref{thm:denominators} that every real \(\cl(\ell) \ge \cl_\ell\log\ell\) clears the projection at \((\iota, \vartheta, j)\) in the sense of Definition~\ref{l1-def:clears}, provided \(\vartheta\) is auxiliary with ramification at most \(\mathrm{tw}_\ell\) and every eigensystem occurring in a nonzero good form on \(W_m\) has a main summand, for the \(j\)-th descent pair of the trivial twist, whose twist by \(\hat\vartheta\) has Selmer bound \(\mathrm{tw}_\ell\).  Chapter~\ref{tw-chap} chooses an \(m\)-fold twist \(\theta_\iota\) for each \(\iota \mid \ell\), and at index \(j\) one takes \(\vartheta = \theta_\iota^j\).  Chapter~\ref{n3-chap} explains the local loss \(\loc_\ell\) and proves the bound for its sum over the primes (Theorem~\ref{n3-thm:local-loss}); Chapter~\ref{n1-chap} deduces Theorem~\ref{thm:denominators} from Theorem~\ref{n1-thm:eigenvalues}, which is taken from the proof.
 
-\paragraph{In the Lean formalization.}
-In the Lean proof \cite{GL} (\nolinkurl{grh/src/}, with the namespace \texttt{New.} omitted), Definition~\ref{def:clearing-bound} is \texttt{Selmer.clearingBound}; Definitions~\ref{def:false-lift} and~\ref{def:denominator} are \texttt{DescentPair.falseLiftsAt} and \texttt{Selmer.DenominatorLe}; Definitions~\ref{def:aux-twist}, \ref{def:main-summand-like}, \ref{def:main-summand}, \ref{def:selmer-bound} and~\ref{def:lift-generator} are \texttt{Selmer.IsAuxTwist}, \texttt{Selmer.IsMainSummandLike}, \texttt{Selmer.IsMainSummand}, the existential closure in \(g_*, \zeta\) of \texttt{Selmer.HasDivisibleSelmerLengthLe}, and \texttt{Selmer.IsLiftGenerator}; Theorem~\ref{thm:denominators} is \texttt{Selmer.denominatorLe\_clearingBound}; and the bound by \(B\) behind Problem~\ref{pr:budget-sum} is \texttt{Selmer.sum\_clearingBound\_add\_padicValNat\_le}.
+\begin{leanremark}
+\raggedright In the Lean proof \cite{GL} (\nolinkurl{grh/src/}, with the namespace \texttt{New.} omitted), Definition~\ref{def:clearing-bound} is \texttt{Selmer.clearingBound}; Definitions~\ref{def:false-lift} and~\ref{def:denominator} are \texttt{DescentPair.falseLiftsAt} and \texttt{Selmer.DenominatorLe}; Definitions~\ref{def:aux-twist}, \ref{def:main-summand-like}, \ref{def:main-summand}, \ref{def:selmer-bound} and~\ref{def:lift-generator} are \texttt{Selmer.IsAuxTwist}, \texttt{Selmer.IsMainSummandLike}, \texttt{Selmer.IsMainSummand}, the existential closure in \(g_*, \zeta\) of \texttt{Selmer.HasDivisibleSelmerLengthLe}, and \texttt{Selmer.IsLiftGenerator}; Theorem~\ref{thm:denominators} is \texttt{Selmer.denominatorLe\_clearingBound}; and the bound by \(B\) behind Problem~\ref{pr:budget-sum} is \texttt{Selmer.sum\_clearingBound\_add\_padicValNat\_le}.
+\end{leanremark}
 
 \section*{Hints}
 

@@ -28,6 +28,8 @@
 \newtheorem{definition}{Definition}[section]
 \theoremstyle{plain}
 \newtheorem{theorem}{Theorem}[section]
+\theoremstyle{remark}
+\newtheorem*{leanremark}{In the Lean formalization}
 \newcommand{\Z}{\mathbb{Z}}
 \newcommand{\Q}{\mathbb{Q}}
 \newcommand{\C}{\mathbb{C}}
@@ -217,10 +219,10 @@ What remains is the first-order element itself.  The construction ties the rows 
 
 \paragraph{What this sheet establishes.}  On \(S_3\) at \(3\) the congruence exponent equals the length of the normalized Ribet cocycles, and the specialization of the first-order bound to this model is attained.  In general the sheet proves the Fitting bounds, the separation and tame costs, the arithmetic that turns the count into the bound of Theorem~\ref{thm:eigenvalues}, and the deduction of Theorem~\ref{dp-thm:denominators}.  We take Theorem~\ref{thm:eigenvalues}, the first-order lemma and its inputs \(b_{\mathrm{main}}\), \(b_e\) as given, with Chapter~\ref{n3-chap} for the local loss and Theorem~\ref{tt-thm:oddsha} for the odd modules.  The choice of the auxiliary places, and why no length of even classes enters the costs \(b_e\), are the subject of Chapter~\ref{n2-chap}.
 
-\paragraph{In the Lean formalization.}
-{\raggedright
+\begin{leanremark}
+\raggedright
 In the Lean proof \cite{GL} (names relative to \texttt{New.Selmer}), Theorem~\ref{thm:eigenvalues} is \texttt{exists\_operator\_ellVal\_le\_liftValuationBound}, and the conclusion of Problem~\ref{pr:deduce} is \texttt{denominatorLe\_clearingBound}.  Definition~\ref{def:ribet} uses \texttt{ribetCocyclesIn} and, for normalization, \texttt{ribetCocyclesVanishingOn} with empty vanishing set.  Definition~\ref{def:weak} gives the condition in \texttt{IsWeakLift}, and Definition~\ref{def:sep} uses the witness in the proof of \texttt{exists\_cyclotomicChar\_pow\_sub\_one\_dvd}.  The relative Fitting and block bounds are \texttt{fittingIdeal.exists\_addVal\_le\_relLength} and \texttt{exists\_block\_rows}.  The general first-order lemma is \texttt{exists\_isCommonRibetElement\_addVal\_le}, and the tame cost comes from \texttt{exists\_tame\_relations}.
-\par}
+\end{leanremark}
 
 \section*{Hints}
 

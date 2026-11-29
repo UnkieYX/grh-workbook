@@ -26,6 +26,8 @@
 \newtheorem{definition}{Definition}[section]
 \theoremstyle{plain}
 \newtheorem{theorem}{Theorem}[section]
+\theoremstyle{remark}
+\newtheorem*{leanremark}{In the Lean formalization}
 \newcommand{\Z}{\mathbb{Z}}
 \newcommand{\Q}{\mathbb{Q}}
 \newcommand{\C}{\mathbb{C}}
@@ -262,8 +264,8 @@ Let \(E \subseteq \bar{\Q}\) be a CM field, \(\Sigma_0\) a finite set of finite 
 
 Problems~\ref{pr:sharp}, \ref{pr:sharp-use} and~\ref{pr:cutoff} give the length comparisons.  Problems~\ref{pr:geometric}, \ref{pr:line}, \ref{pr:det-gauss} and~\ref{pr:generic} give the geometric sum, the abstract cocycle relation, the determinant estimates and the choice of a point; Section~\ref{sec:line} applies them to the local relation~\eqref{eq:untie} and to the cost of releasing the remaining ties.  Problems~\ref{pr:system-congruence} and~\ref{pr:system-line} give the point for a system, and Problem~\ref{pr:order} verifies the bounds for the chosen \(s_0\).  Problem~\ref{pr:uniform-presentation} supplies the finite presentation.  Taken as given: the bound for releasing the ties at the first prime; the bounded tied primes, which are the subject of Chapter~\ref{w3-chap}; and the systems of the ratios (Theorem~\ref{w4-thm:pair-system}).  Chapter~\ref{tw-chap} combines the polynomial input with Corollary~\ref{w1-pr:powers} to obtain one Galois character whose first \(m\) powers satisfy the bounds of the small-twists theorem.  Chapter~\ref{tw-chap} uses the implication of Problem~\ref{pr:ratio-from-system} for the ratio bound in the twisting theorem.
 
-\paragraph{In the Lean formalization.}
-{\sloppy\emergencystretch=8em
+\begin{leanremark}
+\raggedright\sloppy\emergencystretch=8em
 In the Lean proof \cite{GL} (\nolinkurl{grh/src/}, namespace \texttt{New.Selmer}),
 Theorem~\ref{thm:polynomials} is \texttt{exists\_twistPolynomials}, with conclusions
 \texttt{TwistPolynomials} and hypothesis \texttt{IsTorsionLevel}.
@@ -276,7 +278,8 @@ The bounds with allowance \(s_0\rho\) and coordinate valuations at least \(\rho\
 Theorem~\ref{w4-thm:pair-system} is
 \texttt{exists\_stickelbergerSystem\_\(\beta\)\_le\_and\_norm\_eq}.
 The implication of Problem~\ref{pr:ratio-from-system} occurs in
-\texttt{exists\_stickelbergerSystem\_ellVal\_ratio\_le}.\par}
+\texttt{exists\_stickelbergerSystem\_ellVal\_ratio\_le}.
+\end{leanremark}
 
 \section*{Hints}
 

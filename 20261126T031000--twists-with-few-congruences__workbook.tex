@@ -29,6 +29,8 @@
 \newtheorem{problem}{Problem}[section]
 \theoremstyle{plain}
 \newtheorem{theorem}{Theorem}[section]
+\theoremstyle{remark}
+\newtheorem*{leanremark}{In the Lean formalization}
 
 \newcommand{\Z}{\mathbb{Z}}
 \newcommand{\Q}{\mathbb{Q}}
@@ -159,8 +161,9 @@ For the denominator clause of regularity, the proof uses the ramification and Se
 
 This chapter has deduced the small twists from the polynomial input and the lemma on roots of unity, and the small ratios of a regular family from the twisting theorem, which is deduced in Chapter~\ref{w5-chap}.  We take from the proof the polynomial input (Theorem~\ref{w2-thm:polynomials}, developed in Chapter~\ref{w2-chap}), the existence of the main summands and the estimate for the pairing on the line of the twisted lift; and Theorem~\ref{dp-thm:denominators}, which Chapter~\ref{n1-chap} deduces from the eigenvalue bound of Theorem~\ref{n1-thm:eigenvalues}.  Chapter~\ref{tc-chap} uses Theorem~\ref{thm:regular} to choose a family and applies Theorem~\ref{col-thm:main} to that family.
 
-\paragraph{In the Lean formalization.}
-In the Lean proof \cite{GL} (\nolinkurl{grh/src/}, namespace \texttt{New.Selmer} unless stated), Theorem~\ref{thm:small} is \texttt{exists\_anticyclotomic\_twist}, with conclusions \texttt{IsSmallTwist}.  Theorem~\ref{thm:twisting} is \texttt{exists\_mFoldTwist\_hasDivisibleSelmerLengthLe}; it uses \texttt{exists\_selmerData\_isTorsionLevel} for the common choice of coefficient ring, data and torsion level.  Theorem~\ref{thm:regular} is \texttt{New.exists\_isRegularFamily}; its denominator clause is \texttt{New.Data.IsRegularFamily.exists\_denominator\_bound}.  The proof uses \texttt{exists\_mFoldTwist\_hasDenominatorsLe} at each \(\iota\) and the finite-prime budget bound recalled before Theorem~\ref{thm:regular}.  The two families of main summands come from \texttt{exists\_isMainSummand\_descentPair} and \texttt{exists\_isMainSummand\_mainPair}.  The lemma \texttt{exists\_stickelbergerSystem\_ellVal\_ratio\_le} supplies a system for each ramified critical pair and sign and gives the ratio bound for every eligible twist and every allowance in \([0,+\infty]\).  Problem~\ref{w2-pr:ratio-from-system} deduces the implication for finite allowances from the bound and norm identity of Theorem~\ref{w4-thm:pair-system}.
+\begin{leanremark}
+\raggedright In the Lean proof \cite{GL} (\nolinkurl{grh/src/}, namespace \texttt{New.Selmer} unless stated), Theorem~\ref{thm:small} is \texttt{exists\_anticyclotomic\_twist}, with conclusions \texttt{IsSmallTwist}.  Theorem~\ref{thm:twisting} is \texttt{exists\_mFoldTwist\_hasDivisibleSelmerLengthLe}; it uses \texttt{exists\_selmerData\_isTorsionLevel} for the common choice of coefficient ring, data and torsion level.  Theorem~\ref{thm:regular} is \texttt{New.exists\_isRegularFamily}; its denominator clause is \texttt{New.Data.IsRegularFamily.exists\_denominator\_bound}.  The proof uses \texttt{exists\_mFoldTwist\_hasDenominatorsLe} at each \(\iota\) and the finite-prime budget bound recalled before Theorem~\ref{thm:regular}.  The two families of main summands come from \texttt{exists\_isMainSummand\_descentPair} and \texttt{exists\_isMainSummand\_mainPair}.  The lemma \texttt{exists\_stickelbergerSystem\_ellVal\_ratio\_le} supplies a system for each ramified critical pair and sign and gives the ratio bound for every eligible twist and every allowance in \([0,+\infty]\).  Problem~\ref{w2-pr:ratio-from-system} deduces the implication for finite allowances from the bound and norm identity of Theorem~\ref{w4-thm:pair-system}.
+\end{leanremark}
 
 \section*{Hints}
 

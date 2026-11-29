@@ -15,6 +15,8 @@
 \newtheorem{definition}{Definition}[section]
 \theoremstyle{plain}
 \newtheorem{theorem}{Theorem}[section]
+\theoremstyle{remark}
+\newtheorem*{leanremark}{In the Lean formalization}
 
 \newcommand{\Q}{\mathbb Q}
 \newcommand{\Z}{\mathbb Z}
@@ -226,14 +228,15 @@ every inertia group above places outside the set.
 \emph{Status.} Classical.  For the finiteness of classes with restricted
 ramification, see \cite[Ch.~I, Cor.~4.15]{ADT}.
 
-\paragraph{In the Lean formalization.}
-\begin{sloppypar}
+\begin{leanremark}
+\raggedright \begin{sloppypar}
 In the Lean proof \cite{GL}, the existence statement is
 \nolinkurl{New.chebotarev}.  The finiteness statement is
 \nolinkurl{New.selmerZ1.finite_unramified_cocycles}, the absolute
 Galois group case of \nolinkurl{New.finite_cocycles_unramified_outside}.
 Problem~\ref{pr:most} is the CM case of \nolinkurl{New.dense_of_mostFrobenii}.
 \end{sloppypar}
+\end{leanremark}
 
 \section*{Hints}
 \begin{description}

@@ -30,6 +30,8 @@
 \newtheorem{definition}{Definition}[section]
 \theoremstyle{plain}
 \newtheorem{theorem}{Theorem}[section]
+\theoremstyle{remark}
+\newtheorem*{leanremark}{In the Lean formalization}
 \newcommand{\Z}{{\mathbb{Z}}}
 \newcommand{\Q}{{\mathbb{Q}}}
 \newcommand{\R}{{\mathbb{R}}}
@@ -117,9 +119,9 @@ For the data, \(B\log b < \hdir\).  So the bound of Theorem~\ref{thm:main} is \(
 
 So the bound of Theorem~\ref{thm:main} is, per unit of \(d_T\), \(k\) times the budget \(B\log b\) less \(k\) times the direction amount.  Chapter~\ref{tc-chap} combines these bounds for \(1\le j\le m\) with the factorization of Chapter~\ref{dch-chap} and the height bound there for the inverse of the scalar whose \(d_T\)-th power is the correction factor.  The inputs are deduced in Chapters~\ref{l1-chap}, \ref{l2-chap}, \ref{l3-chap}, \ref{l4-chap} and~\ref{l5-chap} from the statements each of them lists as taken from the proof.
 
-{\raggedright
-\paragraph{In the Lean formalization.}
-In the Lean proof \cite{GL}, in the readable edition: Theorem~\ref{thm:main} is \tl{Data.heightLe\_liftDeterminant\_ratio}, in \tl{New/OneLift/LiftVolumeHeight.lean}; comparison operators are \tl{Data.IsComparisonOperator}, and the budget \(B\) is \tl{Data.denominatorBudget}.  The compression bounds, the comparison operator, the Hecke product factorization and the main-pair bound have their declaration names in Chapters~\ref{l1-chap}, \ref{l2-chap}, \ref{l3-chap} and~\ref{l5-chap}, respectively.  In the proof of \tl{Data.heightLe\_liftDeterminant\_ratio}, the steps \tl{h\_eq}, \tl{h\_height} and \tl{h\_bound} give the quotient identity for the chosen operator and twist, the compression height bound and the data instance of the budget inequality.  The Hecke height bound is \tl{Data.heightLe\_inv\_heckeValueProd\_div}.\par}
+\begin{leanremark}
+\raggedright In the Lean proof \cite{GL}, in the readable edition: Theorem~\ref{thm:main} is \tl{Data.heightLe\_liftDeterminant\_ratio}, in \tl{New/OneLift/LiftVolumeHeight.lean}; comparison operators are \tl{Data.IsComparisonOperator}, and the budget \(B\) is \tl{Data.denominatorBudget}.  The compression bounds, the comparison operator, the Hecke product factorization and the main-pair bound have their declaration names in Chapters~\ref{l1-chap}, \ref{l2-chap}, \ref{l3-chap} and~\ref{l5-chap}, respectively.  In the proof of \tl{Data.heightLe\_liftDeterminant\_ratio}, the steps \tl{h\_eq}, \tl{h\_height} and \tl{h\_bound} give the quotient identity for the chosen operator and twist, the compression height bound and the data instance of the budget inequality.  The Hecke height bound is \tl{Data.heightLe\_inv\_heckeValueProd\_div}.
+\end{leanremark}
 
 \section*{Hints}
 

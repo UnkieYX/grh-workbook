@@ -21,6 +21,8 @@
 \theoremstyle{definition}
 \newtheorem{problem}{Problem}[section]
 \newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{leanremark}{In the Lean formalization}
 
 \newcommand{\Z}{{\mathbb{Z}}}
 \newcommand{\Q}{{\mathbb{Q}}}
@@ -272,14 +274,14 @@ For all sufficiently large integers \(x\), the choices in the construction satis
 Let \((q_0, d)\) be parameters and \(0 < \varepsilon < 1/100\).  For every sufficiently large integer \(x\) there are data for \((q_0, d)\) with first scale \(x\), with \(\log b \le 2x^\varepsilon\), \(m \ge \sqrt x\) and \(\log x_1 \ge x^{\varepsilon/12}\).
 \end{theorem}
 
-{\raggedright
-\paragraph{In the Lean formalization.}
-In the Lean proof \cite{GL} (\texttt{grh/src/}, with the namespace \texttt{New.} omitted below), Definition~\ref{def:parameters} is \texttt{Parameters} and Definition~\ref{def:data} is \texttt{Data}, with fields including \texttt{natX}, \texttt{natX\(_1\)}, \texttt{natB}, \texttt{m}, \texttt{r}, \texttt{towerExp}, \texttt{bPlaces}, \texttt{weight}, \texttt{levelPrime}, \texttt{piMBar}, \texttt{N}, \texttt{piN} (\texttt{New/Reduction/Data/FieldsAndPlaces.lean}, \texttt{New/Reduction/Data/AdmissibleData.lean}); \(\hdir\), \(\hmain\), \(\rem\) are \texttt{Data.directionAmount}, \texttt{Data.mainAmount}, \texttt{Data.totalRemainder}; \(U\) and \(B\) are \texttt{Data.errorUnit} and \texttt{Data.denominatorBudget}; the spaces \(Y_j\) are \texttt{Data.spaceY}, with Gram matrices for \(j<m\) given by \texttt{Data.spaceY\_gram\_eq} and standard endpoint \(Y_m\) by \texttt{Data.isStd\_spaceY\_last}; \(\varrho\) is \texttt{Data.\(\varrho\)}, the number of hyperbolic planes of the shape \texttt{Data.shape} of \(Y_0\); and Theorem~\ref{thm:existence} is \texttt{eventually\_exists\_data\_scales}
+\begin{leanremark}
+\raggedright In the Lean proof \cite{GL} (\texttt{grh/src/}, with the namespace \texttt{New.} omitted below), Definition~\ref{def:parameters} is \texttt{Parameters} and Definition~\ref{def:data} is \texttt{Data}, with fields including \texttt{natX}, \texttt{natX\(_1\)}, \texttt{natB}, \texttt{m}, \texttt{r}, \texttt{towerExp}, \texttt{bPlaces}, \texttt{weight}, \texttt{levelPrime}, \texttt{piMBar}, \texttt{N}, \texttt{piN} (\texttt{New/Reduction/Data/FieldsAndPlaces.lean}, \texttt{New/Reduction/Data/AdmissibleData.lean}); \(\hdir\), \(\hmain\), \(\rem\) are \texttt{Data.directionAmount}, \texttt{Data.mainAmount}, \texttt{Data.totalRemainder}; \(U\) and \(B\) are \texttt{Data.errorUnit} and \texttt{Data.denominatorBudget}; the spaces \(Y_j\) are \texttt{Data.spaceY}, with Gram matrices for \(j<m\) given by \texttt{Data.spaceY\_gram\_eq} and standard endpoint \(Y_m\) by \texttt{Data.isStd\_spaceY\_last}; \(\varrho\) is \texttt{Data.\(\varrho\)}, the number of hyperbolic planes of the shape \texttt{Data.shape} of \(Y_0\); and Theorem~\ref{thm:existence} is \texttt{eventually\_exists\_data\_scales}
 (\texttt{New/Reduction/OneSidedBound.lean}).  The construction uses
 \texttt{eventually\_exists\_data} (\texttt{New/Reduction/Data/Existence.lean}).  The prime window is \texttt{exists\_prime\_modEq\_one\_log\_mem} (\texttt{Lib/Analytic/Primes.lean}); the proof of existence uses \texttt{exists\_three\_term\_free}, \texttt{Parameters.exists\_prime\_pair\_norm} and \texttt{Parameters.exists\_mul\_star\_eq\_prime}.  The constant \(v_0\) is \texttt{Parameters.vacuumBoundConst}.
 Problem~\ref{pr:chain} uses \texttt{Parameters.constantBound}
 (\texttt{New/Reduction/Data/AdmissibleData.lean}) and \texttt{Data.scale\_inequalities}
-(\texttt{New/Reduction/Data/Magnitudes.lean}).  The bound at Problem~\ref{pr:split}(ii) is \texttt{Parameters.thirteen\_le\_of\_chiK\_ne\_one} (\texttt{New/Reduction/Data/FieldsAndPlaces.lean}).  The bounds using the window for \(\log N\) are \texttt{Data.mul\_jetSize\_sub\_mainPrimeSum\_sub\_le} (\texttt{New/UpperBound/Size/ArchimedeanSize.lean}) and \texttt{Data.mainSecondMoment\_div\_identitySecondMoment\_mem\_Icc} (\texttt{New/Spanning/Unfolding/FillingAdmissible.lean}).  Problems~\ref{pr:class}, \ref{pr:rd}, \ref{pr:rd-lower}, \ref{pr:smain}, \ref{pr:alpha}, \ref{pr:least}, \ref{pr:eps}, \ref{pr:window} and~\ref{pr:eps-bounds} are derived here.\par}
+(\texttt{New/Reduction/Data/Magnitudes.lean}).  The bound at Problem~\ref{pr:split}(ii) is \texttt{Parameters.thirteen\_le\_of\_chiK\_ne\_one} (\texttt{New/Reduction/Data/FieldsAndPlaces.lean}).  The bounds using the window for \(\log N\) are \texttt{Data.mul\_jetSize\_sub\_mainPrimeSum\_sub\_le} (\texttt{New/UpperBound/Size/ArchimedeanSize.lean}) and \texttt{Data.mainSecondMoment\_div\_identitySecondMoment\_mem\_Icc} (\texttt{New/Spanning/Unfolding/FillingAdmissible.lean}).  Problems~\ref{pr:class}, \ref{pr:rd}, \ref{pr:rd-lower}, \ref{pr:smain}, \ref{pr:alpha}, \ref{pr:least}, \ref{pr:eps}, \ref{pr:window} and~\ref{pr:eps-bounds} are derived here.
+\end{leanremark}
 
 \section*{Hints}
 

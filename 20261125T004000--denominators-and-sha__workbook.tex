@@ -17,6 +17,8 @@
 \newtheorem{problem}{Problem}[section]
 \theoremstyle{plain}
 \newtheorem{theorem}{Theorem}[section]
+\theoremstyle{remark}
+\newtheorem*{leanremark}{In the Lean formalization}
 
 \newcommand{\Z}{\mathbb{Z}}
 \newcommand{\Q}{\mathbb{Q}}
@@ -92,8 +94,9 @@ If \(M = \Z\) and \(M_j = D_j^{-1}\Z\) with positive integers \(D_j\), then \([M
 
 The announcement \cite[item~15]{Alp} describes gluing an integral structure across Hecke characters to obtain a gcd; Problem~\ref{pr:gcd} gives a lattice model for this.  It also mentions Galois cohomology classes ``that we couldn't kill by twisting'' \cite[item~17]{Alp}.  This chapter serves the denominator step of the proof; the corresponding statements are named in the remark below, and the odd classes are treated in Chapter~\ref{tt-chap} and Chapter~\ref{oc-chap}, \emph{Odd classes by Gauss sums}.  In the cyclotomic example below, integral twists of the Stickelberger element annihilate the class group, and their eigenvalues on the odd characters illustrate the connection with class groups.
 
-\paragraph{In the Lean formalization.}
-Paths are relative to \texttt{grh/src/} of the Lean proof \cite{GL}.  The corresponding statements are as follows.  The predicates \texttt{New.Data.ClearsProjection}, \texttt{New.Data.HasDenominatorsLe} and \texttt{New.Data.IsDenominatorBound} are in \texttt{New/Determinant/Twist/FitTwists.lean}.  The length bound \texttt{New.exists\_length\_shaOdd\_le} is in \texttt{Lib/Cyclotomic/OddSha.lean}.  The module of Definition~\ref{tt-def:shaodd} is a special case of \texttt{New.Selmer.shaOdd} in \texttt{Lib/GaloisRep/Main/SelmerModules.lean}.  The definitions \texttt{New.Selmer.oddClassBound} and \texttt{New.Selmer.denominatorError} are in \texttt{New/Congruences/FirstOrder/TraceRelations.lean}.
+\begin{leanremark}
+\raggedright Paths are relative to \texttt{grh/src/} of the Lean proof \cite{GL}.  The corresponding statements are as follows.  The predicates \texttt{New.Data.ClearsProjection}, \texttt{New.Data.HasDenominatorsLe} and \texttt{New.Data.IsDenominatorBound} are in \texttt{New/Determinant/Twist/FitTwists.lean}.  The length bound \texttt{New.exists\_length\_shaOdd\_le} is in \texttt{Lib/Cyclotomic/OddSha.lean}.  The module of Definition~\ref{tt-def:shaodd} is a special case of \texttt{New.Selmer.shaOdd} in \texttt{Lib/GaloisRep/Main/SelmerModules.lean}.  The definitions \texttt{New.Selmer.oddClassBound} and \texttt{New.Selmer.denominatorError} are in \texttt{New/Congruences/FirstOrder/TraceRelations.lean}.
+\end{leanremark}
 
 \section{The Stickelberger element}\label{sec:stickelberger}
 

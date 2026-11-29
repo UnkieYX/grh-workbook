@@ -18,6 +18,8 @@
 \newtheorem{problem}{Problem}[section]
 \theoremstyle{plain}
 \newtheorem{theorem}{Theorem}[section]
+\theoremstyle{remark}
+\newtheorem*{leanremark}{In the Lean formalization}
 
 \newcommand{\Z}{\mathbb{Z}}
 \newcommand{\Q}{\mathbb{Q}}
@@ -185,10 +187,11 @@ If \(b > 1\) and \(\#\Phi_a \le \#\Phi_b \log b\), then \(\#\Phi_b > 0\) and
 
 Chapter~\ref{mi-chap} proves the main inequality for every admissible datum (Theorem~\ref{mi-thm:main}) and applies Problem~\ref{pr:dense} in Problem~\ref{mi-pr:Rx}, before passing to the asymptotic estimate of Theorem~\ref{mi-thm:one-sided}; Chapter~\ref{cs-chap} constructs a set \(\Phi_b\) dense enough for Problem~\ref{pr:dense}.
 
-\paragraph{In the Lean formalization.}
-In the Lean proof \cite{GL}, the parameters and the admissible data are \texttt{New.Parameters} and \texttt{New.Data}; Theorem~\ref{thm:remainder} is \path{New.Data.totalRemainder_eq} in \path{New/Reduction/PrimeSums.lean}.
+\begin{leanremark}
+\raggedright In the Lean proof \cite{GL}, the parameters and the admissible data are \texttt{New.Parameters} and \texttt{New.Data}; Theorem~\ref{thm:remainder} is \path{New.Data.totalRemainder_eq} in \path{New/Reduction/PrimeSums.lean}.
 
 For the parameters of the proof, the version of Problem~\ref{pr:frobenius-partner} on the integers of \(E\) is \texttt{New.Parameters.}\allowbreak\texttt{natCast\_dvd\_pow\_sub\_galOfPlaceInt\_star} in \path{New/Derivatives/Field/PrimeDecomposition.lean}.
+\end{leanremark}
 
 \section*{Hints}
 

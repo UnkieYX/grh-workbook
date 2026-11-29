@@ -16,6 +16,8 @@
 \newtheorem{problem}{Problem}[section]
 \theoremstyle{plain}
 \newtheorem{theorem}{Theorem}[section]
+\theoremstyle{remark}
+\newtheorem*{leanremark}{In the Lean formalization}
 
 \newcommand{\Z}{\mathbb{Z}}
 \newcommand{\Q}{\mathbb{Q}}
@@ -220,8 +222,9 @@ Fix \(r_0\ge1\) and a strictly decreasing \(u\in\Z^{r_0}\).  For an integer \(w_
 
 For fixed \(r_0\) and \(u\), the sum in this formula grows like \(r_0\log w_1\) as \(w_1\to\infty\), and the remaining term \(\log\kappa_{r_0+1}-\log\pi\) is constant.
 
-\paragraph{In the Lean formalization.}
-This chapter serves the bound for the dimension \(d_T\) of the target forms \(T\) of Chapter~\ref{c32-chap}, which the Lean proof \cite{GL} combines with a second-moment estimate in \texttt{targetDim\_mul\_sum\_hilbertSchmidtNorm\_sq\_le}.  For parameters and data as in Chapter~\ref{c32-chap}, with \(\bar G\) and the definite space \(W_m\) as there, \texttt{finrank\_principalForms\_spaceW} states that the complex dimension of the principal forms \(H(W_m)\) equals \(\#\bar G\cdot\texttt{mass D.E D.r}\cdot\prod_{v}\texttt{(toHCParam 1 (D.paramW v)).formalDegree}\), the product over the infinite places \(v\); and \texttt{targetDim\_le\_card\_mul\_besselDegree\_mul\_mass} states \(d_T\le\#\bar G\cdot\texttt{D.filling.besselDegree}\cdot\texttt{mass D.E D.r}\).  Both are in \texttt{New/Spanning/SecondMoment/SpanningTheorem.lean} of the readable edition.
+\begin{leanremark}
+\raggedright This chapter serves the bound for the dimension \(d_T\) of the target forms \(T\) of Chapter~\ref{c32-chap}, which the Lean proof \cite{GL} combines with a second-moment estimate in \texttt{targetDim\_mul\_sum\_hilbertSchmidtNorm\_sq\_le}.  For parameters and data as in Chapter~\ref{c32-chap}, with \(\bar G\) and the definite space \(W_m\) as there, \texttt{finrank\_principalForms\_spaceW} states that the complex dimension of the principal forms \(H(W_m)\) equals \(\#\bar G\cdot\texttt{mass D.E D.r}\cdot\prod_{v}\texttt{(toHCParam 1 (D.paramW v)).formalDegree}\), the product over the infinite places \(v\); and \texttt{targetDim\_le\_card\_mul\_besselDegree\_mul\_mass} states \(d_T\le\#\bar G\cdot\texttt{D.filling.besselDegree}\cdot\texttt{mass D.E D.r}\).  Both are in \texttt{New/Spanning/SecondMoment/SpanningTheorem.lean} of the readable edition.
+\end{leanremark}
 
 \section*{Hints}
 

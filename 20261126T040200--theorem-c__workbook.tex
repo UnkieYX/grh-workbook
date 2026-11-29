@@ -30,6 +30,8 @@
 \newtheorem{problem}{Problem}[section]
 \theoremstyle{plain}
 \newtheorem{theorem}{Theorem}[section]
+\theoremstyle{remark}
+\newtheorem*{leanremark}{In the Lean formalization}
 
 \newcommand{\Z}{{\mathbb{Z}}}
 \newcommand{\Q}{{\mathbb{Q}}}
@@ -112,7 +114,9 @@ Let \(y_1, \dots, y_n\) be linearly independent target forms with \((1 - 4/b^2)d
 \]
 \end{theorem}
 
-\paragraph{In the Lean formalization.}  In the Lean proof~\cite{GL}, Theorem~\ref{thm:C} is \path{New.Data.integral_forms_long}, in \path{grh/src/New/Determinant/Twist/LongForms.lean}.  The proof of \path{New.Data.exists_hasSmallRatios_heightLe_liftDeterminant_div} in that file obtains the regular family and the bounds in~(b) from \path{New.exists_isRegularFamily} and \path{New.Data.heightLe_liftDeterminant_ratio}.  The comparison~\eqref{eq:twist} applies \path{New.TwistedLattice.covolume_add_index_nonneg}, in \path{grh/src/New/Reduction/Lattices/TwistedLattice.lean}, to the target lattice.  Problem~\ref{pr:completion} is \path{New.Data.mul_completion_cost_le}.  Problem~\ref{pr:volume} applies \path{New.Data.heightLe_chainDeterminant_one_div} to the family of~(b).  The bounds of Problem~\ref{pr:scales} are instances of \path{New.Data.le_of_hasLogBound}.  Problems~\ref{pr:denom} and~\ref{pr:C} are steps in the proof of \path{New.Data.integral_forms_long}, the basis of Problem~\ref{pr:C} coming from \path{New.exists_extend_basis_of_span_eq_top}.  Theorem~\ref{thm:C} is applied in the proof of \path{New.star_inequality}.
+\begin{leanremark}
+\raggedright In the Lean proof~\cite{GL}, Theorem~\ref{thm:C} is \path{New.Data.integral_forms_long}, in \path{grh/src/New/Determinant/Twist/LongForms.lean}.  The proof of \path{New.Data.exists_hasSmallRatios_heightLe_liftDeterminant_div} in that file obtains the regular family and the bounds in~(b) from \path{New.exists_isRegularFamily} and \path{New.Data.heightLe_liftDeterminant_ratio}.  The comparison~\eqref{eq:twist} applies \path{New.TwistedLattice.covolume_add_index_nonneg}, in \path{grh/src/New/Reduction/Lattices/TwistedLattice.lean}, to the target lattice.  Problem~\ref{pr:completion} is \path{New.Data.mul_completion_cost_le}.  Problem~\ref{pr:volume} applies \path{New.Data.heightLe_chainDeterminant_one_div} to the family of~(b).  The bounds of Problem~\ref{pr:scales} are instances of \path{New.Data.le_of_hasLogBound}.  Problems~\ref{pr:denom} and~\ref{pr:C} are steps in the proof of \path{New.Data.integral_forms_long}, the basis of Problem~\ref{pr:C} coming from \path{New.exists_extend_basis_of_span_eq_top}.  Theorem~\ref{thm:C} is applied in the proof of \path{New.star_inequality}.
+\end{leanremark}
 
 \section*{Hints}
 

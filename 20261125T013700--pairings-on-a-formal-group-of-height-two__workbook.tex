@@ -19,6 +19,8 @@
 \newtheorem{problem}{Problem}[section]
 \theoremstyle{plain}
 \newtheorem{theorem}{Theorem}[section]
+\theoremstyle{remark}
+\newtheorem*{leanremark}{In the Lean formalization}
 
 \newcommand{\Z}{\mathbb{Z}}
 \newcommand{\Q}{\mathbb{Q}}
@@ -326,10 +328,11 @@ where \(f := |\Phi|\), \(\log_p\) is the real logarithm to the base \(p\), and \
 
 Suppose \(N\ge2\) and the shape consists of a single column of height one.  Then \(B=1\), \(\Delta(\kappa)\le 1/(p-1)\), and the error is \(fN^3\ge8f\), so the right side of Theorem~\ref{thm:count} is negative.  Theorem~\ref{j2-thm:products} gives a common scale and coefficient array for theta products, and Theorem~\ref{j2-thm:normal-form} gives a scale and array for the jet series of a standard datum.  Chapter~\ref{j2-chap} derives the normal form for these jet series from the one-curve expansion of Chapter~\ref{nf-chap} and the theta-product factorization.
 
-\paragraph{In the Lean formalization.}
-\begin{sloppypar}
+\begin{leanremark}
+\raggedright \begin{sloppypar}
 In the Lean proof \cite{GL}, the couplings, their sum and the normal form are \path{New.coupling}, \path{New.couplingSum} and \path{New.HasNormalForm}, in \path{New/Derivatives/Divisibility/NormalForm.lean}.  Theorem~\ref{thm:count} is \path{New.Parameters.norm_jet_minorProd_le_of_hasNormalForm}, in \path{New/Derivatives/Divisibility/Count.lean}, stated as the upper bound \(p^{-(\Delta(\kappa) - f N^3 (1 + \log_p \max(B,1)))}\) for the norm of the jet.  The polynomial \(P_\mu\) for a standard filling is \path{New.minorProd}, and \(\Delta\) is \path{New.predictedDivisibility}.  The jet and the type of standard fillings over all places are \path{New.jet} and \path{New.WeylIndex}, in \path{Lib/GLn/SchurModule/Basic.lean}.  The existence results for theta products with multipliers and for jet series are \path{New.Parameters.exists_hasNormalForm} in \path{New/Derivatives/FormalGroup/ThetaProducts.lean} and \path{New.Parameters.exists_hasNormalForm_jetSeries} in \path{New/Derivatives/Vacuum/Divisibility.lean}, respectively.
 \end{sloppypar}
+\end{leanremark}
 
 \section*{Hints}
 

@@ -21,6 +21,8 @@
 \newtheorem{definition}{Definition}[section]
 \theoremstyle{plain}
 \newtheorem{theorem}{Theorem}[section]
+\theoremstyle{remark}
+\newtheorem*{leanremark}{In the Lean formalization}
 
 \newcommand{\Z}{\mathbb{Z}}
 \newcommand{\C}{\mathbb{C}}
@@ -235,10 +237,11 @@ By Problem~\ref{pr:injective} and the injectivity of \(\Rc_j(\xi; W_j)\), the li
 
 Taken as given were the Siegel--Weil formula in Weil's range, Theorem~\ref{thm:rallis} in its sharp form, the summability of the coefficients, the archimedean properties of \(\phi_\infty\), the sharpness of \(F_{\mathrm{fin}}\), the class-sum product and the index identity on the target of \(\uh_{\xi,j}\), and the change of matrix coefficients under left multiplication, and the bound on the neighbour weights behind the injectivity of \(\Rc_j(\xi; V)\).  Chapter~\ref{c2-chap} compares \(\det \Rc_j(\xi; W_j)\) and \(\det \Rc_j(\xi; Y_0)\) on good forms.  The rank hypothesis of Theorem~\ref{thm:rallis} holds for \(Y_0 \to Y_1\) but not for \(Y_1 \to Y_2\), as \(2(r + t) > r + 2t\); the chain identity uses the exchange identity of Chapter~\ref{c3-chap} instead.
 
-\paragraph{In the Lean formalization.}
-\begin{sloppypar}
+\begin{leanremark}
+\raggedright \begin{sloppypar}
 In the Lean proof \cite{GL}, Theorem~\ref{thm:one-lift} is \texttt{New.Data.exists\_\allowbreak adjoint\_\allowbreak singleLift\_\allowbreak comp\_\allowbreak eq} in \texttt{New/\allowbreak Determinant/\allowbreak Norms/\allowbreak AdjointThetaLift.lean}, and the Gram identity of Section~\ref{sec:sharp}, with \(\langle y', \Rc_j(\xi; W_j)\, y\rangle\) written as its series over \(\gamma\), is \texttt{Data.\allowbreak exists\_\allowbreak hasSum\_\allowbreak inner\_\allowbreak singleLift} there.  See also, in that file, \texttt{DescentPair.\allowbreak twistFactor}, \texttt{Data.\allowbreak rallisOperator}, \texttt{DescentPair.\allowbreak isSharp\_\allowbreak blockDatum} and \texttt{DescentPair.\allowbreak gramFactor\_\allowbreak div\_\allowbreak card}, and in \texttt{Lib/\allowbreak SiegelWeil/} the declarations \texttt{New.\allowbreak SiegelWeil.\allowbreak siegel\_\allowbreak weil}, \texttt{New.\allowbreak SiegelWeil.\allowbreak inner\_\allowbreak product\_\allowbreak formula} (Theorem~\ref{thm:rallis}), \texttt{New.\allowbreak SiegelWeil.\allowbreak rallis\_\allowbreak inner\_\allowbreak product\_\allowbreak cosetTerm} and \texttt{New.\allowbreak SiegelWeil.\allowbreak eq\_\allowbreak zero\_\allowbreak of\_\allowbreak rallisSeries\_\allowbreak eq\_\allowbreak zero}.  The nonvanishing of \(z_\infty\) is \texttt{New.integral\_\allowbreak fockInner\_\allowbreak mul\_\allowbreak typeKernel\_\allowbreak ne\_\allowbreak zero} in \texttt{Lib/Weil/Lift.lean}, using \texttt{New.OscillatorPair.re\_\allowbreak inner\_\allowbreak integratedRep\_\allowbreak pos} in \texttt{Lib/DiscreteSeries/Theta/LocalCorrespondence.lean}.
 \end{sloppypar}
+\end{leanremark}
 
 \section*{Hints}
 

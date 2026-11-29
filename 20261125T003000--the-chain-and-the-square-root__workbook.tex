@@ -20,6 +20,8 @@
 \newtheorem{problem}{Problem}[section]
 \theoremstyle{plain}
 \newtheorem{theorem}{Theorem}[section]
+\theoremstyle{remark}
+\newtheorem*{leanremark}{In the Lean formalization}
 
 \newcommand{\F}{\mathbb{F}}
 \newcommand{\Z}{\mathbb{Z}}
@@ -274,9 +276,9 @@ Let \(m, x, f, k > 0\), \(b > 1\), \(L := \log b\), \(a := xb\) and \(U := faL^3
 
 The data have \(\log\log b \ge 10^{12} C\), with \(C \ge 1\) the constant of Chapter~\ref{c32-chap}, so both comparisons of Problem~\ref{pr:losses} hold in the range \(\sqrt x \le m \le 2\sqrt x\).  Up to powers of \(\log b\), the length has the same square-root scale as in Problem~\ref{pr:half}.
 
-\paragraph{In the Lean formalization.}
-In the Lean proof \cite{GL} the main inequality is \path{New.star_inequality} (\path{grh/src/New/Reduction/MainInequality.lean}); the allowed loss is \path{New.Data.allowedLoss}, and the estimates used in the discussion of Problem~\ref{pr:losses} are \path{New.Data.log_N_mem_Icc}, \path{New.Data.sum_allowedLoss_mul_log_le}, \path{New.Selmer.sum_localDefectBound_mul_log_le} and \path{New.Data.IsDenominatorBound.sum_le} with \path{New.Data.denominatorBudget}, together with the fields \path{N_prime}, \path{m_mem} and \path{constantBound_le} of \path{New.Data}.
-
+\begin{leanremark}
+\raggedright In the Lean proof \cite{GL} the main inequality is \path{New.star_inequality} (\path{grh/src/New/Reduction/MainInequality.lean}); the allowed loss is \path{New.Data.allowedLoss}, and the estimates used in the discussion of Problem~\ref{pr:losses} are \path{New.Data.log_N_mem_Icc}, \path{New.Data.sum_allowedLoss_mul_log_le}, \path{New.Selmer.sum_localDefectBound_mul_log_le} and \path{New.Data.IsDenominatorBound.sum_le} with \path{New.Data.denominatorBudget}, together with the fields \path{N_prime}, \path{m_mem} and \path{constantBound_le} of \path{New.Data}.
+\end{leanremark}
 
 \section*{Hints}
 

@@ -21,6 +21,8 @@
 \theoremstyle{definition}
 \newtheorem{problem}{Problem}[section]
 \newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{leanremark}{In the Lean formalization}
 
 \newcommand{\Q}{\mathbb{Q}}
 \newcommand{\C}{\mathbb{C}}
@@ -159,11 +161,12 @@ Let \(1 \le j \le m\).  Then \(\dim H_g(W_j) = d_T\); for every eigensystem \(\l
 
 The problems deduce Corollary~\ref{cor:equal} from Theorem~\ref{thm:equal-traces}, which rests on the comparison of trace formulas taken as given, and from facts read from the proof: finite-dimensionality under the gap hypothesis, the decomposition into joint eigenspaces and the series for the matrix coefficients of \(\Rc_j(\xi; V)\).  Chapter~\ref{dch-chap} combines the corollary with Theorem~\ref{c1-thm:one-lift}, which writes \(\hat u_{\xi,j}^*\hat u_{\xi,j}\) as a multiple of \(\Rc_j(\xi; W_j)\), to express the volume of a single lift by a determinant on \(T\) (Problem~\ref{dch-pr:one-lift}).
 
-\paragraph{In the Lean formalization.}
-\begin{sloppypar}
+\begin{leanremark}
+\raggedright \begin{sloppypar}
 In the Lean proof \cite{GL}, in \tl{New/Spanning/Multiplicities/EqualMultiplicities.lean} under \tl{New.Data}, Theorem~\ref{thm:equal-traces} is \tl{trace\_heckeOnGood\_eq}; the characteristic-polynomial equality is \tl{charpoly\_heckeOnGood\_eq}.  The dimension statement of Corollary~\ref{cor:equal} is \tl{targetDim\_eq\_finrank\_goodForms\_spaceW}, and the multiplicity statement specializes \tl{finrank\_goodForms\_inf\_eigenPart\_eq}.  For any tame character and \(j \in \mathbb N\), \tl{rallisOnGood} restricts the Rallis operator to good forms on a space satisfying the gap hypothesis, and \tl{det\_rallisOnGood\_eq} equates the determinants for two such spaces.
 The comparison of traces is \tl{New.trace\_eq\_of\_isCuspidalAt} in \tl{Lib/Adelic/TraceFormula/CuspidalComparison.lean}.  At split places away from the level, \tl{New.heckeSplit\_adjoint} identifies the adjoint on principal forms with the operator at the conjugate place, and \tl{New.heckeSplit\_comm} gives their commutation and hence normality.  Countability of the index set of the Rallis series is \tl{New.SiegelWeil.countable\_quotient\_localLevel}.
 \end{sloppypar}
+\end{leanremark}
 
 \section*{Hints}
 

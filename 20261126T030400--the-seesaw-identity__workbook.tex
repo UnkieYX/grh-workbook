@@ -25,6 +25,8 @@
 \newtheorem{definition}{Definition}[section]
 \theoremstyle{plain}
 \newtheorem{theorem}{Theorem}[section]
+\theoremstyle{remark}
+\newtheorem*{leanremark}{In the Lean formalization}
 
 \newcommand{\Z}{\mathbb{Z}}
 \newcommand{\Q}{\mathbb{Q}}
@@ -196,9 +198,9 @@ Chapters~\ref{s1-chap}--\ref{s4-chap} develop the proof of Theorem~\ref{thm:sees
 \]
 an equality of automorphic forms on \(Y_m\), with the seesaw tensor \(\mathrm{ss}_\xi\) of Definition~\ref{s3-def:ss}.  Write \(c_{\mathrm{res}} := M^{fn_m^2}\).  By Theorem~\ref{s4-thm:tensor} there is \(c_{\mathrm{gl}} \in \C\), depending only on the data, such that for every tame \(\xi\) one has \(\mathrm{ss}_\xi = c_{\mathrm{gl}}\sum_{\mathfrak t} r_\xi(\mathfrak t)\,\mathrm{gl}(\mathfrak t)\).  Only finitely many coefficients are nonzero.  On their support every \(\bar\pi_M\mathfrak t_j\) is integral away from \(\mathrm{Nm}\,Q_\xi\), and every \(c_{\mathrm{res}}^{2m} r_\xi(\mathfrak t)\) lies in \(\Oc^{[\mathrm{Nm}\,Q_\xi]}\).  If \(Q_\xi = \emptyset\), then \(\sum_{\mathfrak t} \lvert\sigma(r_\xi(\mathfrak t))\rvert \le c_{\mathrm{res}}^m\) for every field automorphism \(\sigma\) of \(\C\).  Take \(u\) as in Problem~\ref{pr:unit} for \(c'c_{\mathrm{gl}}/c_{\mathrm{res}}^{2m}\).  For a twist \(\vartheta\), the support reduction and joint invariance used in Problem~\ref{s4-pr:chain-datum} give a chain datum \(\Psi\) with \(\Psi^{\mathrm{gl}} = u c'\mathrm{ss}_\vartheta\).  Passage to algebraic forms gives the theorem with \(c = u^{-1}\).
 
-\paragraph{In the Lean formalization.}
-{\raggedright Theorem~\ref{thm:seesaw} is \tl{Data.seesaw\_identity} in the Lean proof \cite{GL}; the objects of Definitions~\ref{def:lower}--\ref{def:chain-datum} are \tl{Data.liftY}, \tl{Data.lowerChain}, \tl{Data.liftKernel}, \tl{Data.levelX}, \tl{Data.Translations}, \tl{Data.gluedTensor}, \tl{Data.restrictToY}, \tl{Data.compositeLift} and \tl{Data.IsChainDatum}.  The passage to algebraic forms is \tl{lowerChain\_eq\_of\_lowerChainUpTo\_eq}, and the image formula for \(S_{\ram}\) is \tl{ramifiedSourceForms\_eq\_range}.  The declarations of the four steps are named in Chapters~\ref{s1-chap}--\ref{s4-chap}.\par}
-
+\begin{leanremark}
+\raggedright Theorem~\ref{thm:seesaw} is \tl{Data.seesaw\_identity} in the Lean proof \cite{GL}; the objects of Definitions~\ref{def:lower}--\ref{def:chain-datum} are \tl{Data.liftY}, \tl{Data.lowerChain}, \tl{Data.liftKernel}, \tl{Data.levelX}, \tl{Data.Translations}, \tl{Data.gluedTensor}, \tl{Data.restrictToY}, \tl{Data.compositeLift} and \tl{Data.IsChainDatum}.  The passage to algebraic forms is \tl{lowerChain\_eq\_of\_lowerChainUpTo\_eq}, and the image formula for \(S_{\ram}\) is \tl{ramifiedSourceForms\_eq\_range}.  The declarations of the four steps are named in Chapters~\ref{s1-chap}--\ref{s4-chap}.
+\end{leanremark}
 
 \section{Ramified forms, and what is not claimed}\label{sec:claim}
 
