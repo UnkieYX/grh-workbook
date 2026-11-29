@@ -1529,7 +1529,13 @@
   }
 
   function exitCards(anchor) {
-    const top = anchor?.getBoundingClientRect().top;
+    // Keep the problem where it was on screen, or near the top if it
+    // was scrolled out of view.
+    let top;
+    if (anchor) {
+      const rect = anchor.getBoundingClientRect();
+      top = rect.bottom > 40 && rect.top < innerHeight - 40 ? rect.top : 16;
+    }
     setReturn(null);
     remember();
     leave();
@@ -1537,7 +1543,15 @@
     save(modeKey, "page");
     recordCurrentVisit();
     const target = targetFor(location.hash);
-    if (anchor) window.scrollBy(0, anchor.getBoundingClientRect().top - top);
+    if (anchor) {
+      // Some browsers settle the restored layout a frame later.
+      const place = () => window.scrollBy(0, anchor.getBoundingClientRect().top - top);
+      place();
+      requestAnimationFrame(() => {
+        place();
+        requestAnimationFrame(place);
+      });
+    }
     else if (target) target.scrollIntoView();
     else window.scrollTo(0, pageTop);
     labelFocus();
