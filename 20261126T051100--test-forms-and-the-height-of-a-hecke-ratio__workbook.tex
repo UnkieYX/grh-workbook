@@ -60,7 +60,7 @@
 \refstepcounter{chap}\label{chap}
 
 \paragraph{Prerequisites.}
-Characters of finite abelian groups; \(\C_\ell\), \(\lvert\ell\rvert_\ell = 1/\ell\).  Chapter~\ref{sd-chap}, Section~\ref{sd-sec:heights}: isomorphisms \(\iota \mid \ell\), \(\lvert x\rvert_\iota := \lvert\iota(x)\rvert_\ell\), families and the height \(\mathrm{ht}\), Problems~\ref{sd-pr:height-mul} and~\ref{sd-pr:height-easy}, and the Fock norm of Problem~\ref{sd-pr:fock}.  Chapter~\ref{cg-chap}: congruence modules.  Chapter~\ref{tw-chap}, for the existence of regular families (Definition~\ref{def:regular} below).  Chapter~\ref{da-chap}: the data, \(\sfin\), \(s_\infty\), \(\hdir\) and the budget \(B = U/(mk)\) (Definition~\ref{da-def:budget}).  Chapter~\ref{ob-chap}: twists, \(\mathcal M\), \(\chi_M\), \(\upsilon\), \(\cvac\), and critical pairs \(P = (\nu, z)\) with their ratios \(R_P(\xi, \epsilon)\) (Definition~\ref{ob-def:pair}).  Chapter~\ref{dl-chap}: local prime sums.  Forms integral at \(\eta\) (Definition~\ref{ob-def:gauge}).  Chapter~\ref{col-chap}: two operations on heights, Problems~\ref{col-pr:of-mul} and~\ref{col-pr:height-ops}.  Chapter~\ref{l1-chap}: false lifts and clearing.  Chapter~\ref{l3-chap}: rows \(\lambda_P\) (Definition~\ref{l3-def:row}), main pairs and empty rows (Definition~\ref{l3-def:main}), \(\phi_{P,\xi}\), \(\alg_P(\xi)\) (Definition~\ref{l3-def:alg}) and Theorem~\ref{l3-thm:pair}.  Chapter~\ref{l4-chap}: \(\stot p\), the twelve copies, Theorem~\ref{l4-thm:attained}.
+Characters of finite abelian groups; \(\C_\ell\), \(\lvert\ell\rvert_\ell = 1/\ell\).  Chapter~\ref{sd-chap}, Section~\ref{sd-sec:heights}: isomorphisms \(\iota \mid \ell\), \(\lvert x\rvert_\iota := \lvert\iota(x)\rvert_\ell\), families and the height \(\mathrm{ht}\), Problems~\ref{sd-pr:height-mul} and~\ref{sd-pr:height-easy}, and the Fock norm of Problem~\ref{sd-pr:fock}.  Chapter~\ref{cg-chap}: congruence modules.  Chapter~\ref{tw-chap}, for the existence of regular families (Definition~\ref{def:regular} below).  Chapter~\ref{da-chap}: the data, \(\sfin\), \(s_\infty\), \(\hdir\) and the budget \(B = U/(mk)\) (Definition~\ref{da-def:budget}).  Chapter~\ref{ob-chap}: twists, \(\mathcal M\), \(\chi_M\), \(\upsilon\), \(\cvac\), and critical pairs \(P = (\nu, z)\) with their ratios \(R_P(\xi, \epsilon)\) (Definition~\ref{ob-def:pair}).  Chapter~\ref{dl-chap}: local prime sums.  Forms integral at \(\eta\) (Definition~\ref{ob-def:gauge}).  Chapter~\ref{l1-chap}: false lifts and clearing.  Chapter~\ref{l3-chap}: rows \(\lambda_P\) (Definition~\ref{l3-def:row}), main pairs and empty rows (Definition~\ref{l3-def:main}), \(\phi_{P,\xi}\), \(\alg_P(\xi)\) (Definition~\ref{l3-def:alg}) and Theorem~\ref{l3-thm:pair}.  Chapter~\ref{l4-chap}: \(\stot p\), the twelve copies, Theorem~\ref{l4-thm:attained}.
 
 \medskip
 This chapter closes the cost of one lift, whose statement chapter is Chapter~\ref{col-chap}.  There the height of the family \(Z_j(1)/Z_j(\theta_\iota)\), with \(Z_j(\vartheta)\) the Gram determinant of lift \(j\) at \(\vartheta^j\) (Section~\ref{ob-sec:chain}), for a regular family \(\theta\) of \(m\)-fold twists (Definition~\ref{def:regular}), needs among other inputs a height bound for \(\iota \mapsto R_P(\vartheta_\iota)^{-1}\), \(\vartheta_\iota := \theta_\iota^j\), for the pairs \(P\) main for \(j\) in the factorization of the Hecke value product.  By Theorem~\ref{l3-thm:pair}, \(R_P(\vartheta)^{-1} = (\Nm Q_\vartheta)^{2z-1}\lVert\phi_{P,1}\rVert^2/\lVert\phi_{P,\vartheta}\rVert^2\); the untwisted squared norm has a height bound, and \(\alg_P(\vartheta)\) is integral at \(\ell \nmid \Nm Q_\vartheta\).  How does the proof bound \(\lvert\lVert\phi_{P,\vartheta_\iota}\rVert^2\rvert_\iota\) from below?  With \emph{test forms} (Definition~\ref{def:test}): the lower bound~\eqref{eq:test-pairing} for their pairings with \(\phi_{P,\vartheta_\iota}\) combines the sharp jet of Chapter~\ref{l4-chap} with an auxiliary Hecke ratio.  We begin with a line in \(\C^2\).
@@ -85,14 +85,7 @@ So projecting integral vectors to a line can create a denominator, a congruence 
   R_P(\xi) = \frac{\lVert\phi_{P,\xi}\rVert^2/(\Nm Q_\xi)^{2z-1}}{\lVert\phi_{P,1}\rVert^2} .
 \]
 
-\begin{problem}\label{pr:five}
-Let \(P = (\nu, z)\) be a critical pair with \(z \ge 2\), \(\vartheta\) a twist, \(\pr_{P,\vartheta}\) the orthogonal projection onto \(\C\phi_{P,\vartheta}\), \(\Xi, \Xi'\) forms with \(\langle\Xi,\phi_{P,\vartheta}\rangle\langle\phi_{P,\vartheta},\Xi'\rangle \ne 0\), and \(P'\) a critical pair with \(R_{P'}(\vartheta) \ne 0\).  Then
-\[
-  R_P(\vartheta)^{-1} = (\Nm Q_\vartheta)^{2z-1} \cdot \lVert\phi_{P,1}\rVert^2 \cdot \langle\pr_{P,\vartheta}\Xi, \pr_{P,\vartheta}\Xi'\rangle \cdot R_{P'}(\vartheta)^{-2} \cdot \frac{R_{P'}(\vartheta)^2}{\langle\Xi,\phi_{P,\vartheta}\rangle\langle\phi_{P,\vartheta},\Xi'\rangle} .
-\]
-\end{problem}
-
-In the application \(P\) is main for \(j\), \(\vartheta = \theta_\iota^j\) for a regular family \(\theta\) (Definition~\ref{def:regular}), \(\Xi\) and \(\Xi'\) are test forms and \(P'\) is ramified; Problem~\ref{pr:sum} bounds the five factors.
+Write \(\pr_{P,\vartheta}\) for the orthogonal projection onto \(\C\phi_{P,\vartheta}\).
 
 \begin{definition}\label{def:test}
 Let \(P = (\nu, z)\) be a critical pair with \(z \ge 2\), \(\vartheta\) a twist and \(\ell\) a prime.  We define a \emph{test form for \(\ell\)} (for \(P\) and \(\vartheta\)) to be a form \(\Xi\) in the space of forms of \(\phi_{P,\vartheta}\), on the definite space of rank \(2z\) (Definition~\ref{l3-def:char-lift}), such that:
@@ -126,11 +119,7 @@ Let \(\Cl\) be a finite abelian group of order \(N_c\), \(\mathrm{kn}\colon \Cl 
 Let \(G\) be a finite group, \(\mathcal A_3, \mathcal A_1\colon G \to \C\), and \(L_* \in \C\) with \(L_*^{\#G} = \prod_{\chi \in G} \mathcal A_3(\chi)\mathcal A_1(\chi)\).  Let \(\eta\colon\C\to F_0\) be a ring homomorphism into a field with an absolute value.  Then for every \(\psi \in G\) there are \(\chi_3, \chi_1 \in G\) with \(\chi_3\chi_1 = \psi\) and \(\lvert\eta(\mathcal A_3(\chi_3)\mathcal A_1(\chi_1))\rvert \ge \lvert\eta(L_*)\rvert\).  For \(G = \{1, \psi\}\), \(\mathcal A_3 = (1, 9)\), \(\mathcal A_1 = (9, 1)\) and \(L_* = 9\), exactly one factorization of \(\psi\) satisfies the inequality for \(\lvert\cdot\rvert_3\).
 \end{problem}
 
-For a main pair the proof of~\eqref{eq:test-pairing} splits the \(2z\) coordinates into blocks of sizes \(12\), \(4\), \(4\) and \(2z - 20\): the jet lives on the first block, the twist on the second, and the last two carry auxiliary lifts.
-
-\begin{problem}\label{pr:blocks}
-For an integer \(z \ge 2\), \(12 + 4 + 4 + \max(2z - 20, 0) = 2z\) if and only if \(z \ge 10\).  For a pair main for \(j\), \(10000 \le m < z \le r\) and \(4 \le 2z - 20 \le t\).
-\end{problem}
+For a main pair, \(10000 \le m < z \le r\) and \(t = 5r\) give \(4 \le 2z - 20 \le t\) (Problem~\ref{da-pr:m-big}).  Split the \(2z\) coordinates into blocks of sizes \(12\), \(4\), \(4\) and \(2z - 20\).  The jet lives on the first block, the twist on the second, and the last two carry auxiliary lifts.
 
 Let \(P\) be main for \(j\), \(\lambda := \lambda_P\) its row, and \(\hb = (h_{\tau,i})\) a multi-index on the twelve copies with \(\sum_i h_{\tau,i} = \lambda(\tau)\) for every \(\tau\) (Chapter~\ref{l4-chap}).  For the twelve coordinates of the first block the proof uses an integer vector in the Weyl representation of the lift; over every field of characteristic zero it is fixed by every family of invertible matrices fixing those twelve basis vectors at each \(\tau\), and its Fock polynomial in these coordinates is \(T_\hb X^\hb\), with
 \[
@@ -177,15 +166,7 @@ Let \(P\) be main for \(j\) and \(P'\) a critical pair with empty row of rank fo
 
 Let \(\theta\) be regular, \(1 \le j \le m\), \(P = (\nu, z)\) a critical pair main for \(j\), and put \(\vartheta_\iota := \theta_\iota^j\).  Fix a ramified critical pair \(P'\) with empty row of rank four; the proof takes one whose tame part is that of \(\chi_M\) and whose character becomes \(\chi_M\) after multiplication by \(\upsilon^2\).  Let \(\ctest\) be as in Problem~\ref{pr:test-pairing} for \(P\) and \(P'\).  The ratio \(R_{P'}(\vartheta_\iota)\) is a positive real number.
 
-\begin{problem}\label{pr:two-tests}
-Let \(\iota \mid \ell\) and write \(\stot\ell = \sum_{\tau\in\Phi}s_{\mathrm{fin},\ell}(\kappa(\tau),\tau)\) for the total local prime sum~\textup{(\ref{l4-eq:stot})}.  There are test forms \(\Xi_\iota\), \(\Xi'_\iota\) for \(\ell\) for \(P\) and \(\vartheta_\iota\) such that, with \(y_\iota := \langle\Xi_\iota, \phi_{P,\vartheta_\iota}\rangle\langle\phi_{P,\vartheta_\iota}, \Xi'_\iota\rangle\),
-\[
-  \lvert\ctest\,\bar\ctest\,R_{P'}(\vartheta_\iota)^2\rvert_\iota\cdot\ell^{-2\stot\ell} \le \lvert y_\iota\rvert_\iota ;
-\]
-in particular \(y_\iota \ne 0\).
-\end{problem}
-
-For each \(\iota\) fix such \(\Xi_\iota\), \(\Xi'_\iota\), and let \(y_\iota\) be the resulting product.
+Write \(\stot p = \sum_{\tau\in\Phi}s_{\mathrm{fin},p}(\kappa(\tau),\tau)\) for the total local prime sum of~\eqref{l4-eq:stot}.
 
 \begin{problem}\label{pr:prime-sums}
 For every finite set \(P_0\) of primes,
@@ -198,15 +179,26 @@ For every finite set \(P_0\) of primes,
 For the data, \(fmb/k + 3x^{34} \le B\) and \(x_1 \le B\).
 \end{problem}
 
-\begin{problem}\label{pr:pairing-height}
-The family \(\iota \mapsto R_{P'}(\vartheta_\iota)^2/y_\iota\) has height at most \(2B + \sum_{\tau\in\Phi}\sfin(\kappa(\tau),\tau)\).
+\begin{problem}\label{pr:two-tests}
+For every \(\iota \mid \ell\) there are test forms \(\Xi_\iota\), \(\Xi'_\iota\) for \(\ell\) for \(P\) and \(\vartheta_\iota\) such that, with \(y_\iota := \langle\Xi_\iota, \phi_{P,\vartheta_\iota}\rangle\langle\phi_{P,\vartheta_\iota}, \Xi'_\iota\rangle\),
+\[
+  \lvert\ctest\,\bar\ctest\,R_{P'}(\vartheta_\iota)^2\rvert_\iota\cdot\ell^{-2\stot\ell} \le \lvert y_\iota\rvert_\iota ;
+\]
+in particular \(y_\iota \ne 0\).
 \end{problem}
 
-\begin{problem}\label{pr:sum}
-In Problem~\ref{pr:five} at \(\vartheta_\iota\), with \(\Xi_\iota, \Xi'_\iota\) and \(P'\), the five factors have \(\lvert(\Nm Q_{\vartheta_\iota})^{2z-1}\rvert_\iota = 1\) and, as families in \(\iota\), heights at most \(B - \sum_\tau s_\infty(\kappa(\tau))\), \(B\), \(2x_1\) and \(2B + \sum_\tau \sfin(\kappa(\tau),\tau)\) for the last four.  The sum of these four bounds is \(4B + 2x_1 - \hdir \le 6B - \hdir\).
+Let \(H_0\) be the multiplier for \(\lVert\phi_{P,1}\rVert^2\) in Problem~\ref{l3-pr:height}, with zero local costs and archimedean cost \(B - \sum_\tau s_\infty(\kappa(\tau))\).  Write \(\rho_\iota := R_{P'}(\vartheta_\iota)\) and take the clearing bounds \(\cl(\ell)\) of Definition~\ref{def:regular}(iii).  We use the line estimate of \cite[(RT4)--(RT6)]{Liu}.
+
+\begin{problem}\label{pr:multiplier}
+For every \(\iota \mid \ell\),
+\[
+  \bigl\lvert H_0\,\ctest\,\bar\ctest\, R_P(\vartheta_\iota)^{-1}\bigr\rvert_\iota
+  \le e^{\cl(\ell)}\,\ell^{2\stot\ell}\,\lvert\rho_\iota^{-1}\rvert_\iota^2 .
+\]
+Consequently the family \(\iota \mapsto R_P(\vartheta_\iota)^{-1}\) has height at most \(4B + 2x_1 - \hdir\).
 \end{problem}
 
-Problems~\ref{pr:five} and~\ref{pr:two-tests}--\ref{pr:sum} prove the following.
+Problem~\ref{pr:multiplier} and \(x_1 \le B\) give the following.
 
 \begin{theorem}\label{thm:main-pair}
 Let \(\theta\) be regular, \(1 \le j \le m\), and \(P\) a critical pair main for \(j\).  Then the family \(\iota \mapsto R_P(\theta_\iota^j)^{-1}\) has height at most \(6B - \hdir\).
@@ -227,7 +219,6 @@ We have proved Theorem~\ref{thm:main-pair} from Theorems~\ref{l3-thm:pair} and~\
 \subsection*{\S\ref{sec:line}}
 \begin{description}
 \item[\ref{pr:line}] \(\pr\Xi = (\langle v,\Xi\rangle/\lVert v\rVert^2)\,v\), and the first slot is conjugate-linear.
-\item[\ref{pr:five}] Theorem~\ref{l3-thm:pair}(i) at \(\xi = \vartheta\), and Problem~\ref{pr:line} for \(\lVert\phi_{P,\vartheta}\rVert^2\).
 \end{description}
 
 \subsection*{\S\ref{sec:large}}
@@ -240,16 +231,16 @@ We have proved Theorem~\ref{thm:main-pair} from Theorems~\ref{l3-thm:pair} and~\
 
 \subsection*{\S\ref{sec:height}}
 \begin{description}
-\item[\ref{pr:two-tests}] Keep the twist fixed.  Which two maps \(\C \to \C_\ell\) account for the two orders of the arguments of the inner product?
 \item[\ref{pr:prime-sums}] Problems~\ref{dl-pr:part-at-p} and~\ref{da-pr:sfin}; all terms are nonnegative.
 \item[\ref{pr:sizes}] \(B = fxb\log^3 b/(mk)\).  Use Definition~\ref{da-def:data} and Problem~\ref{da-pr:m-big}: \(m^2 \le 4x\), \(k \le r \le 3x^5\), \(x^{10^6} \le x_1\) and \(x_1^{10^6} \le b\).
-\item[\ref{pr:pairing-height}] Problem~\ref{col-pr:of-mul}: which multiplier works at both embeddings?  Then Problems~\ref{pr:two-tests}, \ref{pr:prime-sums} and~\ref{pr:sizes}.
-\item[\ref{pr:sum}] Match the four factors with Theorem~\ref{l3-thm:pair}(iii), clause (iii) of Definition~\ref{def:regular} with Problem~\ref{sd-pr:height-easy}(a), clause (ii) of Definition~\ref{def:small-ratios} for \(P'\) squared (Problem~\ref{sd-pr:height-mul}) and Problem~\ref{pr:pairing-height}; then Problem~\ref{col-pr:height-ops}.
+\item[\ref{pr:two-tests}] Keep the twist fixed.  Which two maps \(\C \to \C_\ell\) account for the two orders of the arguments of the inner product?
+\item[\ref{pr:multiplier}] Use Problem~\ref{pr:line} and Theorem~\ref{l3-thm:pair}(i), then apply Problem~\ref{pr:two-tests} and the local bounds in Definition~\ref{def:regular}.  Bound both \(\ctest\) and \(\bar\ctest\) using Problems~\ref{pr:test-pairing} and~\ref{pr:sizes}.  Use the height witness for \(\rho_\iota^{-1}\) twice, and sum the prime costs using Problem~\ref{pr:prime-sums}.
 \item[\ref{pr:negative}] \(\hdir \ge b\,\#\Phi_a\) (Problem~\ref{da-pr:hdir}), \(f = \#\Phi_a\,\varphi(q_0)\) (Problem~\ref{da-pr:degree}), and compare \(6\varphi(q_0)x\log^3 b\) with \(mk\).
 \end{description}
 
 \begin{thebibliography}{GL}
 \bibitem[GL]{GL} L.~Sernau, \emph{GRH for Dirichlet \(L\)-functions, in Lean~4}, a shorter rewriting of the Lean proof, text by Claude, \url{https://github.com/lsernau/grh-lean}, commit \texttt{72fead1}, readable edition \texttt{grh/}.
+\bibitem[Liu]{Liu} B.~Liu, \emph{On a complete written proof of the Generalized Riemann Hypothesis for Dirichlet \(L\)-functions}, Hexagon preprint 2611.01218v1, 2026, \url{https://hexagonmath.org/2611.01218v1}.
 \end{thebibliography}
 
 \end{document}

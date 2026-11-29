@@ -145,31 +145,19 @@ Let \(\lambda\) be an eigensystem and fix finitely many eigensystems \(\lambda' 
 For every eigensystem \(\lambda\) and \(1 \le j \le m\), the spaces \(T \cap H(Y_0)_\lambda\) and \(H_g(W_j) \cap H(W_j)_\lambda\) have the same dimension.
 \end{problem}
 
-Let \(\xi\) be a tame character and \(j \in \mathbb N\).  By Definition~\ref{c1-def:rallis-operator} and the formula for its matrix coefficients proved with it, for every framed \(V\) of rank \(r\) and all \(z, y \in H(V)\),
-\[
-  \langle z, \Rc_j(\xi; V)\, y \rangle = \sum_\gamma \mathrm{mc}(\gamma)\, \langle z, \gamma y\rangle ,
-\]
-a sum, convergent in any order, over the countable family of representatives \(\gamma \in G_f\) of that definition, the same family for every \(V\), whose components at the places of \(\Mcal\) are \(1\), with the coefficients \(\mathrm{mc}(\gamma)\) of Chapter~\ref{c1-chap}, which depend on \(\xi\), \(j\) and \(\gamma\) but not on \(V\); here \(\gamma y := y(\cdot\,\gamma)\).  For each \(\gamma \in G_f^{\Mcal}\) the proof supplies an element \(\mathrm{av}(\gamma) \in \TM\), an average of translates as in Problem~\ref{pr:compress}, such that \(\langle z, \mathrm{av}(\gamma) y\rangle = \langle z, \gamma y\rangle\) for every framed \(V\) of rank \(r\) and all \(z, y \in H(V)\).
+Fix a tame character \(\xi\) and \(j \in \mathbb N\).  In the Rallis series of Definition~\ref{c1-def:rallis-operator}, let \(G_A\) be the subgroup of \(G_f\) supported on the places \(A\) of the series and \(K\) its integral subgroup.  The principal level is the product of \(K\) and its subgroup supported outside \(A\).  The coefficient \(\mathrm{mc}(\gamma)\) is constant on \(K\gamma K\) because the determinant character is trivial on \(K\) by sharpness and the finite Weil multiplier depends only on the determinant ideal of the lattice intersection.  Thus the sum of the terms over \(K\gamma K/K\) is \(\mathrm{mc}(\gamma)[K : K \cap \gamma K\gamma^{-1}]\) times the spherical average of Problem~\ref{pr:compress}.  Each such sum is the action of one element of \(\TM\) on all \(H(V)\).  The series converges absolutely in matrix coefficients (Chapter~\ref{c1-chap}).
 
-\begin{problem}\label{pr:closed}
-Let \(U\) and \(U'\) be finite-dimensional complex inner product spaces, and let pairs \((h_i, h'_i) \in \operatorname{End} U \times \operatorname{End} U'\), for \(i\) in a countable set, lie in one complex linear subspace.  Let \(h_\infty \in \operatorname{End} U\) and \(h'_\infty \in \operatorname{End} U'\) be such that \(\sum_i \langle z, h_i y\rangle = \langle z, h_\infty y\rangle\) for all \(z, y \in U\) and \(\sum_i \langle z', h'_i y'\rangle = \langle z', h'_\infty y'\rangle\) for all \(z', y' \in U'\), the sums converging in any order.  Then \((h_\infty, h'_\infty)\) lies in that subspace.  In particular, let a complex algebra act on \(U\) and on \(U'\) through complex-linear algebra homomorphisms to \(\operatorname{End} U\) and \(\operatorname{End} U'\); if each \((h_i, h'_i)\) is the action of one element, then one element acts as \(h_\infty\) on \(U\) and as \(h'_\infty\) on \(U'\).
+\begin{problem}\label{pr:rallis-approx}
+Let \(V\) and \(V'\) satisfy the gap hypothesis.  As finite unions of complete double cosets exhaust the series, the corresponding sums converge in operator norm to \(\Rc_j(\xi; V)\) and \(\Rc_j(\xi; V')\) on \(H(V)\) and \(H(V')\), respectively.  The limits preserve the good spaces and have equal characteristic polynomials there.
 \end{problem}
 
-\begin{problem}\label{pr:rallis-hecke}
-Let \(V\) and \(V'\) be framed spaces of rank \(r\) satisfying the gap hypothesis, \(\xi\) a tame character and \(j \in \mathbb N\).  One element of \(\TM\) acts as \(\Rc_j(\xi; V)\) on \(H(V)\) and as \(\Rc_j(\xi; V')\) on \(H(V')\).  In particular \(\Rc_j(\xi; V)\) maps \(H_g(V)\) to itself.
-\end{problem}
-
-\begin{problem}\label{pr:det}
-For \(1 \le j \le m\) and every tame character \(\xi\), \(\det\bigl(\Rc_j(\xi; W_j) \mid H_g(W_j)\bigr) = \det\bigl(\Rc_j(\xi; Y_0) \mid T\bigr)\).
-\end{problem}
-
-Problems~\ref{pr:dim}, \ref{pr:eigen}, \ref{pr:rallis-hecke} and~\ref{pr:det} prove the following.
+Problems~\ref{pr:dim}, \ref{pr:eigen} and~\ref{pr:rallis-approx} give the following.
 
 \begin{corollary}\label{cor:equal}
 Let \(1 \le j \le m\).  Then \(\dim H_g(W_j) = d_T\); for every eigensystem \(\lambda\) the \(\lambda\)-eigenspaces of the \(h_{w,i}\) in \(T\) and in \(H_g(W_j)\) have the same dimension; and for every tame character \(\xi\), \(\Rc_j(\xi; Y_0)\) maps \(T\) to itself, \(\Rc_j(\xi; W_j)\) maps \(H_g(W_j)\) to itself, and \(\det\bigl(\Rc_j(\xi; W_j) \mid H_g(W_j)\bigr) = \det\bigl(\Rc_j(\xi; Y_0) \mid T\bigr)\).
 \end{corollary}
 
-The problems deduce Corollary~\ref{cor:equal} from Theorem~\ref{thm:equal-traces}, which rests on the comparison of trace formulas taken as given, and from facts read from the proof: finite-dimensionality under the gap hypothesis, the decomposition into joint eigenspaces, the series for the matrix coefficients of \(\Rc_j(\xi; V)\), and the operators \(\mathrm{av}(\gamma)\).  Chapter~\ref{dch-chap} combines the corollary with Theorem~\ref{c1-thm:one-lift}, which writes \(\hat u_{\xi,j}^*\hat u_{\xi,j}\) as a multiple of \(\Rc_j(\xi; W_j)\), to express the volume of a single lift by a determinant on \(T\) (Problem~\ref{dch-pr:one-lift}).
+The problems deduce Corollary~\ref{cor:equal} from Theorem~\ref{thm:equal-traces}, which rests on the comparison of trace formulas taken as given, and from facts read from the proof: finite-dimensionality under the gap hypothesis, the decomposition into joint eigenspaces and the series for the matrix coefficients of \(\Rc_j(\xi; V)\).  Chapter~\ref{dch-chap} combines the corollary with Theorem~\ref{c1-thm:one-lift}, which writes \(\hat u_{\xi,j}^*\hat u_{\xi,j}\) as a multiple of \(\Rc_j(\xi; W_j)\), to express the volume of a single lift by a determinant on \(T\) (Problem~\ref{dch-pr:one-lift}).
 
 \paragraph{In the Lean formalization.}
 \begin{sloppypar}
@@ -205,8 +193,7 @@ The comparison of traces is \tl{New.trace\_eq\_of\_isCuspidalAt} in \tl{Lib/Adel
 \begin{description}
 \item[\ref{pr:eigen-proj}] For each \(\lambda'\) choose \((w, i)\) with \(\lambda_{w,i} \ne \lambda'_{w,i}\); no commutation is needed.
 \item[\ref{pr:eigen}] Only finitely many eigensystems occur in \(H(Y_0)\) or \(H(W_j)\).  Compare with Problem~\ref{pr:trace-mult}.
-\item[\ref{pr:closed}] Finite-dimensional subspaces are closed.
-\item[\ref{pr:rallis-hecke}] Take \(K\) to be the group of integral elements of \(G_f^{\Mcal}\).  It fixes the principal forms, and \(K_\gamma := K \cap \gamma K \gamma^{-1}\) has finite index in \(K\).  For a choice of representatives of \(K/K_\gamma\), the proof shows that the normalized sum of the \(\delta\gamma\) in \(\C[G_f^{\Mcal}]\) is spherical; it induces the family \(\mathrm{av}(\gamma)\), whose action on principal forms is the average of Problem~\ref{pr:compress}.  For the series, Problem~\ref{pr:closed} with the elements \(\mathrm{mc}(\gamma)\,\mathrm{av}(\gamma)\).
+\item[\ref{pr:rallis-approx}] Use a basis to pass from matrix coefficients to operator norm.  Apply Problem~\ref{pr:commute} and Theorem~\ref{thm:equal-traces} to each finite sum and its powers, then pass to the limit.  Use the unit and Newton's identities.  See \cite[``The two spherical actions'']{Liu}.
 \end{description}
 
 {\small
@@ -220,6 +207,7 @@ The comparison of traces is \tl{New.trace\_eq\_of\_isCuspidalAt} in \tl{Lib/Adel
 \bibitem[Lab]{Lab} J.-P.~Labesse, \emph{Changement de base CM et s\'eries discr\`etes}, in \emph{On the Stabilization of the Trace Formula}, Stab.\ Trace Formula Shimura Var.\ Arith.\ Appl.\ 1, Int.\ Press, 2011, 429--470.
 \bibitem[Mac]{Mac} I.~G.~Macdonald, \emph{Symmetric Functions and Hall Polynomials}, 2nd ed., Oxford University Press, 1995.
 \bibitem[Sage]{Sage} The Sage Developers, \emph{SageMath, the Sage Mathematics Software System}, \url{https://www.sagemath.org}.
+\bibitem[Liu]{Liu} B.~Liu, \emph{On a complete written proof of the Generalized Riemann Hypothesis for Dirichlet \(L\)-functions}, Hexagon preprint 2611.01218v1, 2026, \url{https://hexagonmath.org/2611.01218v1}.
 \end{thebibliography}
 }
 
