@@ -131,7 +131,7 @@ If \(y\) has covolume at most \(c\), and \(N(z_i, \sigma) \le e^{h}\) for every 
 Now let \(V\) be a finite-dimensional complex inner product space.  For \(\vartheta \in \mathrm{Tw}\) let \(Z(\vartheta)\) be the square of the absolute value of the determinant of \(\Theta_\vartheta\), as a map \(V \to \Theta_\vartheta(V)\), in orthonormal bases, when \(\Theta_\vartheta\) is injective, and \(Z(\vartheta) := 0\) otherwise.  If \(W_\vartheta\) is finite-dimensional, the Gram calculation of Problem~\ref{pr:gram-comp} gives \(Z(\vartheta) = \det(\Theta_\vartheta^* \Theta_\vartheta)\), as in Section~\ref{sec:toy}.
 
 \begin{problem}\label{pr:factor}
-Let all \(\Theta_\vartheta\) be injective, let \(y \sqcup z\) be a basis of \(V\), and let \(\gamma \in \C\), \(\gamma \ne 0\).  Then \(\Gamma_1(y \sqcup z) \ne 0\), and for every \(\vartheta \in \mathrm{Tw}\)
+Let \(\vartheta \in \mathrm{Tw}\) with \(\Theta_1\) and \(\Theta_\vartheta\) injective, let \(y \sqcup z\) be a basis of \(V\), and let \(\gamma \in \C^\times\).  Then \(\Gamma_1(y \sqcup z) \ne 0\) and
 \[
   \Gamma_1(y \sqcup z) = (\lvert\gamma\rvert^2)^{n'}\, \Gamma_\vartheta(y \sqcup z) \cdot (\lvert\gamma\rvert^{-2})^{n'} \cdot \frac{Z(1)}{Z(\vartheta)} .
 \]
@@ -140,11 +140,11 @@ Let all \(\Theta_\vartheta\) be injective, let \(y \sqcup z\) be a basis of \(V\
 Problems~\ref{pr:index-height}, \ref{pr:fischer} and~\ref{pr:factor}, together with the height bounds and the product formula of Chapter~\ref{c5-chap}, give the following theorem.
 
 \begin{theorem}\label{thm:twist}
-Let \(V\) be a finite-dimensional complex inner product space, \(\mathrm{Tw}\) a set with a distinguished element \(1\), and \(L\) a twisted lattice on \(V\) with twists \(\mathrm{Tw}\) whose maps \(\Theta_\vartheta\) are all injective.  Let \(y_1, \dots, y_n, z_1, \dots, z_{n'} \in V\) be linearly independent, with \(\dim V = n + n'\).  For each \(\iota \mid \ell\), for every prime \(\ell\), let \(\theta_\iota \in \mathrm{Tw}\) be allowed at \(\ell\).  Let \(c, \delta, \cvol, \cshort, \cden \in \R\), and suppose that \(y\) has covolume at most \(c\) and index at most \(\delta\).  Let \(\gamma\colon \mathrm{Tw} \to \C\) with \(\gamma(\vartheta) \ne 0\) for every \(\vartheta\), and suppose that
+Let \(V\) be a finite-dimensional complex inner product space, \(\mathrm{Tw}\) a set with a distinguished element \(1\), and \(L\) a twisted lattice on \(V\) with twists \(\mathrm{Tw}\).  Let \(y_1, \dots, y_n, z_1, \dots, z_{n'} \in V\) be linearly independent, with \(\dim V = n + n'\).  For each \(\iota \mid \ell\), for every prime \(\ell\), let \(\theta_\iota \in \mathrm{Tw}\) be allowed at \(\ell\).  Assume that \(\Theta_1\) and all \(\Theta_{\theta_\iota}\) are injective.  Let \(c, \delta, \cvol, \cshort, \cden \in \R\), and suppose that \(y\) has covolume at most \(c\) and index at most \(\delta\).  For each \(\iota\) let \(\gamma_\iota \in \C^\times\), and suppose that
 \begin{enumerate}
-\item \(\gamma(\vartheta)\, \Theta_\vartheta z_i \in \Lambda_{\vartheta, \iota}\) for every \(i\), every \(\iota \mid \ell\) for every prime \(\ell\), and every \(\vartheta\) allowed at \(\ell\);
+\item \(\gamma_\iota\,\Theta_{\theta_\iota} z_i \in \Lambda_{\theta_\iota,\iota} \cap \Lambda_{\theta_\iota,\bar\iota}\) for every \(i\) and every \(\iota \mid \ell\);
 \item \(N(z_i, \sigma) \le e^{\cshort}\) for every \(i\) and every \(\sigma \in \Aut(\C)\);
-\item the family \(\iota \mapsto (\lvert \gamma(\theta_\iota) \rvert^2)^{-1}\) has height at most \(\cden\);
+\item the family \(\iota \mapsto (\lvert\gamma_\iota\rvert^2)^{-1}\) has height at most \(\cden\);
 \item the family \(\iota \mapsto Z(1)/Z(\theta_\iota)\) has height at most \(\cvol\).
 \end{enumerate}
 Then
@@ -153,10 +153,10 @@ Then
 \]
 \end{theorem}
 
-Hypothesis~(1) concerns every twist allowed at \(\ell\), including \(\theta_\iota\) when it differs from \(\theta_{\bar\iota}\).  To recover Theorem~\ref{c5-thm:one}, give \(V\) the inner product in which its given basis \(y\) is orthonormal, and take \(\mathrm{Tw}=\{1\}\), with \(1\) allowed at every prime, \(n'=0\), \(\gamma=1\) and \(\cshort=\cden=\cvol=0\).
+The mixed pairing uses the lift at \(\theta_\iota\) at both \(\iota\) and \(\bar\iota\), as in \cite[\S23]{Liu}.  To recover Theorem~\ref{c5-thm:one}, give \(V\) the inner product in which its given basis \(y\) is orthonormal, and take \(\mathrm{Tw}=\{1\}\), with \(1\) allowed at every prime, \(n'=0\), \(\gamma_\iota=1\) and \(\cshort=\cden=\cvol=0\).
 
 \begin{leanremark}
-\raggedright In the Lean proof \cite{GL} (file \tl{grh/src/New/Reduction/Lattices/TwistedLattice.lean}), a twisted lattice is \tl{New.TwistedLattice}; the integral vectors, carrying with loss, index, covolume, \(N(y,\sigma)\) and \(Z(\vartheta)\) are \tl{integralVectors}, \tl{New.PrimePadicIso.Carries}, \tl{IndexLe}, \tl{CovolumeLe}, \tl{normSqAt} and \tl{volume}.  Admissibility is tested only at primes.  The function \(e\) is nonnegative on all of \(\mathbb N\), and only its prime values occur in the sums and the carrying bounds.  Theorem~\ref{thm:twist} is \tl{New.\allowbreak{}TwistedLattice.\allowbreak{}covolume\_\allowbreak{}add\_\allowbreak{}index\_\allowbreak{}nonneg}, whose \tl{b\_volume}, \tl{b\_short}, \tl{b\_denom} are \(\cvol, \cshort, \cden\).
+\raggedright In the Lean proof \cite{GL} (file \tl{grh/src/New/Reduction/Lattices/TwistedLattice.lean}), a twisted lattice is \tl{New.TwistedLattice}; the integral vectors, carrying with loss, index, covolume, \(N(y,\sigma)\) and \(Z(\vartheta)\) are \tl{integralVectors}, \tl{New.PrimePadicIso.Carries}, \tl{IndexLe}, \tl{CovolumeLe}, \tl{normSqAt} and \tl{volume}.  Admissibility is tested only at primes.  The function \(e\) is nonnegative on all of \(\mathbb N\), and only its prime values occur in the sums and the carrying bounds.  The inequality of Theorem~\ref{thm:twist} is the conclusion of \tl{New.\allowbreak{}TwistedLattice.\allowbreak{}covolume\_\allowbreak{}add\_\allowbreak{}index\_\allowbreak{}nonneg}, whose global clearing hypothesis supplies \(\gamma_\iota = \gamma(\theta_\iota)\) in~(1) and whose lifts are all injective.
 \end{leanremark}
 
 \section{A twist for each prime}\label{sec:each}
@@ -164,9 +164,12 @@ Hypothesis~(1) concerns every twist allowed at \(\ell\), including \(\theta_\iot
 We first test Theorem~\ref{thm:twist} on the toy, then add a twist allowed at \(r\), the prime at which \(\vartheta\) is excluded in the toy.
 
 \begin{problem}\label{pr:toy-check}
-In the toy, let \(k \in \Z\) and \(s \ge 1\) an integer, and take \(n = n' = 1\), \(y_1 = p^k e_1\), \(z_1 = s^{-1} e_2\), \(\gamma(1) = \gamma(\vartheta) = s\), \(\theta_\iota = \vartheta\) for \(\iota \mid \ell\) with \(\ell \ne r\), and \(\theta_\iota = 1\) for \(\iota \mid r\).  The hypotheses of Theorem~\ref{thm:twist} hold with
+In the toy, let \(k \in \Z\) and \(s \ge 1\) an integer, and take \(n = n' = 1\), \(y_1 = p^k e_1\), \(z_1 = s^{-1} e_2\), \(\gamma_\iota = s\) for every \(\iota\), \(\theta_\iota = \vartheta\) for \(\iota \mid \ell\) with \(\ell \ne r\), and \(\theta_\iota = 1\) for \(\iota \mid r\).  The hypotheses of Theorem~\ref{thm:twist} hold with
 \[
-  c = 2k \log p, \quad \delta = \max(1 - k, 0) \log p, \quad \cshort = -2\log s, \quad \cden = 2 \log s, \quad \cvol = -2 \log p ,
+  \begin{gathered}
+    c = 2k \log p, \quad \delta = \max(1 - k, 0) \log p,\\
+    \cshort = -2\log s, \quad \cden = 2 \log s, \quad \cvol = -2 \log p ,
+  \end{gathered}
 \]
 and then \(c + 2\delta + n'(\cshort + \cden) + \cvol = 2\max(k - 1, 0) \log p\).  For \(p = 3\), \(k = -1\), \(s = 2\): \(c = -2\log 3\) and \(\delta = 2 \log 3\).  For the constant choice \(\theta_\iota = 1\), with the same \(\cshort\) and \(\cden\), the theorem gives only \(c + 2\delta \ge 0\).
 \end{problem}
@@ -174,7 +177,7 @@ and then \(c + 2\delta + n'(\cshort + \cden) + \cvol = 2\max(k - 1, 0) \log p\).
 The \emph{second toy} adds to the toy a twist \(\vartheta'\): \(\mathrm{Tw} = \{1, \vartheta, \vartheta'\}\), \(W_{\vartheta'} = \C^2\), \(\Theta_{\vartheta'} = \diag(1, r^{-1})\), \(\Lambda_{\vartheta', \iota} = \Oc_\iota^2\), and \(\vartheta'\) is allowed at every prime except \(p\).
 
 \begin{problem}\label{pr:two-twists}
-The second toy is a twisted lattice, with \(M_\iota = p\Oc_\iota \oplus \Oc_\iota\) for \(\iota \mid p\), \(M_\iota = \Oc_\iota \oplus r\Oc_\iota\) for \(\iota \mid r\), and \(M_\iota = \Oc_\iota^2\) otherwise.  For \(y = (p e_1, r e_2)\), \(n' = 0\), \(\theta_\iota = \vartheta\) for \(\iota \mid p\), \(\theta_\iota = \vartheta'\) for \(\iota \mid r\), and \(\theta_\iota = 1\) otherwise, the hypotheses of Theorem~\ref{thm:twist} hold with \(\gamma = 1\), \(\cshort = \cden = 0\), \(c = 2\log(pr)\), \(\delta = 0\) and \(\cvol = -2\log(pr)\), and the inequality is an equality.
+The second toy is a twisted lattice, with \(M_\iota = p\Oc_\iota \oplus \Oc_\iota\) for \(\iota \mid p\), \(M_\iota = \Oc_\iota \oplus r\Oc_\iota\) for \(\iota \mid r\), and \(M_\iota = \Oc_\iota^2\) otherwise.  For \(y = (p e_1, r e_2)\), \(n' = 0\), \(\theta_\iota = \vartheta\) for \(\iota \mid p\), \(\theta_\iota = \vartheta'\) for \(\iota \mid r\), and \(\theta_\iota = 1\) otherwise, the hypotheses of Theorem~\ref{thm:twist} hold with \(\gamma_\iota = 1\) for every \(\iota\), \(\cshort = \cden = 0\), \(c = 2\log(pr)\), \(\delta = 0\) and \(\cvol = -2\log(pr)\), and the inequality is an equality.
 \end{problem}
 
 \begin{problem}\label{pr:no-single}
@@ -204,6 +207,8 @@ Under the other hypotheses of Theorem~\ref{thm:twist}, a height bound of \(-A\) 
 \begin{thebibliography}{HJ}
 \bibitem[GL]{GL} L.~Sernau, \emph{GRH for Dirichlet \(L\)-functions, in Lean~4}, a shorter rewriting of the Lean proof, text by Claude, \url{https://github.com/lsernau/grh-lean}, commit \texttt{72fead1}, readable edition \texttt{grh/}.
 \bibitem[HJ]{HJ} R.~A.~Horn and C.~R.~Johnson, \emph{Matrix Analysis}, 2nd ed., Cambridge University Press, 2013.
+
+\bibitem[Liu]{Liu} B.~Liu, \emph{On a complete written proof of the Generalized Riemann Hypothesis for Dirichlet \(L\)-functions}, Hexagon preprint 2611.01218v1, 2026, \url{https://hexagonmath.org/2611.01218v1}.
 \end{thebibliography}
 
 \end{document}

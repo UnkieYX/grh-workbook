@@ -48,40 +48,10 @@
 \refstepcounter{chap}\label{chap}
 
 \paragraph{Prerequisites.}
-Hadamard's inequality for positive definite Hermitian matrices \cite[\S7.8]{HJ}.  Dirichlet \(L\)-functions: \(L(1, \chi) \ne 0\) for \(\chi\) nonprincipal, induced and primitive characters, and the functional equation \cite[Ch.~4, Ch.~5, Ch.~8, Ch.~9]{Dav}.  From Chapter~\ref{zr-chap} the remainder \(R_{d,q}\), written \(R_q\) here for fixed \(d\) and the one-sided criterion; from Chapter~\ref{gf-chap} the identity for the total remainder; from Chapter~\ref{da-chap} the data and Problem~\ref{da-pr:eps-bounds}; from Chapter~\ref{ob-chap} the objects and the target lattice (Definition~\ref{ob-def:target-lattice}); and the statements of Theorems~A, B and~C (Chapters~\ref{ta-chap}, \ref{bp-chap} and~\ref{tc-chap}).  The problems in Section~\ref{sec:toy} use no earlier chapter.
+Hadamard's inequality for positive definite Hermitian matrices \cite[\S7.8]{HJ}.  Dirichlet \(L\)-functions: \(L(1, \chi) \ne 0\) for \(\chi\) nonprincipal, induced and primitive characters, and the functional equation \cite[Ch.~4, Ch.~5, Ch.~8, Ch.~9]{Dav}.  From Chapter~\ref{zr-chap} the remainder \(R_{d,q}\), written \(R_q\) here for fixed \(d\) and the one-sided criterion; from Chapter~\ref{gf-chap} the identity for the total remainder; from Chapter~\ref{da-chap} the data and Problem~\ref{da-pr:eps-bounds}; from Chapter~\ref{ob-chap} the objects and the target lattice (Definition~\ref{ob-def:target-lattice}); and the statements of Theorems~A, B and~C (Chapters~\ref{ta-chap}, \ref{bp-chap} and~\ref{tc-chap}).
 
 \medskip
-Theorems~A and~B supply many independent target forms, with upper bounds for the lengths of their untwisted lifts and for the index of the family; Theorem~C bounds the covolume plus twice the index of the family of target forms from below by the main amount (Section~\ref{da-sec:amounts}), times the dimension, less a small error.  How do the three statements give the theorem?  Comparing the two bounds gives the main inequality for the total remainder \(\rem\).  The identity of Theorem~\ref{gf-thm:remainder} then gives an upper bound for the prime-sum remainder \(R_{q_0}(x)\).  We first do the comparison in a lattice, then state the main inequality, and finally pass to the one-sided bound and to the theorem.  Parts~VII, VIII and~IX state and deduce Theorems~B, A and~C.
-
-\section{The comparison in a lattice}\label{sec:toy}
-
-Divisibility and size already meet in the plane.
-
-\begin{problem}\label{pr:toy-columns}
-The columns \((1, 1)\) and \((1, 7)\) are linearly independent and agree modulo \(2\) and modulo \(3\), so their determinant is a nonzero multiple of \(6\); the product of their lengths is \(10\).  Hence the determinant is \(\pm 6\).
-\end{problem}
-
-Let \(N \ge 1\) be an integer and \(d\) the dimension of the model.  Give \(\C^d\) the Hermitian form \(\langle v, w \rangle := N\, \bar v^{\mathsf T} w\).  For \(y_1, \dots, y_n \in \Q^d\) write \(\Gram(y) := \det(\langle y_i, y_j \rangle)_{i,j \le n}\), and let \(H := \log N\).
-
-\begin{problem}\label{pr:toy-hadamard}
-If \(\langle y_i, y_i \rangle \le e^{u}\) for \(i = 1, \dots, n\), then \(\Gram(y) \le e^{nu}\); if the \(y_i\) are linearly independent, \(\log \Gram(y) \le nu\).
-\end{problem}
-
-The comparison itself is an inequality between real numbers.  Suppose that a family of \(n\) vectors in a space of dimension \(d \ge 1\) satisfies a lower bound and two upper bounds,
-\[
-  d(H - 3F) \le c + 2\delta , \qquad c \le n(H - \rho + F) , \qquad \delta \le dI ,
-\]
-for real numbers \(H, F, I, \rho, c, \delta\).  The upper exponent per vector is \(H - \rho + F\), including the error \(F\).
-
-\begin{problem}\label{pr:toy-compare}
-If moreover \(H + F \ge 0\) and \(d/2 \le n \le d\), then \(n\rho \le d(4F + 2I)\), and \(\rho \le 2(4F + 2I)\) when \(4F + 2I \ge 0\).
-\end{problem}
-
-\begin{problem}\label{pr:toy-sign}
-In the comparison of real numbers above, after dropping the hypothesis \(H + F \ge 0\) one can satisfy all three bounds and \(d/2 \le n \le d\) while \(n\rho > d(4F + 2I)\).  (Here \(H\) is any real number, not necessarily \(\log N\).)
-\end{problem}
-
-In this lattice the main amount sits in the metric.  In Chapter~\ref{tc-chap} the main amount enters through the height of the family \(\iota \mapsto Z(1)/Z(\theta_\iota)\), where the twist \(\theta_\iota\) is chosen for each pair \((\ell, \iota)\) (Problem~\ref{tc-pr:volume}).
+Theorems~A and~B supply many independent target forms, with upper bounds for the lengths of their untwisted lifts and for the index of the family; Theorem~C bounds the covolume plus twice the index of the family of target forms from below by the main amount (Section~\ref{da-sec:amounts}), times the dimension, less a small error.  How do the three statements give the theorem?  Comparing the two bounds gives the main inequality for the total remainder \(\rem\).  The identity of Theorem~\ref{gf-thm:remainder} then gives an upper bound for the prime-sum remainder \(R_{q_0}(x)\).  We compare the bounds for one family, as in the proof of \cite[Prop.~5.3]{Liu}.  Parts~VII, VIII and~IX state and deduce Theorems~B, A and~C.
 
 \section{The main inequality}\label{sec:main}
 
@@ -93,7 +63,7 @@ Let \(\rem\) be the total remainder and \(\main\) the main amount of Section~\re
 \end{itemize}
 Theorem~C (Theorem~\ref{tc-thm:C}), in full, is the lower bound: if \(y_1, \dots, y_n\) are linearly independent target forms with \((1 - 4/b^2)d_T \le n\), of index at most \(\delta\) and covolume at most \(c\), then
 \[
-  d_T(\main - 3fa\log^4 b) \le c + 2\delta ;
+  d_T(\main - 3F) \le c + 2\delta ;
 \]
 index and covolume are those of the target lattice (Definition~\ref{ob-def:target-lattice}).
 
@@ -108,7 +78,14 @@ This family has covolume at most \(n(\main - m\,\rem + F)\) and index at most \(
 \end{problem}
 
 \begin{problem}\label{pr:compare}
-\(n\, m\,\rem \le d_T\bigl(4F + 20\log(1 + 2b^2)\,U\bigr)\).
+For this family,
+\[
+  \begin{aligned}
+    n\,m\,\rem
+    &\le (n-d_T)(\main + F) + d_T\bigl(4F + 20\log(1 + 2b^2)\,U\bigr) \\
+    &\le d_T\bigl(4F + 20\log(1 + 2b^2)\,U\bigr).
+  \end{aligned}
+\]
 \end{problem}
 
 \begin{problem}\label{pr:errors}
@@ -118,10 +95,6 @@ This family has covolume at most \(n(\main - m\,\rem + F)\) and index at most \(
 \begin{theorem}[Main inequality]\label{thm:main}
 \(m\,\rem \le fa\log^5 b\).
 \end{theorem}
-
-The errors per dimension are: \(F\) from the size in Theorem~A, \(20\log(1 + 2b^2)\,U\) from the index in Theorems~A and~B (counted twice, as it enters as \(2\delta\)), and \(3F\) from Theorem~C.
-
-Keeping the factor \(d_T/n\) from Problems~\ref{pr:family} and~\ref{pr:compare} gives \(m\,\rem \le (44 + o(1))fa(\log b)^4\) as \(b \to \infty\), so there is a logarithm to spare.
 
 \section{From the main inequality to the theorem}\label{sec:end}
 
@@ -160,15 +133,13 @@ Let \(q_0 \ge 1\) be a multiple of \(18480\), let \(d \equiv q_0/2 - 1 \pmod{q_0
 
 The criterion of Chapter~\ref{zr-chap} reads: let \(q_0 \ge 1\) be a multiple of \(8\), let \(d_0 \ge 0\) be an integer with \(d_0 \equiv 7 \pmod 8\) and prime to \(q_0\), and let \(\beta > \frac12\) (in this section only, \(\beta\) denotes this exponent); if for every prime \(d \equiv d_0 \pmod{q_0}\) one has \(R^{(d)}_{q_0}(y) \le y^{\beta - 1}\) for all large \(y\), then \(L(\rho, \nu) \ne 0\) for every character \(\nu\) modulo \(q_0\) and every \(\rho \ne 1\) with \(\operatorname{Re}\rho > \beta\).
 
-\begin{problem}\label{pr:d0}
-For \(q \ge 1\), \(q_0 := 18480q\) and \(d_0 := 9240q - 1\): \(d_0 \equiv 7 \pmod 8\), \(\gcd(d_0, q_0) = 1\), and \(d_0 = q_0/2 - 1\).
-\end{problem}
+For \(q \ge 1\), take \(q_0 = 18480q\) and \(d_0 = q_0/2 - 1\).  Since \(8 \mid q_0/2\), we have \(d_0 \equiv 7 \pmod 8\) and \(\gcd(d_0,q_0)=1\) by \(q_0 - 2d_0 = 2\).
 
 \begin{problem}\label{pr:induced}
 Let \(q \ge 1\), let \(\chi\) be a character modulo \(q\), and let \(\chi'\) be the character modulo \(q_0 = 18480q\) that it induces.  If \(\chi\) is nonprincipal or \(s \ne 1\), then \(L(s, \chi') = L(s, \chi)\prod_{p \mid q_0}(1 - \chi(p)p^{-s})\), so \(L(s, \chi') \ne 0\) implies \(L(s, \chi) \ne 0\).
 \end{problem}
 
-Problems~\ref{pr:d0} and~\ref{pr:induced}, Theorem~\ref{thm:one-sided}, the criterion and \(L(1, \chi) \ne 0\) for \(\chi\) nonprincipal prove the following.
+Theorem~\ref{thm:one-sided}, the criterion for this choice of \(d_0\), and Problem~\ref{pr:induced} prove the following.  At \(s = 1\) use \(L(1, \chi) \ne 0\) for \(\chi\) nonprincipal.
 
 \begin{theorem}\label{thm:grh}
 Let \(q \ge 1\), let \(\chi\) be a Dirichlet character modulo \(q\), and let \(s \in \C\) with \(\operatorname{Re} s > \frac12\), where \(s \ne 1\) if \(\chi\) is principal.  Then \(L(s, \chi) \ne 0\).
@@ -186,25 +157,17 @@ The fixed-modulus estimate used in Problem~\ref{pr:PNT} is \path{New.eventually_
 
 \section*{Hints}
 
-\subsection*{\S\ref{sec:toy}}
-\begin{description}
-\item[\ref{pr:toy-columns}] Subtract one column from the other; Hadamard's inequality.
-\item[\ref{pr:toy-hadamard}] Apply Hadamard's inequality to the Gram matrix.
-\item[\ref{pr:toy-compare}] Insert the upper bounds into the lower bound; then use \(n(H + F) \le d(H + F)\).
-\item[\ref{pr:toy-sign}] Take \(d = 2\), \(n = 1\), \(F = I = \delta = 0\) and \(H = -1\).
-\end{description}
-
 \subsection*{\S\ref{sec:main}}
 \begin{description}
 \item[\ref{pr:family}] Images of a spanning set span the image.
 \item[\ref{pr:upper}] Hadamard's inequality with \(u = \main - m\,\rem + F\); (A2) and the bound for \(\# J\dim S_{\mathrm{ram}}\) in~(B).
-\item[\ref{pr:compare}] Compare the two bounds for \(c + 2\delta\), using \(n \le d_T\) and \(\main + F \ge 0\) (Problem~\ref{da-pr:main}).
+\item[\ref{pr:compare}] Apply Theorem~C with the bounds of Problem~\ref{pr:upper}, then use \(n \le d_T\) and \(\main + F \ge 0\) (Problem~\ref{da-pr:main}).
 \item[\ref{pr:errors}] \(\log(1 + 2b^2) \le 3\log b\), and \(\log b \ge 128\).
 \end{description}
 
 \subsection*{\S\ref{sec:end}}
 \begin{description}
-\item[\ref{pr:Rx}] Apply Problem~\ref{gf-pr:with-main} to Theorem~\ref{thm:main}.
+\item[\ref{pr:Rx}] In Problem~\ref{gf-pr:dense} substitute Theorem~\ref{thm:main} and use \(f=\varphi(q_0)\#\Phi_a\) from Problem~\ref{gf-pr:fibres}.
 \item[\ref{pr:PNT}] Take \(B \ge 24/\varepsilon\); \(d\) is odd and prime to \(q_0\).
 \item[\ref{pr:integers}] Use Problem~\ref{pr:Rx} for the data at \(x\) and Problem~\ref{pr:PNT} with \(y = x_1\).
 \item[\ref{pr:floor}] By Problem~\ref{zr-pr:R-limit}(i), the difference is \(\int_{\lfloor y \rfloor}^{y} E_{d,q}(t)t^{-2} \, d t\), where \(E_{d,q}(t) = O(t)\).
@@ -218,6 +181,8 @@ The fixed-modulus estimate used in Problem~\ref{pr:PNT} is \path{New.eventually_
 \bibitem[Dav]{Dav} H.~Davenport, \emph{Multiplicative Number Theory}, 3rd ed., Grad.\ Texts in Math.\ 74, Springer, 2000.
 \bibitem[GL]{GL} L.~Sernau, \emph{GRH for Dirichlet \(L\)-functions, in Lean~4}, a shorter rewriting of the Lean proof, text by Claude, \url{https://github.com/lsernau/grh-lean}, commit \texttt{72fead1}, readable edition \texttt{grh/}.
 \bibitem[HJ]{HJ} R.~A.~Horn and C.~R.~Johnson, \emph{Matrix Analysis}, 2nd ed., Cambridge Univ.\ Press, 2013.
+
+\bibitem[Liu]{Liu} B.~Liu, \emph{On a complete written proof of the Generalized Riemann Hypothesis for Dirichlet \(L\)-functions}, Hexagon preprint 2611.01218v1, 2026, \url{https://hexagonmath.org/2611.01218v1}.
 \end{thebibliography}
 }
 

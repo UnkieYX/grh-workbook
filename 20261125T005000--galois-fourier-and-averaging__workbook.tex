@@ -49,7 +49,7 @@ Throughout, \(d \equiv 3 \pmod 4\) is a prime, \(K := \Q(\sqrt{-d})\), and \(\ch
 \]
 and, for real \(z > 0\),
 \begin{equation}\label{eq:Rq}
-  R_q(z) := \frac1z \sum_{n \ge 1} \lambda_q(n) \Bigl(\frac zn - 1\Bigr)_+ - \frac{\log z}{\varphi(q)} - c_q ,
+  R_q(z) := \sum_{n \ge 1} \lambda_q(n) \Bigl(\frac1n - \frac1z\Bigr)_+ - \frac{\log z}{\varphi(q)} - c_q ,
 \end{equation}
 where \(c_q := c_{d,q}\) and \(R_q := R_{d,q}\) are the constant and the remainder of equation~\eqref{zr-eq:R}, and \(\lambda_q\) is the weight \(\lambda\) there for the modulus \(q\); we drop \(d\), which is fixed.
 
@@ -92,10 +92,6 @@ Let \(p\) be an odd prime inert in \(K\) with \(p \nmid q_1\), and let \(A := \Z
 \]
 \end{problem}
 
-\begin{problem}\label{pr:outside}
-For \(\tau \in \Phi_a\) and every integer \(n \ge 1\), \(\mathrm{cl}\bigl([-n]\tau\bigr) = -1\) if and only if \(n \equiv 1 \pmod{q_0}\).
-\end{problem}
-
 \begin{problem}\label{pr:count}
 For every integer \(n \ge 1\), the number of \(\tau \in \Phi_a\) with \([-n]\tau \in \Phi_b\) is \(\#\Phi_b\) if \(n \equiv 1 \pmod{q_0}\), and \(0\) otherwise.
 \end{problem}
@@ -130,10 +126,10 @@ an integer; the \(b\)-places carry the larger weight.  For real \(y\), define th
 \]
 Under the hypotheses of Problem~\ref{pr:coef}(i), the terms with \(\gcd(n, q_1) > 1\) vanish by part (ii), so the convention \([-n]\sigma = \sigma\) for such \(n\) has no effect on \(s_{\mathrm{fin}}\).
 
-For real \(z > 0\) and \(n \ge 1\) let \(H_z(n) := (a/n - a/z)_+\).
+For real \(z > 0\) and \(n \ge 1\) let \(H_z(n) := (1/n - 1/z)_+\).
 
 \begin{problem}\label{pr:ramp}
-\(H_z(n) = a(1/n - 1/z)\) for \(n < z\), and \(H_z(n) = 0\) for \(n \ge z\).  Hence for \(1 \le n \le a\) the \(n\)-th term of \(s_{\mathrm{fin}}(a, \sigma)\) is \(\lambda_1(n) H_x(n)\) if \([-n]\sigma \in \Phi_b\), and \(\lambda_1(n) H_{x_1}(n)\) otherwise.
+\(H_z(n) = 1/n - 1/z\) for \(n < z\), and \(H_z(n) = 0\) for \(n \ge z\).  Hence for \(1 \le n \le a\) the \(n\)-th term of \(s_{\mathrm{fin}}(a, \sigma)\) is \(a\lambda_1(n) H_x(n)\) if \([-n]\sigma \in \Phi_b\), and \(a\lambda_1(n) H_{x_1}(n)\) otherwise.
 \end{problem}
 
 \begin{problem}\label{pr:thin}
@@ -142,26 +138,11 @@ Let \(\sigma \in \Phi\).
 (ii) For \(x \le n < x_1\), the \(n\)-th term of \(s_{\mathrm{fin}}(a, \sigma)\) is \(0\) if \([-n]\sigma \in \Phi_b\), and \(\lambda_1(n)\, a (1/n - 1/x_1)\) otherwise, which is positive unless \(\lambda_1(n) = 0\).
 \end{problem}
 
-The total over the \(a\)-places reduces to ramp sums in progressions.  By the definition \eqref{eq:Rq} of \(R_q\), for integers \(q \ge 1\) prime to \(d\) and \(A_0 \ge 1\), and real \(0 < z \le A_0\),
-\begin{equation}\label{eq:ramp-sum}
-  \sum_{n = 1}^{A_0} \lambda_q(n) \Bigl( \frac{A_0}{n} - \frac{A_0}{z} \Bigr)_+ = A_0 \Bigl( R_q(z) + \frac{\log z}{\varphi(q)} + c_q \Bigr) .
-\end{equation}
-
 \begin{problem}\label{pr:thick-avg}
 For every integer \(n \ge 1\),
 \[
-  \sum_{\tau \in \Phi_a} \lambda_1(n) \Bigl( \frac an - \kappa\bigl([-n]\tau\bigr) \Bigr)_+
+  \sum_{\tau \in \Phi_a} \lambda_1(n) \Bigl( \frac1n - \frac{\kappa([-n]\tau)}a \Bigr)_+
   = \#\Phi_a\, \lambda_1(n) H_{x_1}(n) + \#\Phi_b\, \lambda_{q_0}(n) \bigl( H_x(n) - H_{x_1}(n) \bigr) .
-\]
-\end{problem}
-
-\begin{problem}\label{pr:sum-A}
-\[
-\begin{aligned}
-  \sum_{\tau \in \Phi_a} s_{\mathrm{fin}}(a, \tau)
-  &= a \Bigl[ \#\Phi_b \bigl( R_{q_0}(x) - R_{q_0}(x_1) \bigr) + \#\Phi_a R_1(x_1) \Bigr] \\
-  &\quad + a \Bigl[ \#\Phi_a (\log x_1 + c_1) + \#\Phi_b\, \frac{\log (x/x_1)}{\varphi(q_0)} \Bigr] .
-\end{aligned}
 \]
 \end{problem}
 
@@ -170,18 +151,15 @@ At a place \(\sigma\) of weight \(\kappa = \kappa(\sigma)\), the unrestricted ra
   \smain := a \Bigl( \log a - \frac1f \sum_{\sigma \in \Phi} \log \kappa(\sigma) + c_1 \Bigr) .
 \]
 
-\begin{problem}\label{pr:log-mean}
-\(\sum_{\sigma \in \Phi} \log \kappa(\sigma) = f \log (a/x_1) - \#\Phi_b \log (x/x_1)\).
-\end{problem}
+Define the \emph{total remainder} by \(\rem := \sum_{\tau \in \Phi_a} \bigl( s_{\mathrm{fin}}(a, \tau) - \smain \bigr)\).
 
-\begin{problem}\label{pr:main}
-\(\#\Phi_a\, \smain = a \bigl[ \#\Phi_a (\log x_1 + c_1) + \#\Phi_b \log(x/x_1)/\varphi(q_0) \bigr]\).
-\end{problem}
-
-Define the \emph{total remainder} by \(\rem := \sum_{\tau \in \Phi_a} \bigl( s_{\mathrm{fin}}(a, \tau) - \smain \bigr)\), so that the mean of \(s_{\mathrm{fin}}(a, \tau)\) over \(\Phi_a\) is \(\smain + \rem/\#\Phi_a\).  Subtracting the identity of Problem~\ref{pr:main} from that of Problem~\ref{pr:sum-A} gives
+\begin{problem}\label{pr:centered}
+With these weights the total remainder satisfies the identity of \cite[\S5]{Liu}.
 \begin{equation}\label{eq:rem}
-  \rem = a \Bigl[ \#\Phi_b \bigl( R_{q_0}(x) - R_{q_0}(x_1) \bigr) + \#\Phi_a R_1(x_1) \Bigr] .
+  \frac{\rem}{a} = \#\Phi_b \bigl( R_{q_0}(x) - R_{q_0}(x_1) \bigr) + \#\Phi_a R_1(x_1) .
 \end{equation}
+\end{problem}
+
 In the proof the \emph{parameters} \((q_0, d)\) are a positive multiple \(q_0\) of \(18480\) and a prime \(d\) with \(q_0 \mid 2(d + 1)\) and \(q_0 \nmid d + 1\) (Definition~\ref{dt-def:parameters} of Chapter~\ref{dt-chap}).  An \emph{admissible datum} for them is a datum satisfying all the conditions of Definition~\ref{dt-def:data} there.  It supplies positive integers \(x\), \(x_1\), \(b\) and a multiple \(q_1\) of \(q_0\) with \(q_1 x_1 \mid b\); the field \(E\), its embedding into \(\C\), the primitive root \(\zeta_{q_1}\) and the labels of the places are then as in \S\ref{sec:places}.  It also supplies \(\Phi_b \subseteq \mathrm{cl}^{-1}(-1)\) with \(q_1/q_0 \le \#\Phi_b \log b\).  Since \(x_1 \mid b\), the prescribed weight \(\lfloor xb/x_1\rfloor\) outside \(\Phi_b\) equals \(a/x_1\).
 
 \begin{theorem}\label{thm:remainder}
@@ -205,17 +183,10 @@ If \(b > 1\) and \(\#\Phi_a \le \#\Phi_b \log b\), then \(\#\Phi_b > 0\) and
 \]
 \end{problem}
 
-\begin{problem}\label{pr:with-main}
-Suppose \(b > 1\), \(\#\Phi_a \le \#\Phi_b \log b\), and \(m\) is a positive integer.  If \(m \cdot \rem \le f a (\log b)^5\), then
-\[
-  R_{q_0}(x) \le \frac{\varphi(q_0) (\log b)^6}{m} + \lvert R_{q_0}(x_1) \rvert + \log b \, \lvert R_1(x_1) \rvert .
-\]
-\end{problem}
-
-Chapter~\ref{mi-chap} proves the main inequality for every admissible datum (Theorem~\ref{mi-thm:main}) and applies Problem~\ref{pr:with-main} in Problem~\ref{mi-pr:Rx}, before passing to the asymptotic estimate of Theorem~\ref{mi-thm:one-sided}; Chapter~\ref{cs-chap} constructs a set \(\Phi_b\) dense enough for Problem~\ref{pr:dense}.
+Chapter~\ref{mi-chap} proves the main inequality for every admissible datum (Theorem~\ref{mi-thm:main}) and applies Problem~\ref{pr:dense} in Problem~\ref{mi-pr:Rx}, before passing to the asymptotic estimate of Theorem~\ref{mi-thm:one-sided}; Chapter~\ref{cs-chap} constructs a set \(\Phi_b\) dense enough for Problem~\ref{pr:dense}.
 
 \paragraph{In the Lean formalization.}
-In the Lean proof \cite{GL}, the parameters and the admissible data are \texttt{New.Parameters} and \texttt{New.Data}; Theorem~\ref{thm:remainder} is \texttt{New.Data.totalRemainder\_eq}, in \texttt{New/Reduction/PrimeSums.lean}; and the conclusion of Problem~\ref{pr:with-main} for every admissible datum, without further hypotheses, is \texttt{New.Data.primeRemainder\_le}, in \texttt{New/Reduction/OneSidedBound.lean}.
+In the Lean proof \cite{GL}, the parameters and the admissible data are \texttt{New.Parameters} and \texttt{New.Data}; Theorem~\ref{thm:remainder} is \path{New.Data.totalRemainder_eq} in \path{New/Reduction/PrimeSums.lean}.
 
 For the parameters of the proof, the version of Problem~\ref{pr:frobenius-partner} on the integers of \(E\) is \texttt{New.Parameters.}\allowbreak\texttt{natCast\_dvd\_pow\_sub\_galOfPlaceInt\_star} in \path{New/Derivatives/Field/PrimeDecomposition.lean}.
 
@@ -227,8 +198,7 @@ For the parameters of the proof, the version of Problem~\ref{pr:frobenius-partne
 \item[\ref{pr:cm-type}] Complex conjugation restricts to the nontrivial automorphism of \(K\).
 \item[\ref{pr:fibres}] \(\mathrm{cl}\) is a surjective homomorphism, and \(\varphi(q_1)/\varphi(q_0) = q_1/q_0\) when \(q_0\) and \(q_1\) have the same prime factors.
 \item[\ref{pr:frobenius-partner}] Apply Euler's criterion to \(-d\) and compare the two maps on the generators of \(A\).
-\item[\ref{pr:outside}] \(\mathrm{cl}\) is a homomorphism; if \(\gcd(n, q_1) > 1\), then \(n \not\equiv 1 \pmod{q_0}\).
-\item[\ref{pr:count}] Multiplication by \([-n]\) is a bijection of \(\Phi\); Problem~\ref{pr:outside}.
+\item[\ref{pr:count}] For \(n \equiv 1 \pmod{q_0}\), multiplication by \([-n]\) bijects the fibres of \(1\) and \(-1\).  For other \(n\), distinguish units from nonunits modulo \(q_1\).
 \item[\ref{pr:coef}] (i) \(d + 1 \equiv q_0/2 \pmod{q_0}\); for each odd prime \(p \mid q_0\), \(d \equiv -1 \pmod p\), and reciprocity.  (ii) Section~\ref{zi-sec:inert}.
 \item[\ref{pr:table}] \(p\) is inert in \(\Q(\sqrt{-7})\) exactly when \(p \equiv 3, 5, 6 \pmod 7\).
 \end{description}
@@ -236,21 +206,19 @@ For the parameters of the proof, the version of Problem~\ref{pr:frobenius-partne
 \subsection*{\S\ref{sec:thick}}
 \begin{description}
 \item[\ref{pr:thin}] (i) Compare \(y/n\) and \(\kappa([-n]\sigma)\) with \(a/x_1\).  (ii) Use the two possible weights at \([-n]\sigma\).
-\item[\ref{pr:thick-avg}] Write \((a/n - \kappa(\sigma))_+\) as \(H_{x_1}(n)\) plus a correction supported on \(\Phi_b\); Problem~\ref{pr:count}, and \(\lambda_{q_0}(n) = \lambda_1(n)\) for \(n \equiv 1 \pmod{q_0}\).
-\item[\ref{pr:sum-A}] Exchange the sums over \(\tau\) and \(n\); \eqref{eq:ramp-sum} three times, with \((q, z) = (1, x_1), (q_0, x), (q_0, x_1)\).
-\item[\ref{pr:main}] Problems~\ref{pr:fibres} and~\ref{pr:log-mean}.
+\item[\ref{pr:thick-avg}] Use \(H_{x_1}(n)\) plus a correction supported on \(\Phi_b\), and apply Problem~\ref{pr:count} to the correction.
+\item[\ref{pr:centered}] Sum Problem~\ref{pr:thick-avg} over \(n\).  Use \(f = \varphi(q_0)\#\Phi_a\) and average the two values of \(\log(a/\kappa(\sigma))\).
 \end{description}
 
 \subsection*{\S\ref{sec:two-scales}}
 \begin{description}
 \item[\ref{pr:solve}] Equation~\eqref{eq:rem}.
 \item[\ref{pr:dense}] \(\#\Phi_a > 0\).
-\item[\ref{pr:with-main}] Problem~\ref{pr:dense}, with \(\rem \le f a (\log b)^5/m\) and \(f/\#\Phi_b = \varphi(q_0)\,\#\Phi_a/\#\Phi_b \le \varphi(q_0) \log b\) (Problem~\ref{pr:fibres}).
 \end{description}
 
 \subsection*{Theorems}
 \begin{description}
-\item[\ref{thm:remainder}] Compare Problems~\ref{pr:sum-A} and~\ref{pr:main}.
+\item[\ref{thm:remainder}] Apply Problem~\ref{pr:centered} to the weights of the datum.
 \end{description}
 
 \begin{thebibliography}{SeA}
@@ -266,6 +234,7 @@ J.-P.~Serre, \emph{A Course in Arithmetic}, Grad. Texts in Math. \textbf{7}, Spr
 \bibitem[Wa]{Wa}
 L.~C.~Washington, \emph{Introduction to Cyclotomic Fields}, 2nd ed., Grad. Texts in Math. \textbf{83}, Springer, 1997.
 
+\bibitem[Liu]{Liu} B.~Liu, \emph{On a complete written proof of the Generalized Riemann Hypothesis for Dirichlet \(L\)-functions}, Hexagon preprint 2611.01218v1, 2026, \url{https://hexagonmath.org/2611.01218v1}.
 \end{thebibliography}
 
 \end{document}

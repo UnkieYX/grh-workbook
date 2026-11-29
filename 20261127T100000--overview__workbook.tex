@@ -31,6 +31,7 @@
 \externaldocument[ovl-]{20261126T030600--theorem-a-short-forms__workbook}
 \externaldocument[ovm-]{20261125T010000--rank-lemma-and-zero-estimate__workbook}
 \externaldocument[ovn-]{20261126T020210--bessel-poincare-series-and-their-gram-operators__workbook}
+\externaldocument[ovsd-]{20261125T000000--slope-method__workbook}
 \externaldocument[ovo-]{20261126T030100--a-twist-for-each-prime__workbook}
 \externaldocument[ovp-]{20261126T040200--theorem-c__workbook}
 \externaldocument[ovq-]{20261126T030700--the-determinant-of-a-chain__workbook}
@@ -246,11 +247,11 @@ the count gives
 \end{equation}
 where \(R_1\) is the remainder with modulus \(1\).
 The second cutoff \(x_1\) lets the progression constant cancel in
-the difference (Problem~\ref{ovh-pr:sum-A}).  The CM period and
+the difference (Problem~\ref{ovh-pr:centered}).  The CM period and
 Stirling's formula give the constant of the unrestricted sum on
 the size side, and the level at the prime \(N\) pays for the
 remaining excess up to the allowed error (Chapter~\ref{ovsize-chap},
-Problems~\ref{ovsize-pr:excess} and~\ref{ovsize-pr:level-pays}).
+Problems~\ref{ovsize-pr:factorial-excess} and~\ref{ovsize-pr:level-pays}).
 
 The prime number theorem in progressions bounds the remainders at
 \(x_1\).  The existence theorem in Chapter~\ref{ovg-chap} (\emph{The data}) lets us
@@ -355,13 +356,13 @@ By B and A there are \(n \ge d_T/2\) independent vectors in \(T\),
 images of integral forms with short lifts, spanning a subspace of
 codimension at most \(4 d_T/b^2\).  Let
 \(F' := f a (\log b)^3 \log(1 + 2b^2)\).  By Hadamard's inequality
-(Problem~\ref{pr:hadamard}), A gives the bound
+(Theorem~\ref{ovsd-thm:hadamard}), A gives the bound
 \(c := n (H - m \cdot \rem + F)\) for the logarithm of the Gram
 determinant of the lifts, at every conjugate.  A bounds the index for each translate
 and B the number of translates; together they bound the logarithm
 of the index by \(\delta := 10 d_T F'\).  The index enters twice,
 once for each side of the Gram pairing
-(Problem~\ref{pr:columns}).
+(Problems~\ref{ovo-pr:val} and~\ref{ovo-pr:complete}).
 
 Since \(H \ge 0\) (Problem~\ref{ovg-pr:main}), \(F \ge 0\) and
 \(n \le d_T\), we may replace \(n(H+F)\) by \(d_T(H+F)\); in the
@@ -379,18 +380,6 @@ Subtracting \(d_T H\) leaves \eqref{eq:main}
 (Problem~\ref{pr:compare}), and \eqref{eq:main} gives the target at
 integers (Problem~\ref{pr:final}).  The passage from integers to
 real \(y\) is in Chapter~\ref{ovi-chap} (\emph{The main inequality}).
-
-\begin{problem}[Hadamard's inequality]\label{pr:hadamard}
-  The Gram determinant \(\det(\langle v_i, v_j \rangle)\) of vectors
-  \(v_1, \dots, v_n\) in a positive definite Hermitian space is at
-  most \(\prod_j \lVert v_j \rVert^2\).
-\end{problem}
-
-\begin{problem}\label{pr:columns}
-  For an \(n \times n\) complex matrix \(P\), replacing the vectors
-  \(v_j\) by \(\sum_i P_{ij} v_i\) multiplies their Gram determinant
-  by \(\lvert \det P \rvert^2\).
-\end{problem}
 
 \begin{problem}\label{pr:compare}
   Let \(d_T > 0\), \(d_T/2 \le n \le d_T\) and \(F, F' \ge 0\).  Then
@@ -630,11 +619,6 @@ The numbers are defined in
 \item[\ref{pr:ramp}] \(b = a/x\).
 \item[\ref{pr:sqrt}] Apply the inequality of the arithmetic and
   geometric means to \(1/m\) and \(m/x\).
-\item[\ref{pr:hadamard}] For independent vectors, apply
-  Gram--Schmidt.  It does not change the determinant and does not
-  increase lengths.
-\item[\ref{pr:columns}] With the pairing conjugate-linear in the first
-  variable, the new Gram matrix is \(P^* G P\).
 \item[\ref{pr:compare}] Subtract \(d_T H\), then divide by \(n\).
 \item[\ref{pr:final}] Divide \eqref{eq:main} by
   \(m a \lvert \Phi_b \rvert\) and solve \eqref{eq:rem} for
