@@ -1312,6 +1312,10 @@
       else area.append(panel);
     };
     place();
+    // The feedback links may be added or moved after the panel.
+    new MutationObserver(() => {
+      if (panel.open && panel.nextElementSibling?.matches("button, span")) place();
+    }).observe(area, {childList: true});
     const sync = () => {
       control.textContent = panel.open ? "Hide hint" : "Hint";
       control.setAttribute("aria-expanded", String(panel.open));

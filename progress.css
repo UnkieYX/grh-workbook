@@ -812,6 +812,8 @@ details.leanremark > summary {
     display: block;
 }
 
+/* Closed, the panel must not break the row of links around it. */
+.problem-hint:not([open]),
 .problem-hint > summary {
     display: none;
 }
