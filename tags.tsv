@@ -1432,7 +1432,7 @@
 23EL	20261127T100000	sec:difficulty
 23EM	20261127T100000	sec:trust
 23EN	20261127T100000	sec:notation
-23EP	20261125T001000	pr:R-tail
+23EP	20261125T001000	pr:R-tail	retired -> 22Z6; merged into pr:R-limit
 23EQ	20261125T005000	pr:mean-main
 23ER	20261125T005000	pr:frobenius-partner
 23ES	20261125T001000	pr:landau-taylor
