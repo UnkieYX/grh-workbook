@@ -126,7 +126,7 @@ In this situation $H(\sigma)$ is bounded below for real $\sigma \in (\sigma_c, \
 An upper bound for a function whose transform has positive residues at its real poles excludes poles to the right of the bound.  Let $A \colon [1, \infty) \to \R$ be measurable and bounded on compact sets, let $\beta > 0$, and suppose that $\int_1^\infty \lvert A(x) \rvert x^{-\sigma-1} \, d x < \infty$ for some real $\sigma$.  Suppose that $\int_1^\infty A(x) x^{-s-1} \, d x$ continues to a meromorphic function $\Phi$ on $\Re s > \beta$ whose poles are simple, and that the residue of $\Phi$ at every real pole is positive.
 
 \begin{problem}\label{pr:polar}
-Suppose that $A(x) \le x^\beta$ for all large $x$, and let $\sigma_c$ be the abscissa of $x^\beta - A(x)$ as above.  If $\sigma_c > \beta$, then $\sigma_c$ is a pole of $\Phi$, and the transform of $x^\beta - A(x)$ tends to $-\infty$ along the real axis as $\sigma \downarrow \sigma_c$.  Hence $\sigma_c \le \beta$.
+Suppose that $A(x) \le x^\beta$ for all large $x$.  Let $\sigma_c$ be the infimum of the real $\sigma$ with $\int_1^\infty \lvert x^\beta - A(x) \rvert x^{-\sigma-1} \, d x < \infty$, and let $H(s) := \int_1^\infty (x^\beta - A(x)) x^{-s-1} \, d x$ for $\Re s > \sigma_c$.  If $\sigma_c > \beta$, then $\sigma_c$ is a pole of $\Phi$, and $H(\sigma) \to -\infty$ as $\sigma \downarrow \sigma_c$.  Hence $\sigma_c \le \beta$.
 \end{problem}
 
 \begin{theorem}\label{thm:landau-polar}
@@ -261,7 +261,7 @@ Let $M \ge 1$.  If for every $\beta > 1/2$ the hypothesis of Theorem~\ref{thm:di
 \begin{description}
 \item[\ref{pr:landau-taylor}] The bounded initial interval contributes an entire function.  On the tail, the exponential series for $x^{c-b}$ has nonnegative terms, so Tonelli's theorem applies.
 \item[\ref{pr:below}] Split the integral at $X_0$.
-\item[\ref{pr:polar}] By Theorem~\ref{thm:landau}, $\sigma_c$ is a singularity of the transform $1/(s-\beta) - \Phi(s)$ of $x^\beta - A(x)$, which is meromorphic in $\Re s > \beta$.  Compare the sign of its residue at $\sigma_c$ with Problem~\ref{pr:below}.
+\item[\ref{pr:polar}] The function $x^\beta - A(x)$ satisfies the hypotheses at the start of this section.  By Theorem~\ref{thm:landau}, $\sigma_c$ is a singularity of $H$, and $H(s) = 1/(s-\beta) - \Phi(s)$ is meromorphic in $\Re s > \beta$.  Compare the sign of its residue at $\sigma_c$ with Problem~\ref{pr:below}.
 \item[\ref{pr:zeta-negative}] Consider $(1 - 2^{1-\sigma})\zeta(\sigma) = \sum_{n \ge 1} (-1)^{n-1} n^{-\sigma}$.
 \item[\ref{pr:rh-from}] Use Theorem~\ref{thm:one-sided} and the symmetry $\rho \mapsto 1 - \rho$.
 \item[\ref{pr:two-poles}] $2\cos(t\log x) = x^{it} + x^{-it}$.
