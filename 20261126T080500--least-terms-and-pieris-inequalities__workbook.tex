@@ -193,12 +193,10 @@ For the invariant of Problem~\ref{pr:invariant},
 For \((b,c)=(1,1)\), the auxiliary polynomial has degree \(750=\po(\alpha)\) and multiplicity \(30=\zo(\alpha)\) at each point of \(\F_{25}\).
 \end{problem}
 
-In the field model, depth is \(b+c\), so \(\Deep_1\) is the space of forms whose \((0,0)\) coefficient vanishes in every \(\GL_2(\F_{25})\)-translate (Definition~\ref{d4-def:deep}).  The next problem computes the dimension of \(\Deep_1\) in small degrees and identifies the possible least terms in degree \(5\).
+In the field model, depth is \(b+c\), so \(\Deep_1\) consists of the forms whose \((0,0)\) coefficient vanishes in every \(\GL_2(\F_{25})\)-translate (Definition~\ref{d4-def:deep}).
 
 \begin{problem}\label{pr:deep-ranks}
-(i) Verify by computer that for \(\mu=5,6\) the linear map recording the coefficients at the pairs in Problem~\ref{pr:cone} in each of the \(26\) translates from Problem~\ref{d4-pr:cycle-model} has rank \(36,49\), respectively.  The maps recording just the \((0,0)\) coefficient have rank \(26\) in both degrees.  Thus \(\dim\Deep_1=10,23\), as in Problem~\ref{d4-pr:deep-table}.
-
-(ii) For \(0\le\mu\le4\), \(\Deep_1=0\).  If \(0\ne F\in\Deep_1\) and \(\mu=5\), a term attaining the least weight among all \(\SL_2(\F_{25})\)-translates has pair \((1,0)\) or \((0,1)\), with \((\po,\zo)\) equal to \((725,25)\) or \((625,5)\), respectively.
+For \(0\le\mu\le4\), \(\Deep_1=0\).  If \(0\ne F\in\Deep_1\) and \(\mu=5\), each term of least weight among all \(\SL_2(\F_{25})\)-translates has pair \((1,0)\) or \((0,1)\).
 \end{problem}
 
 The general root lemma extends the bound on defects to cycles with more variables and to coefficients in a ring.
@@ -227,8 +225,6 @@ In \cite{GL}, Theorem~\ref{thm:root} is \tl{FrobeniusCycle.\allowbreak defect\_\
 The one-letter volume formula in Problem~\ref{pr:cone-share} is \tl{volume\_\allowbreak real\_\allowbreak pieriCone\_\allowbreak inter\_\allowbreak degreeSlab\_\allowbreak one} in \tl{PieriCone.lean}.  The volume fraction used in D4 is given by \tl{FrobeniusCycle.\allowbreak prod\_\allowbreak mul\_\allowbreak volume\_\allowbreak defectCone\_\allowbreak inter\_\allowbreak degreeSlab} in \tl{DefectCount.lean}.
 \end{leanremark}
 
-The hints give starting points for the binary-form and flag counts, then for the auxiliary polynomial and the dimension calculation over \(\F_{25}\).
-
 \section*{Hints}
 
 \subsection*{\S\ref{sec:one-letter}}
@@ -249,7 +245,7 @@ The hints give starting points for the binary-form and flag counts, then for the
 \item[\ref{pr:aux-zeros}] Apply Problem~\ref{pr:substitution} to a translate of \(F\).  Compare the output weights of \(\xv_0\) and \(\yv_0\).
 \item[\ref{pr:root-model}] For \(d_0\), use Problem~\ref{d4-pr:one-variable}(i).  For \(d_1\), try renumbering the letters and rows.
 \item[\ref{pr:aux-invariant}] Substitute in the two factors separately.
-\item[\ref{pr:deep-ranks}] In SageMath, use \tl{monomial\_coefficient} and \tl{rank}.  For (i), write each matrix as a lower triangular matrix times one of the representatives.
+\item[\ref{pr:deep-ranks}] Combine Problems~\ref{pr:root-model} and~\ref{pr:cone}, using the vanishing at \((0,0)\).
 \end{description}
 
 \begin{thebibliography}{GL}
