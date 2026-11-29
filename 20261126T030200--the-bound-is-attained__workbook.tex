@@ -108,16 +108,15 @@ The proof works with curves whose complex multiplication is by \(K = \Q(\sqrt{-d
 \[
   \rho_p := \frac{c_p}{q_p - 1}, \qquad \gamma_p := \frac{1}{p-1} - \rho_p .
 \]
-For the lemniscate at \(p \equiv 3 \pmod 4\) we used \(\gamma_p = p/(p^2-1)\); by Problem~\ref{pr:gamma-cases} the two agree at inert primes.
 
 \begin{problem}\label{pr:gamma-cases}
 \(\gamma_p = 0\), \(p/(p^2-1)\), \(1/(2(p-1))\) according as \(p\) is split, inert or ramified in \(K\).  The inert value is the rate \(\gamma_p\) of Section~\ref{sec:powers}.
 \end{problem}
 
-Let \(\Lambda \subset \C\) be a lattice with \(\Oc_K\Lambda \subseteq \Lambda\), let \(t \in \C\) with \(t \notin \Lambda\), \(2t \in \Lambda\), and \(\omega t, \bar\omega t \notin \Lambda\) for \(\omega = (1 + \sqrt{-d})/2\), and let \(a_1 \in \C\) with \(a_1^2 = 12\wp(t)\); assume the normalization \(g_2(\Lambda) = 12\wp(t)^2 - 4\).  Let \(y(z)\) be the Taylor series at \(0\) of \(\tfrac12\bigl(\wp'(z + t) - a_1(\wp(z + t) - \wp(t))\bigr)\), with \(\eta\) applied to its coefficients, and write \(\mathfrak o\) for the valuation ring of \(\C_p\).  The normalized equation \(y^2+a_1xy=x^3+x\), with \(x(z)\) obtained from \(\wp(z+t)-\wp(t)\) by applying \(\eta\) to its Taylor coefficients, has \(a_1 \in \mathfrak o\) and unit discriminant \(a_1^4-64\) by the half-period calculation of \cite[\S20.1]{Liu}.
+Let \(\Lambda \subset \C\) be a lattice with \(\Oc_K\Lambda \subseteq \Lambda\) and write \(\wp=\wp_\Lambda\) for its Weierstrass function.  Let \(t \in \C\) with \(t \notin \Lambda\), \(2t \in \Lambda\), and \(\omega t, \bar\omega t \notin \Lambda\) for \(\omega = (1 + \sqrt{-d})/2\), and let \(a_1 \in \C\) with \(a_1^2 = 12\wp(t)\).  Assume the normalization \(g_2(\Lambda) = 12\wp(t)^2 - 4\).  Let \(y(z)\) be the Taylor series at \(0\) of \(\tfrac12\bigl(\wp'(z + t) - a_1(\wp(z + t) - \wp(t))\bigr)\), with \(\eta\) applied to its coefficients, and write \(\mathfrak o\) for the valuation ring of \(\C_p\).  Write \(\mathfrak o[[y]]=\{\Psi(y(z))\mid \Psi\in\mathfrak o[[W]]\}\), with \(W\) a formal variable.  In the \(p\)-adic formulas write \(a_1\) for \(\eta(a_1)\).  The normalized equation \(y^2+a_1xy=x^3+x\), with \(x(z)\) obtained from \(\wp(z+t)-\wp(t)\) by applying \(\eta\) to its Taylor coefficients, has \(a_1 \in \mathfrak o\) and unit discriminant \(a_1^4-64\) by the half-period calculation of \cite[\S20.1]{Liu}.
 At \((0,0)\) the equation has a unit \(x\)-derivative and zero \(y\)-derivative, so the formal implicit function theorem gives \(x\in y^2\mathfrak o[[y]]\).  Translation to \((0,0)\) gives the integral formal group with parameter \(y(z)=z+O(z^2)\), and \(y'=1+3x^2-a_1 y\) gives integral differentiation.
 
-The CM endomorphisms extend over the good model, so \(y(az)\in\mathfrak o[[y]]\) for \(a\in\Oc_K\).  The series for \([\pi_p]\) has order at most \(q_p\) after reduction modulo the maximal ideal of \(\mathfrak o\), by the special-fibre degree bound, applied at a split prime to a principal power of the prime above \(p\) selected by \(\eta\) \cite[\S37.1]{Liu}.
+For \(a\in\Oc_K\), the CM endomorphism \([a]\) extends over the good model and has parameter \(y(\eta(a)z)\in\mathfrak o[[y]]\).  For \(a\ne0\) the order \(i(a)\) of this series modulo the maximal ideal of \(\mathfrak o\) is at most the degree \(a\bar a\) on the special fiber.  At a split prime take a principal power \(\mathfrak p^h=(a)\) of the prime selected by \(\eta\).  Since \(\eta(\bar a)\) is a unit and \(a\bar a=p^h\), composition gives \(i(p)^h=i(a)i(\bar a)=i(a)\le p^h\).  Thus \(i(\pi_p)\le q_p\) at every prime \cite[\S37.1]{Liu}.
 
 The following two problems give Liu's averaging and rescaling \cite[\S37.1]{Liu}.
 
@@ -148,7 +147,7 @@ Let \(d \equiv 7 \pmod 8\) be prime, \(\Lambda\), \(t\), \(a_1\) as above, \(p\)
 \end{theorem}
 
 \begin{leanremark}
-\raggedright The Lean proof \cite{GL} states Theorem~\ref{thm:katz} in the form \(\lvert n!\,[z^n]g\rvert_p \ge (p^{-\gamma_p})^n\).  The declaration is \path{New.CMLattice.katz_divisibility_limit} in \path{grh/src/New/Derivatives/Sharpness/OneCurve.lean}.
+\raggedright In the Lean proof \cite{GL}, \path{New.CMLattice.katz_divisibility_limit} in \path{grh/src/New/Derivatives/Sharpness/OneCurve.lean} states that for every \(n\ge0\) there is \(g\in\mathfrak o[[y]]\) with \(\lvert n!\,[z^n]g\rvert_p \ge p^{-\gamma_p n}\).
 \end{leanremark}
 
 The proof uses Theorem~\ref{thm:katz} in many variables, along a linear form whose coefficients are units.

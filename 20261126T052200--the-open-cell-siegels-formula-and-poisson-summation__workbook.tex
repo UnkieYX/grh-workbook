@@ -92,7 +92,7 @@ Consider a block of the link second moment for \(\disc(\gamma)\ne0\) over an ope
 At a split finite place the norm in rank \(k\) is the pairing of a vector and a covector.  At infinity it is the squared Euclidean norm on \(\C^k\).
 
 \begin{problem}\label{pr:split-norm}
-For \(\beta\in\mathbb F_q^\times\), the equation \(x\cdot y=\beta\) on \(\mathbb F_q^k\times\mathbb F_q^k\) has \((q^k-1)q^{k-1}\) solutions.
+Let \(q\) be a prime power and \(\beta\in\mathbb F_q^\times\).  The equation \(x\cdot y=\beta\) on \(\mathbb F_q^k\times\mathbb F_q^k\) has \((q^k-1)q^{k-1}\) solutions.
 \end{problem}
 
 \begin{problem}\label{pr:real-density}
@@ -115,7 +115,7 @@ where \([g]\) runs over the classes at level \(K'\), and \(\mathrm{Aut}(g)\) is 
 
 Definiteness gives convergence of the theta integral.  At a split place the general linear group is transitive on pairs of nonzero vectors and covectors of a prescribed pairing, including zero, by choosing an adapted basis.  Weil's formula applies in rank \(k>2\) with the quotient measure and stabilizer normalization \cite[\S44, Theorem~2; \S52, Theorem~5 and (41); \S53, (43)]{We65}.
 
-For the data, \(E/F\) is unramified at finite places, since inertia fixes at least one of the two factors of coprime discriminants in \(E=K(\zeta_{q_1})\) and hence omits complex conjugation.  The finite vector measure gives \(\Oh\) volume \(2^f|d_E|^{-1/2}\) per coordinate, by the covolume of \(\mathcal O_E\) in \(\C^f\).  For finite Fourier inversion in the norm value, use the phase \(\psi_f(\zeta(u^*u-\beta)/2)\) for \(\zeta\in\A_{F,f}\), where \(\psi_f\) is the standard finite character of \(E\).  The trace \(E/F\) cancels the factor \(1/2\).  The finite Fourier measure gives the codifferent of \(F\) volume \(|d_F|^{1/2}=|d_E|^{1/4}\), since its real covolume is \(|d_F|^{-1/2}\).  Thus the factor \(|d_E|^{1/4}\) is needed when the finite Fourier measure gives the codifferent volume one.
+For the data, \(E/F\) is unramified at finite places, since inertia fixes at least one of the two factors of coprime discriminants in \(E=K(\zeta_{q_1})\) and hence omits complex conjugation.  Write \(d_E,d_F\) for the discriminants of \(E,F\).  The finite vector measure gives \(\Oh\) volume \(2^f|d_E|^{-1/2}\) per coordinate, by the covolume of \(\mathcal O_E\) in \(\C^f\).  For finite Fourier inversion in the norm value, use the phase \(\psi_f(\zeta(u^*u-\beta)/2)\) for \(\zeta\in\A_{F,f}\), where \(\psi_f\) is the standard finite character of \(E\).  The trace \(E/F\) cancels the factor \(1/2\).  The measure dual to the finite norm-value measure gives the finite codifferent of \(F\) volume \(|d_F|^{1/2}=|d_E|^{1/4}\), since the codifferent has real covolume \(|d_F|^{-1/2}\).  With the measure giving the finite codifferent volume one, multiply the Fourier integral by \(|d_E|^{1/4}\).
 
 Apply Theorem~\ref{thm:siegel} at \(\beta=(\lE\,\overline{\lE}-N^2)/N\) for each contributing last entry.  The finite densities give the factor \(1+b^{-6}\) in the upper bound below.
 
@@ -159,7 +159,7 @@ The entrywise product of two positive semidefinite matrices of the same size is 
 
 In the proof, the form on pairs of heads with a common last entry is the entrywise product of positive semidefinite kernels, one at each infinite place and one at the finite places.  By Problem~\ref{pr:schur} the product kernel is positive semidefinite on these heads.  At each stage the sum of the kernel over all pairs with a common entry is real and nonnegative.  Nonnegativity is what Theorem~\ref{thm:poisson} below needs.
 
-At the zero frequency the integral over a common entry gives the preceding form.  The full correlation of \(W_\tau\), of squared norm \(\#I_\tau\) (Theorem~\ref{m1-thm:bessel-system}), has squared integral \((\#I_\tau)^2/d_\tau\) by Problem~\ref{b1-pr:coefficient}.  After normalization the truncated length-zero form is bounded by \((1+b^{-10})/d_\tau\).  This accounts for the factor \(\prod_\tau d_\tau^{-1}=1/\deg\) in \(c_{\mathrm{bot}}\).
+At the zero frequency the integral over a common entry gives the preceding form.  By Theorem~\ref{m1-thm:bessel-system}(b), \(\|W_\tau\|_2^2=\#I_\tau\), so its full correlation has squared \(L^2\)-norm \((\#I_\tau)^2/d_\tau\) by Problem~\ref{b1-pr:coefficient}.  After normalization the truncated length-zero form is bounded by \((1+b^{-10})/d_\tau\).  This accounts for the factor \(\prod_\tau d_\tau^{-1}=1/\deg\) in \(c_{\mathrm{bot}}\).
 
 \begin{theorem}[one-sided Poisson summation]\label{thm:poisson}
 Let \(E\) be a totally complex number field with chosen complex embeddings, \(\psi\) the standard character of \(\A_E/E\), and \(du\) the Haar measure on \(\A_E\) for which \(E\) has covolume \(1\).  Let \(\mathfrak f\colon\A_E\to\R\) be nonnegative and integrable, and lower semicontinuous at each point of a finite set \(\Zc\subset E\), and put \(\hat{\mathfrak f}(l):=\int\mathfrak f(u)\psi(-lu)\,du\).  If \(\sum_{l\in\Zc'}\lvert\hat{\mathfrak f}(l)\rvert\le c_{\mathfrak f}\) for every finite \(\Zc'\subset E\), then \(\sum_{u\in\Zc}\mathfrak f(u)\le c_{\mathfrak f}\).

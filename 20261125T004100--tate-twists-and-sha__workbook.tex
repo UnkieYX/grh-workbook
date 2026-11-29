@@ -164,8 +164,6 @@ For \(k\ge1\), Euler's evaluation gives \(\lvert B_{2k}\rvert = 2(2k)!\zeta(2k)/
 For \(k \ge 1\), \(\log \lvert \num(B_{2k}/2k) \rvert \le 2k \log(2k) + 3\).
 \end{problem}
 
-For the CM field of Chapter~\ref{da-chap}, Theorem~\ref{thm:oddsha} gives one integer \(X_{\mathrm{odd}}\) that bounds the lengths of the cocycle modules for all primes, coefficient rings and levels, with \(0\le e<5r\) and \(r\) the target rank.
-
 \section{Odd cocycles}\label{sec:odd}
 
 In this section \(\ell\) is any prime.  Fix an embedding \(\overline{\Q} \subset \mathbb{C}\), and let \(c \in \Gal(\overline{\Q}/\Q)\) be complex conjugation.  Let \(E \subset \overline{\Q}\) be a CM field, \(G_E := \Gal(\overline{\Q}/E)\), and \(\chi := \chi_\ell|_{G_E}\).  Then \(c G_E c = G_E\) and \(\chi(cgc) = \chi(g)\).  For a place \(\mathfrak{P}\) of \(\overline{\Q}\) let \(D_{\mathfrak{P}} \supseteq I_{\mathfrak{P}}\) be its decomposition and inertia groups in \(G_E\).  Let \(\Oc\) be the ring of integers of a finite extension of \(\Ql\), with valuation \(v_\Oc\) normalized by \(v_\Oc(\pi) = 1\) on a uniformizer \(\pi\) and \(v_\Oc(0) = \infty\); for \(n \ge 0\) let \(\Oc_n := \Oc/\ell^n\Oc\), and write \(\Oc_n(-e)\) for this quotient with \(g \in G_E\) acting by \(\chi(g)^{-e}\).  We write \(\len\) for length over \(\Oc\), with values in \(\{0, 1, \dots, \infty\}\).
@@ -263,7 +261,7 @@ Let \(N,t,E,X_{\mathrm{odd}}\) be as in Theorem~\ref{thm:oddsha}.  For each prim
 \]
 \end{problem}
 
-This is the analogue of Problem~\ref{pr:one-number}.  Chapter~\ref{dl-chap} applies Theorem~\ref{thm:oddsha} to the field \(E\) of Chapter~\ref{da-chap}, with \(t = 5r\).  In the proof, the resulting term in the denominator error at \(\ell\) is \(t\,v_\ell(X_{\mathrm{odd}})\).  For every finite set \(T\) of primes its contribution to the weighted sum is \(t\sum_{\ell\in T} v_\ell(X_{\mathrm{odd}})\log\ell \le t\log X_{\mathrm{odd}}\).
+This is the analogue of Problem~\ref{pr:one-number}.  For target rank \(r\), the proof takes \(t=5r\) in Theorem~\ref{thm:oddsha}.  The resulting term in the denominator error at \(\ell\) is \(t\,v_\ell(X_{\mathrm{odd}})\).  For every finite set \(T\) of primes its contribution to the weighted sum is \(t\sum_{\ell\in T} v_\ell(X_{\mathrm{odd}})\log\ell \le t\log X_{\mathrm{odd}}\).
 
 \section*{Hints}
 

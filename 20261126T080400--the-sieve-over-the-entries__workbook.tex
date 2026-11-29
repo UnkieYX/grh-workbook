@@ -131,7 +131,7 @@ Let \(\Cs\) be a commutative ring with a \(\sigma\)-finite measure, \(\psi\colon
 \item[(i)] \(\psi(0)=1\);
 \item[(ii)] for \(i\le n\), heads \(\hh,\hh'\) and \(l\in\Cs\), the function \(u\mapsto\psi(lu)\,\Jc_{i+1}(\hh[i{:}u],\hh'[i{:}u])\) is integrable; its integral is \(\Jc_i(\hh,\hh')\) if \(l=0\), and has modulus at most \(\dec(l)\wt_i(\hh)\wt_i(\hh')\) if \(l\) is a unit;
 \item[(iii)] for every finite family of heads with a common entry at position \(n\), the matrix of the values of \(\Jc_{n+1}\) on its pairs is positive semidefinite;
-\item[(iv)] \(\Jc_{n+1}\) is continuous on pairs of heads with a common entry at position \(n\).  After common replacements by \(u^\times\) in such a pair it is jointly measurable in the replacement variables;
+\item[(iv)] \(\Jc_{n+1}\) is continuous on the subspace of pairs of heads with a common entry at position \(n\), with the product topology on heads.  After common replacements by \(u^\times\) in such a pair it is jointly measurable in the replacement variables;
 \item[(v)] \(\lvert\Jc_0(\hh,\hh')\rvert\le\cm\);
 \item[(vi)] for \(i<n\), if \(l:=\inv(\hh_i)-\inv(\hh'_i)\) is a unit, then \(\lvert\Jc_{i+1}(\hh,\hh')\rvert\le\dec(l)\wt_{i+1}(\hh)\wt_{i+1}(\hh')\).
 \end{enumerate}
@@ -161,13 +161,13 @@ For the recurrence fix a sieve system \((\Jc_i)\) of length \(\varrho\) over \(\
 for every \(a\ge0\), every \(\mathbf c=(c_\tau)\in\prod_\tau\C\) with \(c_\tau=0\) or \(\lvert c_\tau\rvert\ge2\pi/\lvert\tau(\delta_E)\rvert\) at each \(\tau\), and every finite set \(\Zc'\) of nonzero elements of \(E\) integral outside \(\Pf\).  For \(i\le\varrho\) and \(u\in\Cs\) put \(\ff_i(u):=\sum_{\hh,\hh'\in\Ec^i}\Jc_{i+1}(\hh[i{:}u],\hh'[i{:}u])\), so that \(\Sigma_{i+1}=\sum_{\ee\in\Ec}\ff_i(\ent_i(\ee))\).
 
 \begin{problem}\label{pr:nonneg}
-Let \(i\le n\) and let \(\hh^1,\dots,\hh^m\) be heads with a common entry at position \(i\).  For \(\boldsymbol u=(u_{i+1},\dots,u_n)\), let \(\hh^a_{\boldsymbol u}\) be \(\hh^a\) with this suffix inserted at positions \(i+1,\dots,n\) using \(u_j^\times\).  Then
+In a sieve system of length \(n\), let \(0\le i\le n\) and let \(\hh^1,\dots,\hh^m\) be heads with a common entry at position \(i\).  For \(\boldsymbol u=(u_{i+1},\dots,u_n)\), let \(\hh^a_{\boldsymbol u}\) be \(\hh^a\) with this suffix inserted at positions \(i+1,\dots,n\) using \(u_j^\times\).  Then
 \[
  \sum_{a,b}\Jc_{i+1}(\hh^a,\hh^b)
  =\int_{\Cs^{n-i}}\sum_{a,b}\Jc_{n+1}(\hh^a_{\boldsymbol u},\hh^b_{\boldsymbol u})\,d\boldsymbol u
  \ge0 .
 \]
-For the data, \(\ff_i\) is nonnegative and lower semicontinuous at each \(\ent_i(\ee)\).
+For \(n=\varrho\) in the recurrence, \(\ff_i\) is nonnegative and lower semicontinuous at each \(\ent_i(\ee)\).
 \end{problem}
 
 \begin{problem}\label{pr:zero-frequency}

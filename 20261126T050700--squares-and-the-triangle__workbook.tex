@@ -158,14 +158,22 @@ For (A) we use the three Fourier factors in Liu's calculation
 \cite[(GC3)]{Liu}.  Write \(N := r+nt\).  The two kernel reversals
 give squared-modulus factors \((\#\mathfrak R)^{-N(N+t)}\) and
 \((\#\mathfrak R)^{(N+t)(N+2t)}\), by the unitary normalization of
-Fourier transforms on the two rectangular matrix spaces.  Between
-them, the reversed square has \(\ex_0=1\)
+Fourier transforms on the two rectangular matrix spaces.
+
+At \(w\in\cM\cup Q_\vartheta\), let \(\chi_w\) be the determinant
+character in the reversal and \(e_w\) the restriction of its primitive
+additive character.  By Problem~\ref{pr:square-char}, \(\chi_w\) is
+nontrivial at every \(w\), so the determinant Gauss sum has the following
+squared modulus \cite{Ko63}.
+\[
+  G := \prod_{w\in\cM\cup Q_\vartheta}
+  \sum_{D\in\GL_t(k_w)} \chi_w(\det D)e_w(\operatorname{tr}D),
+  \qquad \lvert G\rvert^2=(\#\mathfrak R)^{t^2}.
+\]
+Between the two reversals the square has \(\ex_0=1\)
 (Problem~\ref{pr:square-ranks}) and contributes
-\(\lvert G(\#\mathfrak R)^{Nt}\rvert^{-2}\).  Here
-\(\lvert G\rvert^2 = (\#\mathfrak R)^{t^2}\) by the determinant
-Gauss sum on the \(t\times t\) block over each residue field
-\cite{Ko63}, and the free
-\(N\times t\) block gives \((\#\mathfrak R)^{Nt}\).
+\(\lvert G(\#\mathfrak R)^{Nt}\rvert^{-2}\), with
+\((\#\mathfrak R)^{Nt}\) from the free \(N\times t\) block.
 All other factors in the squared modulus are independent of the twist.
 
 \begin{problem}\label{pr:square-product}

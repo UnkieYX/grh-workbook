@@ -181,9 +181,9 @@ Both comparisons are read from the rewritten Lean proof \cite{GL}.  For the corr
 
 \section{Auxiliary places and root chains}\label{sec:auxiliary}
 
-At the raised level of Chapter~\ref{n2-chap}, use the finite adelic group \(G_f\), rational group \(\Gamma=U(F^+)\) and standard compact \(K=\mathcal K_0\) of Section~\ref{gr-sec:spherical}.  The Taylor--Wiles places \(w_j\) (Definition~\ref{n2-def:tw}) are away from \(\ell\), and the pairs \(\{w_j,\bar w_j\}\) are disjoint from the old and twist places and their conjugates.  Let \(\pi\colon K\to\prod_j\GL_n(k_{w_j})\) be reduction in the split coordinates, and \(K^1=\ker\pi\).  The set \(\Gamma\backslash G_f/K^1\) is finite by class-number finiteness for definite groups \cite[Prop.~4.3]{Gross}.  Let \(n_{\mathrm{st}}\) be a common multiple of the orders of the finite groups \(K\cap g^{-1}\Gamma g\).
+In rank \(n\), use the finite adelic group \(G_f\), rational group \(\Gamma=U(F^+)\) and standard compact \(K=\mathcal K_0\) of Section~\ref{gr-sec:spherical}.  Fix a weight and two finite sets of places, the old and twist places, with local compact subgroups of \(K\) and characters on them.  Let \(w_j\) run through a finite set of split places away from \(\ell\) whose pairs \(\{w_j,\bar w_j\}\) are disjoint from one another and from the old and twist places and their conjugates.  Let \(\pi\colon K\to\prod_j\GL_n(k_{w_j})\) be reduction in the split coordinates, and \(K^1=\ker\pi\).  The set \(\Gamma\backslash G_f/K^1\) is finite by class-number finiteness for definite groups \cite[Prop.~4.3]{Gross}.  Let \(n_{\mathrm{st}}\) be a common multiple of the orders of the finite groups \(K\cap g^{-1}\Gamma g\).
 
-The forms at the raised level have principal level at the pairs \(\{w_j,\bar w_j\}\) and satisfy the old and twist character conditions at their respective compact subgroups of \(K\).  A residue element acts by a lift supported on the raised pairs, with right translation denoted by \(\rho\).  Integrality means integral coordinates under \(\iota\) at all \(g\) whose components above \(\ell\) are in the standard compact.
+The forms at the raised level have principal level at the pairs \(\{w_j,\bar w_j\}\), satisfy the old and twist character conditions at the chosen compact subgroups, and have full compact level elsewhere.  A residue element acts by a lift supported on the raised pairs, with right translation denoted by \(\rho\).  Integrality means integral coordinates under \(\iota\) at all \(g\) whose components above \(\ell\) are in the standard compact.
 
 \begin{problem}\label{pr:raised-level-trace}
 For a subgroup \(D\) of \(\prod_j\GL_n(k_{w_j})\), the stabilizer of \(x=\Gamma gK^1\) in \(D\) is \(D_x=D\cap\pi(K\cap g^{-1}\Gamma g)\).  Give one point of each \(D\)-orbit weight \(n_{\mathrm{st}}/|D_x|\), and the other points weight zero.  Multiplication by the pullback of these weights defines an integral endomorphism \(\Psi\) of the raised-level forms, with
@@ -192,7 +192,7 @@ For a subgroup \(D\) of \(\prod_j\GL_n(k_{w_j})\), the stabilizer of \(x=\Gamma 
 \]
 \end{problem}
 
-For the relative trace at this level, see \cite[``The highest squarefree coefficient and the original test space]{Liu}.
+For the relative trace at this level, see \cite[\S32.3]{Liu}.
 
 \begin{theorem}[Chains of Hecke roots]\label{thm:chain}
 Let \(n\ge1\) and let \(x\ne0\) be fixed by \(\GL_n(\mathcal O_w)\)

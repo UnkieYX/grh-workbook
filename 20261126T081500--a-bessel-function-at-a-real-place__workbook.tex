@@ -203,16 +203,16 @@ The following calculations relate the period to the norm and correlation.  Take 
 \]
 Assume \(\sup_y\int_R|\cf(y_*^{-1}sy)|\,ds<\infty\).  For the data the proof supplies this bound and \(\cf_\tau\in L^1(G)\), using the coefficient decay of Theorem~\ref{bd-thm:decay}.  Write \(W=W_{y_*,v}\).  On the space of \(V\)-valued functions with \(B(uy)=\pi(u)B(y)\) and square-integrable norm on \(\Uc\backslash G\), let \(\mathcal R(g)B(y):=B(yg)\) and
 \[
- P:=d_\tau\int_G\overline{\cf(a)}\mathcal R(a)\,da .
+ P_{\cf}:=d_\tau\int_G\overline{\cf(a)}\mathcal R(a)\,da .
 \]
-Right invariance of \(dy\) makes \(\mathcal R(g)\) unitary, and inversion gives \(P^*=P\).
+Right invariance of \(dy\) makes \(\mathcal R(g)\) unitary, and inversion gives \(P_{\cf}^*=P_{\cf}\).
 
 \begin{problem}\label{pr:equivariance}
 For \(s\in R\), \(W(sy)=\pi(s)W(y)\).  Also \(W\) is bounded and in \(L^1\cap L^2\) on the quotient, in the sense that its norm is bounded and belongs to both spaces.
 \end{problem}
 
 \begin{problem}\label{pr:reproduce}
-One has \(PW=W\) pointwise, and \(W\) is continuous.
+One has \(P_{\cf}W=W\) pointwise, and \(W\) is continuous.
 \end{problem}
 
 \begin{problem}\label{pr:norm-identity}
@@ -220,7 +220,7 @@ One has \(d_\tau\|W\|_2^2=\Per(y_*)\).  In particular the period is real and non
 \end{problem}
 
 \begin{problem}\label{pr:coefficient}
-One has \(P\mathcal R(g)P=\cf(g)P\).  The correlation \(g\mapsto\int_{\Uc\backslash G}\langle W(y),W(yg)\rangle\,dy\) equals \(\overline{\cf(g)}\|W\|_2^2\), and its squared \(L^2(G)\) norm is \(\|W\|_2^4/d_\tau\).  If \(H\) acts irreducibly on \(V\), the coordinate products in an orthonormal basis satisfy \(\int_{\Uc\backslash G}W_i\overline{W_j}\,dy=\delta_{ij}\|W\|_2^2/\dim V\).
+One has \(P_{\cf}\mathcal R(g)P_{\cf}=\cf(g)P_{\cf}\).  The correlation \(g\mapsto\int_{\Uc\backslash G}\langle W(y),W(yg)\rangle\,dy\) equals \(\overline{\cf(g)}\|W\|_2^2\), and its squared \(L^2(G)\) norm is \(\|W\|_2^4/d_\tau\).  If \(H\) acts irreducibly on \(V\), the coordinate products in an orthonormal basis satisfy \(\int_{\Uc\backslash G}W_i\overline{W_j}\,dy=\delta_{ij}\|W\|_2^2/\dim V\).
 \end{problem}
 
 Scale the average to \(\|W_\tau\|_2^2=\#I_\tau\).  The problems give the transformation law, orthonormality and squared correlation of Theorem~\ref{m1-thm:bessel-system}(a)--(c) for \(W_\tau\).  The \emph{Bessel truncation} \(W_\tau^\flat\) is the product of \(W_\tau\) and the cutoff in Bessel length that is \(1\) up to half the radius \(b^{6n+2}\), decreases linearly to \(0\) at the radius and is \(0\) thereafter.  The length is left \(R\)-invariant.
@@ -251,7 +251,7 @@ and \tl{BesselSystem.orthonormal}.
 \item[\ref{pr:flag-phase}] Use \(Y^\dagger=-Y\) and the pairings in Problem~\ref{pr:flag}.
 \item[\ref{pr:equivariance}, \ref{pr:reproduce}] Haar invariance, unfolding and continuity of \(L^1\) translations.
 \item[\ref{pr:norm-identity}] Unfold one copy of the Bessel average and use Schur orthogonality.
-\item[\ref{pr:coefficient}] Write the kernel of \(P\mathcal R(g)P\) at \(t\) using \(a g b=t\), then apply Schur orthogonality.  The matrix of coordinate products commutes with \(H\).
+\item[\ref{pr:coefficient}] Write the kernel of \(P_{\cf}\mathcal R(g)P_{\cf}\) at \(t\) using \(a g b=t\), then apply Schur orthogonality.  The matrix of coordinate products commutes with \(H\).
 \end{description}
 
 \begin{thebibliography}{NV}
