@@ -129,13 +129,13 @@
 225V	20261125T005500	pr:avg-density	retired; item replaced by a different statement in the redesign of 26 Nov 2026
 225W	20261125T005500	pr:base3
 225X	20261125T005500	pr:random-ap
-225Y	20261125T005500	pr:random-deletion
+225Y	20261125T005500	pr:random-deletion	retired; merged into pr:random-ap
 225Z	20261125T005500	sec:behrend
 2262	20261125T005500	pr:line-sphere
 2263	20261125T005500	pr:pigeonhole
 2264	20261125T005500	pr:digits
-2265	20261125T005500	pr:no-relation
-2266	20261125T005500	pr:example
+2265	20261125T005500	pr:no-relation	retired; merged into pr:size
+2266	20261125T005500	pr:example	retired
 2267	20261125T005500	pr:size
 2268	20261125T005500	thm:behrend	retired; item replaced by a different statement in the redesign of 26 Nov 2026
 2269	20261125T005500	pr:long-order	retired; item replaced by a different statement in the redesign of 26 Nov 2026
@@ -1043,9 +1043,9 @@
 232F	20261125T005000	pr:solve
 232G	20261125T005000	pr:dense
 232H	20261125T005000	pr:with-main
-232J	20261125T005500	pr:avg-density
-232K	20261125T005500	pr:frob-prog
-232L	20261125T005500	pr:short-orbit
+232J	20261125T005500	pr:avg-density	retired; folded into the text
+232K	20261125T005500	pr:frob-prog	retired
+232L	20261125T005500	pr:short-orbit	retired; merged into pr:near-pairs
 232M	20261125T005500	pr:near-pairs
 232N	20261125T005500	thm:behrend
 232P	20261125T005500	sec:places
@@ -1054,7 +1054,7 @@
 232S	20261125T005500	pr:short-order
 232T	20261125T005500	pr:frob-thick
 232U	20261125T005500	pr:two-power
-232V	20261125T005500	pr:toy
+232V	20261125T005500	pr:toy	retired
 232W	20261125T005500	thm:progressions
 232X	20261125T005500	pr:count
 232Y	20261125T000000	sec:heights
@@ -1071,7 +1071,7 @@
 233B	20261125T000000	pr:index-sum
 233C	20261125T000000	thm:colength
 233D	20261125T000000	pr:fock-datum
-233E	20261125T000000	pr:hadamard-gram
+233E	20261125T000000	pr:hadamard-gram	retired; folded into the text before thm:hadamard
 233F	20261125T000000	thm:hadamard
 233G	20261125T000000	pr:conj-gram
 233H	20261125T000000	pr:cs-det
