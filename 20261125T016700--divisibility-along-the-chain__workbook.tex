@@ -50,7 +50,7 @@
 \refstepcounter{chap}\label{chap}
 
 \paragraph{Prerequisites.}
-Formal power series over a commutative ring.  Finite extensions of \(\Q_p\), their valuations, and lattices over their rings of integers; the length of a module of finite length.  Gaussian binomial coefficients \(\qbinom{n}{l}{Q}\) \cite[Ch.~I, \S2, Example~3]{Mac}.  From Chapter~\ref{sm-chap}, \emph{Size against divisibility}: that a sublattice of small colength has small index, so that a gain on it is charged its colength.  From Chapter~\ref{ch-chap}, \emph{The chain and the square root}: Section~\ref{ch-sec:chain}.  From Chapter~\ref{hn-chap}, \emph{Hecke nondegeneracy on the tree}: the loss, defined in Section~\ref{hn-sec:tree}.  From Chapter~\ref{ho-chap}, \emph{Hecke operators and theta lifts}: Section~\ref{ho-sec:split}, in particular Problems~\ref{ho-pr:split-el} and~\ref{ho-pr:split-chain}.  Section~\ref{sec:proof} says where the proof uses this transfer; the step in the generality of the proof is Theorem~\ref{d3-thm:full-mark} of Chapter~\ref{d3-chap}, and the rest of the chapter does not use it.
+Formal power series over a commutative ring.  Finite extensions of \(\Q_p\), their valuations, and lattices over their rings of integers; the length of a module of finite length.  Gaussian binomial coefficients \(\qbinom{n}{l}{Q}\) \cite[Ch.~I, \S2, Example~3]{Mac}.  From Chapter~\ref{sm-chap}, \emph{Size against divisibility}: that a sublattice of small colength has small index, so that a gain on it is charged its colength.  From Chapter~\ref{ch-chap}, \emph{The chain and the square root}: Section~\ref{ch-sec:chain}.  From Chapter~\ref{hn-chap}, \emph{Hecke nondegeneracy on the tree}: the loss, defined in Section~\ref{hn-sec:tree}.  From Chapter~\ref{ho-chap}, \emph{Hecke operators and theta lifts}: Section~\ref{ho-sec:split}, in particular Problem~\ref{ho-pr:split-chain}.  Section~\ref{sec:proof} says where the proof uses this transfer; the step in the generality of the proof is Theorem~\ref{d3-thm:full-mark} of Chapter~\ref{d3-chap}, and the rest of the chapter does not use it.
 
 Problem~\ref{ch-pr:subadd} adds the divisibility exponents that hold on the whole lattice at each step of the chain.  In the proof, Theorem~\ref{d3-thm:full-mark} bounds the gauge of the restricted chain on the image of the integral source forms under a power of a product of Hecke operators.  The local model in Chapter~\ref{hn-chap} measures the colength of the values of a Hecke operator at a single lattice.  How does a gain on a sublattice at the start of a chain become a gain of the composite?  In the model of Problem~\ref{ho-pr:split-chain}, moving the source operator through the chain introduces signed complete symmetric functions.  Their valuations enter the bound in Section~\ref{sec:gain}.  The model below uses one Hecke operator.  Theorem~\ref{d3-thm:full-mark} uses a product indexed by a full mark above~\(p\).
 
@@ -89,13 +89,11 @@ These are \cite[Ch.~I, \S2, Example~3]{Mac}.  Let \(q\) be invertible, \(Q := q^
 \begin{equation}\label{eq:block}
   x = \beta\,(q^t, q^{t-2}, \dots, q^{-t})
 \end{equation}
-of \(g\) terms with ratio \(Q^{-1}\), where \(\beta\) is invertible.  For \(\beta = 1\) this is the family in Problem~\ref{ho-pr:split-el}, where \(q^t\) is written \(Q^{t/2}\).
+of \(g\) terms with ratio \(Q^{-1}\), where \(\beta\) is invertible.
 
 \begin{problem}\label{pr:sym-block}
 For the block~\eqref{eq:block}, \(e_l(x) = \beta^l q^{-l(g-l)} \qbinom{g}{l}{Q}\) and \(h_l(x) = \beta^l q^{-lt} \qbinom{t+l}{l}{Q}\).
 \end{problem}
-
-For \(\beta = 1\) the first formula, in degrees \(0 \le l \le g\), is Problem~\ref{ho-pr:split-el}.
 
 \section{Valuations}\label{sec:val}
 
@@ -135,7 +133,7 @@ We use the setting of Problem~\ref{ho-pr:split-chain}.  Let \(F_0, \dots, F_m\) 
 \begin{equation}\label{eq:R}
   \Ec^{(j+1)}_i\, K_j = K_j \sum_{l=0}^i e_l(x_{j+1})\, \Ec^{(j)}_{i-l} \qquad (0 \le i \le r,\ 0 \le j < m) .
 \end{equation}
-This is the case with source argument \(X\) of the split relation in Section~\ref{ho-sec:split}.  Under the hypotheses of Theorem~\ref{d3-thm:full-mark}, statement (B) of Chapter~\ref{d3-chap} gives this relation for every translation in the support of the datum, at every prime of a mark, on forms spherical there, for \(r \le N_0\), where \(N_0\) is the rank of the initial lattice.  The family at each step is a block~\eqref{eq:block}.  Let \(Z_j := x_1 \sqcup \dots \sqcup x_j\).  In~\eqref{eq:R} the operators at the target are expressed through those at the source.  We need the converse.
+Let \(Z_j := x_1 \sqcup \dots \sqcup x_j\).  In~\eqref{eq:R} the operators at the target are expressed through those at the source.  We need the converse.
 
 \begin{problem}\label{pr:r-one}
 Let \(r = 1\) and \(m \ge 2\).  Then \(K_0 \Ec^{(0)}_1 = \bigl(\Ec^{(1)}_1 - e_1(x_1)\bigr) K_0\), and \(\Kc_2 \Ec^{(0)}_1 = \bigl(\Ec^{(2)}_1 - h_1(Z_2)\bigr) \Kc_2\).
@@ -156,18 +154,7 @@ For \(1 \le j \le m\),
 \(\displaystyle \Kc_j\, \Ec^{(0)}_r = \sum_{l=0}^r (-1)^l h_l(Z_j)\, \Ec^{(j)}_{r-l}\, \Kc_j\).
 \end{theorem}
 
-The relation for one lift has the elementary functions of a block.  For a block \(x\) with \(v(q)=\nu>0\) and \(0\le l\le g\), one has \(v(e_l(x))-v(h_l(x))=\nu\,l(l-1)\) (Problem~\ref{pr:sym-val}).  The inverse relation has the complete functions, which may have denominators.  For the lattice normalization in the next two problems assume \(1 \le r \le N_0\), where \(N_0\) is the dimension of the space underlying \(F_0\).  The operators \(\Ec^{(j)}_i\) are normalized forms of the sums \(T^{(j)}_i\) over edges of type \(i\) of Section~\ref{ho-sec:split}: when \(F_j\) consists of functions of lattices in a space of dimension \(N_j\), with \(N_0 < N_1 < \dots < N_m\), one takes \(\Ec^{(j)}_i = q^{-i(N_j - i)}\, T^{(j)}_i\) for \(0 \le i \le N_j\).
-
-\begin{problem}\label{pr:raw}
-With this normalization, Theorem~\ref{thm:move} reads
-\[
-  \sum_{l=0}^r (-1)^l h_l(Z_j)\, q^{l(N_j - 2r + l)}\, T^{(j)}_{r-l}\, \Kc_j = q^{r(N_j - N_0)}\, \Kc_j\, T^{(0)}_r .
-\]
-\end{problem}
-
-\begin{problem}\label{pr:integral}
-Suppose that \(Z_j\) is a union of blocks~\eqref{eq:block} with the same \(t\), that \(v(q) > 0\), that \(v(\beta) \ge 0\) for each block, and that \(N_j \ge 2r + t - 1\).  Then every coefficient \(h_l(Z_j)\, q^{l(N_j - 2r + l)}\) in Problem~\ref{pr:raw} lies in \(\Oc\).
-\end{problem}
+For lattice operators \(T^{(j)}_i\) in rank \(N_j\), the normalization \(\Ec^{(j)}_i=q^{-i(N_j-i)}T^{(j)}_i\) expresses the integral Hecke polynomial as \(E_j(-q^{N_j-1}X)\), where \(E_j(X)=\sum_{i=0}^r\Ec^{(j)}_iX^i\) and only degrees through \(r\) are used.  For \(N_{j+1}-N_j=t+1\) this absorbs the change of argument in the split relation of Section~\ref{d3-sec:transfer}, and the scalar factor in the normalized relation has the block~\eqref{eq:block} with \(\beta=\chi_{v,j}\).  Problem~\ref{d3-pr:integral-transfer} gives the integral coefficients directly in the lattice operators.
 
 \section{A gain on a sublattice}\label{sec:gain}
 
@@ -246,7 +233,7 @@ Theorem~\ref{thm:chain-gain} uses the gains \(\gamma_j(i)\), the scaling valuati
 
 \section{The step in the proof}\label{sec:proof}
 
-At an exceptional prime \(p < x_1\) the proof \cite{GL} applies this transfer to the Hecke operators of a full mark and to the chain of \(m\) lifts, and obtains Theorem~\ref{d3-thm:full-mark}; Chapter~\ref{d3-chap} states and develops it, and Chapter~\ref{c35-chap}, Section~\ref{c35-sec:exceptional}, uses it.  There the relation~\eqref{eq:R} appears for the lift \(X_j \to X_{j+1}\) with one polynomial for all translations, in degrees \(i \le r_p\), with a block \(\chi(q^t, q^{t-2}, \dots, q^{-t})\) in place of \(x_{j+1}\), \(\chi\) a \(p\)-adic unit (this comparison is ours); the proof inverts that polynomial over the ring \(\Oc_\eta\) of Chapter~\ref{ob-chap} and puts one copy of the product of Hecke operators into the datum of every lift, as in the choice \(S = \{1, \dots, m\}\) of Problem~\ref{pr:induction}.
+At an exceptional prime \(p < x_1\), Theorem~\ref{d3-thm:full-mark} uses one copy of the product of the Hecke operators of a full mark in the datum of each lift, as in the choice \(S=\{1,\ldots,m\}\) of Problem~\ref{pr:induction}.  The bound is used in Section~\ref{c35-sec:exceptional}.
 
 \section*{Hints}
 
@@ -272,8 +259,6 @@ At an exceptional prime \(p < x_1\) the proof \cite{GL} applies this transfer to
 \item[\ref{pr:r-one}] Apply~\eqref{eq:R} with \(i = 1\) once for each step.
 \item[\ref{pr:r-two}] Use~\eqref{eq:R} with \(i = 1\) to remove \(K_0\Ec^{(0)}_1\), then Problem~\ref{pr:EH}.
 \item[\ref{pr:forward}] Write~\eqref{eq:R} as an identity of polynomials in \(X\) modulo \(X^{r+1}\), as in the hint to Problem~\ref{ho-pr:split-chain}, and use Problem~\ref{pr:union}.
-\item[\ref{pr:raw}] Multiply Theorem~\ref{thm:move} by \(q^{r(N_j - r)}\).
-\item[\ref{pr:integral}] Problems~\ref{pr:sym-val} and~\ref{pr:union-val}; look at \(l = 1\).
 \end{description}
 
 \subsection*{\S\ref{sec:gain}}
@@ -293,7 +278,6 @@ At an exceptional prime \(p < x_1\) the proof \cite{GL} applies this transfer to
 
 {\small\begin{thebibliography}{Ser}
 \bibitem[Mac]{Mac} I.~G.~Macdonald, \emph{Symmetric Functions and Hall Polynomials}, 2nd ed., Oxford Math.\ Monogr., Clarendon Press, Oxford, 1995.
-\bibitem[GL]{GL} L.~Sernau, \emph{GRH for Dirichlet \(L\)-functions, in Lean~4}, a shorter rewriting of the Lean proof, text by Claude, \url{https://github.com/lsernau/grh-lean}, commit \texttt{72fead1}, readable edition \texttt{grh/}.
 \end{thebibliography}}
 
 \end{document}

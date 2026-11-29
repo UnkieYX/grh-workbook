@@ -80,17 +80,19 @@ For unimodular Hermitian lattices \(L, L'\),
 Hence, for the weight-\(0\) lift \(\Theta_{(0)}\) from \(\Cl_n\) to \(\Cl_{n'}\) and its reverse \(\Theta'_{(0)}\), the kernel of \(\Theta'_{(0)}\Theta_{(0)}\) at \((L, L)\), \(L \in \Cl_n\), is the sum of \(\lvert\Gamma_{L'}\rvert^{-1}\, \Theta_{L \oplus L, L'}(0)\) over \(L' \in \Cl_{n'}\).
 \end{problem}
 
-The class sum models the adelic doubling integral: for a source \(V^\flat\) and a target \(V^\sharp\), a theta kernel times the conjugate of another is a theta function on \(\Hom(V^\flat \oplus (V^\flat)^-, V^\sharp)\), and the doubled source (\((V^\flat)^-\) has the negated form) is split.  Let \(V^0\) and \(V^\sharp\) be framed Hermitian spaces, in the sense of Section~\ref{ob-sec:spaces}, over a CM field with a chosen CM type and Weil data, \(V^0\) with a complete splitting into \(p\) hyperbolic planes (in this sheet \(p\) counts planes) and \(V^\sharp\) of rank \(n^\sharp > 2p\), and let \(\omega\) be the split Weil action on the test space \(\mathcal S\) of \(\Hom(V^0, V^\sharp)\).  For a rational Lagrangian \(\mathcal L\) of \(V^0\) let \(D_{\mathcal L}(\phi)\) be the value at \(0\) of \(\phi \in \mathcal S\) in the Schr\"odinger model of a splitting whose isotropic space is \(\mathcal L\).  Then the operator norms of the \(D_{\mathcal L}\) are summable, \(g^\sharp \mapsto \theta(\omega(1, g^\sharp) \phi)\) is integrable for every \(\phi\), and
+For a source \(V^\flat\) of rank \(p\), the doubled space \(V^0=V^\flat\oplus(V^\flat)^-\), with the second form negated, has a polarization of rank \(p\).  With target \(V^\sharp\) of rank \(n^\sharp>2p\), use~\eqref{sw-eq:sw-unitary} at \(s_0=(n^\sharp-p)/2\) with the doubled Weil action \(\omega^0\).  For a rational Lagrangian \(\mathcal L=\gamma^{-1}\mathcal L_0\) of \(V^0\), where \(\mathcal L_0\) is the chosen isotropic space, let \(D_{\mathcal L}(\Phi)=(\omega^0(\gamma,1)\Phi)(0)\).  This depends only on \(\mathcal L\) by the product formula and the splitting character on rational points.  Thus the Siegel series at \(1\) is \(\sum_{\mathcal L}D_{\mathcal L}(\Phi)\).  Passing from probability measure to the chosen target quotient measure multiplies this sum by \(\vol[\U(V^\sharp)]\).
+
+For source points \(g,g'\), let \(\Phi_{g,g'}\) be the doubled test formed from the Weil translates by \(g,g'\) of two fixed source tests, the second taken in the conjugate model.  Partial Fourier transform and Poisson summation identify its theta series with the product of the two original kernels, with the second conjugated.  Let \(H\ge1\) be a height on reduced source representatives, bounding the norms of the archimedean matrices and their inverses.  At fixed finite levels the finite representatives range over a finite set up to compact factors.
+
+\begin{problem}\label{pr:translated-majorant}
+For some \(A\ge0\), on reduced representatives
 \[
-  \int_{[\U(V^\sharp)]} \theta(\omega(1, g^\sharp) \phi)\, dg^\sharp = \vol[\U(V^\sharp)] \sum_{\mathcal L} D_{\mathcal L}(\phi) ,
+  \sum_{\mathcal L}\lvert D_{\mathcal L}(\Phi_{g,g'})\rvert
+  \ll H(g)^A H(g')^A .
 \]
-where \(\vol[\U(V^\sharp)]\) is the total mass of the quotient measure.  This is the Siegel--Weil formula in Weil's range \cite[Thm.~5]{We65}.  \emph{Status}: classical; the proof establishes it in this form.  For \(V^0 = V^\flat \oplus (V^\flat)^-\) the condition is \(2n^\flat < n^\sharp\); for \(n^\flat = 1\) it first holds for \(\U(3)\), not for the \(\U(2)\) of Problem~\ref{tn-pr:rallis}.
-
-For the summability the proof assigns to each \(\mathcal L\) a vector \(\mathbf e \in \mathbb N^p\) of dyadic exponents (with \(0 \in \mathbb N\)); with \(\lvert\mathbf e\rvert := e_1 + \dots + e_p\) and \(f\) the number of infinite places, at most \(C\, 2^{2fp\lvert\mathbf e\rvert}\) Lagrangians have a given \(\mathbf e\), and \(\lVert D_{\mathcal L}\rVert \le C' 2^{-f n^\sharp \lvert\mathbf e\rvert}\).
-
-\begin{problem}\label{pr:majorant}
-For integers \(p, f \ge 1\) and \(n^\sharp\), \(\sum_{\mathbf e \in \mathbb N^p} 2^{-f(n^\sharp - 2p)\lvert\mathbf e\rvert} = \sum_{l \ge 0} \binom{l + p - 1}{p - 1} 2^{-f(n^\sharp - 2p) l}\).  It converges if and only if \(n^\sharp > 2p\), with sum \((1 - 2^{-f(n^\sharp - 2p)})^{-p}\); for \(p = f = 1\), \(n^\sharp = 3\) the sum is \(2\), and the terms with \(l \le 5\) give \(63/32\).
 \end{problem}
+
+By~\eqref{sw-eq:sw-unitary} the diagonal tests bound the target \(L^2\) norms of the two theta kernels by polynomials in \(H\).  Cauchy--Schwarz in the target and rapid decrease of the source forms give absolute integrability of the mixed product and the sum of sections.
 
 \section{Only graphs survive, and unfolding}\label{sec:unfold}
 
@@ -106,7 +108,13 @@ A \emph{frame} of a Lagrangian is a matrix whose columns are a basis of that Lag
 Let \(V^\flat\) be a nondegenerate Hermitian space of dimension \(n^\flat\) over a field with involution, with Gram matrix \(J\), and give \(V^\flat \oplus (V^\flat)^-\) the Gram matrix \(\operatorname{diag}(J, -J)\).  Let \(\mathcal L\) be a Lagrangian, with frame \(\binom{K_1}{K_2}\): a \(2n^\flat \times n^\flat\) matrix of rank \(n^\flat\) whose columns span \(\mathcal L\).  If \(K_2\) is invertible, then \(\delta := -K_1K_2^{-1}\) is an isometry of \(V^\flat\) and \(\mathcal L = \{(\delta z, -z) : z \in V^\flat\}\).  If \(V^\flat\) has no nonzero isotropic vector, every Lagrangian is of this form.
 \end{problem}
 
-For the clean data \(\phi\) of Theorem~\ref{thm:rallis} below, the proof shows that only graphs of rational isometries contribute (by Problem~\ref{pr:graph} when \(V^\flat\) is definite): for the doubled datum of the translates of the test data \(\phi'\), \(\phi\) by \(g'\), \(g\), the term of \(\{(\delta^{-1} z, -z)\}\) is \(\langle \phi', \omega(g'^{-1}\delta g)\phi\rangle\).  Integrating against \(y(g)\overline{y'(g')}\) for source automorphic functions \(y,y'\) then unfolds, as in this finite model.
+If \(K_2\) is singular, a nonzero vector in \(\mathcal L\cap(V^\flat\oplus0)\) fixes the doubled zero evaluation under the associated Heisenberg translations \cite{Liu}.  At a split finite place \(w\) these translations act on the first test by multiplication by \(\psi_w(ZXc)\) for all rows \(Z\), where \(\psi_w\) is the local additive character, \(X\) is the test variable and \(c\ne0\) is the vector in first-source coordinates at \(w\).
+
+\begin{problem}\label{pr:full-rank-support}
+If the first test is supported at \(w\) on matrices with a left inverse, then \(D_{\mathcal L}(\Phi_{g,g'})=0\) for singular \(K_2\), for all \(g,g'\).
+\end{problem}
+
+For either hypothesis on the datum in Theorem~\ref{thm:rallis}, only graphs of rational isometries contribute.  The term of \(\{(\delta^{-1}z,-z)\}\) for the two translated tests is \(\langle\phi',\omega(g'^{-1}\delta g)\phi\rangle\), with \(\omega\) the source Weil action.  Against \(y(g)\overline{y'(g')}\) this sum unfolds by the quotient Haar formula, as in the finite case.
 
 \begin{problem}\label{pr:unfold}
 Let \(\Gamma\) be a subgroup of a finite group \(G\), let \(K\) be a function on \(G\) (in this sheet \(K\) is a function; the field \(\mathbb{Q}(\sqrt{-d})\) does not occur), and let \(y, y'\) be functions on \(G\) invariant on the left under \(\Gamma\), with \(\langle y', y\rangle := \sum_{g \in \Gamma\backslash G} \overline{y'(g)}\, y(g)\).  Then
@@ -121,7 +129,7 @@ The result is the Rallis inner product formula.  Let \(V^\flat\), \(V^\sharp\) b
 \(K\) is integrable on all of \(G^\flat\), and \(\langle \Theta[\phi'] y', \Theta[\phi] y\rangle = \vol[\U(V^\sharp)] \int_{G^\flat} K(g)\, dg\).
 \end{theorem}
 
-This is the unitary form, used here, of Rallis's inner product formula; for the classical method see \cite[\S\S\,2--3]{Ra87}.  \emph{Status}: classical; the proof derives it in this form from the Siegel--Weil formula, as Problems~\ref{pr:graph} and~\ref{pr:unfold} model.
+For the classical doubling method see \cite[\S\S\,2--3]{Ra87}.  Problem~\ref{pr:translated-majorant} justifies exchanging the integrals and the sum, and Problems~\ref{pr:graph} and~\ref{pr:full-rank-support} leave the graph sum to unfold.
 
 \section{The sharp datum and the twist factor}\label{sec:sharp}
 
@@ -239,13 +247,14 @@ In the Lean proof \cite{GL}, Theorem~\ref{thm:one-lift} is \texttt{New.Data.exis
 \item[\ref{pr:theta-I3}] Equation~\eqref{tn-eq:lift} with \(\lvert\Gamma_{I_1}\rvert = 4\); \(\Hom_\Oc(I_1, I_3) = \Oc^3\), and the sum over \(\Oc = \Z \oplus \Z\ii\) factors.
 \item[\ref{pr:norm-I3}] The squared norm on \(\Ac_{(0)}(3)\) and Problem~\ref{dt-pr:aut} for \(I_3\).
 \item[\ref{pr:double}] \(\Hom_\Oc(L \oplus L, L') = \Hom_\Oc(L, L')^2\); Problems~\ref{tn-pr:compose} and~\ref{tn-pr:adjoint}.
-\item[\ref{pr:majorant}] Count the \(\mathbf e \in \mathbb N^p\) with \(\lvert\mathbf e\rvert = l\), and expand \((1 - z)^{-p}\).
+\item[\ref{pr:translated-majorant}] In Iwasawa coordinates bound the section on the maximal compact by a Schwartz seminorm of the translated test and sum the spherical Eisenstein majorant at \(s_0>p/2\).  Use the polynomial seminorm bounds for the real Weil action and local constancy at finite places.
 \end{description}
 
 \subsection*{\S\ref{sec:unfold}}
 \begin{description}
 \item[\ref{pr:F9}] \((u_1 + u_2\ii)\overline{(u_1 + u_2\ii)} = u_1^2 + u_2^2\).
 \item[\ref{pr:graph}] Isotropy reads \(K_1^* J K_1 = K_2^* J K_2\); then look at vectors of \(\mathcal L\) of the form \((z, 0)\).
+\item[\ref{pr:full-rank-support}] A source translate acts at \(w\) by invertible right multiplication on \(X\).  Partition the compact open support into pieces on which one multiplier \(\psi_w(ZXc)\) is constant and different from \(1\).
 \item[\ref{pr:unfold}] Fix representatives of \(\Gamma\backslash G\) and the representative \(g'\).  As \(\delta\) and the representative \(g\) vary together, which values does \(g'^{-1}\delta g\) take?
 \end{description}
 
@@ -265,8 +274,8 @@ In the Lean proof \cite{GL}, Theorem~\ref{thm:one-lift} is \texttt{New.Data.exis
 \begin{thebibliography}{Ra87}
 \bibitem[GL]{GL} L.~Sernau, \emph{GRH for Dirichlet \(L\)-functions, in Lean~4}, a shorter rewriting of the Lean proof, text by Claude, \url{https://github.com/lsernau/grh-lean}, commit \texttt{72fead1}, readable edition \texttt{grh/}.
 \bibitem[Li90]{Li90} J.-S.~Li, \emph{Theta lifting for unitary representations with nonzero cohomology}, Duke Math.\ J.\ \textbf{61} (1990), 913--937.
+\bibitem[Liu]{Liu} B.~Liu, \emph{On a complete written proof of the Generalized Riemann Hypothesis for Dirichlet \(L\)-functions}, Hexagon preprint 2611.01218v1, 2026, \url{https://hexagonmath.org/2611.01218v1}.
 \bibitem[Ra87]{Ra87} S.~Rallis, \emph{\(L\)-functions and the oscillator representation}, Lecture Notes in Math.\ 1245, Springer, 1987.
-\bibitem[We65]{We65} A.~Weil, \emph{Sur la formule de Siegel dans la th\'eorie des groupes classiques}, Acta Math.\ \textbf{113} (1965), 1--87.
 \end{thebibliography}
 }
 

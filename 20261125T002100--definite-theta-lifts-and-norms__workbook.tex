@@ -12,6 +12,7 @@
 \externaldocument[c34-]{20261126T030400--the-seesaw-identity__workbook}
 \externaldocument[c37-]{20261126T030700--the-determinant-of-a-chain__workbook}
 \externaldocument[ob-]{20261126T040100--spaces-forms-and-twists__workbook}
+\externaldocument[sw-]{20261125T015500--siegel-weil-in-the-smallest-case__workbook}
 \externaldocument[c1-]{20261126T050400--the-norm-of-one-lift__workbook}
 
 % Chapter number; \ref{chap} gives it.
@@ -180,7 +181,7 @@ For \(\Theta_{(a)} \colon \Ac_{(a)}(1) \to \Ac_{(a)}(2)\) and \(\varphi \ne 0\),
 For \(a = 4\) and \(a = 8\) it equals \(\tfrac14 \vartheta_0^4 (\varpi/2\pi)^8\) and \(1296\, \vartheta_0^4 (\varpi/2\pi)^{16}\).
 \end{problem}
 
-The middle expression is a theta sum over \(\Hom_\Oc(I_1 \oplus I_1, I_2)\), the lattice of pairs \((x, y)\).  This is the structure of the Rallis inner product formula \cite{Ra}.  More generally, the diagonal kernel of \(\Theta'_\lambda\Theta_\lambda\) is a stabilizer-weighted sum over \(L'\in\Cl_{n'}\) of theta series on the doubled lattice \(\Hom_\Oc(L\oplus L,L')\).  In the convergent range the Siegel--Weil formula identifies the corresponding adelic theta integral with an Eisenstein series \cite{We65}, and the doubled theta sum is the construction behind the inner product formula of \cite[\S1]{Ra}.  For \(4 \mid a\) the source \(\Ac_{(a)}(1)\) is a line, and Problem~\ref{pr:rallis} computes the scalar directly.
+The middle expression is a theta sum on the doubled lattice \(\Hom_\Oc(I_1\oplus I_1,I_2)\), as in Rallis's inner product formula \cite{Ra}.  For the probability average of this kernel over the target quotient, the Siegel--Weil identity is~\eqref{sw-eq:sw-unitary-rank-two}.
 
 The two smallest lifts satisfy the following norm estimate.
 
@@ -334,11 +335,10 @@ For \(a\) tending to infinity through multiples of \(4\), does \(\log c_a^2 = a\
 \item[\ref{pr:det-ratio}] Express the Gram identity through the adjoint.
 \end{description}
 
-\begin{thebibliography}{We65}
+\begin{thebibliography}{GL}
 \bibitem[GL]{GL} L.~Sernau, \emph{GRH for Dirichlet \(L\)-functions, in Lean~4}, a shorter rewriting of the Lean proof, text by Claude, \url{https://github.com/lsernau/grh-lean}, commit \texttt{72fead1}, readable edition \texttt{grh/}.
 \bibitem[Ku]{Ku} S.~S.~Kudla, \emph{Seesaw dual reductive pairs}, in \emph{Automorphic Forms of Several Variables (Katata, 1983)}, Progr.\ Math.\ 46, Birkh\"auser, 1984, 244--268.
 \bibitem[Ra]{Ra} S.~Rallis, \emph{Injectivity properties of liftings associated to Weil representations}, Compositio Math.\ \textbf{52} (1984), 139--169.
-\bibitem[We65]{We65} A.~Weil, \emph{Sur la formule de Siegel dans la th\'eorie des groupes classiques}, Acta Math.\ \textbf{113} (1965), 1--87.
 \end{thebibliography}
 
 \end{document}

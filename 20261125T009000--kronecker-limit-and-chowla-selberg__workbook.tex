@@ -37,9 +37,9 @@
 \refstepcounter{chap}\label{chap}
 
 \paragraph{Prerequisites.}
-Euler's Gamma function: the reflection and duplication formulas, the Beta integral, and \(\psi := \Gamma'/\Gamma\) with \(\psi(1) = -\gamma\).  Poisson summation.  Dirichlet \(L\)-functions: the functional equation \cite[Ch.~9]{Dav}, the class number formula and binary quadratic forms \cite[Ch.~6]{Dav}.  The Hurwitz zeta function \cite[Ch.~12]{Ap}.  Compact Riemann surfaces and their holomorphic differentials, for Section~\ref{sec:periods} only.  From Chapter~\ref{ec-chap}, \emph{Complex tori, theta functions and periods}: Problem~\ref{ec-pr:varpi} of Section~\ref{ec-sec:tori} and Problem~\ref{ec-pr:epstein} of Section~\ref{ec-sec:periods}.
+Euler's Gamma function: the reflection and duplication formulas, the Beta integral, and \(\psi := \Gamma'/\Gamma\) with \(\psi(1) = -\gamma\).  Poisson summation.  Dirichlet \(L\)-functions: the functional equation \cite[Ch.~9]{Dav}, the class number formula and binary quadratic forms \cite[Ch.~6]{Dav}.  The Hurwitz zeta function \cite[Ch.~12]{Ap}.  Compact Riemann surfaces and their holomorphic differentials, for Section~\ref{sec:periods} only.  From Chapter~\ref{ec-chap}, \emph{Complex tori, theta functions and periods}: Problem~\ref{ec-pr:varpi} of Section~\ref{ec-sec:tori}.
 
-Chapter~\ref{ec-chap} took Kronecker's limit formula from the literature and computed \(L'(1,\chi)/L(1,\chi)\) for the character \(\chi\) modulo \(4\) through the discriminant of the lemniscatic lattice.  Here we prove the limit formula and reach the same value through \(s = 0\), where no elliptic functions appear.  Comparing the two routes is the method of Chowla and Selberg \cite{CS}.  It shows that, for the character \(\chi\) of every imaginary quadratic field, \(e^{\gamma - L'(1,\chi)/L(1,\chi)}\) is, up to an algebraic factor, the square of a period of an elliptic curve with complex multiplication divided by \(\pi^2\).
+Chapter~\ref{ec-chap} used Kronecker's limit formula to compute \(L'(1,\chi)/L(1,\chi)\) for the character modulo \(4\).  For an imaginary quadratic field, the limit formula expresses this logarithmic derivative through a product of eta values over the ideal classes.  Lerch's formula expresses the same derivative through Gamma values.  Equating them gives the formula of Chowla and Selberg \cite{CS}.
 
 \section{Eisenstein series and Kronecker's limit formula}\label{sec:klf}
 
@@ -96,15 +96,6 @@ Problems~\ref{pr:fourier}--\ref{pr:const} give Kronecker's first limit formula \
 \(\lvert\eta(-1/\tau)\rvert = \lvert\tau\rvert^{1/2} \lvert\eta(\tau)\rvert\).
 \end{problem}
 
-\begin{problem}\label{pr:Zi}
-Let \(Z(s) := \sum'_{\mu \in \Z[\ii]} \lvert\mu\rvert^{-2s}\), and let \(\chi\) be the non-trivial character modulo \(4\).  Then \(Z(s) = \pi/(s-1) + 2\pi(\gamma - \log 2 - 2\log\eta(\ii)) + O(s-1)\), and
-\[
-  \frac{L'(1, \chi)}{L(1, \chi)} = \gamma - 2\log 2 - 4\log\eta(\ii) .
-\]
-\end{problem}
-
-The last equality is Problem~\ref{ec-pr:LL-eta}, now deduced from the limit formula developed here.  It expresses \(L'/L(1,\chi)\) through a value of a modular form.  To see Gamma values instead, we move to \(s = 0\), where \(L(s,\chi)\) is a finite combination of Hurwitz zeta functions.
-
 \section{Lerch's formula and the functional equation}\label{sec:lerch}
 
 For \(x > 0\) and \(\operatorname{Re} s > 1\), let \(\zeta(s, x) := \sum_{n \ge 0} (n + x)^{-s}\).  Euler--Maclaurin summation gives
@@ -145,19 +136,6 @@ Let \(\chi\) be a primitive odd character modulo \(N\), and let
 \(\dfrac{L'(1, \chi)}{L(1, \chi)} + \dfrac{L'(0, \bar\chi)}{L(0, \bar\chi)} = \gamma + \log\dfrac{2\pi}{N}\).
 \end{problem}
 
-\begin{problem}\label{pr:LL4}
-For the nontrivial character \(\chi\) modulo \(4\),
-\[
-  \frac{L'(1, \chi)}{L(1, \chi)} = \gamma + 2\log 2 + 3\log\pi - 4\log\Gamma(\tfrac14) = 0.24560\ldots
-\]
-\end{problem}
-
-\begin{problem}\label{pr:eta-i}
-For Dedekind's function \(\eta\) of Section~\ref{sec:klf}, \(\eta(\ii) = \Gamma(\frac14)/(2\pi^{3/4})\).
-\end{problem}
-
-We now pass from \(\Q(\ii)\) to a general imaginary quadratic field.
-
 \section{The character of an imaginary quadratic field}\label{sec:general}
 
 Let \(K\) be an imaginary quadratic field of discriminant \(-d\), with class number \(h\) and \(w\) roots of unity, and let \(\chi\) be its character, a primitive real odd character modulo \(d\).  The class number formula is \(L(1, \chi) = 2\pi h/(w\sqrt d)\).  For each \(\mathrm{SL}_2(\Z)\)-equivalence class of positive definite integral binary quadratic forms of discriminant \(-d\), choose the reduced representative \(Q = [a, b, c]\), so that \(Q(m,n) = am^2 + bmn + cn^2\), \(b^2 - 4ac = -d\), \(\lvert b\rvert \le a \le c\), and \(b \ge 0\) if \(\lvert b\rvert = a\) or \(a = c\).  Let \(\tau_Q := (-b + \ii\sqrt d)/2a\) and \(y_Q := \operatorname{Im}\tau_Q\).  The forms \(Q\) together represent each \(n \ge 1\) exactly \(w \sum_{e \mid n} \chi(e)\) times \cite[Ch.~6]{Dav}, so
@@ -179,6 +157,13 @@ The sum over classes in the displayed identity leads at \(s=1\) to a formula for
 
 \begin{problem}\label{pr:lerch-gen}
 \(\displaystyle \frac{L'(1, \chi)}{L(1, \chi)} = \gamma + \log 2\pi - \frac{w}{2h} \sum_{a=1}^{d-1} \chi(a) \log\Gamma\Bigl(\frac ad\Bigr)\).  For \(d = 3, 7, 23\) it is \(0.36828\ldots\), \(0.01563\ldots\) and \(-0.42212\ldots\).
+\end{problem}
+
+\begin{problem}\label{pr:LL4}
+For the nontrivial character \(\chi\) modulo \(4\),
+\[
+  \frac{L'(1, \chi)}{L(1, \chi)} = \gamma + 2\log 2 + 3\log\pi - 4\log\Gamma(\tfrac14)
+\]
 \end{problem}
 
 \begin{problem}\label{pr:form-E}
@@ -275,7 +260,6 @@ The Lean proof \cite{GL} uses the area formula \texttt{CMLattice.chowla\_selberg
 \item[\ref{pr:q-terms}] \(\sum_{n \ge 1} \sigma_{-1}(n)\, q^n = -\sum_{m \ge 1}\log(1 - q^m)\).  Compare \(2\zeta(2)y\) with \(-4\pi\log\lvert e^{\pi\ii\tau/12}\rvert\).
 \item[\ref{pr:const}] \(\psi(\frac12) = -\gamma - 2\log 2\) by the duplication formula.
 \item[\ref{pr:eta-mod}] Theorem~\ref{thm:klf} and Problem~\ref{pr:E-inv}.
-\item[\ref{pr:Zi}] \(Z(s) = E(\ii, s)\) and \(\eta(\ii) > 0\).  Then compare with the Laurent expansion of \(4\zeta(s)L(s,\chi)\), using \(L(1, \chi) = \pi/4\).
 \end{description}
 
 \subsection*{\S\ref{sec:lerch}}
@@ -284,14 +268,13 @@ The Lean proof \cite{GL} uses the area formula \texttt{CMLattice.chowla\_selberg
 \item[\ref{pr:lerch-diff}] \(\partial_x \zeta(s, x) = -s\, \zeta(s+1, x)\).  Differentiate this identity once more in \(x\), then in \(s\) at \(s=0\).  For the second statement, \(\zeta(s, x+1) = \zeta(s, x) - x^{-s}\).  To obtain the constant in Lerch's formula, use \(x=1/2\), \(\zeta(0)=-1/2\), and \(\Gamma(1/2)=\sqrt\pi\).
 \item[\ref{pr:L0}] \(L(s, \chi) = N^{-s}\sum_{a=1}^{N} \chi(a)\, \zeta(s, a/N)\), and \(\sum_a \chi(a) = 0\).
 \item[\ref{pr:FE}] Take the logarithmic derivative of the functional equation at \(s = 1\), and use \(\psi(\frac12)\) as in Problem~\ref{pr:const}.  By Dirichlet's nonvanishing theorem, \(L(1,\chi)\ne0\).  The functional equation then gives \(L(0,\bar\chi)\ne0\).
-\item[\ref{pr:LL4}] Use Problems~\ref{pr:L0} and~\ref{pr:FE} and the identity \(\Gamma(\frac14)\Gamma(\frac34)=\pi\sqrt2\).
-\item[\ref{pr:eta-i}] Compare Problems~\ref{pr:Zi} and~\ref{pr:LL4}.  For the derivation from the discriminant of the lemniscatic lattice, see Problem~\ref{ec-pr:eta-i}.
 \end{description}
 
 \subsection*{\S\ref{sec:general}}
 \begin{description}
 \item[\ref{pr:L0-gen}] Compare \(\Lambda(0, \chi)\) with \(\Lambda(1, \chi)\), and use the class number formula.
 \item[\ref{pr:lerch-gen}] Problems~\ref{pr:L0}, \ref{pr:FE} and~\ref{pr:L0-gen}.
+\item[\ref{pr:LL4}] Specialize Problem~\ref{pr:lerch-gen} to \(d=4\) and use \(\Gamma(\frac14)\Gamma(\frac34)=\pi\sqrt2\).  Compare Theorem~\ref{ec-thm:LL}.
 \item[\ref{pr:form-E}] Expand \(a\lvert m - n\tau_Q\rvert^2\).  Then replace \(n\) by \(-n\).
 \item[\ref{pr:LL-eta-gen}] Expand both sides of Problem~\ref{pr:form-E} at \(s = 1\) by Theorem~\ref{thm:klf}.  The residues agree by the class number formula; compare the constant terms.
 \item[\ref{pr:d20-reps}] List the small values of each form.  For the right side, \(\chi(3) = (\frac{-20}{3})\).  Compare the coefficients of the two Dirichlet series at \(1\) and \(3\).

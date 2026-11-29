@@ -204,11 +204,22 @@ with \(x^a\) as in \S\ref{dt-sec:forms}.  For \(4\mid a\), let \(\varphi(I_1)\) 
 \(\lVert v_a\rVert^2 = \sum_T R_{n'}(T)\, T_{12}^a\, e^{-\pi \operatorname{tr} T}\), the sum running over positive semi-definite \(T\).
 \end{problem}
 
-For this rank-one source the norm depends on the target genus through the averaged counts \(R_{n'}(T)\).  For \(n'>4\) the degree-two Siegel--Weil formula gives, for each positive definite integral Hermitian \(T\),
+Let \(W\) be a split Hermitian space with a polarization of rank \(d\) over a CM extension \(E/F\), let \(V\) be a Hermitian target of rank \(n'\), and let \(P\) be the parabolic stabilizing the chosen maximal isotropic space in \(\operatorname{U}(W)\).  Use the Weil action \(\omega\) in the Schr\"odinger model on \(V^d(\mathbb A_F)\), with compatible splitting characters.  For a Schwartz--Bruhat test \(\Phi\) let \(E(g,s;\Phi)\) be the Eisenstein series for \(P\) of the standard section with value \((\omega(g,1)\Phi)(0)\) at \(s_0=(n'-d)/2\).  In the range \(n'>2d\), both sides of the Siegel--Weil formula converge absolutely \cite[\S52, Theorem~5]{We65}, \cite[Theorem~2]{Ya13}.
+\begin{equation}\label{eq:sw-unitary}
+  E(g,s_0;\Phi)= I(g,\Phi), \qquad
+  I(g,\Phi):=\int_{[\operatorname{U}(V)]}
+           \sum_{x\in V^d}(\omega(g,h)\Phi)(x)\,d h ,
+\end{equation}
+where \([\operatorname{U}(V)]=\operatorname{U}(V)(F)\backslash\operatorname{U}(V)(\mathbb A_F)\) has measure of total mass one.  Indeed \(n'-\operatorname{Witt}(V)\ge n'/2>d\), and \(s_0>d/2\) is in the range of absolute convergence of the Siegel series.  For \(n'=d=2\) and \(V\) definite, the quotient is compact, and for polynomial Fock vectors at infinity the holomorphic value is given by \cite[Theorem~2]{Ya13}, \cite[\S1.3 and Proposition~5.8(i)]{Ya11}.
+\begin{equation}\label{eq:sw-unitary-rank-two}
+  E(g,0;\Phi)=2I(g,\Phi).
+\end{equation}
+
+For the degree-two lattice theta series of the genus \(\Cl_{n'}\), the probability average in~\eqref{eq:sw-unitary} weights each class by \(1/(M_{n'}\lvert\Gamma_{L'}\rvert)\).  Its Fourier coefficient at a positive definite integral Hermitian \(T\), for \(n'>4\), gives
 \[
- R_{n'}(T)=M_{n'}\,\alpha_\infty(T)\prod_p\alpha_p(T).
+  R_{n'}(T)=M_{n'}\,\alpha_\infty(T)\prod_p\alpha_p(T).
 \]
-Here \(\alpha_p(T)\) is the limit, as \(r\to\infty\), of \(p^{r(4-4n')}\) times the number of pairs in \((I_{n'}/p^r I_{n'})^2\) with Gram matrix congruent to \(T\) modulo \(p^r\).  At infinity take the density of the image of Lebesgue measure under the Gram map, with covolume one for \(I_{n'}^2\) and for the lattice of integral Hermitian matrices in the target \cite[Theorem~5]{We65}.  The condition \(n'>4\) is the range of absolute convergence of the Eisenstein series for pairs.  If a positive definite \(T\) is represented over every \(\Z_p\), then \(R_{n'}(T)>0\).  Some lattice in the genus therefore represents \(T\), although a prescribed lattice can fail to do so.
+Here \(\alpha_p(T)\) is the limit, as \(r\to\infty\), of \(p^{r(4-4n')}\) times the number of pairs in \((I_{n'}/p^r I_{n'})^2\) with Gram matrix congruent to \(T\) modulo \(p^r\).  At infinity the Gram map pushes forward Lebesgue measure, with covolume one for \(I_{n'}^2\) and for the integral Hermitian matrices.  If \(T\) is represented over every \(\Z_p\), then \(R_{n'}(T)>0\).
 
 \begin{problem}\label{pr:identity2}
 Let \(1_2\) be the identity matrix.  Then \(I_5\) contains \(320\) pairs \((x,y)\) with \(\Gram(x,y) = 1_2\), and \(\Lambda \perp I_1\) contains none.  Hence \(R_5(1_2) = 1/384\).
@@ -220,7 +231,7 @@ For \(a = 0\) one can take the lift one step further and pair it with the consta
 For the Hermitian Eisenstein series \(E^{(n')}\) of Section~\ref{sec:hermitian}, \(n' \ge 3\), one has \(\langle v_0, 1\rangle = M_{n'}\,E^{(n')}(\ii/2)\).  Since \(E^{(5)} = G_5\), the rank-five value is \(G_5(\ii/2)/73728\), and \(G_5(\ii/2) = 2.06195\ldots\).
 \end{problem}
 
-The classical Rallis inner product formula gives a nonvanishing criterion.  Let \(\varphi\) be a nonzero form on \(\Cl_n\) that is a decomposable vector in an irreducible automorphic representation, and form its theta lift \(\Theta\varphi\) to \(\Cl_{n'}\), \(n'>4n\), with decomposable test data.  In the doubling calculation of \(\lVert\Theta\varphi\rVert^2\), one integrates the doubled theta kernel over the target unitary quotient.  For the lattice data at the standard stabilizer level this inner integral is a genus average, as in Problem~\ref{pr:gram}.  The Siegel--Weil formula evaluates the theta integral \cite{Ra,JSLi}.  With the standard doubling normalization, the ratio \(\lVert\Theta\varphi\rVert^2/\lVert\varphi\rVert^2\) is, up to a nonzero measure constant, a partial twisted standard \(L\)-value divided by the unramified normalizing product of Tate \(L\)-values, times the local integrals at the remaining places \cite[\S2.4]{Li24}.  In this range the Euler products converge absolutely and are nonzero, so nonvanishing of those local integrals implies nonvanishing of the lift.  For sums of decomposable data or vectors, expand the pairing by sesquilinearity.
+The classical Rallis inner product formula gives a nonvanishing criterion.  Let \(\varphi\) be a nonzero form on \(\Cl_n\) that is a decomposable vector in an irreducible automorphic representation, and form its theta lift \(\Theta\varphi\) to \(\Cl_{n'}\), \(n'>4n\), with decomposable test data.  In the doubling calculation of \(\lVert\Theta\varphi\rVert^2\), one integrates the doubled theta kernel over the target unitary quotient.  For the lattice data at the standard stabilizer level this inner integral is a genus average, as in Problem~\ref{pr:gram}.  Equation~\eqref{eq:sw-unitary} evaluates the theta integral.  With the standard doubling normalization, the ratio \(\lVert\Theta\varphi\rVert^2/\lVert\varphi\rVert^2\) is, up to a nonzero measure constant, a partial twisted standard \(L\)-value divided by the unramified normalizing product of Tate \(L\)-values, times the local integrals at the remaining places \cite[\S2.4]{Li24}.  In this range the Euler products converge absolutely and are nonzero, so nonvanishing of those local integrals implies nonvanishing of the lift.  For sums of decomposable data or vectors, expand the pairing by sesquilinearity.
 
 The genus averages in this chapter illustrate two steps of the proof: the estimate for the main term of the second moment (Chapter~\ref{bp-chap}) and the norms of the single lifts of the chain (Chapter~\ref{dc-chap}).
 
@@ -275,14 +286,14 @@ The corresponding statements of the Lean proof \cite{GL} are \texttt{IsFillingDa
 \bibitem[GL]{GL} L.~Sernau, \emph{GRH for Dirichlet \(L\)-functions, in Lean~4}, a shorter rewriting of the Lean proof, text by Claude, \url{https://github.com/lsernau/grh-lean}, commit \texttt{72fead1}, readable edition \texttt{grh/}.
 \bibitem[Iw]{Iw} H.~Iwaniec, \emph{Topics in Classical Automorphic Forms}, Grad.\ Stud.\ Math.\ 17, Amer.\ Math.\ Soc., 1997.
 \bibitem[Ko]{Ko} N.~Koblitz, \emph{Introduction to Elliptic Curves and Modular Forms}, 2nd ed., Grad.\ Texts in Math.\ 97, Springer, 1993.
-\bibitem[JSL]{JSLi} J.-S.~Li, \emph{Non-vanishing theorems for the cohomology of certain arithmetic quotients}, J.\ Reine Angew.\ Math.\ \textbf{428} (1992), 177--217.
 \bibitem[Li]{Li24} C.~Li, \emph{Geometric and arithmetic theta correspondences}, arXiv:2402.12159, 2024.
 \bibitem[Liouville]{Liouville} J.~Liouville, \emph{Nombre des repr\'esentations d'un entier quelconque sous la forme d'une somme de dix carr\'es}, J.\ Math.\ Pures Appl.\ (2) \textbf{11} (1866), \url{https://www.numdam.org/item/JMPA_1866_2_11__1_0/}.
 \bibitem[Mi]{Mi} J.~Milnor, \emph{Eigenvalues of the Laplace operator on certain manifolds}, Proc.\ Nat.\ Acad.\ Sci.\ USA \textbf{51} (1964), 542.
-\bibitem[Ra]{Ra} S.~Rallis, \emph{Injectivity properties of liftings associated to Weil representations}, Compositio Math.\ \textbf{52} (1984), 139--169.
 \bibitem[SeA]{SeA} J.-P.~Serre, \emph{A Course in Arithmetic}, Grad.\ Texts in Math.\ 7, Springer, 1973.
 \bibitem[Si]{Si} C.~L.~Siegel, \emph{\"Uber die analytische Theorie der quadratischen Formen}, Ann.\ of Math.\ \textbf{36} (1935), 527--606.
 \bibitem[We65]{We65} A.~Weil, \emph{Sur la formule de Siegel dans la th\'eorie des groupes classiques}, Acta Math.\ \textbf{113} (1965), 1--87.
+\bibitem[Ya11]{Ya11} S.~Yamana, \emph{On the Siegel--Weil formula: The case of singular forms}, Compos.\ Math.\ \textbf{147} (2011), 1003--1021.
+\bibitem[Ya13]{Ya13} S.~Yamana, \emph{The Siegel--Weil formula for unitary groups}, Pacific J.\ Math.\ \textbf{264} (2013), 235--257.
 \end{thebibliography}
 
 \end{document}

@@ -197,11 +197,11 @@ How big is \(\varpi\) in terms of classical constants?  Let \(\chi\) be the non-
 For \(\operatorname{Re} s > 1\), \(\sum'_\mu \lvert\mu\rvert^{-2s} = 4\,\zeta(s)\,L(s, \chi)\).
 \end{problem}
 
-Let \(\gamma\) be Euler's constant.  Kronecker's first limit formula states that for \(\tau = x + \ii y\) with \(y > 0\), as \(s \to 1\) from \(\operatorname{Re} s > 1\),
+Let \(\gamma\) be Euler's constant.  For \(\tau = x + \ii y\) with \(y > 0\), Kronecker's first limit formula \cite[Ch.~I, \S1, Theorem~1]{SiANT}, in the Epstein convention \cite[\S1, (1), p.~86]{CS}, gives as \(s\to 1\)
 \[
-  \sum_{(m,n) \ne (0,0)} \frac{y^s}{\lvert m + n\tau\rvert^{2s}} = \frac{\pi}{s-1} + 2\pi\bigl(\gamma - \log 2 - \log(\sqrt{y}\,\lvert\eta(\tau)\rvert^2)\bigr) + O(s-1)
+  \sum_{(m,n) \ne (0,0)} \frac{y^s}{\lvert m + n\tau\rvert^{2s}} = \frac{\pi}{s-1} + 2\pi\bigl(\gamma - \log 2 - \log(\sqrt{y}\,\lvert\eta(\tau)\rvert^2)\bigr) + O(s-1) .
 \]
-\cite[Ch.~20]{La}; Theorem~\ref{kl-thm:klf} of Chapter~\ref{kl-chap} proves it.
+Theorem~\ref{kl-thm:klf} gives a proof.
 
 By Section~\ref{zr-sec:ramp}, \(\zeta(s) = (s-1)^{-1} + \gamma + O(s-1)\) as \(s \to 1\).
 
@@ -277,11 +277,11 @@ The corresponding statements of the Lean proof \cite{GL} are the definitions \te
 \bibitem[Dam]{Dam} R.~M.~Damerell, \emph{\(L\)-functions of elliptic curves with complex multiplication.~I}, Acta Arith.\ \textbf{17} (1970), 287--301.
 \bibitem[GL]{GL} L.~Sernau, \emph{GRH for Dirichlet \(L\)-functions, in Lean~4}, a shorter rewriting of the Lean proof, text by Claude, \url{https://github.com/lsernau/grh-lean}, commit \texttt{72fead1}, readable edition \texttt{grh/}.
 \bibitem[Gr]{Gr} B.~H.~Gross, \emph{On the periods of abelian integrals and a formula of Chowla and Selberg}, Invent.\ Math.\ \textbf{45} (1978), 193--211.
-\bibitem[La]{La} S.~Lang, \emph{Elliptic Functions}, 2nd ed., Grad.\ Texts in Math.\ 112, Springer, 1987.
 \bibitem[Mu]{Mu} D.~Mumford, \emph{Abelian Varieties}, Tata Inst.\ Fund.\ Res.\ Stud.\ Math.\ 5, Oxford Univ.\ Press, 1970.
 \bibitem[SeA]{SeA} J.-P.~Serre, \emph{A Course in Arithmetic}, Grad.\ Texts in Math.\ 7, Springer, 1973.
 \bibitem[Si1]{Si1} J.~H.~Silverman, \emph{The Arithmetic of Elliptic Curves}, 2nd ed., Grad.\ Texts in Math.\ 106, Springer, 2009.
 \bibitem[We]{We} A.~Weil, \emph{Elliptic Functions according to Eisenstein and Kronecker}, Ergeb.\ Math.\ Grenzgeb.\ 88, Springer, 1976.
+\bibitem[Si]{SiANT} C.~L.~Siegel, \emph{Lectures on Advanced Analytic Number Theory}, TIFR Lectures \textbf{23}, 1961.
 \end{thebibliography}
 
 \end{document}

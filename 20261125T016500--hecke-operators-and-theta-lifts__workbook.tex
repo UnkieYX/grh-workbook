@@ -205,33 +205,24 @@ Let \(Q\) be a power of \(p\), and let \(W\) be the unramified extension of \(\Z
 The number of edges \((L_1, L')\) of type \(i\) with \(xL \subset L_1\) is \(\qbinom{N+g-\rho}{i}{Q}\).  The number of edges \((L, A_1)\) of type \(i\) with \(xA_1 \subset L'\) is \(\qbinom{N-\rho}{i}{Q}\).
 \end{problem}
 
-\begin{problem}\label{pr:split-vandermonde}
-For every \((N+g)\times N\) matrix \(x\) over \(W[1/p]\), with \(\mathbf 1_{L,L'}(x):=[xL\subseteq L']\), one has
+For any \(x\), let \(A_i(x)\) and \(B_i(x)\) be the two counts in Problem~\ref{pr:split-count}.  Both vanish if \(xL\not\subset L'\).  Let \(G_d(U):=\prod_{l=0}^{d-1}(1-Q^l U)\), and let \(\alpha,\beta\) be nonzero scalars.
+
+\begin{problem}\label{pr:split-polynomial}
+With the generating polynomials
 \[
-  \sum_{(L_1, L') \text{ of type } i} \mathbf 1_{L, L_1}
-  = \sum_{l=0}^{i} Q^{(i-l)(g-l)} \qbinom{g}{l}{Q} \sum_{(L, A_1) \text{ of type } i-l} \mathbf 1_{A_1, L'} .
+  A(X)=\sum_i Q^{\binom i2}(-\alpha X)^i A_i(x),\qquad
+  B(X)=\sum_i Q^{\binom i2}(-\beta X)^i B_i(x),
 \]
-For \(N=i=1\), \(g=n-1\) and \(Q=p\), this gives the count for \(x\in L\) in Problem~\ref{pr:herm-count}, with \(\rho\) the rank of the vector reduced modulo \(\pi\).
+one has \(A(X)=G_g(\alpha X)\,B(Q^g\alpha\beta^{-1}X)\).
 \end{problem}
 
-\begin{problem}\label{pr:split-el}
-For \(0\le l\le g\), the elementary symmetric polynomial \(e_l\) satisfies
-\[
-  e_l\bigl((Q^{(g-1)/2-s})_{0\le s<g}\bigr)
-  = Q^{-l(g-l)/2}\qbinom{g}{l}{Q} .
-\]
-The family of arguments is empty if \(g=0\).
-\end{problem}
-
-Under the split-kernel hypotheses (S1)--(S3) of \cite[\S\S10.3--10.4]{Adr}, write \(Q=z^2\) for the residue-field order, with \(z=p^{d/2}\) and \(d\) the even residue degree, \(N_j=N_0+jg\) with \(g\ge1\) for the ranks, and \(T^{(j)}_i\) for the raw edge sums.  For \(0\le r\le N_0\) set \(\mathcal E^{(j)}_i=z^{-i(N_j-i)}T^{(j)}_i\) and \(E_j(X):=\sum_{i=0}^{r}\mathcal E^{(j)}_i X^i\).  For \(0\le j<m\), the lift \(K_j\) satisfies \(E_{j+1}(X)K_j=P_{j+1}(X)K_jE_j(u_{j+1}X)\) modulo \(X^{r+1}\).  If \(a,a'\) and \(\mu\) are the length-weight parameters in (S3) for this lift, then \(u_{j+1}=(aa')^{-1}\) is a unit, \(m_{j+1}=ap^\mu\), and \(P_{j+1}(X)\) is the product of \(1+u_{j+1}m_{j+1}\alpha X\) over the arguments \(\alpha\) of Problem~\ref{pr:split-el}.
+For the application to the split theta lift \cite{Liu}, the target edge of type \(i\) contributes the weight \(\alpha^i\) and the inverse source edge contributes \(\beta^i\).  Their modulus factors are \(Q^{Ni/2}\) and \(Q^{(N+g)i/2}\), from the square root of the Jacobian of \(x\mapsto h^{-1}xg_0\) for source \(g_0\) and target \(h\); the remaining factors are character values.  Haar measure gives each right coset of the lattice stabilizer mass one.
 
 \begin{problem}\label{pr:split-chain}
 Suppose that \(E_{j+1}(X)\,K_j = K_j\, P_{j+1}(X)\, E_j(X)\) modulo \(X^{r+1}\) for \(0 \le j < m\), with \(P_{j+1}(X) = \prod_{a \in x_{j+1}}(1 + aX)\), and where \(E_j(X) = \sum_i \mathcal E^{(j)}_i X^i\), and let \(Y\) be the concatenation, with multiplicities, of the families \(x_1, \dots, x_m\) and \(\mathcal K := K_{m-1}\cdots K_0\).  Then
 \(\mathcal K\, \mathcal E^{(0)}_r = \sum_{l=0}^r (-1)^l h_l(Y)\, \mathcal E^{(m)}_{r-l}\, \mathcal K\),
 where \(h_l\) is the complete symmetric polynomial.
 \end{problem}
-
-The coefficient of \(\mathcal E^{(m)}_{r-l}\mathcal K\) is \((-1)^lh_l(Y)\).  Problem~\ref{pr:commute} gives an analogous relation for a single orthogonal theta lift.
 
 This chapter serves one step of the proof: at the exceptional primes below the second cutoff, Section~\ref{cl-sec:exceptional} of Chapter~\ref{cl-chap}, it transfers the split Hecke operators at the members of a full mark through the chain.
 
@@ -277,13 +268,11 @@ The corresponding statements of the Lean proof \cite{GL} are \texttt{New.Data.Is
 \subsection*{\S\ref{sec:split}}
 \begin{description}
 \item[\ref{pr:split-count}] Reduce the two edges modulo \(p\) and use the image and kernel of \(\bar x\), respectively.
-\item[\ref{pr:split-vandermonde}] Problem~\ref{pr:split-count} and the \(q\)-Vandermonde identity \cite[Ch.~3]{Andr}\[\qbinom{a+b}{i}{Q} = \sum_l Q^{(i-l)(b-l)}\qbinom{b}{l}{Q}\qbinom{a}{i-l}{Q} .\]
-\item[\ref{pr:split-el}] Use the Gaussian binomial theorem \[\prod_{s=0}^{g-1}(1 + Q^s z) = \sum_l Q^{l(l-1)/2}\qbinom{g}{l}{Q} z^l .\]
+\item[\ref{pr:split-polynomial}] Apply the finite \(q\)-binomial theorem \cite[Ch.~3]{Andr} to the counts of Problem~\ref{pr:split-count}, then split the product at \(g\).
 \item[\ref{pr:split-chain}] Compose the identities in increasing stage order and invert the resulting scalar series.
 \end{description}
 
 {\small\begin{thebibliography}{Andr}
-\bibitem[Adr]{Adr} J.~Adriazola, \emph{The Alp\"oge proof of the Riemann hypothesis}, manuscript, revised 24 November 2026, \url{https://github.com/jimjamzola/RH-Alpoge-Reconstruction}.
 \bibitem[An]{An} A.~N.~Andrianov, \emph{Quadratic Forms and Hecke Operators}, Grundlehren Math.\ Wiss.\ 286, Springer, 1987.
 \bibitem[Andr]{Andr} G.~E.~Andrews, \emph{The Theory of Partitions}, Encyclopedia Math.\ Appl.\ 2, Addison-Wesley, 1976.
 \bibitem[CL]{CL} G.~Chenevier and J.~Lannes, \emph{Automorphic Forms and Even Unimodular Lattices}, Ergeb.\ Math.\ Grenzgeb.\ (3) 69, Springer, 2019.
@@ -294,6 +283,7 @@ The corresponding statements of the Lean proof \cite{GL} are \texttt{New.Data.Is
 \bibitem[Gr]{Gr} B.~H.~Gross, \emph{Heights and the special values of \(L\)-series}, in \emph{Number Theory (Montreal, 1985)}, CMS Conf.\ Proc.\ 7, Amer.\ Math.\ Soc., 1987, 115--187.
 \bibitem[Iw]{Iw} H.~Iwaniec, \emph{Topics in Classical Automorphic Forms}, Grad.\ Stud.\ Math.\ 17, Amer.\ Math.\ Soc., 1997.
 \bibitem[Kn]{Kn} M.~Kneser, \emph{Klassenzahlen definiter quadratischer Formen}, Arch.\ Math.\ \textbf{8} (1957), 241--250.
+\bibitem[Liu]{Liu} B.~Liu, \emph{On a complete written proof of the Generalized Riemann Hypothesis for Dirichlet \(L\)-functions}, Hexagon preprint 2611.01218v1, 2026, \url{https://hexagonmath.org/2611.01218v1}.
 \bibitem[Pi]{Pi} A.~Pizer, \emph{An algorithm for computing modular forms on \(\Gamma_0(N)\)}, J.\ Algebra \textbf{64} (1980), 340--390.
 \bibitem[Ra]{Ra} S.~Rallis, \emph{Langlands' functoriality and the Weil representation}, Amer.\ J.\ Math.\ \textbf{104} (1982), 469--515.
 \bibitem[SeA]{SeA} J.-P.~Serre, \emph{A Course in Arithmetic}, Grad.\ Texts in Math.\ 7, Springer, 1973.

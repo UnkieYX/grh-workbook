@@ -89,7 +89,10 @@ Let \(B\colon \Q^k \to \Q^n\) be linear; it stands for the chain of lifts.  Let 
 \]
 
 \begin{problem}\label{pr:cB-local}
-For every prime \(p\), \(v_p(c_B) = -g_p\) and \(A(W_p) \subseteq \Zp^n\).  Hence every finite family in \(A(\Z^k)\) has index at most \(\sum_p j_p \log p\), and \(\lvert A\varphi\rvert^2 = c_B^2\lvert B\varphi\rvert^2\) with \(2\log c_B \le -2\sum_{p \in \Pi_0} \gamma_p\log p + 2\sum_{p \in \Pi_0}\log p\).
+With \(\epsilon_p := \gamma_p-\lfloor\gamma_p\rfloor\), one has \(v_p(c_B)=-\gamma_p+\epsilon_p\), so \(v_p(A\varphi)\ge\epsilon_p\) coordinatewise on \(W_p\).  Every finite family in \(A(\Z^k)\) has index at most \(\sum_p j_p\log p\), and \(\lvert A\varphi\rvert^2=c_B^2\lvert B\varphi\rvert^2\), with
+\[
+  \log c_B=-\sum_{p\in\Pi_0}\gamma_p\log p+\sum_{p\in\Pi_0}\epsilon_p\log p .
+\]
 \end{problem}
 
 \begin{problem}\label{pr:model}
@@ -137,7 +140,7 @@ There are \(f\) primes \(w \mid \pi_N\) of \(E\).  By Problems~\ref{pr:translate
 \end{problem}
 
 \begin{definition}\label{def:normalized}
-Fix \(\err\) as in input~4 and \(c_{\mathrm{ss}}\) as in input~2.  As in Section~\ref{sec:model}, put \(g_p = \lfloor\gain(p) - \err(p)\rfloor\) and \(c_B := \prod_{p \in \Pi \cup \{N\}}p^{-g_p}\).  Each factor is a positive rational number.  For \(s \in \Gb\) define the \emph{normalized translate} \(A_s\colon \Sram \to T\) by
+Fix \(\err\) as in input~4 and \(c_{\mathrm{ss}}\) as in input~2.  Following \cite{Liu}, apply the normalization of Section~\ref{sec:model} with \(\gamma_p=\gain(p)-\err(p)\).  Set \(g_p = \lfloor\gain(p) - \err(p)\rfloor\) and \(c_B := \prod_{p \in \Pi \cup \{N\}}p^{-g_p}\).  Each factor is a positive rational number.  For \(s \in \Gb\) define the \emph{normalized translate} \(A_s\colon \Sram \to T\) by
 \[
   A_s\varphi = c_B\,c_{\mathrm{ss}}^{-1}\,\#\Gb\,\rho(e_0)\rho(s)\,\mathcal{P}\varphi .
 \]
@@ -145,18 +148,6 @@ Fix \(\err\) as in input~4 and \(c_{\mathrm{ss}}\) as in input~2.  As in Section
 
 \begin{problem}\label{pr:scales}
 For data, \(\sum_{p \in \Pi \cup \{N\}}\log p \le b\) and \(x^{99} + 4U + 2b \le fa\log^4 b\).
-\end{problem}
-
-\begin{problem}\label{pr:cB-general}
-\(\log c_B \le -\Sigma + U + b\).
-\end{problem}
-
-\begin{problem}\label{pr:cB-padic}
-For every prime \(p\) and every \(\iota\) above \(p\), \(\lvert\iota(c_B)\rvert_p = p^{g_p}\), and \(g_p = 0\) for \(p \notin \Pi \cup \{N\}\).
-\end{problem}
-
-\begin{problem}\label{pr:exponent-a}
-\(U + (\hm - m\,\rem + 2\Sigma + U) + x^{99} + 2\log c_B \le \hm - m\,\rem + x^{99} + 4U + 2b\).
 \end{problem}
 
 \begin{problem}\label{pr:short-lifts}
@@ -208,7 +199,7 @@ In the Lean proof \cite{GL}, Theorem~\ref{thm:A} is \texttt{span\_short\_integra
 
 \subsection*{\S\ref{sec:model}}
 \begin{description}
-\item[\ref{pr:cB-local}] How does multiplication by \(c_B\) change each coordinate valuation on \(W_p\)?
+\item[\ref{pr:cB-local}] Take valuations and logarithms in the product defining \(c_B\).  For the index use Problem~\ref{pr:colength-index}.
 \item[\ref{pr:model}] Problem~\ref{pr:index-lattice}.
 \item[\ref{pr:short-span}] The norm of \((1 - T_i)v\) is at most twice that of \(v\).
 \end{description}
@@ -218,18 +209,16 @@ In the Lean proof \cite{GL}, Theorem~\ref{thm:A} is \texttt{span\_short\_integra
 \item[\ref{pr:translate-short}] Compare the gauge of a fixed value vector at \(g\) and at \(gz_w\).  What does the triangle inequality give for the norm before squaring?
 \item[\ref{pr:ramify-short}] Use the splitting of \(N\) in \(E\) and \(\pi_N\bar\pi_N=N\) to count the places above \(\pi_N\).  Compare Problems~\ref{ss-pr:ram-image} and~\ref{pr:short-span}.
 \item[\ref{pr:scales}] There are fewer than \(x_1\) primes \(p < x_1\), each with \(\log p < x_1\); \(\log N \le 30m\log b\) (Problem~\ref{da-pr:MN}), \(m \le 2\sqrt x\) and \(x_1^{10^6} \le b\) (Definition~\ref{da-def:data}).  For the second inequality, \(U = fa\log^3 b\) with \(\log b \ge 6\), and \(2a = 2xb \ge x^{99} + 2b\), as \(b \ge x^{98}\).
-\item[\ref{pr:cB-general}] \(-g_p \le -\gain(p) + \err(p) + 1\), and \(\gain(N) = 0\); then Theorem~\ref{dl-thm:divisibility}(c) and Problem~\ref{pr:scales}.
-\item[\ref{pr:cB-padic}] Which factors of \(c_B\) can have nonzero valuation at \(p\)?  Compare with the support conditions on the gain and error.
-\item[\ref{pr:exponent-a}] Problem~\ref{pr:cB-general}.  The right side is at most \(\hm - m\,\rem + fa\log^4 b\) by Problem~\ref{pr:scales}.
-\item[\ref{pr:short-lifts}] The seesaw at the trivial twist, Theorem~\ref{d6-thm:size} with \(c = U\), the good part, and Problem~\ref{pr:exponent-a}.
+\item[\ref{pr:short-lifts}] Use the seesaw at the trivial twist, Theorem~\ref{d6-thm:size} with \(c=U\), and the good-part estimate.  Bound the correction from Problem~\ref{pr:cB-local} using \(\gain(N)=0\), Theorem~\ref{dl-thm:divisibility}(c) and Problem~\ref{pr:scales}.
 \item[\ref{pr:dim-ramified}] Input~5.
-\item[\ref{pr:integral-image}] Fix an \(m\)-fold twist of level prime to \(p\).  Compare the gauge bound from the seesaw and divisibility with the local absolute value of \(c_B\), then use the good-part input.
-\item[\ref{pr:index-one-translate}] As in Problem~\ref{pr:colength-index}, with \(\delta_p = D_X\err(p)\); then Problem~\ref{pr:dim-ramified}.
+\item[\ref{pr:integral-image}] Apply the valuation identity of Problem~\ref{pr:cB-local} to the seesaw and divisibility bounds for each twist of level prime to \(p\), then use the good-part input.
+\item[\ref{pr:index-one-translate}] Use input~4 on the tuple of preimages and Problem~\ref{pr:integral-image} on its cleared entries.  Take \(\delta_p=D_X\err(p)\) and use Problem~\ref{pr:dim-ramified}.
 \end{description}
 
 \begin{thebibliography}{GL}
 \bibitem[GL]{GL} L.~Sernau, \emph{GRH for Dirichlet \(L\)-functions, in Lean~4}, a shorter rewriting of the Lean proof, text by Claude, \url{https://github.com/lsernau/grh-lean}, commit \texttt{72fead1}, readable edition \texttt{grh/}.
 \bibitem[La]{La} S.~Lang, \emph{Algebra}, 3rd ed., Grad.\ Texts in Math.\ 211, Springer, 2002.
+\bibitem[Liu]{Liu} B.~Liu, \emph{On a complete written proof of the Generalized Riemann Hypothesis for Dirichlet \(L\)-functions}, Hexagon preprint 2611.01218v1, 2026, \url{https://hexagonmath.org/2611.01218v1}.
 \end{thebibliography}
 
 \end{document}
