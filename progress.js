@@ -48,6 +48,7 @@
   const requireSolutionKey = "grh-workbook:require-solution";
   const SYNC_ENDPOINT = "https://grh-progress-sync.ultrono.workers.dev";
   const stampPrefix = "grh-workbook:sync-timestamp:";
+  const syncBackupKey = "grh-workbook:sync-backup:replaced";
   let scheduleSync;
   let storage;
   try {
@@ -892,6 +893,12 @@
       if (snapshots.length) backup.snapshots = Object.fromEntries(snapshots);
       const feedback = readAllFeedback();
       if (feedback.size) backup.feedback = Object.fromEntries(feedback);
+      try {
+        const replaced = JSON.parse(storage.getItem(syncBackupKey));
+        if (Array.isArray(replaced) && replaced.length) backup.replacedEntries = replaced;
+      } catch {
+        // Still export active progress if the local history is malformed.
+      }
       download("grh-workbook-progress.json", "application/json", JSON.stringify(backup, null, 2));
     });
 
@@ -1545,12 +1552,14 @@
     const target = targetFor(location.hash);
     if (anchor) {
       // Some browsers settle the restored layout a frame later.
-      const place = () => window.scrollBy(0, anchor.getBoundingClientRect().top - top);
+      // Absolute, so that repeating it is harmless.
+      const place = () => window.scrollTo(0, window.scrollY + anchor.getBoundingClientRect().top - top);
       place();
       requestAnimationFrame(() => {
         place();
         requestAnimationFrame(place);
       });
+      setTimeout(place, 150);
     }
     else if (target) target.scrollIntoView();
     else window.scrollTo(0, pageTop);
