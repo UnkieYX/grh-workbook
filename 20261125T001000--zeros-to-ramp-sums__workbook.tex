@@ -139,7 +139,7 @@ The first application is to $A = G$, with $\Phi = F$.  By Problem~\ref{pr:F-pole
 Let $0 < \theta < 1$.  If $G(x) \le x^\theta$ for all large $x$, then $\zeta$ has no zeros in $\Re s > \theta$.
 \end{theorem}
 
-Theorem~\ref{thm:one-sided} uses no information about real zeros of $\zeta$ beyond the sign of the residue.  For the weight $(1 - n/x)_+$ in place of the ramp, the transform of the weighted sum is $-\frac{\zeta'}{\zeta}(s)/\bigl(s(s+1)\bigr)$, a real zero $\beta_0 \in (0, 1)$ of multiplicity $m$ would give it the residue $-m/\bigl(\beta_0(\beta_0 + 1)\bigr) < 0$, and the hypothesis of Theorem~\ref{thm:landau-polar} fails.  That argument would need the following fact instead.
+Theorem~\ref{thm:one-sided} uses no information about real zeros of $\zeta$ beyond the sign of the residue.  For the weight $(1 - n/x)_+$ in place of the ramp, take $A(x) := \sum_{n \le x} \Lambda(n)(1 - n/x) - x/2$; its transform is $-\frac{\zeta'}{\zeta}(s)/\bigl(s(s+1)\bigr) - 1/\bigl(2(s-1)\bigr)$, regular at $s = 1$.  A real zero $\beta_0 \in (0, 1)$ of multiplicity $m$ would be a pole with residue $-m/\bigl(\beta_0(\beta_0 + 1)\bigr) < 0$, so for this weight Theorem~\ref{thm:landau-polar} applies only once real zeros are excluded, which the following problem does.
 
 \begin{problem}\label{pr:zeta-negative}
 $\zeta(\sigma) < 0$ for $0 < \sigma < 1$.
@@ -149,7 +149,7 @@ $\zeta(\sigma) < 0$ for $0 < \sigma < 1$.
 If for every $\varepsilon > 0$ one has $G(x) \le x^{1/2 + \varepsilon}$ for all large $x$, then the Riemann hypothesis holds.
 \end{problem}
 
-The mechanism behind Theorem~\ref{thm:one-sided} is visible in a model.  A zero $\rho$ off the line puts poles of $F$ at $\rho$ and $\bar\rho$; the upper bound for $G$ makes $x^\theta - G$ nonnegative, and for a nonnegative function Theorem~\ref{thm:landau} forces a singularity at a real point at least as far to the right.
+The mechanism behind Theorem~\ref{thm:one-sided} is visible in a model.  A zero $\rho$ with $\Re \rho > \theta$ puts poles of $F$ at $\rho$ and $\bar\rho$; the upper bound for $G$ makes $x^\theta - G$ nonnegative for large $x$, and for a nonnegative function Theorem~\ref{thm:landau} forces a singularity at a real point at least as far to the right.
 
 \begin{problem}\label{pr:two-poles}
 Let $0<\alpha<1$ and $t>0$.  For $\Re s>\alpha$,
@@ -161,7 +161,7 @@ The function $x^{\alpha-1}(1 + \cos(t\log x))$ is nonnegative, and its transform
 
 \section{Reduction to inert primes}\label{sec:dirichlet}
 
-The arithmetic of the proof bounds sums over primes inert in an imaginary quadratic field, not over all primes.  This section shows that such a bound suffices: a one-sided bound for a ramp sum over the primes $p \equiv 1 \pmod q$ inert in a quadratic field $K$ excludes zeros of $L(s, \nu)$ for every character $\nu$ modulo $q$, provided the twists of these $L$-functions by the character of $K$ do not vanish in the region concerned.  For a prime $d \equiv 3 \pmod 4$, the Legendre symbol $\chi_d(n) = (n/d)$ is the character of $K = \Q(\sqrt{-d})$, and at a prime $p$ the weight $1 - \chi_d(p)$ is $2$ if $p$ is inert, $1$ if $p = d$, and $0$ if $p$ splits.  For the Dirichlet characters $\nu$ modulo $q$, this weight brings in the twisted $L$-functions $L(s, \nu\chi_d)$, whose orders of vanishing are subtracted from the untwisted ones in the residues below.  Chapter~\ref{ib-chap} chooses $d$ so that they do not vanish where it matters.
+The arithmetic of the proof bounds sums over primes inert in an imaginary quadratic field, not over all primes.  This section shows that such a bound suffices: a one-sided bound for the ramp sum of $\Lambda(n)(1 - \chi_K(n))$ over $n \equiv 1 \pmod q$, where $\chi_K$ is the character of a quadratic field $K$, excludes zeros of $L(s, \nu)$ for every character $\nu$ modulo $q$, provided the twists $L(s, \nu\chi_K)$ do not vanish in the region concerned.  For a prime $d \equiv 3 \pmod 4$, the Legendre symbol $\chi_d(n) = (n/d)$ is the character of $K = \Q(\sqrt{-d})$, and at a prime $p$ the weight $1 - \chi_d(p)$ is $2$ if $p$ is inert, $1$ if $p = d$, and $0$ if $p$ splits.  For the Dirichlet characters $\nu$ modulo $q$, this weight brings in the twisted $L$-functions $L(s, \nu\chi_d)$, whose orders of vanishing are subtracted from the untwisted ones in the residues below.  Chapter~\ref{ib-chap} chooses $d$ so that they do not vanish where it matters.
 
 For a primitive nonprincipal Dirichlet character $\chi$ let $c_\chi := \frac{L'}{L}(1, \chi)$ and
 \begin{equation}\label{eq:Gchi}
@@ -261,7 +261,7 @@ Let $M \ge 1$.  If for every $\beta > 1/2$ the hypothesis of Theorem~\ref{thm:di
 \begin{description}
 \item[\ref{pr:landau-taylor}] The bounded initial interval contributes an entire function.  On the tail, the exponential series for $x^{c-b}$ has nonnegative terms, so Tonelli's theorem applies.
 \item[\ref{pr:below}] Split the integral at $X_0$.
-\item[\ref{pr:polar}] The function $x^\beta - A(x)$ satisfies the hypotheses at the start of this section.  By Theorem~\ref{thm:landau}, $\sigma_c$ is a singularity of $H$, and $H(s) = 1/(s-\beta) - \Phi(s)$ is meromorphic in $\Re s > \beta$.  Compare the sign of its residue at $\sigma_c$ with Problem~\ref{pr:below}.
+\item[\ref{pr:polar}] If $\sigma_c > \beta$, then $x^\beta - A(x)$ satisfies the hypotheses at the start of this section; $\sigma_c < \infty$ by the convergence assumption on $A$.  By Theorem~\ref{thm:landau}, $\sigma_c$ is a singularity of $H$, and $H(s) = 1/(s-\beta) - \Phi(s)$ is meromorphic in $\Re s > \beta$.  Compare the sign of its residue at $\sigma_c$ with Problem~\ref{pr:below}.
 \item[\ref{pr:zeta-negative}] Consider $(1 - 2^{1-\sigma})\zeta(\sigma) = \sum_{n \ge 1} (-1)^{n-1} n^{-\sigma}$.
 \item[\ref{pr:rh-from}] Use Theorem~\ref{thm:one-sided} and the symmetry $\rho \mapsto 1 - \rho$.
 \item[\ref{pr:two-poles}] $2\cos(t\log x) = x^{it} + x^{-it}$.
