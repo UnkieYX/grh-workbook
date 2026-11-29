@@ -61,18 +61,6 @@ Chapter~\ref{da-chap}: the scales and ranks (Definition~\ref{da-def:data}) and \
 \medskip
 At the level prime the gain is \(0\), but the glued pairs of the composite lift carry poles at \(N\): their data translate the vacuum by \(-y/N\).  How much \(N\)-adic valuation does the composite lift lose there, and on how large a module of forms?  This is the case \(p = N\) of Theorem~\ref{dl-thm:one-prime}; Section~\ref{dl-sec:sum} uses it in the form of Theorem~\ref{thm:level} below.  On ramified forms every glued pair becomes two direct lifts (Definition~\ref{def:direct}) after a weighted sum \(\Up\) of right translations, and \(\Up^{m/2}\) is integral, after a change of base point, on a submodule of small colength.
 
-\section{Ramified forms}\label{sec:ramified}
-
-Recall from Section~\ref{ob-sec:source} that for each prime \(w \mid \pi_N\) of \(E\) right translation by the idele \(z_w\) is an operator \(T_w\) on \(S\) with \(T_w^{N-1} = 1\), and \(S_\ram = \bigcap_{w \mid \pi_N}\ker\sum_{i=0}^{N-2}T_w^i\).
-
-\begin{problem}\label{pr:ram-image}
-Let \(F_1, \dots, F_l\) be commuting operators on a finite-dimensional complex space with \(F_i^n = 1\).  Then \(\bigcap_i \ker\sum_{s<n}F_i^s = \operatorname{im}\prod_i(1 - F_i)\).  Hence \(S_\ram = \operatorname{im}\prod_{w \mid \pi_N}(1 - T_w)\), as in Problem~\ref{ss-pr:ram-image}.  For the cyclic shift \(F\) of \(\C^4\), \(F e_s = e_{s+1}\), the vector \((1-F)e_0 = (1,-1,0,0)\) is killed by \(\sum_{s<4}F^s\).
-\end{problem}
-
-\begin{problem}\label{pr:sign}
-Let \(N = 3\) and let \(F\) act on \(\C\) through the sign character of \(\F_3^\times\) at its generator.  Then \(1 + F = 0\), \(1 - F = 2\), so the line is ramified and \(\lvert 1 - F\rvert^2 = 4\).
-\end{problem}
-
 \section{The places above \texorpdfstring{\(N\)}{N} and the direct lifts}\label{sec:places}
 
 Fix a ring map \(\eta\colon \C \to \C_N\).  For \(\tau \in \Phi\) let \(w_\tau\) be the place of \(E\) above \(N\) at which \(\eta \circ \Phi_\tau\) is continuous (the prime \(v_\tau\) of Section~\ref{dl-sec:exceptional}, for \(p = N\); we write \(w\) for places above \(N\), as in Section~\ref{ob-sec:source}).  Let \(\Sigma_N\) (a notation of this chapter) be the set of the conjugates \(\bar w_\tau\).  As \(N \equiv 1 \pmod{q_2^2}\), \(N\) splits completely in \(E\); so \(\tau \mapsto \bar w_\tau\) is a bijection from \(\Phi\) onto \(\Sigma_N\), which holds exactly one place of each conjugate pair above \(N\); each residue field is \(\F_N\).  A \emph{residue vector} on \(X_j\) is a family \(y = (y_w)_{w \in \Sigma_N}\) of vectors \(y_w \in \F_N^{n_j}\) in the basis of \(X_j\); it is \emph{primitive} if every \(y_w \ne 0\); \(\elast\) is the last basis vector at every place.
@@ -96,6 +84,8 @@ the sum over these \(y\).
 \end{definition}
 
 A form \(\varphi\) on \(X_j\) is \emph{ramified at \(\Sigma_N\)} (in this chapter) if for each \(w \in \Sigma_N\) there are a form \(\psi\) and a unit scalar \(c\) at \(\Sigma_N\), integral, with \(c \equiv 1 \bmod N\) at the places other than \(w\), such that \(\varphi = \psi - \Rt_j(c)\psi\).
+
+By Problem~\ref{ss-pr:ram-image}, \(S_\ram\) is the image of \(\prod_{w\mid\pi_N}(1-T_w)\) acting on \(S\).
 
 \begin{problem}\label{pr:ram-vector}
 Every \(\varphi \in S_\ram\) is ramified at \(\Sigma_N\), with \(\psi \in S\).
@@ -204,20 +194,15 @@ Let \(\eta\colon\C\to\C_N\) be a ring map.
 
 \begin{leanremark}
 \begin{sloppypar}
-In the Lean proof \cite{GL} (namespace \tl{New.} omitted), Theorem~\ref{thm:level}(a) is \tl{Data.exists\us colengthDvd\us upIntegralForms\us pow} and (b) is \tl{Data.gaugeLe\us compositeLift\us at\us N}.  Definitions~\ref{def:base-point}, \ref{def:direct}, \ref{def:up}, \ref{def:SN} are \tl{Data.diagPointN} (with \tl{Data.dualPointN}), \tl{IsSplitLevel.directDatum}, \tl{IsSplitLevel.upOperator} and \tl{Data.upIntegralForms}; Problem~\ref{pr:ram-image} is \tl{Data.ramifiedSourceForms\us eq\us range}, Problem~\ref{pr:colength-model} is \tl{Data.colengthDvd\us integralFormsAt\us diagPointN}, and the statement that all lifts become direct is \tl{Data.doubleLiftChain\us gluedDoubleLiftDatum\us eq\us smul\us chain} (one pair: \tl{IsSplitLevel.LiftLaw.glued\us eq\us direct\us direct\us upOperator}); the integral branching map is \tl{exists\us branching\us matrix}.  The other statements read in the text are: the lift law, \tl{Data.liftLaw\us liftAtN} (\(\varepsilon'_j\) is \tl{Data.upCommutationFactor}); the gluing at \(N\), \tl{Data.liftInPairs\us gluedDoubleLiftDatum} (\(\varepsilon_i\) is \tl{Data.gluedFactor}); the bound on the character values, \tl{Data.norm\us detCharAt\us diagN\us le}; the trivial stabilizers, \tl{Data.classAut\us levelX\us zero\us eq\us bot}; the representatives \(r_c\), \tl{Data.exists\us mul\us dualPointN\us mem\us integralAbove}; that \(\Up\) preserves \(S\), \tl{Data.upOperator\us mem\us sourceForm}; the Fourier step, a step of the proof of \tl{Data.schrodingerOpAt\us directDatum\us mem\us raises}; the translated vacua at \(N\), \tl{Data.vacuumProjFinPart\us translateDatum}; the invariance and the bound along the chain, \tl{Data.omega\us schrodingerOpAtN\us directDatum} and \tl{Data.IsWeakChainDatum.gaugeLe\us chain}; the restriction at \(\delta_m\), \tl{Data.GaugeLe.restrictToY\us of\us diag}.
+In the Lean proof \cite{GL} (namespace \tl{New.} omitted), Theorem~\ref{thm:level}(a) is \tl{Data.exists\us colengthDvd\us upIntegralForms\us pow} and (b) is \tl{Data.gaugeLe\us compositeLift\us at\us N}.  Definitions~\ref{def:base-point}, \ref{def:direct}, \ref{def:up}, \ref{def:SN} are \tl{Data.diagPointN} (with \tl{Data.dualPointN}), \tl{IsSplitLevel.directDatum}, \tl{IsSplitLevel.upOperator} and \tl{Data.upIntegralForms}; Problem~\ref{pr:colength-model} is \tl{Data.colengthDvd\us integralFormsAt\us diagPointN}, and the statement that all lifts become direct is \tl{Data.doubleLiftChain\us gluedDoubleLiftDatum\us eq\us smul\us chain} (one pair: \tl{IsSplitLevel.LiftLaw.glued\us eq\us direct\us direct\us upOperator}); the integral branching map is \tl{exists\us branching\us matrix}.  The other statements read in the text are: the lift law, \tl{Data.liftLaw\us liftAtN} (\(\varepsilon'_j\) is \tl{Data.upCommutationFactor}); the gluing at \(N\), \tl{Data.liftInPairs\us gluedDoubleLiftDatum} (\(\varepsilon_i\) is \tl{Data.gluedFactor}); the bound on the character values, \tl{Data.norm\us detCharAt\us diagN\us le}; the trivial stabilizers, \tl{Data.classAut\us levelX\us zero\us eq\us bot}; the representatives \(r_c\), \tl{Data.exists\us mul\us dualPointN\us mem\us integralAbove}; that \(\Up\) preserves \(S\), \tl{Data.upOperator\us mem\us sourceForm}; the Fourier step, a step of the proof of \tl{Data.schrodingerOpAt\us directDatum\us mem\us raises}; the translated vacua at \(N\), \tl{Data.vacuumProjFinPart\us translateDatum}; the invariance and the bound along the chain, \tl{Data.omega\us schrodingerOpAtN\us directDatum} and \tl{Data.IsWeakChainDatum.gaugeLe\us chain}; the restriction at \(\delta_m\), \tl{Data.GaugeLe.restrictToY\us of\us diag}.
 \end{sloppypar}
 \end{leanremark}
 
 \section*{Hints}
 
-\subsection*{\S\ref{sec:ramified}}
-\begin{description}
-\item[\ref{pr:ram-image}] As in Problems~\ref{ss-pr:mean} and~\ref{ss-pr:mean-several}: \(1 - F^n = (1 - F)\sum_{s<n}F^s\); decompose into joint eigenspaces.
-\end{description}
-
 \subsection*{\S\ref{sec:places}}
 \begin{description}
-\item[\ref{pr:ram-vector}] Problem~\ref{pr:ram-image} with one factor.  For \(w \in \Sigma_N\) let \(u\) be the one of \(w, \bar w\) that divides \(\pi_N\); \(z_u\) is \(1\) off \(u, \bar u\), and a scalar commutes with \(\delta_0\).
+\item[\ref{pr:ram-vector}] For \(w \in \Sigma_N\) let \(u\) be the one of \(w,\bar w\) that divides \(\pi_N\).  Use the factor \(1-T_u\) in Problem~\ref{ss-pr:ram-image}.  The scalar \(z_u\) is \(1\) off \(u,\bar u\) and commutes with \(\delta_0\).
 \item[\ref{pr:non-primitive}] Lift law (i) with \(g_1\) the scalar \(c\) and \(g_2 = 1\).
 \item[\ref{pr:primitive}] Write \(y = \bar g\,\elast\) with \(g\) integral invertible, and apply the lift law (i) to both lifts; Problem~\ref{pr:non-primitive} for the other \(y\).
 \item[\ref{pr:scalar}] Each \(\tau\) has \(\bar w_\tau\) in exactly one of the two sets in \(\varepsilon_i\).  For \(\varepsilon'_l\): \(\chi(\det\dg)\) is the same on both spaces, and \(\lvert\eta(\sqrt N)\rvert = N^{-1/2}\); \(n_l \le n_{l+1}\).

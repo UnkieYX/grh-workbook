@@ -10,6 +10,7 @@
 \externaldocument[ob-]{20261126T040100--spaces-forms-and-twists__workbook}
 \externaldocument[ta-]{20261126T030600--theorem-a-short-forms__workbook}
 \externaldocument[d6-]{20261126T050300--the-size-of-the-composite-lift__workbook}
+\externaldocument[m5-]{20261126T052100--good-forms-and-the-count-of-the-target__workbook}
 
 % Chapter number; \ref{chap} gives it.
 \newcounter{chap}
@@ -69,14 +70,8 @@ A level \(K\) is \emph{free} if \(\Gamma\cap gKg^{-1}=\{1\}\) for every \(g\in G
 \(U(2)(\Z[i])\) consists of the \(32\) monomial matrices whose nonzero entries belong to \(\{\pm1,\pm i\}\); \(16\) of them are \(\equiv1\bmod(1+i)\), and only \(1\) is \(\equiv1\bmod(2+i)\).  Hence on \(\Z[i]^2\) the level \(\Ko(1+i)\) is not free and \(\Ko(2+i)\) is free.
 \end{problem}
 
-\begin{problem}\label{pr:minkowski}
-Let \(\mathfrak a=w_1\cdots w_s\) be a product of distinct finite places with \(N\mathfrak a>(2n)^{[E:\Q]}\).  If \(\gamma\in\Gamma\), \(g\in G_f\) and \(g^{-1}\gamma g\in\Ko(\mathfrak a)\), then \(\tr\gamma-n\in\mathfrak a\), every conjugate of \(\tr\gamma-n\) has absolute value at most \(2n\), and \(\gamma=1\).  For \(\Q(i)\), \(n=2\), \(\mathfrak a=(2+i)\) one has \(N\mathfrak a=5<16\): the criterion is sufficient only.
-\end{problem}
-
-This is a form of Minkowski's lemma on torsion in congruence subgroups \cite{Se}.
-
 \begin{problem}\label{pr:free}
-A level contained in \(\Ko(\mathfrak a)\), with \(\mathfrak a\) as in Problem~\ref{pr:minkowski}, is free.  For the data and \(n\le4n_m\), the product of the \(f\) chosen places above \(p_0\) is such an \(\mathfrak a\); hence every level of rank \(n\le4n_m\) whose elements reduce to \(1\) at the chosen places is free, among them the level of the source forms and the levels of the targets of the lower chains.
+For the data, a level on a standard definite space is free if its elements reduce to \(1\) at one chosen place.  In particular, the level of the source forms and the levels of the targets of the lower chains are free.
 \end{problem}
 
 \begin{problem}\label{pr:dim-free}
@@ -197,15 +192,14 @@ The following theorem gives the short-spanning bound for a free level and its sp
 Problems~\ref{pr:dim-free}, \ref{pr:delta}, \ref{pr:short-basis}, \ref{pr:eval-span} and~\ref{pr:eval-short} prove Theorem~\ref{thm:short-span}(a).  Problems~\ref{pr:free} and~\ref{pr:data-bound} give its specialization in~(b), which Chapter~\ref{ta-chap} uses to derive input~1 of Theorem~\ref{ta-thm:A}.  Problem~\ref{pr:pairing} gives the pairing condition of Definition~\ref{ob-def:target-lattice}.  Taken as given: transference \cite{Ba}; the basis of products of minors \cite{DEP}, \cite{Fu}; the Weyl module with its normalized invariant form; the integrality of the Weyl pairing, read from \cite{GL}; one class in the genus of \(\Z[i]^n\) for \(1\le n\le4\) (Problem~\ref{dt-pr:class-one}).
 
 \begin{leanremark}
-In the proof \cite{GL} (prefix \tl{New.} omitted), Theorem~\ref{thm:short-span}(a) is \tl{span\_isShort\_eq\_top} with \(M=nf+\lvert\kappa\rvert_{<n}\) (the declaration allows every natural number \(M\ge nf+\lvert\kappa\rvert_{<n}\) with \(\csb^{6M}\le Z\)), and~(b) is \tl{Data.span\_isShort\_eq\_top}.  For fields with at least two infinite places the first assertion of Problem~\ref{pr:free} follows from \tl{Variety.classAut\_eq\_bot}; Problem~\ref{pr:minkowski} gives the trace argument also for one infinite place.  For the data, take \(i=0\) in \tl{Data.classAut\_eq\_bot\_of\_le\_levelOf\_chosenPlace}.  Definition~\ref{def:short-basis} records the conditions on the matrix in \tl{Space.exists\_short\_basis\_stdSpace}, and Problem~\ref{pr:short-basis} is its case of positive rank; transference is the lattice case of \tl{weak\_transference\_covering\_radius}; Theorem~\ref{thm:class-count} is the case of positive rank of \tl{Space.card\_stdClasses\_le}; the pairing fact before Problem~\ref{pr:pairing} is \tl{gramForm\_mem\_embValRing}.  For the Weyl module see \tl{weylEval} and \tl{weylNormSq}.
+In the proof \cite{GL} (prefix \tl{New.} omitted), Theorem~\ref{thm:short-span}(a) is \tl{span\_isShort\_eq\_top} with \(M=nf+\lvert\kappa\rvert_{<n}\) (the declaration allows every natural number \(M\ge nf+\lvert\kappa\rvert_{<n}\) with \(\csb^{6M}\le Z\)), and~(b) is \tl{Data.span\_isShort\_eq\_top}.  Definition~\ref{def:short-basis} records the conditions on the matrix in \tl{Space.exists\_short\_basis\_stdSpace}, and Problem~\ref{pr:short-basis} is its case of positive rank; transference is the lattice case of \tl{weak\_transference\_covering\_radius}; Theorem~\ref{thm:class-count} is the case of positive rank of \tl{Space.card\_stdClasses\_le}; the pairing fact before Problem~\ref{pr:pairing} is \tl{gramForm\_mem\_embValRing}.  For the Weyl module see \tl{weylEval} and \tl{weylNormSq}.
 \end{leanremark}
 
 \section*{Hints}
 \subsection*{\S\ref{sec:free}}
 \begin{description}
 \item[\ref{pr:units}] Which columns of length \(1\) are possible?  For the assertion about all cosets, use Problem~\ref{dt-pr:class-one}.
-\item[\ref{pr:minkowski}] Compare the finite-place congruences on \(\tr\gamma-n\) with its archimedean bounds.  When can \(n\) eigenvalues of modulus \(1\) have sum \(n\)?
-\item[\ref{pr:free}] Compare \(p_0\ge b^{10}\) with \((8n_m)^2\), using \(n_m=r+1+5rm\) and the scale bounds in Definition~\ref{da-def:data} and Problems~\ref{da-pr:chain} and~\ref{da-pr:m-big}.
+\item[\ref{pr:free}] The chosen places lie over odd primes that split completely in \(E\) (Section~\ref{ob-sec:chosen}).  Apply Problem~\ref{m5-pr:one-place-free}, and use the level conditions in Section~\ref{ob-sec:source} and Definition~\ref{ob-def:final-level}.
 \item[\ref{pr:dim-free}] Compare two expressions for the same point as \(\gamma g_ck\).  For \(K'\), count the fibre over a class of \(K\).  For the numerical example, use the splitting of \(5\) and Problem~\ref{pr:units}.
 \item[\ref{pr:delta}] If \(\gamma,\gamma'\) both occur, \(\gamma'\gamma^{-1}\in\Gamma\cap xKx^{-1}\).  \(\Ko\) preserves gauges; rational unitary matrices act unitarily at every embedding.
 \item[\ref{pr:full-level}] \(\gamma^{-1}e_1\) is a unit multiple of \(e_1\) or \(e_2\).  The value at \(1\) is invariant under \(U(2)(\Z[i])\).
@@ -235,7 +229,6 @@ In the proof \cite{GL} (prefix \tl{New.} omitted), Theorem~\ref{thm:short-span}(
 \bibitem[Fu]{Fu} W.~Fulton, \emph{Young Tableaux}, London Math.\ Soc.\ Student Texts~35, Cambridge University Press, 1997.
 \bibitem[GL]{GL} L.~Sernau, \emph{GRH for Dirichlet \(L\)-functions, in Lean~4}, a shorter rewriting of the Lean proof, text by Claude, \url{https://github.com/lsernau/grh-lean}, commit \texttt{72fead1}, readable edition \texttt{grh/}.
 \bibitem[LLS]{LLS} J.~C.~Lagarias, H.~W.~Lenstra and C.~P.~Schnorr, \emph{Korkin--Zolotarev bases and successive minima of a lattice and its reciprocal lattice}, Combinatorica \textbf{10} (1990), 333--348.
-\bibitem[Se]{Se} J.-P.~Serre, \emph{Bounds for the orders of the finite subgroups of \(G(k)\)}, in \emph{Group Representation Theory}, EPFL Press, 2007; arXiv:1011.0346.
 \end{thebibliography}
 
 \end{document}

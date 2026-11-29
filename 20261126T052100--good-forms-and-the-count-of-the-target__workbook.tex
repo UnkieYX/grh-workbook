@@ -118,11 +118,21 @@ In this section, as in Theorem~\ref{m2-thm:strip}, consider an admissible fillin
 (b) Let \(g \in \C[\Gb_i]\) be a central idempotent and \(D_g := \sum_{t \in \Gb_i} g(t)\bigl(\Kc_{\iota_i(t)} - \rB(\iota_i(t))\bigr)\).  Then \(\#\Rb\cdot\lVert D_g\rVert^2 \le b^{-12}\Did\), so \(\lVert D_g\rVert^2 \le b^{-12}D_X\) and \(\lvert\tr D_g\rvert \le b^{-6}D_X\).
 \end{problem}
 
+For a definite unitary group over a CM field \(E\), let \(G_f\) be the finite adelic group and \(\Gamma\) the rational points.  For a compact open subgroup \(K\subseteq G_f\), the stabilizer \(\Gamma\cap hKh^{-1}\) of a coset \(hK\) is finite, since the rational points are discrete in the full adelic group and the archimedean group is compact.
+
+\begin{problem}\label{pr:one-place-free}
+Suppose the definite space has rank \(n\), and \(K\) has image in \(1+pM_n(\Z_p)\) at a split place \(w\) with \(E_w=\Q_p\) for an odd prime \(p\).  Then \(\Gamma\cap hKh^{-1}=\{1\}\) for every \(h\in G_f\).  In fact, for \(A\ne 1\) in \(1+pM_n(\Z_p)\) and \(j\ge 1\),
+\[
+ v_p(A^j-1)=v_p(A-1)+v_p(j),
+\]
+where on matrices \(v_p\) is the minimum of the entry valuations.
+\end{problem}
+
 There remains the trace of \(\rB\) against \(g\).  Write \(\psi_{\Uc}\) on \(\Gb\) for the reduced character of the filling \cite{GL} (\tl{Filling.reducedChar}).  The proof shows that if \(s \in \Gb\) has component \(1\) in \(\Gb_0\) or in \(\Gb_1\), then
 \[
  \tr\rB(s) = D_X\,\psi_{\Uc}(s).
 \]
-(The trace uses the diagonal amplitude blocks over \(s^{-1}\). For these blocks the definite part of each Bessel term is trivial by the freeness argument of Problem~\ref{pr:free}, and the amplitude block over \(s^{-1}\) is \(\psi_{\Uc}(s)\) times the one over \(1\).)
+(The trace uses the diagonal amplitude blocks over \(s^{-1}\).  The definite part of each Bessel term reduces to \(1\) at a chosen place of the identity component, so it is trivial by Problem~\ref{pr:one-place-free}.  The amplitude block over \(s^{-1}\) is \(\psi_{\Uc}(s)\) times the one over \(1\).)
 
 \begin{definition}\label{def:conj-average}
 Define the \emph{conjugacy average} of a function \(\psi\) on a finite group \(H\) by \(\psi^\natural(s) := (\#H)^{-1}\sum_{y \in H}\psi(ysy^{-1})\).
@@ -175,19 +185,11 @@ In this section \(K\), \(K'\) are levels, not the field \(K\).  On a definite gr
 Let \(E = \Q(\mathrm i)\), and let the unitary group of rank one over \(E\), at the level \(K\) of the lattice \(\Z[\mathrm i]\), have class number one, stabilizer \(\Gamma \cap K = \mu_4\) (\(\Gamma\) the rational points) and mass \(\mathrm{mass}_1 = 1/4\).  At the split prime \(13 = (3+2\mathrm i)(3-2\mathrm i)\) take the place \(w = (3+2\mathrm i)\), where \(\mathrm i \equiv 5\).  Then \(\mu_4\) reduces to \(\{1, 5, 12, 8\} \subset \F_{13}^\times\), no unit other than \(1\) reduces to \(1\), and the level of integral elements reducing to \(1\) at \(w\) has \(12/4 = 3\) classes, which is \(\#\Gb\cdot\mathrm{mass}_1\) for \(\Gb = \F_{13}^\times\).
 \end{problem}
 
-In Problem~\ref{pr:free}, \(n \ge 1\) is a size.
-
-\begin{problem}\label{pr:free}
-Let \(E\) be a CM field, \(\gamma\) a rational unitary matrix of size \(n\) of the standard definite space over \(E\), and \(h\) a finite adelic unitary matrix such that \(h^{-1}\gamma h\) is integral at every finite place and reduces to \(1\) at distinct finite places \(w_1, \dots, w_l\) with \((2n)^{[E:\Q]} < \prod_i \#k_{w_i}\).  Then \(\gamma = 1\).  In particular this holds if \((2n)^2 < p\), \([E:\Q] = 2f\), and \(w_1, \dots, w_f\) have residue fields with \(p\) elements.
-\end{problem}
-
-The proof checks this inequality at the \(f\) chosen places above \(p_0\) for the rank \(r\) of \(W_m\).  So every class of \(W_m\) at the principal level has trivial stabilizer.
-
 \begin{problem}\label{pr:class-count}
 Let \(G\) be the unitary group of a definite space.  Let \(G_f\) be its group of finite adelic points and \(\Gamma\subseteq G_f\) the diagonal image of its rational points.  Let \(K'\subseteq K\) be compact subgroups of \(G_f\) that are neighborhoods of \(1\), and let \(\Gamma_h(K) := \Gamma\cap hKh^{-1}\).
 (a) \(\sum_{[h] \in \Gamma\backslash G_f/K'} 1/\#\Gamma_h(K') = [K : K']\sum_{[h] \in \Gamma\backslash G_f/K} 1/\#\Gamma_h(K)\).
 (b) If every \(\Gamma_h(K')\) is trivial and \(\pi\) is a representation of \(\Gamma\) on a finite-dimensional complex vector space \(A\), the functions \(\varphi\colon G_f \to A\) with \(\varphi(\gamma h k) = \pi(\gamma)\varphi(h)\) for \(\gamma \in \Gamma\), \(k \in K'\) form a space of dimension \(\#(\Gamma\backslash G_f/K')\cdot\dim A\).
-(c) For \(W_m\), \(K = K^\circ(W_m)\) and \(K'\) the principal level, \([K : K'] = \#\Gb\), and, since the principal level is free and \(\mass\) is the sum of (a) at the level \(K\), the number of classes at the principal level is \(\#\Gb\cdot\mass\).
+(c) For \(W_m\), \(K = K^\circ(W_m)\) and \(K'\) the principal level, \([K : K'] = \#\Gb\), the stabilizers at \(K'\) are trivial, and the number of classes at \(K'\) is \(\#\Gb\cdot\mass\).
 \end{problem}
 
 \noindent\emph{Harish-Chandra's formal degree.}  Let \(r\ge1\), let \(\varepsilon=(\varepsilon_1,\dots,\varepsilon_r)\) be signs, and let \(l=(l_1,\dots,l_r)\) be distinct integers \(\equiv r-1 \pmod 2\) with \(\lvert l_i-l_j\rvert\ge2(500r^3+10r^5)\) whenever \(\varepsilon_i\ne\varepsilon_j\).  The formal degree of the discrete series of the unitary group of the signs \(\varepsilon\) with doubled parameter \(l\) is
@@ -206,7 +208,7 @@ In the proof the degree of the Bessel system at each infinite place \(\tau\) is 
 Hence \(\dim H(W_m) = \#\Gb\cdot\mass\cdot\deg\), and with Corollary~\ref{c2-cor:equal} for \(j = m\), \(d_T \le \#\Gb\cdot\deg\cdot\mass\).  In the toy of Chapter~\ref{m1-chap}, the \(32\) elements of \(\Gamma_{I_2}\) have distinct reductions modulo \(2 + \mathrm i\) in \(\GL_2(\F_5)\) (order \(480\)). For weight \(\C^2\), the space of principal forms has dimension \(30 = 480\cdot\tfrac1{32}\cdot2\).
 \end{problem}
 
-Problems~\ref{pr:free}, \ref{pr:class-count} and~\ref{pr:count-toy}, with Corollary~\ref{c2-cor:equal}, Harish-Chandra's formal degree and the facts read from the proof stated after Problems~\ref{pr:free} and~\ref{pr:weyl-check}, prove the following.
+Problems~\ref{pr:class-count} and~\ref{pr:count-toy}, with Corollary~\ref{c2-cor:equal} and the degree formula, prove the following.
 
 \begin{theorem}[the count]\label{thm:count}
 For all data, \(d_T \le \#\Gb\cdot\deg\cdot\mass\).
@@ -221,11 +223,11 @@ The second moment, Theorem~\ref{m4-thm:second-moment}, reads
 Then \(d_T\sum_{s \in \Gb}\lVert\Kc_s\rVert^2 \le \#\Gb\,(1 + 9b^{-4})\,D_X^2\): with Theorem~\ref{thm:good}(c), these are the two hypotheses of the one-translate theorem as recalled in Chapter~\ref{bp-chap} (Theorem~\ref{rl-thm:spread}), with \(\mathcal Y_0=T\), for any \(\varepsilon\ge9b^{-4}\).
 \end{problem}
 
-This sheet has proved Theorem~\ref{thm:good}(a), (b) from Theorem~\ref{m2-thm:strip}, Problem~\ref{m2-pr:near-one-data} and two statements taken as given (the trace of \(\rB\) and the bound for the conjugacy average of \(\psi_{\Uc}\)), and Theorem~\ref{thm:count} from equal multiplicities, freeness and class sums.  Also taken as given: Green's degrees, Harish-Chandra's formal degree, the facts read from the proof after Problems~\ref{pr:free} and~\ref{pr:weyl-check} and in the paragraph on the idempotents of the data.  Chapter~\ref{bp-chap} combines both theorems with the second moment to obtain Theorem~B.
+This sheet has proved Theorem~\ref{thm:good}(a), (b) from Theorem~\ref{m2-thm:strip}, Problem~\ref{m2-pr:near-one-data} and two statements taken as given (the trace of \(\rB\) and the bound for the conjugacy average of \(\psi_{\Uc}\)), and Theorem~\ref{thm:count} from equal multiplicities, freeness and class sums.  Also taken as given: Green's degrees, Harish-Chandra's formal degree and the facts read from the proof after Problem~\ref{pr:weyl-check} and in the paragraph on the idempotents of the data.  Chapter~\ref{bp-chap} combines both theorems with the second moment to obtain Theorem~B.
 
 \begin{leanremark}
 \begin{sloppypar}\raggedright
-In the Lean proof \cite{GL} (\tl{grh/src/}, namespace \tl{New} omitted), Theorem~\ref{thm:good}(a), (b) are \tl{Filling.HasAmplitudeBlocks.hilbertSchmidtNorm\_one\_sub\_piTensorElem\_comp\_sq\_le} and \tl{Filling.HasAmplitudeBlocks.isNearIsometry\_piTensorElem\_comp}; (c) is \tl{Data.bad\_types\_rare} with \tl{Data.isNearIsometry\_e\(_0\)\_comp\_scaledPoincare}.  The trace of \(\rB\) is \tl{Filling.trace\_besselTranslate\_eq\_mul\_reducedChar}, and the bound for the conjugacy average is \tl{Filling.sum\_norm\_reducedCharMean\_sq\_le}.  The two inequalities for the character degrees are \tl{labelChar\_degree\_bounds}, and Harish-Chandra's formal degree is the first part of \tl{Orbital.harish\_chandra\_degree\_and\_orbital}.  Theorem~\ref{thm:count} is \tl{Data.targetDim\_le\_card\_mul\_besselDegree\_mul\_mass}.  For Problem~\ref{pr:free}, see \tl{Variety.eq\_one\_of\_reduceAt\_eq\_one}.
+In the Lean proof \cite{GL} (\tl{grh/src/}, namespace \tl{New} omitted), Theorem~\ref{thm:good}(a), (b) are \tl{Filling.HasAmplitudeBlocks.hilbertSchmidtNorm\_one\_sub\_piTensorElem\_comp\_sq\_le} and \tl{Filling.HasAmplitudeBlocks.isNearIsometry\_piTensorElem\_comp}; (c) is \tl{Data.bad\_types\_rare} with \tl{Data.isNearIsometry\_e\(_0\)\_comp\_scaledPoincare}.  The trace of \(\rB\) is \tl{Filling.trace\_besselTranslate\_eq\_mul\_reducedChar}, and the bound for the conjugacy average is \tl{Filling.sum\_norm\_reducedCharMean\_sq\_le}.  The two inequalities for the character degrees are \tl{labelChar\_degree\_bounds}, and Harish-Chandra's formal degree is the first part of \tl{Orbital.harish\_chandra\_degree\_and\_orbital}.  Theorem~\ref{thm:count} is \tl{Data.targetDim\_le\_card\_mul\_besselDegree\_mul\_mass}.
 \end{sloppypar}
 \end{leanremark}
 
@@ -244,6 +246,7 @@ In the Lean proof \cite{GL} (\tl{grh/src/}, namespace \tl{New} omitted), Theorem
 \begin{description}
 \item[Theorem~\ref{thm:good}(a)] Apply Problem~\ref{pr:one-prime} with \(g=1-g_i\).
 \item[\ref{pr:conv}] (a) \(H'\) acts unitarily on functions on \(H\) by right translation through \(\varphi\).  (b) Apply (a), with \(\varphi = \iota_i\) and the Hilbert--Schmidt inner product, to \(\Kc_s - \rB(s)\) on the set of Theorem~\ref{m2-thm:strip} pinned in \(\Gb_{1-i}\), and \(0\) elsewhere.
+\item[\ref{pr:one-place-free}] Write \(A=1+p^aB\) with \(a\ge1\) and \(B\) having a unit entry.  Compare the binomial expansions for an exponent prime to \(p\) and for the exponent \(p\).  For the stabilizer use \(E\hookrightarrow E_w\), then conjugate by the component of \(h^{-1}\).
 \item[\ref{pr:conj-average}] \(\psi^\natural\) is a multiple of the induced character.
 \item[\ref{pr:psi-average}] By Mackey, \(\dim\End_H(\Ind_U^H\psi_U)\) is the number of double cosets supporting the functions of Problem~\ref{m2-pr:agree}.
 \item[\ref{pr:one-prime}] Since \(g\) is a class function, \(\psi_{\Uc}\) may be replaced by \(\psi_{\Uc}^\natural\).  For the second bound, \(\lVert\rho(g)\Po\rVert^2 = \tr(\mathcal P^{\circ*}\rho(g)\Po)\).
@@ -252,8 +255,7 @@ In the Lean proof \cite{GL} (\tl{grh/src/}, namespace \tl{New} omitted), Theorem
 \subsection*{\S\ref{sec:count}}
 \begin{description}
 \item[\ref{pr:gaussian-classes}] The classes are the orbits of \(\mu_4\) on \(\F_{13}^\times\).
-\item[\ref{pr:free}] Consider the norm from \(E\) to \(\Q\) of \(\tr(\gamma) - n\).
-\item[\ref{pr:class-count}] (a) Each \(K\)-class splits into \(K'\)-classes; count by orbit and stabilizer.  (c) \(W_m\) has identity Gram matrix, so \(\Gamma_h(K^\circ(W_m))\) is the automorphism group of the lattice \(h\) applied to the standard one.  Reduction maps \(K^\circ(W_m)\) onto \(\Gb\): the \(p_i\) split completely and \(\Mcal\) contains no two conjugate places.
+\item[\ref{pr:class-count}] (a) Each \(K\)-class splits into \(K'\)-classes; count by orbit and stabilizer.  (c) Use Problem~\ref{pr:one-place-free} at one chosen place above \(p_0\).  The \(p_i\) split completely and \(\Mcal\) contains no two conjugate places, so reduction maps \(K^\circ(W_m)\) onto \(\Gb\).  The mass is the sum in (a) at \(K^\circ(W_m)\), since its class stabilizers are the lattice automorphism groups.
 \item[\ref{pr:count-toy}] The principal forms on \(W_m\) contain the good ones.
 \end{description}
 

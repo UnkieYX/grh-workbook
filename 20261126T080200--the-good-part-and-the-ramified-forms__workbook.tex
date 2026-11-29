@@ -6,7 +6,6 @@
 \externaldocument[da-]{20261126T030300--the-data__workbook}
 \externaldocument[ob-]{20261126T040100--spaces-forms-and-twists__workbook}
 \externaldocument[bp-]{20261126T020210--bessel-poincare-series-and-their-gram-operators__workbook}
-\externaldocument[ss-]{20261126T030400--the-seesaw-identity__workbook}
 \externaldocument[d6-]{20261126T050300--the-size-of-the-composite-lift__workbook}
 \externaldocument[ta-]{20261126T030600--theorem-a-short-forms__workbook}
 \externaldocument[a1-]{20261126T080100--free-levels-and-short-bases__workbook}
@@ -33,7 +32,6 @@
 \newcommand{\Aut}{\operatorname{Aut}}
 \newcommand{\diag}{\operatorname{diag}}
 \newcommand{\ps}{\mathsf p_s}
-\newcommand{\Av}{\mathrm{Av}}
 \newcommand{\Nc}{\mathcal N}
 \newcommand{\tl}[1]{\texttt{#1}}
 
@@ -48,7 +46,7 @@
 \refstepcounter{chap}\label{chap}
 
 \paragraph{Prerequisites.}
-Characters of finite groups: orthogonality, the central idempotents of the group algebra and integrality of character values \cite{Se}.  From Chapter~\ref{da-chap}: the data (Definition~\ref{da-def:data}) and Problems~\ref{da-pr:degree}, \ref{da-pr:T}, \ref{da-pr:m-big} and~\ref{da-pr:MN}.  From Chapter~\ref{ob-chap}: the chosen places \(\mathcal M\), the group \(\Gb\), the idempotent \(e_0\) and the order \(\Nc\) (Section~\ref{ob-sec:chosen}); the action \(\rho\) of \(\Gb\) on the principal forms \(H(Y_0)\) and the target \(T = e_0H(Y_0)\) (Section~\ref{ob-sec:forms}); framed spaces (Section~\ref{ob-sec:spaces}); the gauge (Definition~\ref{ob-def:gauge}); the source forms \(S\), \(D_X = \dim S\), the operators \(T_w\), the scalars \(z_w\) and \(\Sram\) (Section~\ref{ob-sec:source}); tame characters and the lower chain \(\Theta_\xi\) (Sections~\ref{ob-sec:twists} and~\ref{ob-sec:chain}, Definition~\ref{ob-def:final-level}).  From Chapter~\ref{ss-chap}: the source level \(K^X_0\) and Problem~\ref{ss-pr:ram-image}.  From Chapter~\ref{ta-chap}: the norm \(\lVert\cdot\rVert_\sigma\) and the inputs listed in Section~\ref{ta-sec:theorem-a}.  From Chapter~\ref{d6-chap}: the class count.  From Chapter~\ref{a1-chap}: free levels and their forms.
+Characters of finite groups: orthogonality, the central idempotents of the group algebra and integrality of character values \cite{Se}.  From Chapter~\ref{da-chap}: the data (Definition~\ref{da-def:data}) and Problems~\ref{da-pr:degree}, \ref{da-pr:T}, \ref{da-pr:m-big} and~\ref{da-pr:MN}.  From Chapter~\ref{ob-chap}: the chosen places \(\mathcal M\), the group \(\Gb\), the idempotent \(e_0\) and the order \(\Nc\) (Section~\ref{ob-sec:chosen}); the action \(\rho\) of \(\Gb\) on the principal forms \(H(Y_0)\) and the target \(T = e_0H(Y_0)\) (Section~\ref{ob-sec:forms}); framed spaces (Section~\ref{ob-sec:spaces}); the gauge (Definition~\ref{ob-def:gauge}); the source forms \(S\), \(D_X = \dim S\), the operators \(T_w\), the scalars \(z_w\) and \(\Sram\) (Section~\ref{ob-sec:source}); tame characters and the lower chain \(\Theta_\xi\) (Sections~\ref{ob-sec:twists} and~\ref{ob-sec:chain}, Definition~\ref{ob-def:final-level}).  From Chapter~\ref{ta-chap}: the norm \(\lVert\cdot\rVert_\sigma\) and the inputs listed in Section~\ref{ta-sec:theorem-a}.  From Chapter~\ref{d6-chap}: the class count.  From Chapter~\ref{a1-chap}: free levels and their forms.
 
 \medskip
 Theorem~\ref{ta-thm:A} of Chapter~\ref{ta-chap} uses two inputs that this chapter proves.  The normalized translates of Theorem~A apply \(\#\Gb\,\rho(e_0)\rho(s)\) to principal forms.  Why does the factor \(\#\Gb\) suffice for integrality, and how much can the operator enlarge norms?  And the ramified source forms are cut out by \(f\) conditions, one at each prime \(w \mid \pi_N\): how large is \(\Sram\)?  The answers are input~3 (Theorem~\ref{thm:good-part}) and input~5 (Theorem~\ref{thm:ramified-dim}).  For the first we use the compatibility of the lower chain with translations, read from the proof, and the class count of Chapter~\ref{d6-chap}; for the second, free levels.
@@ -126,41 +124,24 @@ For every prime \(p\), every ring homomorphism \(\eta\colon \C \to \C_p\), every
 
 \section{The ramified forms}\label{sec:ramified}
 
-For \(w \mid \pi_N\) put \(\Av_w := \sum_{i=0}^{N-2}T_w^i\) (in this chapter).  Then \(\Sram = \bigcap_w \ker\Av_w\), and by Problem~\ref{ss-pr:ram-image}, \(\Sram\) is the image of \(\prod_{w \mid \pi_N}(1 - T_w)\).  We first count dimensions in two finite models, in which the source is replaced by the functions on a finite set and \(T_w\) by translations.
+Let \(K^X_0\) be the source level of Section~\ref{ob-sec:source} and \(K^+ := \langle K^X_0, z_w : w\mid\pi_N\rangle\).  The subgroup \(K^X_0\) is normal in \(K^+\) because the \(z_w\) are central.  The prime \(N\) splits completely in \(E\) by Problem~\ref{da-pr:rd}, and \(N=\pi_N\bar\pi_N\) gives one place \(w\mid\pi_N\) per conjugate pair above \(N\).  We use Liu's count by adjoining the scalars at all these places \cite[Proposition \emph{Dimension of the ramified source}]{Liu}.
 
-\begin{problem}\label{pr:fp-instance}
-Let \(F_1\) be the operator \((F_1v)(y) = v(2y)\) on complex-valued functions \(v\) on \(\F_5^\times\), so \(F_1^4 = 1\).  Then \(\ker(1 + F_1 + F_1^2 + F_1^3)\) is the space of vectors of coordinate sum zero, it equals \(\operatorname{im}(1 - F_1)\), and its dimension is \(3 = (1 - \tfrac14)\cdot 4\); the fixed vectors of \(F_1\) are the constants.  Moreover, for \(F\) in a ring with identity and an integer \(n \ge 0\), \(n - \sum_{i<n}F^i = (1 - F)\sum_{i<n}\sum_{j<i}F^j\); for \(n = 4\) the last factor is \(3 + 2F + F^2\).
+\begin{problem}\label{pr:scalar-quotient}
+The level \(K^+\) is free, and \(C_N := K^+/K^X_0\) is isomorphic to \(\prod_{w\mid\pi_N}\F_N^\times\), with the class of \(z_w\) generating the \(w\)-factor.
 \end{problem}
 
-\begin{problem}\label{pr:z4-instance}
-On complex-valued functions on \((\Z/4)^2\) let \(F_1, F_2\) be the translations by \((1, 0)\) and \((0, 1)\).  Then \(\bigcap_k\ker(1 + F_k + F_k^2 + F_k^3)\) has dimension \(9\), \(\ker(1 - F_1)\) has dimension \(4\), and \(\ker\bigl((1 - F_1)(1 - F_2)\bigr)\) has dimension \(7 \le 4 + 4\).  With two operators in place of the \(f\) places and order \(4\) in place of \(N - 1\), the bound \((1 - f/(N - 1))D_X\) of Theorem~\ref{thm:ramified-dim} becomes \((1 - \tfrac24)\cdot16 = 8 \le 9\).
-\end{problem}
-
-\begin{problem}\label{pr:kernel-sum}
-For endomorphisms \(F, F'\) of a finite-dimensional vector space, \(\dim\ker FF' \le \dim\ker F + \dim\ker F'\).
-\end{problem}
-
-Write \(K^X_0\langle z_w\rangle\) for the subgroup generated by the source level \(K^X_0\) of Section~\ref{ob-sec:source} and the scalar matrix \(z_w\).
-
-\begin{problem}\label{pr:order}
-Let \(w \mid \pi_N\) and \(i \in \Z_{\ge 0}\).  The scalar \(z_w^i\) lies in \(K^X_0\) if and only if \(N - 1\) divides \(i\).  Hence \(T_w^{N-1} = 1\) on \(S\), and \([K^X_0\langle z_w\rangle : K^X_0] = N - 1\).  Formally, for \(N = 5\) (no data have \(N = 5\)) and \(z_w\) reducing to \(2\) at \(w\), the least \(i \ge 1\) with \(z_w^i \in K^X_0\) is \(4\).
-\end{problem}
-
-For the standard definite hermitian spaces over \(E\), recall from Chapter~\ref{a1-chap} that a level \(K\) is \emph{free} if \(\Gamma \cap gKg^{-1} = 1\) for every finite adelic \(g\), \(\Gamma\) the rational points; that, for the data, every level of rank at most \(4n_m\) contained in the integral matrices that reduce to the identity at every \(w \in \mathcal M\) is free (Problem~\ref{a1-pr:free}); and that for free levels \(K \subseteq K'\) the forms of level \(K\) of a given weight have \([K' : K]\) times the dimension of those of level \(K'\) (Problem~\ref{a1-pr:dim-free}).
-
-\begin{problem}\label{pr:fixed-dim}
-For \(w \mid \pi_N\), the source forms fixed by \(T_w\) are exactly the forms of the weight of \(S\) and level \(K^X_0\langle z_w\rangle\); this level and \(K^X_0\) are free; and \(\dim\ker(1 - T_w) = D_X/(N - 1)\).
-\end{problem}
-
-\begin{problem}\label{pr:ram-dim}
-\(\dim\ker\prod_{w \mid \pi_N}(1 - T_w) \le fD_X/(N - 1)\), and \(\dim \Sram \ge (1 - f/(N - 1))D_X\).
+\begin{problem}\label{pr:ramified-characters}
+Over each \(K^+\)-class, the \(K^X_0\)-classes form a free transitive \(C_N\)-set.  The source forms supported over that class are the regular representation of \(C_N\) tensored with the source weight space.  In particular,
+\[
+ \dim\Sram = \left(1-\frac{1}{N-1}\right)^f D_X .
+\]
 \end{problem}
 
 \begin{problem}\label{pr:f-N}
 For data, \(f \le b\) and \(N - 1 \ge b^9\); hence \(f/(N - 1) \le b^{-8}\).
 \end{problem}
 
-Problems~\ref{pr:order}--\ref{pr:f-N}, with Problem~\ref{pr:kernel-sum}, prove input~5 of Section~\ref{ta-sec:theorem-a}.
+Apply Bernoulli's inequality to Problem~\ref{pr:ramified-characters} and use Problem~\ref{pr:f-N} to obtain input~5 of Section~\ref{ta-sec:theorem-a}.
 
 \begin{theorem}[the ramified forms]\label{thm:ramified-dim}
 \(\dim \Sram \ge (1 - f/(N - 1))D_X\), and \(f/(N - 1) \le b^{-8}\).
@@ -171,7 +152,7 @@ In the proof of Theorem~\ref{bp-thm:B}, the chosen finite set \(J \subseteq \Gb\
 We have proved Theorem~A's inputs~3 and~5.  Taken as given: the compatibility of the lower chain with the action of \(\Gb\) (read from the proof), the integral Weyl modules (classical), the class count of Chapter~\ref{d6-chap} (read from the proof), and the freeness of the levels and the dimension of forms at free levels (Chapter~\ref{a1-chap}).  Input~1 of Theorem~A, that the \(e^U\)-short forms in \(\Sram\) span \(\Sram\), is deduced in Problem~\ref{ta-pr:ramify-short} from the statement that the \(4^{-f}e^U\)-short forms in \(S\) span \(S\), which Chapter~\ref{a1-chap} proves (Theorem~\ref{a1-thm:short-span}).
 
 \paragraph{In the Lean formalization.}
-{\raggedright In the Lean proof \cite{GL} (prefix \tl{New.Data.} omitted): Definition~\ref{def:good-translate} is \tl{goodProjTranslate}; the statement read in Section~\ref{sec:good} is \tl{lowerChain\_principalRep}; the coordinates used in the gauge are indexed by \tl{New.WeylIndexFamily}.  For the entries of the Weyl action matrix, see \tl{New.weylRep\_entry\_mem}.  The class count recalled from Chapter~\ref{d6-chap} is the level case of \tl{card\_stdClasses\_le\_exp}, which allows any subgroup containing the specified principal congruence subgroup.  Theorem~\ref{thm:good-part} is \tl{normSqAt\_goodProjTranslate\_le} with \tl{goodProjTranslate\_mem\_integralForms}.  The proof bounds the fixed space only from above, \(\dim\ker(1 - T_w) \le D_X/(N - 1)\) (\tl{finrank\_ker\_one\_sub\_scalingGenerator\_le}); the equalities of Problems~\ref{pr:order} and~\ref{pr:fixed-dim} are derived here.  Theorem~\ref{thm:ramified-dim} is \tl{le\_finrank\_ramifiedSourceForms} with \tl{f\_div\_N\_sub\_one\_le}.\par}
+{\raggedright In the Lean proof \cite{GL} (prefix \tl{New.Data.} omitted): Definition~\ref{def:good-translate} is \tl{goodProjTranslate}; the statement read in Section~\ref{sec:good} is \tl{lowerChain\_principalRep}; the coordinates used in the gauge are indexed by \tl{New.WeylIndexFamily}.  For the entries of the Weyl action matrix, see \tl{New.weylRep\_entry\_mem}.  The class count recalled from Chapter~\ref{d6-chap} is the level case of \tl{card\_stdClasses\_le\_exp}, which allows any subgroup containing the specified principal congruence subgroup.  Theorem~\ref{thm:good-part} is \tl{normSqAt\_goodProjTranslate\_le} with \tl{goodProjTranslate\_mem\_integralForms}.  Theorem~\ref{thm:ramified-dim} is \tl{le\_finrank\_ramifiedSourceForms} with \tl{f\_div\_N\_sub\_one\_le}.\par}
 
 \section*{Hints}
 
@@ -194,12 +175,8 @@ We have proved Theorem~A's inputs~3 and~5.  Taken as given: the compatibility of
 
 \subsection*{\S\ref{sec:ramified}}
 \begin{description}
-\item[\ref{pr:fp-instance}] Fixed vectors are the functions on the orbits.  Multiplication by \(2\) permutes \(\F_5^\times\) in one cycle.  For the identity, \(\sum_{j<i}F^j\) times \(1 - F\) telescopes.
-\item[\ref{pr:z4-instance}] Functions on \((\Z/4)^2\) are \(\C^4 \otimes \C^4\), and \(F_1, F_2\) act on one factor each; compute \(\operatorname{rank}\bigl((1 - F_1)(1 - F_2)\bigr)\).  Which functions are fixed by both translations?
-\item[\ref{pr:kernel-sum}] Apply rank and nullity to the restriction of \(F'\) to \(\ker(FF')\).
-\item[\ref{pr:order}] The chosen \(z_w\) is an integral unit and equals \(1\) off \(w, \bar w\).  Which last-row congruence for \(z_w^i\) remains at the places dividing \(\pi_N\)?  Scalars are central, so \(K^X_0\langle z_w\rangle\) is the union of the cosets \(z_w^iK^X_0\).
-\item[\ref{pr:fixed-dim}] A form fixed by \(K^X_0\) and by \(z_w\) is fixed by the group they generate; \(z_w\) is \(1\) at \(\mathcal M\), and \(X_0\) has rank \(k \le n_m\).  Then Problem~\ref{pr:order}.
-\item[\ref{pr:ram-dim}] Problems~\ref{pr:kernel-sum} and~\ref{pr:fixed-dim}, the count of the \(w\) in Problem~\ref{ta-pr:ramify-short}, and rank and nullity for \(\prod_w(1 - T_w)\).
+\item[\ref{pr:scalar-quotient}] The scalar \(z_w\) is \(1\) off \(w,\bar w\), and \(N>M\), so use Problem~\ref{a1-pr:free} at a chosen place.  Test a product of powers of the \(z_w\) against the last-row congruence at each \(w\mid\pi_N\).
+\item[\ref{pr:ramified-characters}] Choose a representative \(g\) of a \(K^+\)-class and evaluate at \(gz\) for lifts \(z\) of \(C_N\), using freeness as in Problem~\ref{a1-pr:dim-free}.  On a character of \(C_N\), when does \(\sum_{i=0}^{N-2}T_w^i\) vanish?
 \item[\ref{pr:f-N}] \(f = T(s)\varphi(q_0)\), \(\varphi(q_0) \le q_0 \le C\), and \(x^{10^{12}} \le b\); for \(N\), Problems~\ref{da-pr:MN} and~\ref{da-pr:m-big}.
 \end{description}
 
@@ -207,6 +184,7 @@ We have proved Theorem~A's inputs~3 and~5.  Taken as given: the compatibility of
 \bibitem[DEP]{DEP} C.~De~Concini, D.~Eisenbud and C.~Procesi, \emph{Young diagrams and determinantal varieties}, Invent.\ Math.\ \textbf{56} (1980), 129--165.
 \bibitem[Fu]{Fu} W.~Fulton, \emph{Young Tableaux}, London Math.\ Soc.\ Student Texts 35, Cambridge Univ.\ Press, 1997.
 \bibitem[GL]{GL} L.~Sernau, \emph{GRH for Dirichlet \(L\)-functions, in Lean~4}, a shorter rewriting of the Lean proof, text by Claude, \url{https://github.com/lsernau/grh-lean}, commit \texttt{72fead1}, readable edition \texttt{grh/}.
+\bibitem[Liu]{Liu} B.~Liu, \emph{On a complete written proof of the Generalized Riemann Hypothesis for Dirichlet \(L\)-functions}, Hexagon preprint 2611.01218v1, 2026, \url{https://hexagonmath.org/2611.01218v1}.
 \bibitem[Se]{Se} J.-P.~Serre, \emph{Linear Representations of Finite Groups}, Grad.\ Texts in Math.\ 42, Springer, 1977.
 \end{thebibliography}
 
