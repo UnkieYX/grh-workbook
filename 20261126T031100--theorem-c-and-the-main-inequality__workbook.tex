@@ -119,15 +119,13 @@ This family has covolume at most \(n(\main - m\,\rem + F)\) and index at most \(
 \(m\,\rem \le fa\log^5 b\).
 \end{theorem}
 
-In the Lean code as first released, the inequality called \((M)\) bounds the excess of the prime-power sums over their main terms, summed over cells (as indexed in \cite[\S8.1]{Nas}) and \(m\) weight tables for each allowed translation.  Here the single weight function of Chapter~\ref{gf-chap} has two cutoffs, and the same remainder is counted \(m\) times.
-
 The errors per dimension are: \(F\) from the size in Theorem~A, \(20\log(1 + 2b^2)\,U\) from the index in Theorems~A and~B (counted twice, as it enters as \(2\delta\)), and \(3F\) from Theorem~C.
 
 Keeping the factor \(d_T/n\) from Problems~\ref{pr:family} and~\ref{pr:compare} gives \(m\,\rem \le (44 + o(1))fa(\log b)^4\) as \(b \to \infty\), so there is a logarithm to spare.
 
 \section{From the main inequality to the theorem}\label{sec:end}
 
-Let \(q_0 \ge 1\) and \(d\) be the parameters of the data, with \(18480 \mid q_0\) and \(d\) prime.  By Problem~\ref{da-pr:class}, \(d \equiv q_0/2 - 1 \pmod{q_0}\), so \(d\) is odd and prime to \(q_0\).  Recall that, for \(q \ge 1\) prime to \(d\), \(R_q(y) = \sum_{n \le y} \lambda(n)(1/n - 1/y) - \log y/\varphi(q) - c_q\), with \(\lambda(n) = \Lambda(n)(1 - (n/d))\) for \(n \equiv 1 \pmod q\) and \(\lambda(n) = 0\) otherwise, where \((n/d)\) is the Legendre symbol.  Here \(c_q = c_{d,q}\) is as in Chapter~\ref{zr-chap}, and Problem~\ref{zr-pr:R-limit} gives \(R_q(y) \to 0\) as \(y \to \infty\).  When \(d\) varies we write \(R_q^{(d)} = R_{d,q}\).
+Let \(q_0 \ge 1\) and \(d\) be the parameters of the data, with \(18480 \mid q_0\) and \(d\) prime.  By Problem~\ref{da-pr:class}, \(d \equiv q_0/2 - 1 \pmod{q_0}\) and \(d \equiv 7 \pmod 8\), so \(d\) is prime to \(q_0\).  Recall that, for \(q \ge 1\) prime to \(d\), \(R_q(y) = \sum_{n \le y} \lambda(n)(1/n - 1/y) - \log y/\varphi(q) - c_q\), with \(\lambda(n) = \Lambda(n)(1 - (n/d))\) for \(n \equiv 1 \pmod q\) and \(\lambda(n) = 0\) otherwise, where \((n/d)\) is the Legendre symbol.  Here \(c_q = c_{d,q}\) is as in Chapter~\ref{zr-chap}, and Problem~\ref{zr-pr:R-limit} gives \(R_q(y) \to 0\) as \(y \to \infty\).  When \(d\) varies we write \(R_q^{(d)} = R_{d,q}\).
 
 For an admissible datum, \(m > 0\) and \(b > 1\).  In Chapter~\ref{da-chap}, Problem~\ref{da-pr:degree} gives \(\#\Phi_a = T(s)\), so Definition~\ref{da-def:data} gives \(\#\Phi_a \le \#\Phi_b \log b\).
 
@@ -138,20 +136,18 @@ For every admissible datum, the main inequality gives
 \]
 \end{problem}
 
-Two further inputs.  By the prime number theorem in progressions \cite{MV}, for every prime \(d \ne 2\), every \(q \ge 1\) prime to \(d\) and every integer \(B \ge 0\), one has \(\lvert R_q(y) \rvert \le (\log y)^{-B}\) for all large \(y\).  By Theorem~\ref{da-thm:existence}, for \(0 < \varepsilon < 1/100\) and every large integer \(x\) there are data with this \(x\), with \(\log b \le 2x^\varepsilon\), \(m \ge \sqrt x\) and \(\log x_1 \ge x^{\varepsilon/12}\) (the bounds of Problem~\ref{da-pr:eps-bounds}).
+Two further inputs.  For every \(q \ge 1\) prime to \(d\) and every integer \(B \ge 0\), Problem~\ref{zr-pr:R-limit}(ii) of Chapter~\ref{zr-chap} gives \(\lvert R_q(y) \rvert \le (\log y)^{-B}\) for all large \(y\).  By Theorem~\ref{da-thm:existence}, for \(0 < \varepsilon < 1/100\) and every large integer \(x\) there are data with this \(x\), with \(\log b \le 2x^\varepsilon\), \(m \ge \sqrt x\) and \(\log x_1 \ge x^{\varepsilon/12}\) (the bounds of Problem~\ref{da-pr:eps-bounds}).
 
 \begin{problem}\label{pr:PNT}
 Let \(\varepsilon > 0\).  For all large integers \(x\) and every real \(y\) with \(\log y \ge x^{\varepsilon/12}\), one has \(\lvert R_{q_0}(y) \rvert \le x^{-2}\) and \(\lvert R_1(y) \rvert \le x^{-2}\).
 \end{problem}
 
-The three public versions of the Lean proof treat the cutoff \(x_1\) differently.  The readable edition, followed here, bounds both absolute values at the prescribed \(x_1\) by the prime number theorem for a fixed modulus.  The compact edition needs only an upper bound for the difference \(R_{q_0}(x_1) - (\#\Phi_a/\#\Phi_b) R_1(x_1)\) of Problem~\ref{gf-pr:solve}, at one \(x_1\).  For every large \(t\) and every ratio in \([0,e^t]\), it finds \(\log x_1 \in [t,t^2]\) at which the difference is at most \(e^{-t}\), and takes \(t = 10^6\log x\).  The transforms of \(R_{q_0}\) and \(R_1\) in Problem~\ref{zr-pr:R-transform} continue across \(\operatorname{Re} s = 1\), since Dirichlet \(L\)-functions do not vanish there, and Cauchy's estimate bounds their high moments.  The level \(N\) is then chosen after the cutoff; the construction of the data still uses primes in a progression.  The code as first released~\cite{Rel} instead assumes a bound on arbitrarily late windows \([Y,Y^{1+\delta}]\), and compares high derivatives of the transform with the contributions of its poles.
-
 \begin{problem}\label{pr:integers}
-Let \(0 < \varepsilon < 1/100\).  For all large integers \(x\), \(R_{q_0}(x) \le (64\varphi(q_0) + 3)\, x^{-1/2 + 6\varepsilon}\).
+Let \(0 < \varepsilon < 1/100\).  There is \(C = C(q_0, d, \varepsilon)\) such that \(R_{q_0}(x) \le C x^{-1/2 + 6\varepsilon}\) for all large integers \(x\).
 \end{problem}
 
 \begin{problem}\label{pr:floor}
-For \(q \ge 1\) prime to \(d\) and real \(y \ge 2\), \(R_q(y) - R_q(\lfloor y \rfloor) \le 3/y\).  For \(-1 \le u \le 0\), \(\lfloor y \rfloor^{u} \le 2y^{u}\).
+For \(q \ge 1\) prime to \(d\) and real \(y \ge 2\), \(R_q(y) - R_q(\lfloor y \rfloor) = O_{q,d}(1/y)\).  For \(-1 \le u \le 0\), \(\lfloor y \rfloor^{u} \le 2y^{u}\).
 \end{problem}
 
 \begin{problem}\label{pr:reals}
@@ -185,8 +181,8 @@ Every zero \(s\) of a Dirichlet \(L\)-function with \(0 < \operatorname{Re} s < 
 Theorem~\ref{thm:grh} is the half-plane form of the generalized Riemann hypothesis for Dirichlet \(L\)-functions.  Thus Theorems~A, B and~C give the main inequality, from which the one-sided bound and the criterion of Chapter~\ref{zr-chap} yield Theorem~\ref{thm:grh}.
 
 {\raggedright
-\paragraph{In the Lean formalization.}  In the Lean proof~\cite{GL}, Theorem~\ref{thm:main} is \path{New.star_inequality}, in \path{grh/src/New/Reduction/MainInequality.lean}; Problem~\ref{pr:Rx}, Theorem~\ref{thm:one-sided} and Theorem~\ref{thm:grh} are \path{New.Data.primeRemainder_le}, \path{New.eventually_primeRemainder_le_rpow} and \path{New.grh}, in \path{grh/src/New/Reduction/OneSidedBound.lean}.  Hadamard's inequality for the covolume is \path{New.TwistedLattice.covolumeLe_of_normSqAt_le}, and Problems~\ref{pr:family}--\ref{pr:errors} follow the proof of \path{New.star_inequality}.  Problems~\ref{pr:PNT} and~\ref{pr:integers} are \path{New.eventually_abs_primeRemainder_exp_le} and \path{New.eventually_primeRemainder_natCast_le}.  For the first bound of Problem~\ref{pr:floor} the proof uses \path{New.primeRemainder_sub_primeRemainder_floor_le}, which gives \(26/y\) in place of \(3/y\), for every prime \(d\) and every \(q \ge 1\); the sharper bound is an exercise here.  The second bound is \path{New.natFloor_rpow_le_two_mul_rpow}.  Problem~\ref{pr:line} is \path{New.zeros_on_line}, in \path{grh/src/New/Main.lean}, applied to \path{New.grh}.
-The fixed-modulus estimate used in Problem~\ref{pr:PNT} is \path{New.eventually_abs_primeRemainder_le} in \path{grh/src/New/Reduction/Zeros/PrimeNumberTheorem.lean}.  In \path{grh-compact/src/}, \path{IsPolar.eventually_moment_le} gives \path{IsPolar.exists_window_sub_mul_le} in \path{New/Endgame/OneSidedCriterion.lean}, applied in \path{eventually_primeError_le_rpow} in \path{New/Main.lean}.  The data and level are \path{Data} in \path{New/Data/AdmissibleData.lean} and \path{Data.N} in \path{New/Seesaw/IndexTypes.lean}.  The construction \path{exists_data} in \path{New/Data/DataExist.lean} uses \path{exists_prime_modEq_one_log_mem} in \path{Lib/Analytic/Primes/AuxiliaryPrimes.lean}.  In the release archive, \path{Deduction.lemmaL} and \path{Deduction.landau_window_key} are in \path{lemmaL.lean} and \path{landauWindow.lean} under \path{src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/}.\par}
+\paragraph{In the Lean formalization.}  In the Lean proof~\cite{GL}, Theorem~\ref{thm:main} is \path{New.star_inequality}, in \path{grh/src/New/Reduction/MainInequality.lean}; Problem~\ref{pr:Rx}, Theorem~\ref{thm:one-sided} and Theorem~\ref{thm:grh} are \path{New.Data.primeRemainder_le}, \path{New.eventually_primeRemainder_le_rpow} and \path{New.grh}, in \path{grh/src/New/Reduction/OneSidedBound.lean}.  Hadamard's inequality for the covolume is \path{New.TwistedLattice.covolumeLe_of_normSqAt_le}, and Problems~\ref{pr:family}--\ref{pr:errors} follow the proof of \path{New.star_inequality}.  Problems~\ref{pr:PNT} and~\ref{pr:integers} are \path{New.eventually_abs_primeRemainder_exp_le} and \path{New.eventually_primeRemainder_natCast_le}.  The bounds in Problem~\ref{pr:floor} correspond to \path{New.primeRemainder_sub_primeRemainder_floor_le} and \path{New.natFloor_rpow_le_two_mul_rpow}.  Problem~\ref{pr:line} is \path{New.zeros_on_line}, in \path{grh/src/New/Main.lean}, applied to \path{New.grh}.
+The fixed-modulus estimate used in Problem~\ref{pr:PNT} is \path{New.eventually_abs_primeRemainder_le} in \path{grh/src/New/Reduction/Zeros/PrimeNumberTheorem.lean}.  The data and level are \path{Data} in \path{New/Data/AdmissibleData.lean} and \path{Data.N} in \path{New/Seesaw/IndexTypes.lean}.  The construction \path{exists_data} in \path{New/Data/DataExist.lean} uses \path{exists_prime_modEq_one_log_mem} in \path{Lib/Analytic/Primes/AuxiliaryPrimes.lean}.\par}
 
 \section*{Hints}
 
@@ -211,8 +207,8 @@ The fixed-modulus estimate used in Problem~\ref{pr:PNT} is \path{New.eventually_
 \item[\ref{pr:Rx}] Apply Problem~\ref{gf-pr:with-main} to Theorem~\ref{thm:main}.
 \item[\ref{pr:PNT}] Take \(B \ge 24/\varepsilon\); \(d\) is odd and prime to \(q_0\).
 \item[\ref{pr:integers}] Use Problem~\ref{pr:Rx} for the data at \(x\) and Problem~\ref{pr:PNT} with \(y = x_1\).
-\item[\ref{pr:floor}] The two sums differ by \((1/\lfloor y \rfloor - 1/y)\sum_{n \le y}\lambda(n)\); use \(0 \le \lambda \le 2\Lambda\) and \(\psi(\lfloor y \rfloor) < 1.04\lfloor y \rfloor\) \cite[Thm.~12]{RS}.
-\item[\ref{pr:reals}] Problem~\ref{pr:integers} with \(\min(\varepsilon/7, 1/200)\) in place of \(\varepsilon\), and Problem~\ref{pr:floor}.
+\item[\ref{pr:floor}] By Problem~\ref{zr-pr:R-limit}(i), the difference is \(\int_{\lfloor y \rfloor}^{y} E_{d,q}(t)t^{-2} \, d t\), where \(E_{d,q}(t) = O(t)\).
+\item[\ref{pr:reals}] Use Problem~\ref{pr:integers} with \(\varepsilon' = \min(\varepsilon/7, 1/200)\) and Problem~\ref{pr:floor}.  Since \(6\varepsilon' < \varepsilon\), the constant is absorbed for large \(y\).
 \item[\ref{pr:induced}] Compare Euler products for \(\operatorname{Re} s > 1\), then continue analytically.
 \item[\ref{pr:line}] Reduce to a primitive character; then the functional equation and Theorem~\ref{thm:grh}.
 \end{description}
@@ -222,10 +218,6 @@ The fixed-modulus estimate used in Problem~\ref{pr:PNT} is \path{New.eventually_
 \bibitem[Dav]{Dav} H.~Davenport, \emph{Multiplicative Number Theory}, 3rd ed., Grad.\ Texts in Math.\ 74, Springer, 2000.
 \bibitem[GL]{GL} L.~Sernau, \emph{GRH for Dirichlet \(L\)-functions, in Lean~4}, a shorter rewriting of the Lean proof, text by Claude, \url{https://github.com/lsernau/grh-lean}, commit \texttt{72fead1}, readable edition \texttt{grh/}.
 \bibitem[HJ]{HJ} R.~A.~Horn and C.~R.~Johnson, \emph{Matrix Analysis}, 2nd ed., Cambridge Univ.\ Press, 2013.
-\bibitem[MV]{MV} H.~L.~Montgomery and R.~C.~Vaughan, \emph{Multiplicative Number Theory~I. Classical Theory}, Cambridge Stud.\ Adv.\ Math.\ \textbf{97}, Cambridge University Press, 2007.
-\bibitem[Nas]{Nas} H.~Nashida, \emph{What does the main inequality \((\star)\) assert?}, Zenodo, November 27, 2026, \url{https://doi.org/10.5281/zenodo.24575852}.
-\bibitem[Rel]{Rel} \emph{The Lean code as first released}, archive linked in footnote~1 of \url{https://alpo.ge/remark.pdf}.
-\bibitem[RS]{RS} J.~B.~Rosser and L.~Schoenfeld, \emph{Approximate formulas for some functions of prime numbers}, Illinois J.\ Math.\ \textbf{6} (1962), 64--94.
 \end{thebibliography}
 }
 

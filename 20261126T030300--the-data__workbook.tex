@@ -243,13 +243,14 @@ Fix parameters and \(0 < \varepsilon < 1/100\), and for each \(x\) let \(x_1 = \
 
 For fixed parameters and \(0 < \varepsilon < 1/100\), the construction takes \(m\) and \(r\) as in Problem~\ref{pr:least}, sets \(s = 22e\) for \(m = 2^e\) and \(x_1 = \lfloor \exp(x^{\varepsilon/6}) \rfloor\), and takes \(b\) to be the least multiple of \(q_1 x_1\) exceeding \(\exp(x^\varepsilon)\).  For large \(x\), \(q_1 x_1 \le \exp(x^\varepsilon)\), so Problem~\ref{pr:least} gives \(x^\varepsilon \le \log b \le x^\varepsilon + 1\).
 
-The other choices need more.  The proof uses the following theorem on \emph{windows} for \(\log p\).  Fix integers \(n_0 \ge 1\) and \(A \ge 0\) with \(4 \mid n_0\).  For every sufficiently large real \(w_0\), every integer \(v > 1\) with \(n_0^v \le w_0^A\), and every real \(u_0 \in [w_0, w_0^A]\), there is a prime \(p \equiv 1 \pmod{n_0^v}\) with \(u_0 \le \log p \le u_0 + w_0\).  The window theorem is a consequence of the Siegel--Walfisz theorem \cite{MV}, which the proof replaces by a direct contour argument.  For \(Q \ge 1\) let \(\vartheta_1(z; Q)\) be the sum of \(\log p\) over the primes \(p \le z\) with \(p \equiv 1 \pmod Q\).  By the Siegel--Walfisz theorem there is an absolute \(c > 0\) such that for every \(A\), \(\vartheta_1(z; Q) = z/\varphi(Q) + O_A(z e^{-c\sqrt{\log z}})\) uniformly for \(Q \le (\log z)^A\).
+Set \(W := x^{\varepsilon/6}\) and \(Q := q_2^2\).  For \(Q \ge 1\) let \(\vartheta_1(z; Q)\) be the sum of \(\log p\) over the primes \(p \le z\) with \(p \equiv 1 \pmod Q\).  By the Siegel--Walfisz theorem \cite[Cor.~11.21]{MV}, there is an absolute \(c > 0\) such that for every \(A > 0\), \(\vartheta_1(z; Q) = z/\varphi(Q) + O_A(z e^{-c\sqrt{\log z}})\) uniformly for \(Q \le (\log z)^A\).
 
 \begin{problem}\label{pr:window}
-With \(z = e^{u_0}\) and \(Q = n_0^v\) as in the window theorem, \(\vartheta_1(2z; Q) - \vartheta_1(z; Q) > 0\) for all large \(w_0\).  Hence there is a prime \(p \equiv 1 \pmod Q\) with \(u_0 < \log p \le u_0 + \log 2\), which proves the window theorem.
+(i) There is \(A = A(q_0, d, \varepsilon) > 0\) such that \(Q \le W^A\) for all large \(x\).
+(ii) For all large \(x\) and every real \(u \ge W\), there is a prime \(p \equiv 1 \pmod Q\) with \(u < \log p \le u + \log 2\).
 \end{problem}
 
-Taking \(n_0 = q_0 d\) and \(v = 2(s + 6)\) gives the modulus \(q_2^2\) for \(p_0, p_1, N\).  The proof takes windows of length \(x^{\varepsilon/6}\) in \(\log p\) and combines them with the norm constructions of Problems~\ref{pr:alpha} and~\ref{pr:piN}.  It obtains the sparse set \(\Phi_b\) from Behrend's construction (Chapter~\ref{sp-chap}).
+The sparse set \(\Phi_b\) comes from Behrend's construction (Chapter~\ref{sp-chap}) and determines \(\kappa\) by Definition~\ref{def:data}(4).  Let \(h\) be the class number of \(K\).  Apply Problem~\ref{pr:window}(ii) at \(u = 10\log b + 2iW\) for \(0 \le i \le h\).  Since \(W/\log b \to 0\) and \(2W > \log 2\) for large \(x\), these intervals for \(\log p\) are disjoint and contained in \([10\log b, 11\log b]\).  The resulting primes split in \(K\) by Problem~\ref{pr:rd}, since \(q_1 d \mid q_2\).  Problem~\ref{pr:alpha} gives two of them, \(p_0,p_1\), and \(\alpha\) with \(\alpha\bar\alpha = p_0p_1\).  Take \(M := p_0p_1\) and \(\pi_M = \bar\alpha\) in \(\Oc_E\).  By Problem~\ref{pr:Lminus}, \(L_- = L_-(\kappa,m,M,\log b) \ge m\log b \ge W\), so Problem~\ref{pr:window}(ii) at \(u = L_-\) gives \(N \equiv 1 \pmod Q\) with \(L_- < \log N \le L_- + \log 2 \le L_- + \sqrt{\log b}\), since \(\log 2 \le W \le \sqrt{\log b}\) for large \(x\).  As \(4 \mid Q\), Problem~\ref{pr:piN} gives \(\pi_N\) with \(\pi_N\bar\pi_N = N\).
 
 \begin{problem}\label{pr:eps-bounds}
 For all sufficiently large integers \(x\), the choices in the construction satisfy \(\log b \le 2x^\varepsilon\), \(m \ge \sqrt x\) and \(\log x_1 \ge x^{\varepsilon/12}\).
@@ -314,7 +315,7 @@ Problem~\ref{pr:chain} uses \texttt{Parameters.constantBound}
 \subsection*{\S\ref{sec:existence}}
 \begin{description}
 \item[\ref{pr:eps}] Take logarithms to compare the five conditions; keep track of the floor in \(x_1\).
-\item[\ref{pr:window}] \(Q \le w_0^A \le (\log z)^A\) and \(\varphi(Q) \le Q\).
+\item[\ref{pr:window}] (i) \(\log Q = O(\log x)\).  (ii) With \(z = e^u\), use \(Q \le u^A = (\log z)^A\) and \(\varphi(Q) \le Q\) to compare \(\vartheta_1(2z; Q)\) and \(\vartheta_1(z; Q)\).
 \item[\ref{pr:eps-bounds}] Problem~\ref{pr:least}, and \(\lfloor e^u \rfloor \ge e^{u/2}\) for \(u \ge 2\).
 \end{description}
 
