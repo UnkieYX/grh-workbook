@@ -20,7 +20,6 @@
 \newcommand{\Z}{\mathbb Z}
 \newcommand{\Lc}{\mathcal L}
 \newcommand{\Fr}{\mathrm{Fr}}
-\newcommand{\Rel}{\mathrm{Rel}}
 \newcommand{\inv}{\operatorname{inv}}
 \newcommand{\rec}{\operatorname{rec}}
 \newcommand{\ur}{\mathrm{ur}}
@@ -35,17 +34,16 @@
 
 Chapter~\ref{gr-chap} states an attachment theorem for eigenforms on
 definite unitary groups.  Chapter~\ref{w3-chap}, \emph{Tied primes},
-uses a bound for a group of cocycles in terms of relations among
-their values at auxiliary primes.  How does a formula for the orders of two cohomology groups give
-such a bound?  We check the formula for cubic characters over \(\Q\), then
-relate dual cohomology classes to values of cocycles at auxiliary primes.
+uses the Greenberg--Wiles formula to bound the length of a group
+of cocycles.  The formula compares the orders of a Selmer group and
+its dual.  Both orders can be calculated directly for cubic
+characters over \(\Q\).
 
 \paragraph{Prerequisites.}
 Continuous Galois cohomology through degree two, cup products, Kummer
 theory and local and global class field theory \cite{NSW,CFT}.
 Section~\ref{gr-sec:spherical} supplies the definition of most Frobenius
-data.  For the final section use the setting of
-Definition~\ref{w3-def:relations} in Chapter~\ref{w3-chap}.
+data.
 
 \section{Local conditions}\label{sec:local}
 
@@ -136,6 +134,14 @@ gives a uniformizer value \(1\).
 \emph{Status.} Classical \cite[Ch.~VIII, Thm.~4.2]{CFT},
 \cite[(7.2.13)]{NSW}.
 
+\begin{problem}[Sah's lemma]\label{pr:sah}
+Let \(\sigma\) be central in a group \(\Delta\) and act on a
+\(\Delta\)-module \(N\) with \(\sigma-1\) invertible.  For every
+\(1\)-cocycle \(u\) and \(g\in\Delta\),
+\((\sigma-1)u(g)=(g-1)u(\sigma)\).  Thus \(N^\Delta=0\) and
+\(H^1(\Delta,N)=0\).
+\end{problem}
+
 \section{Cubic characters over \texorpdfstring{\(\Q\)}{Q}}\label{sec:cubic}
 
 The following problems compare the two sides of the counting formula
@@ -220,91 +226,6 @@ every inertia group above places outside the set.
 \emph{Status.} Classical.  For the finiteness of classes with restricted
 ramification, see \cite[Ch.~I, Cor.~4.15]{ADT}.
 
-\section{The relation count}\label{sec:count}
-
-The count uses the totally complex setting of
-Section~\ref{w3-sec:count} and Definition~\ref{w3-def:relations}.  Use
-\(E\) for the field of the data as in that chapter.  Retain \(V\),
-\(A_v\), \(Z(R)\), \(G'\), \(\Sigma'\) and \(f_E\) from the setting of
-the definition.  Assume \(\sigma\in G_E\) fixes the \(\ell\)-power
-roots of unity, is central modulo \(G'\) and fixes only \(0\) in
-\(V\).  Put \(\Sigma''=\Sigma'\cup\{v:v\mid\ell\}\).
-Use \(M=V\) in Definition~\ref{def:local-conditions}, with
-\(\Lc_v\) the image of \(A_v\) at places in \(\Sigma'\), and with
-the unramified condition at the other finite places.  At complex
-places take zero.  Write \(D=H^1_{\Lc^\perp}(E,M^*)\) in this section.
-Let \(\zeta\) be the fixed primitive root of order \(\ell^{h_1}\) in
-Definition~\ref{w3-def:relations}.  Sending \(\zeta^k\) to
-\(k/\ell^{h_1}+\Z\) identifies \(M^*\) as an abelian group with the
-character group of that definition.  The Galois action on a character
-is precomposition by the inverse action on \(V\), followed by
-multiplication by the cyclotomic character modulo \(\ell^{h_1}\).
-
-The first two problems change a count of cohomology classes to a
-count of cocycles.
-
-\begin{problem}\label{pr:quotient}
-The natural map induces an isomorphism
-\(Z(\varnothing)/B^1(E,V)\cong H^1_{\Lc}(E,V)\),
-where \(B^1(E,V)\) is the group of global coboundaries.
-For \(v\in\Sigma'\), the order of the local image \(\Lc_v\) is
-\(\#A_v\cdot \#H^0(E_v,V)/\#V\).
-\end{problem}
-
-\begin{problem}\label{pr:count-classes}
-The orders satisfy
-\[
-  \#Z(\varnothing)\,(\#V)^{\#\Sigma'+f_E} =
-  \frac{\#D}{\#H^0(E,M^*)}\,\#V\prod_{v\in\Sigma'}\#A_v .
-\]
-\end{problem}
-
-The next two problems relate dual classes to homomorphisms on \(G'\).
-
-\begin{problem}[Sah's lemma]\label{pr:sah}
-Let \(w\) be a \(1\)-cocycle on \(G_E/G'\) with values in \(M^*\),
-and use \(\sigma\) also for its image in the quotient.  Then
-\((\sigma-1)w(g)=(g-1)w(\sigma)\) for each \(g\in G_E/G'\).
-The map \(\sigma-1\) is invertible on \(M^*\), the cocycle \(w\) is a
-coboundary, and \(H^0(E,M^*)=0\).
-\end{problem}
-
-\begin{problem}\label{pr:restrict}
-Restriction gives an injection from \(D\) to the group of continuous
-homomorphisms from \(G'\) to \(M^*\).  For \(b\in D\), let \(y\) be
-the restricted homomorphism extended by zero on \(G_E\setminus G'\)
-and viewed in the character group of Definition~\ref{w3-def:relations}.
-Then \(y\) is locally constant, satisfies the conjugation rule in that
-definition and vanishes on inertia outside \(\Sigma''\).
-\end{problem}
-
-It remains to check the reciprocity condition for the relation.
-
-\begin{problem}\label{pr:local-sum}
-Fix \(b\in D\) with associated \(y\) from Problem~\ref{pr:restrict}.
-Take any family \((v_j,\Fr_j,s_j)_j\) with the choices of
-Definition~\ref{w3-def:relations} outside \(\Sigma''\), and let
-\(z\in Z(\{v_j\})\) with class \([z]\).  The local invariant of
-\(b\cup[z]\), using evaluation on \(M^*\otimes M\), is
-\(y(\Fr_j)(z(s_j))\) at \(v_j\) and zero at every other place.
-\end{problem}
-
-\begin{problem}\label{pr:count}
-The group \(\Rel(\Sigma'')\) is finite.  For every \(b\in D\), let
-\(y\) be the function from Problem~\ref{pr:restrict}.  For every
-test family of Definition~\ref{w3-def:relations} outside \(\Sigma''\)
-and every \(z\in Z(\{v_j\})\), the sum of \(y(\Fr_j)(z(s_j))\) is
-zero.  The map \(b\mapsto y\) is an injection into \(\Rel(\Sigma'')\) and
-gives
-\[
-  \#Z(\varnothing)\,(\#V)^{\#\Sigma'+f_E}
-  \le \#\Rel(\Sigma'')\,\#V\prod_{v\in\Sigma'}\#A_v .
-\]
-If a positive integer \(p\) is prime to \(\ell\) and no place of
-\(\Sigma'\) lies above a prime dividing \(p\), then no place of
-\(\Sigma''\) lies above a prime dividing \(p\).
-\end{problem}
-
 \paragraph{In the Lean formalization.}
 \begin{sloppypar}
 In the Lean proof \cite{GL}, the existence statement is
@@ -312,50 +233,24 @@ In the Lean proof \cite{GL}, the existence statement is
 \nolinkurl{New.selmerZ1.finite_unramified_cocycles}, the absolute
 Galois group case of \nolinkurl{New.finite_cocycles_unramified_outside}.
 Problem~\ref{pr:most} is the CM case of \nolinkurl{New.dense_of_mostFrobenii}.
-
-The Lean form of the count uses the avoidance hypotheses of
-Section~\ref{w3-sec:count}.  Let \(p\) be a positive integer prime to
-\(\ell\), with no place of \(\Sigma'\) above a prime dividing \(p\)
-and with every inertia group above primes dividing \(p\) contained
-in \(G'\).
-\nolinkurl{New.RelationSetting.exists_card_cocycles_le} gives a
-finite set \(\widetilde\Sigma\supseteq\Sigma'\) with no place above a prime dividing
-\(p\) such that the inequality of Problem~\ref{pr:count} holds with
-\(\Rel(\widetilde\Sigma)\) on the right.
 \end{sloppypar}
 
-Under the avoidance hypotheses of Section~\ref{w3-sec:count},
-Problem~\ref{pr:count} gives the count used there with
-\(\Sigma''=\Sigma'\cup\{v:v\mid\ell\}\).  The deductions take as given
-local Tate duality and the local Euler characteristic, the
-unramified annihilator and cardinality statements, the Greenberg--Wiles
-formula, reciprocity, Chebotarev and finiteness with bounded ramification.
-
-\newpage
 \section*{Hints}
-The hints give starting points for the cubic computation and the relation count.
-
 \begin{description}
+\item[\ref{pr:sah}] Compare the cocycle at \(\sigma g\) and \(g\sigma\).
 \item[\ref{pr:cubic-conductor}] Use Kronecker--Weber and the
 prime-power factors of a cyclotomic conductor.
 \item[\ref{pr:most}] Keep track of which Frobenius convention is used.
-\item[\ref{pr:count-classes}] Use Theorem~\ref{thm:gw}.
-\item[\ref{pr:sah}] See Baker and Ribet \cite[Lemma~A.2]{BR}.
-\item[\ref{pr:restrict}] Both modules are trivial on \(G'\).
-\item[\ref{pr:local-sum}] Decompose \(V\) into cyclic groups.
 \end{description}
 
 {\small
 \begin{thebibliography}{NSW}
 \bibitem[ADT]{ADT} J.~S.~Milne, \emph{Arithmetic Duality Theorems},
 2nd ed., BookSurge, 2006.
-\bibitem[BR]{BR} M.~Baker and K.~Ribet,
-\emph{Galois theory and torsion points on curves},
-Journal de Th\'eorie des Nombres de Bordeaux, 2003.
 \bibitem[CFT]{CFT} J.~S.~Milne, \emph{Class Field Theory}, version 4.03,
 \href{https://www.jmilne.org/math/CourseNotes/cft.html}{online notes}.
 \bibitem[DDT]{DDT} H.~Darmon, F.~Diamond and R.~Taylor,
-\emph{Fermat's Last Theorem}, Current Developments in Mathematics 1995,
+\emph{Fermat's Last Theorem}, Current Developments in Mathematics 1995, pp.~1--154.
 \href{https://www.math.mcgill.ca/darmon/pub/Articles/Expository/05.DDT/paper.pdf}{authors' version of September 9, 2007}.
 \bibitem[GL]{GL} \emph{The Generalized Riemann Hypothesis for
 Dirichlet \(L\)-functions, in Lean~4}, readable edition \texttt{grh/},
