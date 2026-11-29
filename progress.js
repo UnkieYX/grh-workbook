@@ -1483,6 +1483,7 @@
       if (event.currentTarget === deck && cards[current]?.slide.contains(event.target)) scheduleSave();
     }, true);
     restorePosition(state, revealHash);
+    labelFocus();
   }
 
   function leave() {
@@ -1499,21 +1500,54 @@
     position.hidden = true;
   }
 
-  // In the full page, a problem's corner control opens it alone.
-  for (const problem of document.querySelectorAll("body > div.problem")) {
-    const tools = problem.querySelector(":scope > .item-tools");
-    if (!tools) continue;
-    const focus = button("item-tool item-focus", undefined, "Show this problem alone");
-    focus.title = "One at a time, from here";
+  // A problem's corner control opens it alone; in a card, the same
+  // control returns to the full page with the problem where it was.
+  const focusLabels = [["Show this problem alone", "One at a time, from here"],
+                       ["Show the full page from this problem", "Full page, from here"]];
+  function glyph(d, className) {
     const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
     svg.setAttribute("viewBox", "0 0 16 16");
     svg.setAttribute("aria-hidden", "true");
     const path = document.createElementNS(svg.namespaceURI, "path");
     path.setAttribute("d", "M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10");
     svg.append(path);
-    focus.append(svg);
+    return svg;
+  }
+  function labelFocus() {
+    const [label, title] = focusLabels[deck ? 1 : 0];
+    for (const control of document.querySelectorAll(".item-focus")) {
+      control.setAttribute("aria-label", label);
+      control.title = title;
+    }
+  }
+
+  function exitCards(anchor) {
+    const top = anchor?.getBoundingClientRect().top;
+    setReturn(null);
+    remember();
+    leave();
+    history.scrollRestoration = "auto";
+    save(modeKey, "page");
+    recordCurrentVisit();
+    const target = targetFor(location.hash);
+    if (anchor) window.scrollBy(0, anchor.getBoundingClientRect().top - top);
+    else if (target) target.scrollIntoView();
+    else window.scrollTo(0, pageTop);
+    labelFocus();
+  }
+
+  for (const problem of document.querySelectorAll("body > div.problem")) {
+    const tools = problem.querySelector(":scope > .item-tools");
+    if (!tools) continue;
+    const focus = button("item-tool item-focus");
+    focus.append(
+      glyph("M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10", "item-focus-in"),
+      glyph("M6 2.5V6H2.5M13.5 6H10V2.5M10 13.5V10h3.5M2.5 10H6v3.5", "item-focus-out"));
     focus.addEventListener("click", () => {
-      if (deck) return;
+      if (deck) {
+        exitCards(problem);
+        return;
+      }
       save(modeKey, "cards");
       startCards(null);
       const index = cardFor(problem);
@@ -1523,18 +1557,11 @@
     });
     tools.append(focus);
   }
+  labelFocus();
 
   toggle.addEventListener("click", () => {
     if (deck) {
-      setReturn(null);
-      remember();
-      leave();
-      history.scrollRestoration = "auto";
-      save(modeKey, "page");
-      recordCurrentVisit();
-      const target = targetFor(location.hash);
-      if (target) target.scrollIntoView();
-      else window.scrollTo(0, pageTop);
+      exitCards();
     } else {
       save(modeKey, "cards");
       startCards();

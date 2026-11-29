@@ -794,8 +794,13 @@ details.leanremark > summary {
     outline: 1px solid currentColor;
 }
 
-[data-reading-cards] .item-focus {
+.item-focus-out,
+[data-reading-cards] .item-focus-in {
     display: none;
+}
+
+[data-reading-cards] .item-focus-out {
+    display: block;
 }
 
 @media (hover: hover) {
