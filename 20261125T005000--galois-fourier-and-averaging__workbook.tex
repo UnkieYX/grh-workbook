@@ -43,13 +43,15 @@ From Chapter~\ref{zr-chap}, \emph{From zeros to a one-sided bound}: the weight \
 \medskip
 In the proof, the main inequality (Theorem~\ref{mi-thm:main}) bounds from above a centered sum over the infinite places of class \(1\) modulo \(q_0\) in the CM field obtained by adjoining a root of unity to \(K = \Q(\sqrt{-d})\).  Chapter~\ref{zr-chap} needs an upper bound for the remainder of a weighted sum over the prime powers \(n \equiv 1 \pmod{q_0}\) up to \(x\).  How does the sum over places give such a bound?  An exact finite-sum identity gives the answer.  In the summand indexed by \(n\), the weight at the translated place sets the cutoff.  For an admissible datum the centered total over places of class \(1\) modulo \(q_0\) equals a positive multiple of \(R_{q_0}(x)\) plus two terms at the larger cutoff \(x_1\) (Theorem~\ref{thm:remainder}).
 
-Throughout, \(d \equiv 3 \pmod 4\) is a prime, \(K := \Q(\sqrt{-d})\), and \(\chi_K(n) := \bigl(\frac nd\bigr)\) is the Legendre symbol (the \(\chi_d\) of Chapter~\ref{zr-chap}), so \(\chi_K(d) = 0\).  For an integer \(q \ge 1\) prime to \(d\) we write, as in Chapter~\ref{zr-chap},
+Throughout, \(d \equiv 3 \pmod 4\) is a prime, \(K := \Q(\sqrt{-d})\), and \(\chi_K(n) := \bigl(\frac nd\bigr)\) is the Legendre symbol (the \(\chi_d\) of Chapter~\ref{zr-chap}), so \(\chi_K(d) = 0\).  We write \(u_+ := \max(u, 0)\) for real \(u\).  For an integer \(q \ge 1\) prime to \(d\) we write, as in Chapter~\ref{zr-chap},
 \[
   \lambda_q(n) := \begin{cases} \Lambda(n)\bigl(1 - \chi_K(n)\bigr), & n \equiv 1 \pmod q, \\ 0, & \text{otherwise}, \end{cases}
-  \qquad
-  R_q(z) := \sum_{1 \le n \le z} \lambda_q(n) \Bigl(\frac1n - \frac1z\Bigr) - \frac{\log z}{\varphi(q)} - c_q
 \]
-for real \(z > 0\), where \(c_q := c_{d,q}\) and \(R_q := R_{d,q}\) are the constant and the remainder of equation~\eqref{zr-eq:R}, and \(\lambda_q\) is the weight \(\lambda\) there for the modulus \(q\); we drop \(d\), which is fixed.  We write \(u_+ := \max(u, 0)\) for real \(u\).
+and, for real \(z > 0\),
+\[
+  R_q(z) := \frac1z \sum_{n \ge 1} \lambda_q(n) \Bigl(\frac zn - 1\Bigr)_+ - \frac{\log z}{\varphi(q)} - c_q ,
+\]
+where \(c_q := c_{d,q}\) and \(R_q := R_{d,q}\) are the constant and the remainder of equation~\eqref{zr-eq:R}, and \(\lambda_q\) is the weight \(\lambda\) there for the modulus \(q\); we drop \(d\), which is fixed.
 
 \section{The host field and its places}\label{sec:places}
 
@@ -115,7 +117,7 @@ In the toy example, the primes \(p \le 61\) with \(\lambda_1(p) \ne 0\) are \(7\
     p & 31,\, 47 & 13,\, 61 & 59 & 41 & 7 & 5 & 3,\, 19 & 17
   \end{array}
 \]
-The other \(n \le 61\) with \(\lambda_1(n) \ne 0\) are \(27\) and \(49\), with \(\lambda_1(27) = 2\log 3\) and \(\lambda_1(49) = \log 7\).
+The other \(n \le 61\) with \(\lambda_1(n) \ne 0\) are \(27\) and \(49\), with \(\lambda_1(27) = 2\log 3\) and \(\lambda_1(49) = \log 7\).  For \(p = 17\) the only \(\tau \in \Phi_a\) with \([-p]\tau \in \Phi_b\) is \(\tau = [1]\).
 \end{problem}
 
 \section{Two weights and the prime sum}\label{sec:thick}
@@ -140,14 +142,10 @@ Let \(\sigma \in \Phi\).
 (ii) For \(x \le n < x_1\), the \(n\)-th term of \(s_{\mathrm{fin}}(a, \sigma)\) is \(0\) if \([-n]\sigma \in \Phi_b\), and \(\lambda_1(n)\, a (1/n - 1/x_1)\) otherwise, which is positive unless \(\lambda_1(n) = 0\).
 \end{problem}
 
-The first step towards the total over the \(a\)-places is a ramp sum in a progression.
-
-\begin{problem}\label{pr:ramp-sum}
-For integers \(q \ge 1\) prime to \(d\), \(A_0 \ge 1\), and real \(0 < z \le A_0\),
-\[
+The total over the \(a\)-places reduces to ramp sums in progressions.  By the definition of \(R_q\), for integers \(q \ge 1\) prime to \(d\) and \(A_0 \ge 1\), and real \(0 < z \le A_0\),
+\begin{equation}\label{eq:ramp-sum}
   \sum_{n = 1}^{A_0} \lambda_q(n) \Bigl( \frac{A_0}{n} - \frac{A_0}{z} \Bigr)_+ = A_0 \Bigl( R_q(z) + \frac{\log z}{\varphi(q)} + c_q \Bigr) .
-\]
-\end{problem}
+\end{equation}
 
 \begin{problem}\label{pr:thick-avg}
 For every integer \(n \ge 1\),
@@ -159,13 +157,15 @@ For every integer \(n \ge 1\),
 
 \begin{problem}\label{pr:sum-A}
 \[
+\begin{aligned}
   \sum_{\tau \in \Phi_a} s_{\mathrm{fin}}(a, \tau)
-  = a \Bigl[ \#\Phi_b \bigl( R_{q_0}(x) - R_{q_0}(x_1) \bigr) + \#\Phi_a R_1(x_1) \Bigr]
-  + a \Bigl[ \#\Phi_a (\log x_1 + c_1) + \#\Phi_b\, \frac{\log (x/x_1)}{\varphi(q_0)} \Bigr] .
+  &= a \Bigl[ \#\Phi_b \bigl( R_{q_0}(x) - R_{q_0}(x_1) \bigr) + \#\Phi_a R_1(x_1) \Bigr] \\
+  &\quad + a \Bigl[ \#\Phi_a (\log x_1 + c_1) + \#\Phi_b\, \frac{\log (x/x_1)}{\varphi(q_0)} \Bigr] .
+\end{aligned}
 \]
 \end{problem}
 
-The expected value uses the mean of the logarithms of the weights over all places.  With \(f = \#\Phi\), define the \emph{expected value}
+At a place \(\sigma\) of weight \(\kappa = \kappa(\sigma)\), the unrestricted ramp sum \(\sum_n \lambda_1(n)(a/n - \kappa)_+\) has cutoff \(a/\kappa\), and by the definition of \(R_1\) its main term is \(a(\log(a/\kappa) + c_1)\).  The expected value is the mean of this main term over all places.  With \(f = \#\Phi\), define the \emph{expected value}
 \[
   \smain := a \Bigl( \log a - \frac1f \sum_{\sigma \in \Phi} \log \kappa(\sigma) + c_1 \Bigr) .
 \]
@@ -182,7 +182,7 @@ Define the \emph{total remainder} by \(\rem := \sum_{\tau \in \Phi_a} \bigl( s_{
 \begin{equation}\label{eq:rem}
   \rem = a \Bigl[ \#\Phi_b \bigl( R_{q_0}(x) - R_{q_0}(x_1) \bigr) + \#\Phi_a R_1(x_1) \Bigr] .
 \end{equation}
-In the proof the \emph{parameters} \((q_0, d)\) are a positive multiple \(q_0\) of \(18480\) and a prime \(d\) with \(q_0 \mid 2(d + 1)\) and \(q_0 \nmid d + 1\) (Definition~\ref{dt-def:parameters} of Chapter~\ref{dt-chap}).  An \emph{admissible datum} for them is a datum satisfying all the conditions of Definition~\ref{dt-def:data} there.  We record the components used here.  The scales \(x\), \(x_1\), \(b\) are positive integers.  The number \(m\) of theta lifts in each chain is a power of \(2\) with \(\sqrt x \le m \le 2\sqrt x\), and the tower exponent is \(s = 22 \log_2 m\) (logarithm to base \(2\)).  With \(e_s := \lfloor \log_3 s \rfloor\) (logarithm to base \(3\)), let \(q_1 := q_0\,3^{e_s+5}2^s\); the field \(E\), its embedding into \(\C\), the primitive root \(\zeta\) and the labels of the places are as in \S\ref{sec:places}.  We have \(q_1 x_1 \mid b\).  The datum supplies \(\Phi_b \subseteq \mathrm{cl}^{-1}(-1)\) with \(q_1/q_0 \le \#\Phi_b \log b\).  Since \(x_1 \mid b\), the prescribed weight \(\lfloor xb/x_1\rfloor\) outside \(\Phi_b\) equals \(a/x_1\).
+In the proof the \emph{parameters} \((q_0, d)\) are a positive multiple \(q_0\) of \(18480\) and a prime \(d\) with \(q_0 \mid 2(d + 1)\) and \(q_0 \nmid d + 1\) (Definition~\ref{dt-def:parameters} of Chapter~\ref{dt-chap}).  An \emph{admissible datum} for them is a datum satisfying all the conditions of Definition~\ref{dt-def:data} there.  It supplies positive integers \(x\), \(x_1\), \(b\) and a multiple \(q_1\) of \(q_0\) with \(q_1 x_1 \mid b\); the field \(E\), its embedding into \(\C\), the primitive root \(\zeta\) and the labels of the places are then as in \S\ref{sec:places}.  It also supplies \(\Phi_b \subseteq \mathrm{cl}^{-1}(-1)\) with \(q_1/q_0 \le \#\Phi_b \log b\).  Since \(x_1 \mid b\), the prescribed weight \(\lfloor xb/x_1\rfloor\) outside \(\Phi_b\) equals \(a/x_1\).
 
 \begin{theorem}\label{thm:remainder}
 For all parameters \((q_0, d)\) and every admissible datum for them, \eqref{eq:rem} holds, where \(a = xb\) and \(R_q\) and \(c_1\) are those of Chapter~\ref{zr-chap} for the prime \(d\).
@@ -236,9 +236,8 @@ For the parameters of the proof, the version of Problem~\ref{pr:frobenius-partne
 \subsection*{\S\ref{sec:thick}}
 \begin{description}
 \item[\ref{pr:thin}] (i) Compare \(y/n\) and \(\kappa([-n]\sigma)\) with \(a/x_1\).  (ii) Use the two possible weights at \([-n]\sigma\).
-\item[\ref{pr:ramp-sum}] Problem~\ref{pr:ramp} with \(A_0\) in place of \(a\), and the definition of \(R_q\).
 \item[\ref{pr:thick-avg}] Write \((a/n - \kappa(\sigma))_+\) as \(H_{x_1}(n)\) plus a correction supported on \(\Phi_b\); Problem~\ref{pr:count}, and \(\lambda_{q_0}(n) = \lambda_1(n)\) for \(n \equiv 1 \pmod{q_0}\).
-\item[\ref{pr:sum-A}] Exchange the sums over \(\tau\) and \(n\); Problem~\ref{pr:ramp-sum} three times, with \((q, z) = (1, x_1), (q_0, x), (q_0, x_1)\).
+\item[\ref{pr:sum-A}] Exchange the sums over \(\tau\) and \(n\); \eqref{eq:ramp-sum} three times, with \((q, z) = (1, x_1), (q_0, x), (q_0, x_1)\).
 \item[\ref{pr:main}] Problems~\ref{pr:fibres} and~\ref{pr:log-mean}.
 \end{description}
 
