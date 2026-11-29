@@ -36,7 +36,10 @@
 \refstepcounter{chap}\label{chap}
 
 \paragraph{Prerequisites.}
-Linear algebra over \(\C\): Hermitian and positive semidefinite matrices, and Hadamard's inequality, in the form \(\det A \le a_{11} \cdots a_{nn}\) for a positive semidefinite Hermitian matrix \(A = (a_{ik})\), or \(\lvert \det(v_1, \dots, v_n) \rvert \le \lVert v_1 \rVert \cdots \lVert v_n \rVert\) for vectors.  Dedekind domains, the absolute norm, the product formula \cite[Ch.~I and Ch.~III]{Ne}, and the unique extension of the \(\ell\)-adic absolute value to an algebraic closure \(\Qlb\) of \(\Q_\ell\) \cite[Ch.~II, \S4]{Ne}.  Transcendence bases \cite[Ch.~VIII, \S1]{La}, and two consequences: \(\C\) and \(\Qlb\) are isomorphic fields, both being algebraically closed of characteristic \(0\) and of transcendence degree the continuum over \(\Q\); and an isomorphism between two subfields of \(\C\) that are finitely generated over \(\Q\) extends to an automorphism of \(\C\).  Legendre's formula \(v_p(n!) = \sum_{e \ge 1} \lfloor n/p^e \rfloor\), Stirling's formula, and the von Mangoldt function \(\Lambda\).  No earlier chapter is used.  The next chapter, \emph{A twist for each prime}, continues this one.
+Linear algebra over \(\C\): Hermitian and positive semidefinite matrices, and Hadamard's inequality, in the form \(\det A \le a_{11} \cdots a_{nn}\) for a positive semidefinite Hermitian matrix \(A = (a_{ik})\), or \(\lvert \det(v_1, \dots, v_n) \rvert \le \lVert v_1 \rVert \cdots \lVert v_n \rVert\) for vectors.  Dedekind domains, the absolute norm, the product formula \cite[Ch.~I and Ch.~III]{Ne}, and the unique extension of the \(\ell\)-adic absolute value to an algebraic closure \(\Qlb\) of \(\Q_\ell\) \cite[Ch.~II, \S4]{Ne}.  Transcendence bases \cite[Ch.~VIII, \S1]{La}, and two consequences: \(\C\) and \(\Qlb\) are isomorphic fields, both being algebraically closed of characteristic \(0\) and of transcendence degree the continuum over \(\Q\); and an isomorphism between two subfields of \(\C\) that are finitely generated over \(\Q\) extends to an automorphism of \(\C\).  Legendre's formula \(v_p(n!) = \sum_{e \ge 1} \lfloor n/p^e \rfloor\), Stirling's formula, and the von Mangoldt function \(\Lambda\).  No earlier chapter is used.
+
+\medskip
+Sections~\ref{sec:chebyshev} and~\ref{sec:minor} are models of the method.  Sections~\ref{sec:heights} and~\ref{sec:index} set up heights, index and covolume; Chapter~\ref{tw-chap}, \emph{A twist for each prime}, extends them to several twists, and the later chapters apply them to the lattices of the proof.
 
 \section{Divisibility against size}\label{sec:chebyshev}
 
@@ -295,7 +298,7 @@ In the setting of Theorem~\ref{thm:minor}, let \(\Delta\) be a nonzero \(s \time
 \item[\ref{pr:fock}] Polar coordinates.
 \item[\ref{pr:fock-datum}] A diagonal matrix.
 \item[\ref{pr:conj-gram}] The entries of \(G\) are rational.
-\item[\ref{pr:cs-det}] Apply the Cauchy--Binet formula and the Cauchy--Schwarz inequality to the maximal minors of \(G^{1/2}A\) and \(G^{1/2}B\).  Then Problem~\ref{pr:conj-gram}.
+\item[\ref{pr:cs-det}] By the Cauchy--Binet formula, \(\det(X^*Y) = \sum_U \overline{\det X_U}\,\det Y_U\) for \(I \times n\) matrices \(X, Y\), the sum over the \(n\)-element subsets \(U \subseteq I\), with \(X_U\) the rows of \(X\) indexed by \(U\).  Apply it with \(X = G^{1/2}A\), \(Y = G^{1/2}B\), and the Cauchy--Schwarz inequality.  Then Problem~\ref{pr:conj-gram}.
 \item[\ref{pr:gram-local}] Compare the matrix of inner products of the two transformed families with that of the vectors \(\Theta y_k\).  Then Problem~\ref{pr:height-easy}(a).
 \item[\ref{pr:minor-again}] An automorphism of \(\C\) restricts to the identity or to complex conjugation on \(\Q(\ii)\).
 \end{description}
