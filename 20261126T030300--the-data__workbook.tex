@@ -83,14 +83,14 @@ Let \(E = E_s := K(\zeta_{q_1})\), with \(\zeta_{q_1}\) a primitive \(q_1\)-th r
 
 For an integer \(n \ge 1\) and a place \(\tau \in \Phi\), the \emph{partner} of \(\tau\) for \(n\) is the place \([-n]\tau\), the product of \([-n]\) and \(\tau\) in the group \(\Phi\).  For \(n\) prime to \(q_1\), its label is \(-n\) times the label of \(\tau\) modulo \(q_1\), and for \(n\) not prime to \(q_1\) the partner is \(\tau\) itself.
 
-The \emph{class} of \(\tau \in \Phi\) modulo \(n \mid q_1\) is its image in \((\Z/n)^\times\).  Let \(\Phi_a\) be the set of places of class \(1\) modulo \(q_0\).
+For \(q' \mid q_1\), let \(\mathrm{cl}_{q'} \colon \Phi \to (\Z/q'\Z)^\times\) send a place to its label reduced modulo \(q'\).  Let \(\Phi_a := \mathrm{cl}_{q_0}^{-1}(1)\).
 
 \begin{problem}\label{pr:l0}
 \(T(s) = 3 l_0(s) 2^s\), and \(27 s < l_0(s)\); if \(s \ge 1\), then \(l_0(s) \le 81 s\).
 \end{problem}
 
 \begin{problem}\label{pr:degree}
-\(\varphi(q_1) = T(s)\varphi(q_0)\), and \([E : K] = \varphi(q_1)\).  Hence \(f = T(s)\varphi(q_0)\), and exactly \(T(s)\) places have class \(1\) modulo \(q_0\), and exactly \(T(s)\) have class \(-1\).
+\(\varphi(q_1) = T(s)\varphi(q_0)\), and \([E : K] = \varphi(q_1)\).  Hence \(f = T(s)\varphi(q_0)\), and exactly \(T(s)\) places \(\tau\) have \(\mathrm{cl}_{q_0}(\tau) = 1\), and exactly \(T(s)\) have \(\mathrm{cl}_{q_0}(\tau) = -1\).
 \end{problem}
 
 \begin{problem}\label{pr:rd}
@@ -107,7 +107,17 @@ Let \(\gamma\) be Euler's constant, \(\CS(d) := \gamma - L'(1, \chi_K)/L(1, \chi
 \[
   C := v_0 + (2d + 6) + q_0 + \lvert \CS(d) \rvert + \sum_{w} \bigl\lvert \log \lvert \Phi_{q_0}'(w) \rvert \bigr\rvert ,
 \]
-the sum over the primitive \(q_0\)-th roots of unity \(w \in \C\), with \(\Phi_{q_0}\) the cyclotomic polynomial, and \(v_0 \ge 0\) the integer, depending only on \(q_0\) and \(d\), that the proof fixes for the integral vacuum (Chapter~\ref{ob-chap}, Section~\ref{ob-sec:vacuum}).  For a finite set \(\mathcal F \subset \Phi\) and a nonnegative integer \(\ell_0\), call \(\mathcal F\) \emph{sparse up to \(\ell_0\)} if for every prime \(\ell \le \ell_0\) and all integers \(0 < i < j < l_0(s)\) there are no \(\sigma, \tau, \rho \in \mathcal F\), distinct or not, with \(\tau/\sigma \equiv \pm \ell^i\) and \(\rho/\sigma \equiv \pm \ell^j\) (the two signs independent) modulo the largest divisor of \(q_1\) prime to \(\ell\).  For \(\kappa \colon \Phi \to \Z_{\ge 0}\), integers \(m \ge 0\) and \(M \ge 0\), and real \(L\), let
+the sum over the primitive \(q_0\)-th roots of unity \(w \in \C\), with \(\Phi_{q_0}\) the cyclotomic polynomial, and \(v_0 \ge 0\) the integer, depending only on \(q_0\) and \(d\), that the proof fixes for the integral vacuum (Chapter~\ref{ob-chap}, Section~\ref{ob-sec:vacuum}).
+
+Recall the sparsity condition from Section~\ref{sp-sec:two}.  For a prime \(\ell\), let \(q_{(\ell)}\) be the largest divisor of \(q_1\) prime to \(\ell\).  For a nonnegative integer \(L\), a finite set \(\mathcal{P} \subseteq \Phi\) is \emph{sparse for the primes up to \(L\)} if for every prime \(\ell \le L\) and all integers \(0 < i < i' < l_0(s)\) there are no \(\sigma, \tau, \tau' \in \mathcal{P}\), distinct or not, and no signs \(\varepsilon, \varepsilon' \in \{\pm1\}\) with
+\[
+  \mathrm{cl}_{q_{(\ell)}}(\tau/\sigma) = \varepsilon\,\ell^i
+  \quad\text{and}\quad
+  \mathrm{cl}_{q_{(\ell)}}(\tau'/\sigma) = \varepsilon'\ell^{i'}
+  \quad\text{in } \Z/q_{(\ell)}\Z.
+\]
+
+For \(\kappa \colon \Phi \to \Z_{\ge 0}\), integers \(m \ge 0\) and \(M \ge 0\), and real \(L\), let
 \[
   L_-(\kappa, m, M, L) := \frac mf \sum_{\tau \in \Phi} \log \kappa(\tau) + (m - 1) \log \frac{M \rd_E}{2\pi} - \frac{15}{2} L ,
 \]
@@ -118,7 +128,7 @@ An \emph{admissible datum} for \((q_0, d)\) consists of the following \emph{data
 \begin{enumerate}
 \item Integers \(x, x_1, b \ge 1\) with \(10^{12} C \le \log\log b\), \((\log b)^{100} \le x\), \(x^{10^6} \le x_1\), \(x_1^{10^6} \le b\), and \((\log x_1)^6 \le \log b\).
 \item Integers \(m, r, s \ge 0\) with \(\sqrt x \le m \le 2\sqrt x\), \(x^5 \le r \le 3x^5\), \(m = 2^{e}\) and \(s = 22e\) for some integer \(e \ge 1\), \(r = 3^{e'}\) for some integer \(e' \ge 1\), \(s \le 32 \log x\), and \(q_1 x_1 \mid b\), where \(q_1 = q_0 T(s)\).  The field is \(E = E_s\).
-\item A set \(\Phi_b \subset \Phi\) of places of class \(-1\) modulo \(q_0\), with \(T(s) \le \#\Phi_b \log b\), sparse up to \((r + 1 - m) \cdot 5r\).
+\item A set \(\Phi_b \subseteq \mathrm{cl}_{q_0}^{-1}(-1)\), with \(T(s) \le \#\Phi_b \log b\), sparse for the primes up to \((r + 1 - m) \cdot 5r\).
 \item The weight \(\kappa \colon \Phi \to \Z_{\ge 0}\) is given by \(\kappa(\tau) = b\) for \(\tau \in \Phi_b\), and \(\kappa(\tau) = \lfloor xb/x_1 \rfloor = a/x_1\) otherwise, where \(a := xb\) and \(x_1 \mid b\).
 \item Distinct primes \(p_0, p_1 \equiv 1 \pmod{q_2^2}\) in \([b^{10}, b^{11}]\), and \(\alpha \in \Oc_K\) with \(\alpha\bar\alpha = p_0 p_1\); let \(\pi_M \in \Oc_E\) be the image of \(\bar\alpha\) under the inclusion \(\Oc_K \subseteq \Oc_E\).
 \item A prime \(N \equiv 1 \pmod{q_2^2}\) with \(L_- \le \log N \le L_- + \sqrt{\log b}\), where \(L_- := L_-(\kappa, m, p_0p_1, \log b)\), and \(\pi_N \in \Oc_E\) with \(\pi_N \bar\pi_N = N\).
@@ -174,7 +184,7 @@ Evaluating the logarithmic derivatives at \(1\) gives \(c_1 = -1 - \CS(d)\) for 
   \qquad
   \rem := \sum_{\tau \in \Phi_a} \bigl( \sfin(a, \tau) - \smain \bigr) .
 \]
-Here \(\Phi_a\) is the set of places of class \(1\) modulo \(q_0\).  Chapter~\ref{gf-chap} expresses \(\rem\) through remainders of prime sums in progressions.
+Here \(\Phi_a = \mathrm{cl}_{q_0}^{-1}(1)\).  Chapter~\ref{gf-chap} expresses \(\rem\) through remainders of prime sums in progressions.
 
 \begin{problem}\label{pr:weights}
 \(x_1 \mid a\), and \(a/x_1 \le \kappa(\tau) \le b\) for every \(\tau \in \Phi\).
