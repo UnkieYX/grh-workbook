@@ -130,13 +130,14 @@ test("two Chrome profiles sync marks, solutions and settings through the Worker"
   const recentWrites = new Map();
   const traffic = [];
   const SYNC = {
-    async get(id) { return records.get(id) ?? null; },
-    async put(id, body, {expirationTtl}) {
+    async get(id) { return records.get(id)?.value ?? null; },
+    async getWithMetadata(id) { return records.get(id) ?? {value: null, metadata: null}; },
+    async put(id, value, {expirationTtl, metadata}) {
       assert.equal(expirationTtl, 365 * 86400);
       const now = Date.now();
       if (now - (recentWrites.get(id) ?? 0) < 1000) throw new Error("KV write limit");
       recentWrites.set(id, now);
-      records.set(id, body);
+      records.set(id, {value, metadata});
     },
     async delete(id) { records.delete(id); },
   };
@@ -243,7 +244,7 @@ test("two Chrome profiles sync marks, solutions and settings through the Worker"
     name: "PBKDF2", salt: Buffer.from("grh-sync-key"), iterations: 200000, hash: "SHA-256",
   }, password, {name: "AES-GCM", length: 256}, false, ["decrypt"]);
   async function cloudSnapshot() {
-    const ciphertext = Buffer.from(records.get(id), "base64");
+    const ciphertext = Buffer.from(records.get(id).value, "base64");
     assert.equal(ciphertext.includes(solution), false);
     const plaintext = await crypto.subtle.decrypt({
       name: "AES-GCM", iv: ciphertext.subarray(0, 12),

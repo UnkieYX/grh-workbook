@@ -48,6 +48,7 @@
   const requireSolutionKey = "grh-workbook:require-solution";
   const SYNC_ENDPOINT = "https://grh-progress-sync.ultrono.workers.dev";
   const stampPrefix = "grh-workbook:sync-timestamp:";
+  const syncBackupKey = "grh-workbook:sync-backup:replaced";
   let scheduleSync;
   let storage;
   try {
@@ -892,6 +893,12 @@
       if (snapshots.length) backup.snapshots = Object.fromEntries(snapshots);
       const feedback = readAllFeedback();
       if (feedback.size) backup.feedback = Object.fromEntries(feedback);
+      try {
+        const replaced = JSON.parse(storage.getItem(syncBackupKey));
+        if (Array.isArray(replaced) && replaced.length) backup.replacedEntries = replaced;
+      } catch {
+        // Still export active progress if the local history is malformed.
+      }
       download("grh-workbook-progress.json", "application/json", JSON.stringify(backup, null, 2));
     });
 
@@ -1086,7 +1093,7 @@
   if (SYNC_ENDPOINT && globalThis.crypto?.subtle) {
     import("./progress-sync.js").then(({startSync}) => {
       scheduleSync = startSync({
-        endpoint: SYNC_ENDPOINT, storage, isProgressKey, stampPrefix,
+        endpoint: SYNC_ENDPOINT, storage, isProgressKey, stampPrefix, backupKey: syncBackupKey,
         optionalPrefixes: {feedback: feedbackPrefix, snapshots: snapshotPrefix}, panel,
         refresh() {
           render();

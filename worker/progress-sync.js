@@ -6,6 +6,11 @@ const origins = new Set([
 const methods = "GET, PUT, DELETE, OPTIONS";
 const maxBytes = 256 * 1024;
 const expirationTtl = 365 * 24 * 60 * 60;
+const refreshAfter = 7 * 24 * 60 * 60 * 1000;
+
+function store(SYNC, id, body) {
+  return SYNC.put(id, body, {expirationTtl, metadata: {writtenAt: Date.now()}});
+}
 
 async function readBody(request) {
   if (Number(request.headers.get("Content-Length")) > maxBytes) return null;
@@ -75,10 +80,12 @@ async function fetch(request, {SYNC}) {
       return json({ok: true});
     }
     if (method === "GET") {
-      const ciphertext = await SYNC.get(id);
+      const {value: ciphertext, metadata} = await SYNC.getWithMetadata(id);
       if (ciphertext === null) return json({error: "Not found"}, 404);
       headers.set("ETag", await tag(ciphertext));
-      await SYNC.put(id, ciphertext, {expirationTtl});
+      if (!Number.isFinite(metadata?.writtenAt) || Date.now() - metadata.writtenAt >= refreshAfter) {
+        await store(SYNC, id, ciphertext);
+      }
       return json({ciphertext});
     }
 
@@ -91,7 +98,7 @@ async function fetch(request, {SYNC}) {
         return json({error: "Synced data changed"}, 412);
       }
     }
-    await SYNC.put(id, body, {expirationTtl});
+    await store(SYNC, id, body);
     return json({ok: true});
   } catch {
     return json({error: "Sync temporarily unavailable"}, 503);
