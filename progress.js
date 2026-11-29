@@ -206,7 +206,7 @@
   function sourceText(node, heading) {
     if (node.nodeType === Node.TEXT_NODE) return node.textContent.replace(/\s+/g, " ");
     if (node.nodeType !== Node.ELEMENT_NODE || node === heading ||
-        node.matches(".stable-tag, .item-tools, .used-in, .leanremark, .problem-solution, .reading-toggle, .reading-position, .progress-count")) return "";
+        node.matches(".stable-tag, .item-tools, .problem-hint, .used-in, .leanremark, .problem-solution, .reading-toggle, .reading-position, .progress-count")) return "";
     if (node.matches("mjx-container")) {
       if (!mathSources) {
         mathSources = new WeakMap();
@@ -1280,24 +1280,58 @@
     return hints;
   }
 
-  function addHint(content, entries) {
-    const hint = disclosure("Hint");
-    const body = make("div", "reading-hint");
-    hint.append(body);
-    content.append(hint);
-    for (const entry of entries) {
-      if (entry.matches("dd")) {
-        const part = document.createElement("div");
-        part.append(...entry.childNodes);
-        body.append(part);
-        restoreHints.push(() => entry.append(...part.childNodes));
-      } else {
-        const place = document.createComment("");
-        entry.replaceWith(place);
-        body.append(entry);
-        restoreHints.push(() => place.replaceWith(entry));
-      }
+  // A problem's hint opens inside its box, in either view.  The text is
+  // copied from the Hints section when first shown, so that section stays
+  // whole for print and for links to it.
+  function hintElements() {
+    const elements = [];
+    let inHints = false;
+    for (let node = header.nextSibling; node && !node.matches?.("script"); node = node.nextSibling) {
+      if (node.id === "hints") inHints = true;
+      else if (node.matches?.("h1, .footnotes, [role='doc-endnotes']")) inHints = false;
+      if (inHints && node.nodeType === Node.ELEMENT_NODE) elements.push(node);
     }
+    return elements;
+  }
+
+  function addHintTool(problem, entries) {
+    const tools = problem.querySelector(":scope > .item-tools");
+    if (!tools) return;
+    const panel = make("details", "problem-hint");
+    panel.id = `hint-${problem.id}`;
+    panel.append(make("summary", "", "Hint"));
+    const body = make("div", "problem-hint-body");
+    panel.append(body);
+    const area = problem.querySelector(":scope > .problem-solution");
+    if (area) area.before(panel);
+    else problem.append(panel);
+
+    const control = button("item-tool item-hint");
+    control.setAttribute("aria-controls", panel.id);
+    control.append(glyph("M6 12v-1.3c0-.8-.4-1.3-1-1.9A4.3 4.3 0 1 1 11 8.8c-.6.6-1 1.1-1 1.9V12zM6.5 14.5h3", "item-hint-glyph"));
+    const sync = () => {
+      control.setAttribute("aria-expanded", String(panel.open));
+      control.setAttribute("aria-label", panel.open ? "Hide the hint" : "Show the hint");
+      control.title = panel.open ? "Hide hint" : "Hint";
+      control.classList.toggle("item-tool-on", panel.open);
+    };
+    const fill = () => {
+      if (body.hasChildNodes()) return;
+      for (const entry of entries) {
+        const part = document.createElement("div");
+        part.append(...(entry.matches("dd") ? [...entry.childNodes] : [entry]).map(node => node.cloneNode(true)));
+        body.append(part);
+      }
+      body.querySelectorAll("[id]").forEach(node => node.removeAttribute("id"));
+      if (/\\[(\[]/.test(body.textContent)) window.MathJax?.typesetPromise?.([body]).catch(() => {});
+    };
+    panel.addEventListener("toggle", () => {
+      if (panel.open) fill();
+      sync();
+    });
+    control.addEventListener("click", () => { panel.open = !panel.open; });
+    sync();
+    tools.append(control);
   }
 
   function activate(index) {
@@ -1466,7 +1500,6 @@
           content.append(node);
         }
       }
-      if (hints.has(problem)) addHint(content, hints.get(problem));
       slide.append(content);
       deck.append(slide);
       const label = problem?.querySelector(":scope > p:first-of-type > strong:first-child")?.textContent.trim();
@@ -1581,6 +1614,8 @@
     tools.append(focus);
   }
   labelFocus();
+  // Last, so that the hint sits next to the stable tag.
+  for (const [problem, entries] of collectHints(hintElements())) addHintTool(problem, entries);
 
   toggle.addEventListener("click", () => {
     if (deck) {

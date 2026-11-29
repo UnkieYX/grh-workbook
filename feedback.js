@@ -248,7 +248,7 @@ export function startFeedback({
 
   const items = problems.map(({problem, ids, area, viewer, revealSolution}) => {
     const links = [...problem.querySelectorAll("a[href]")].filter(link =>
-      !link.closest(".used-in, .stable-tag, .problem-solution"));
+      !link.closest(".used-in, .stable-tag, .problem-solution, .problem-hint"));
     const toggle = solutionLink("Feedback");
     const menu = make("div", "feedback-menu");
     menu.id = "feedback-menu-" + problem.id;
