@@ -73,11 +73,7 @@ An upper bound for $S_d$ minus its main term is thus an upper bound for $G - G_{
 Let $0 < \theta < 1$.  Suppose that $L(s, \chi_d)$ has no real zero in $(\theta, 1)$, and that $G(x) - G_{\chi_d}(x) \le x^\theta$ for all large $x$.  Then every zero of $\zeta(s)$ or of $L(s, \chi_d)$ in $\Re s > \theta$ is a zero of both, with the same multiplicity.
 \end{problem}
 
-Problem~\ref{pr:fixed-d} leaves the possibility of a shared zero of equal multiplicity.  We next consider a region free of zeros of $L(s, \chi_d)$.  For $\beta, t_0 \in \R$ let
-\[
-  \Bx(\beta, t_0) := \{ s \in \C : \Re s \ge \beta,\ \lvert \Im s \rvert \le t_0 \},
-\]
-which is empty for $t_0 < 0$ and unbounded to the right otherwise.
+Problem~\ref{pr:fixed-d} leaves the possibility of a shared zero of equal multiplicity.  We next consider a region free of zeros of $L(s, \chi_d)$: a box $\Bx(\beta, t_0)$ as in \eqref{zr-eq:box}.
 
 \begin{problem}\label{pr:box-d}
 Let $0 < \theta < \beta$ and $t_0 \ge 0$.  Suppose that $L(s, \chi_d) \ne 0$ on $\Bx(\beta, t_0)$, and that $G(x) - G_{\chi_d}(x) \le x^\theta$ for all large $x$.  Then $\zeta$ has no zero in $\Bx(\beta, t_0)$.
@@ -89,7 +85,7 @@ Fix $\theta > 0$.  If the bound $G - G_{\chi_d} \le x^\theta$ holds for every pr
 Let $d \equiv 7 \pmod 8$.  Then $\chi_d(2) = 1$ and $\chi_d(-1) = -1$.  Hence $2$ splits in $K$, $1 - \chi_d(r)$ vanishes at every power of $2$, and $\chi_d$ is an odd character.
 \end{problem}
 
-In the proof the weight is restricted further, to prime powers $n \equiv 1 \pmod{q_0}$, and the characters that occur are all $\nu$ modulo $q_0$ and their twists $\nu\chi_d$.  Its criterion, Theorem~\ref{zr-thm:dirichlet}, takes $q_0$ a positive multiple of $8$, a nonnegative integer $d_0 \equiv 7 \pmod 8$ prime to $q_0$, and $\beta > \frac12$, and assumes, for every prime $d \equiv d_0 \pmod{q_0}$, that the remainder $R_{d, q_0}(x)$ of \eqref{zr-eq:R} is at most $x^{\beta - 1}$ for all sufficiently large $x$.  Given $\rho \ne 1$ with $\Re \rho > \beta$, its proof uses one such $d$, given by Theorem~\ref{thm:choice} below at the same $\beta$, with $N = q_0$, $a = d_0$ and $t_0 = \lvert \Im\rho \rvert$.
+In the proof the weight is restricted further, to prime powers $n \equiv 1 \pmod{q_0}$, and the characters that occur are all $\nu$ modulo $q_0$ and their twists $\nu\chi_d$.  Its criterion, Theorem~\ref{zr-thm:dirichlet}, takes $q_0$ a positive multiple of $8$, a nonnegative integer $d_0 \equiv 7 \pmod 8$ prime to $q_0$, and $\beta > \frac12$, and assumes, for every prime $d \equiv d_0 \pmod{q_0}$, that the remainder $R_{d, q_0}(x)$ of \eqref{zr-eq:R} is at most $x^{\beta - 1}$ for all sufficiently large $x$.  Given $\rho \ne 1$ with $\Re \rho > \beta$, its proof uses one such $d$, given by Theorem~\ref{thm:choice} below at the same $\beta$, with $t_0 = \lvert \Im\rho \rvert$.
 
 
 \section{The choice of \texorpdfstring{$d$}{d}}\label{sec:choice}
@@ -180,26 +176,30 @@ For every $\beta > \frac12$ and $t_0 \ge 0$ there are infinitely many primes $d 
 
 Density estimates for quadratic twists far stronger than Problem~\ref{pr:count-d} are known; they rest on mean values of real character sums \cite{Ju}, \cite{HB}.
 
-Now let $\xi$ run over the characters modulo $N = q_0$, as at the end of Section~\ref{sec:inert}.  Here $\xi\chi_d$ denotes the character $n \mapsto \xi(n)\leg{n}{d}$ modulo $Nd$; for an odd prime $d \nmid N$ it is not principal, so $L(s, \xi\chi_d)$ is entire.  The smallest case is $N = 8$ and the class $a = 7$.
+Now let $\nu$ run over the characters modulo $q_0$, as at the end of Section~\ref{sec:inert}.  Here $\nu\chi_d$ denotes the character $n \mapsto \nu(n)\leg{n}{d}$ modulo $q_0 d$; for an odd prime $d \nmid q_0$ it is not principal, so $L(s, \nu\chi_d)$ is entire.  The smallest case is $q_0 = 8$ and $d_0 = 7$.
 
 \begin{problem}\label{pr:level-8}
-Let $d \equiv 7 \pmod 8$ be prime, $\xi$ a character modulo $8$, and $\xi^*$ the primitive character inducing $\xi$, of conductor $f \in \{1, 4, 8\}$.  Then $\xi^*\chi_d$ is primitive modulo $fd$; $L(s, \xi\chi_d) = (1 - 2^{-s}) L(s, \chi_d)$ if $\xi$ is principal, and $L(s, \xi\chi_d) = L(s, \xi^*\chi_d)$ otherwise.  Hence for $\beta > 0$ the four twists have no zero on $\Bx(\beta, t_0)$ exactly when the four $L(s, \xi^*\chi_d)$ have none.
+Let $d \equiv 7 \pmod 8$ be prime, $\nu$ a character modulo $8$, and $\nu^*$ the primitive character inducing $\nu$, of conductor $f \in \{1, 4, 8\}$.  Then $\nu^*\chi_d$ is primitive modulo $fd$; $L(s, \nu\chi_d) = (1 - 2^{-s}) L(s, \chi_d)$ if $\nu$ is principal, and $L(s, \nu\chi_d) = L(s, \nu^*\chi_d)$ otherwise.  Hence for $\beta > 0$ the four twists have no zero on $\Bx(\beta, t_0)$ exactly when the four $L(s, \nu^*\chi_d)$ have none.
 \end{problem}
 
-For general $N$, a character $\xi$ modulo $N$ is induced by a primitive character $\xi^*$ of conductor $M \mid N$.  For a prime $d \equiv 7 \pmod 8$ with $d \nmid N$, the twist $\xi^*\chi_d$ is primitive modulo $Md$ and has parity opposite to that of $\xi^*$.  The functions $L(s, \xi\chi_d)$ and $L(s, \xi^*\chi_d)$ have the same zeros in $\Re s > 0$, since the Euler factors removed on passing to level $Nd$ are nonzero there.  The following theorems give the exceptional count and the simultaneous choice of $d$.
+For general $q_0$, a character $\nu$ modulo $q_0$ is induced by a primitive character $\nu^*$ of conductor $f \mid q_0$.  For a prime $d \equiv 7 \pmod 8$ with $d \nmid q_0$, the twist $\nu^*\chi_d$ is primitive modulo $fd$ and has parity opposite to that of $\nu^*$.  The functions $L(s, \nu\chi_d)$ and $L(s, \nu^*\chi_d)$ have the same zeros in $\Re s > 0$, since the Euler factors removed on passing to level $q_0 d$ are nonzero there.  The count of Problem~\ref{pr:count-d} extends to each such twist.
+
+\begin{problem}\label{pr:count-twist}
+Let $\delta > 0$ and $t_0 \ge 0$, and let $\nu^*$ be a primitive character of conductor $f$.  For all large $X$, at most $C X^{1 - \delta/2}$ primes $d \le X$ with $d \equiv 7 \pmod 8$ and $d \nmid f$ have a zero of $L(s, \nu^*\chi_d)$ on $\Bx(\frac12 + 9\delta, t_0)$; here $C$ depends on $\delta$, $t_0$ and $f$.
+\end{problem}
+
+Applied to each of the finitely many $\nu$ modulo $q_0$, Problem~\ref{pr:count-twist} gives the exceptional count, and the simultaneous choice of $d$ follows as in Problem~\ref{pr:some-good}.
 
 \begin{theorem}\label{thm:density}
-Let $N \ge 1$, $\delta > 0$ and $t_0 \in \R$, and let $a \in \Z/N\Z$ be a class such that every prime $p \equiv a \pmod N$ satisfies $p \equiv 7 \pmod 8$ and $\gcd(N, p) = 1$.  Call a prime $d \equiv a \pmod N$ \emph{bad} if for some character $\xi$ modulo $N$ the function $L(s, \xi\chi_d)$ vanishes at some $s$ with $\Re s \ge \frac12 + 9\delta$ and $\lvert \Im s \rvert \le t_0$.  Then the number of bad primes $d \le X$ is $O(X^{1 - \delta/2})$ as $X \to \infty$ through the positive integers.
+Let $q_0$ be a positive multiple of $8$, let $d_0 \equiv 7 \pmod 8$ be prime to $q_0$, and let $\delta > 0$ and $t_0 \in \R$.  Call a prime $d \equiv d_0 \pmod{q_0}$ \emph{bad} if for some character $\nu$ modulo $q_0$ the function $L(s, \nu\chi_d)$ vanishes somewhere on $\Bx(\frac12 + 9\delta, t_0)$.  Then the number of bad primes $d \le X$ is $O(X^{1 - \delta/2})$ as $X \to \infty$ through the positive integers.
 \end{theorem}
 
 \begin{theorem}\label{thm:choice}
-Let $N \ge 1$, $\beta > \frac12$ and $t_0 \in \R$, and let $a$ be a unit of $\Z/N\Z$ such that every prime $p \equiv a \pmod N$ satisfies $p \equiv 7 \pmod 8$ and $\gcd(N, p) = 1$.  Then there is a prime $d \equiv a \pmod N$ such that for every character $\xi$ modulo $N$ and every $s \in \C$ with $\Re s \ge \beta$ and $\lvert \Im s \rvert \le t_0$, $L(s, \xi\chi_d) \ne 0$.
+Let $q_0$ be a positive multiple of $8$, let $d_0 \equiv 7 \pmod 8$ be prime to $q_0$, and let $\beta > \frac12$ and $t_0 \in \R$.  Then there is a prime $d \equiv d_0 \pmod{q_0}$ such that $L(s, \nu\chi_d) \ne 0$ on $\Bx(\beta, t_0)$ for every character $\nu$ modulo $q_0$.
 \end{theorem}
 
-The hypothesis on the class holds when $8 \mid N$ and $a \equiv 7 \pmod 8$ is a unit; for $1 \le N < 8$ it holds for no unit class.  One $d$ serves all characters $\xi$ and all points of the box at once, and the characters $\xi$ and the class $a$ have the same modulus $N$.
-
 \begin{leanremark}
-In the readable edition of the Lean proof \cite{GL}, the file \tl{grh/src/Lib/Analytic/QuadraticTwist.lean} contains \tl{New.zero\_density\_quadTwist} (Theorem~\ref{thm:density}) and \tl{New.exists\_entireL\_quadTwist\_ne\_zero} (Theorem~\ref{thm:choice}).  The latter states its conclusion for \tl{New.entireL}; the chosen $d$ is odd and prime to $N$, so \tl{New.quadTwist\_ne\_one} and the definition of \tl{New.entireL} identify this function with $L(\,\cdot\,, \xi\chi_d)$.
+In the readable edition of the Lean proof \cite{GL}, the file \tl{grh/src/Lib/Analytic/QuadraticTwist.lean} contains \tl{New.zero\_density\_quadTwist} (Theorem~\ref{thm:density}) and \tl{New.exists\_entireL\_quadTwist\_ne\_zero} (Theorem~\ref{thm:choice}).  Both are stated for any modulus $N$ and class $a$ such that every prime $p \equiv a \pmod N$ satisfies $p \equiv 7 \pmod 8$ and $\gcd(N, p) = 1$; here $N = q_0$ and $a = d_0$.  The latter states its conclusion for \tl{New.entireL}; the chosen $d$ is odd and prime to $q_0$, so \tl{New.quadTwist\_ne\_one} and the definition of \tl{New.entireL} identify this function with $L(\,\cdot\,, \nu\chi_d)$.
 \end{leanremark}
 
 \section*{Hints}
@@ -229,7 +229,8 @@ In the readable edition of the Lean proof \cite{GL}, the file \tl{grh/src/Lib/An
 \item[\ref{pr:sum-J}] Cauchy--Schwarz over $v$, Problem~\ref{pr:mean-square} for $\alpha$ and for $\alpha\mu$, then integrate over $u > 1/T$.
 \item[\ref{pr:count-d}] Use Problem~\ref{pr:recip-d} with $\alpha = 1$.  Take $T = \sqrt X$, and compare Problems~\ref{pr:zero-forces} and~\ref{pr:sum-J}.
 \item[\ref{pr:some-good}] Reduce to $\beta < 1$ and put $\delta := (\beta - \frac12)/9$.  If all large primes of the class were bad, partial summation and Problem~\ref{pr:count-d} would make $\sum \log p/p$ over the class converge.
-\item[\ref{pr:level-8}] $\chi_d(2) = 1$.  The characters $\xi^*$ and $\chi_d$ have coprime conductors, and $\xi^*\chi_d(n) = 0$ for even $n$ when $f > 1$.
+\item[\ref{pr:level-8}] $\chi_d(2) = 1$.  The characters $\nu^*$ and $\chi_d$ have coprime conductors, and $\nu^*\chi_d(n) = 0$ for even $n$ when $f > 1$.
+\item[\ref{pr:count-twist}] Problem~\ref{pr:recip-d} with $\alpha = \nu^*$, so that $c_d = \nu^*\chi_d$ for primes $d \equiv 7 \pmod 8$.  Take $T = \sqrt{fX}$: then $\nu^*\chi_d$ is primitive modulo $fd \le T^2$, of parity opposite to that of $\nu^*$.  Then argue as for Problem~\ref{pr:count-d}.
 \end{description}
 
 \begin{thebibliography}{SeA}
