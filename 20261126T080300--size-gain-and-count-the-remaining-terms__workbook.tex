@@ -21,6 +21,7 @@
 \newtheorem{definition}{Definition}[section]
 \theoremstyle{plain}
 \newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
 \theoremstyle{remark}
 \newtheorem*{leanremark}{In the Lean formalization}
 \newcommand{\Z}{{\mathbb{Z}}}
@@ -30,6 +31,8 @@
 \newcommand{\Uc}{{\mathcal{U}}}
 \newcommand{\Bc}{\mathcal B}
 \newcommand{\Rb}{\bar R_0}
+\newcommand{\Kc}{\mathcal K}
+\newcommand{\rB}{\rho_{\mathrm{Bes}}}
 \newcommand{\Sf}{\mathfrak S}
 \newcommand{\Amp}{\mathrm{Amp}}
 \newcommand{\Did}{D_{\mathrm{id}}}
@@ -62,10 +65,10 @@
 \refstepcounter{chap}\label{chap}
 
 \paragraph{Prerequisites.}
-Chapter~\ref{m2-chap} in full, in particular the \emph{Bessel tuple} \((v_1,\dots,v_\varrho,v_{\varrho+1})\) with \(v_{\varrho+1}:=z\), the leading minors \(\langle\gamma\rangle_j\), \(\disc\), \(\lk\), the remaining terms \(\Gamma^*\), \(\mt\), the second moments and the link second moment (Definitions~\ref{m2-def:frame}--\ref{m2-def:meet} and~\ref{m2-def:moments}), Theorems~\ref{m2-thm:survivors}, \ref{m2-thm:link-bound}, \ref{m2-thm:cut} and Problems~\ref{m2-pr:cross}, \ref{m2-pr:columns}, \ref{m2-pr:hua}.  From Chapter~\ref{m1-chap}: amplitude sums (Definition~\ref{m1-def:amplitude}; \(\Amp^\flat\) sums \emph{truncated amplitudes}, formed with the \emph{Bessel truncation} \(W^\flat\) by length as in Definition~\ref{m2-def:moments}), \(\Did\), \(\Dmain\) and, for the data, \(b^{11kf}\Did\le\Dmain\le(M/b^6)^{kf}\Did\).  From Chapter~\ref{bp-chap}: classes \(c\) and representatives \(h_c\), integrality and reduction, \(K_M\), \(\Uc\), \(\nu\) (Definition~\ref{bp-def:scaled}), \(\Rb\) (Definition~\ref{bp-def:bessel-rep}), admissible fillings (Definition~\ref{bp-def:filling}).  From Definition~\ref{da-def:data}: \(b\ge1000\), \(b^{10}\le p_i\le b^{11}\), \(M=p_0p_1\), and \(\varrho+1=m/2<b\) (Problem~\ref{da-pr:chain} and the definition of \(\varrho\) after Problem~\ref{da-pr:signs}); \(kf\ge40\) (Chapter~\ref{m2-chap}).  Hermitian forms are linear in the first variable; \(\lVert\cdot\rVert\) is the Euclidean norm of the entries; \(k'\ge1\) is an integer (primed, since \(k\) belongs to the data).
+Chapter~\ref{m2-chap} in full, in particular the \emph{Bessel tuple} \((v_1,\dots,v_\varrho,v_{\varrho+1})\) with \(v_{\varrho+1}:=z\), the leading minors \(\langle\gamma\rangle_j\), \(\disc\), \(\lk\), the remaining terms \(\Gamma^*\), \(\mt\), the second moments and the link second moment (Definitions~\ref{m2-def:frame}--\ref{m2-def:meet} and~\ref{m2-def:moments}), Theorem~\ref{m2-thm:survivors} and Problems~\ref{m2-pr:columns}, \ref{m2-pr:hua}.  From Chapter~\ref{m1-chap}: amplitude sums (Definition~\ref{m1-def:amplitude}; \(\Amp^\flat\) sums \emph{truncated amplitudes}, formed with the \emph{Bessel truncation} \(W^\flat\) by length as in Definition~\ref{m2-def:moments}), \(\Did\), \(\Dmain\) and, for the data, \(b^{11kf}\Did\le\Dmain\le(M/b^6)^{kf}\Did\).  From Chapter~\ref{bp-chap}: classes \(c\) and representatives \(h_c\), integrality and reduction, \(K_M\), \(\Uc\), \(\nu\) (Definition~\ref{bp-def:scaled}), \(\Kc_s\), \(\Rb\) and \(\rB\) (Definitions~\ref{bp-def:scaled} and~\ref{bp-def:bessel-rep}), admissible fillings (Definition~\ref{bp-def:filling}).  From Definition~\ref{da-def:data}: \(b\ge1000\), \(b^{10}\le p_i\le b^{11}\), \(M=p_0p_1\), and \(\varrho+1=m/2<b\) (Problem~\ref{da-pr:chain} and the definition of \(\varrho\) after Problem~\ref{da-pr:signs}); \(kf\ge40\) since \(k\ge1\) and \(f\ge x^{11}\varphi(q_0)\ge40\) (Problems~\ref{da-pr:m-big} and~\ref{da-pr:T}).  Hermitian forms are linear in the first variable; \(\lVert\cdot\rVert\) is the Euclidean norm of the entries; \(k'\ge1\) is an integer (primed, since \(k\) belongs to the data).
 
 \medskip
-This sheet serves the second moment in the proof of Theorem~\ref{bp-thm:B} of Chapter~\ref{bp-chap}, \emph{Theorem~B: enough forms}.  Chapter~\ref{m2-chap} states two bounds.  Theorem~\ref{m2-thm:link-bound} bounds the sum of the squared norms of the blocks of truncated amplitudes for the terms of nonzero discriminant, taken separately for each link, each pair of classes and each reduction in the specified set.  Theorem~\ref{m2-thm:cut} bounds the square root of the full second moment of the terms off the Bessel subgroup over sets that avoid the scalar cosets.  There the amplitude sums in each block agree with those of \(\Gamma^*\) by Theorem~\ref{m2-thm:survivors}.  What are they made of?  For a stable set of remaining terms, the norm of a block of truncated amplitudes is at most \(\nu\) times the sum of the \emph{sizes} of its near representatives.  For two terms with cell ranks over one block with agreeing reduction, the \emph{congruence saving} comes from the bound for the discriminant of their common lattice in terms of their \emph{calibres}, which enter the sizes inversely.  For pairs of near representatives of fixed corank and bounded discriminant, the \emph{count} bounds the sum of the inverse \(k\)-th powers of the discriminants.  For the data, we derive both bounds of Chapter~\ref{m2-chap} using the size, congruence saving, count and tail estimates of \cite{GL}, together with the stability and summation properties of the pieces in \S\ref{sec:back}.
+For the remaining terms of Chapter~\ref{m2-chap}, a block of truncated amplitudes is bounded by a sum of sizes of representatives.  Squaring gives a sum over pairs.  Congruences bound their sizes in terms of the discriminant of a common lattice, and a count weighted by inverse powers of that discriminant bounds the pair sum.
 
 \section{The size at one place}\label{sec:one-place}
 
@@ -209,24 +212,12 @@ For the data:
 \end{enumerate}
 \end{theorem}
 
-\section{The bounds of Chapter~\texorpdfstring{\ref{m2-chap}}{M2}}\label{sec:back}
+\section{From truncated to full amplitudes}\label{sec:back}
 
 Partition \(\Gamma^*\) into \emph{pieces} by labeling each term of nonzero discriminant by its link and giving all terms of discriminant \(0\) one further label.  We use the stability of each piece before restricting to a block \cite[\texttt{TermStructure.lean}, l.~843 and \texttt{Sum.lean}, l.~512]{GL}.  In each block the amplitude sum is the sum of the amplitude sums of the pieces \cite[\texttt{Sum.lean}, l.~498 and \texttt{Size.lean}, l.~709]{GL}.
 
-\begin{problem}\label{pr:toy-pieces}
-Four amplitudes \(2,-1,3,1\) with labels \(\Lambda,\Lambda,\Lambda',\varnothing\), where \(\Lambda\ne\Lambda'\) are links and \(\varnothing\) marks discriminant \(0\): the square of their sum is \(25\); the squares of the sums of the pieces \(\Lambda\), \(\Lambda'\) add to \(1+9=10\); the products \(\lvert a\rvert\lvert a'\rvert\) over the ordered pairs \((a,a')\) of amplitudes with different labels, or both labelled \(\varnothing\) (the amplitude \(1\) with itself), add to \(31\); and \(25\le10+31\).
-\end{problem}
-
 \begin{problem}\label{pr:pieces}
 For all \(c,s,c'\), \(\lVert\Amp^\flat(\Gamma^*;c,s,c')\rVert^2\) is at most \(\sum_\Lambda\lVert\Amp^\flat(\Gamma^*\cap\{\disc\ne0,\ \lk=\Lambda\};c,s,c')\rVert^2\) plus \(\nu^2\) times the sum of \(\sz(\gamma)\sz(\gamma')\) over the pairs in \(\Rep(\Gamma^*;c,s,c')^2\) that are not in the same link class, with \(\Rep(\Gamma^*;c,s,c')\) the set of near representatives of \(\Gamma^*\) over the block.
-\end{problem}
-
-\begin{problem}\label{pr:cut-moment}
-For the data, let \(\Bc\subseteq\bar G\) and \(C_1\ge0\).  If the link second moment of \(\{\gamma:\disc(\gamma)\ne0\}\) over \(\Bc\) is at most \(C_1\nu^2\), then the second moment of \(\Gamma^*\) over \(\Bc\) formed with the Bessel truncation is at most \(C_1+b^{-kf}\Did\).
-\end{problem}
-
-\begin{problem}\label{pr:link-bound}
-For the data, let \(z_0\ge1\) be an integer and \(\Bc\subseteq\bar G\) with \(z_0\le\mt(s)\) for every \(s\in\Bc\).  Then the link second moment of \(\{\gamma:\disc(\gamma)\ne0\}\) over \(\Bc\) is at most \((b^{2f}/z_0)^k\Dmain\,\nu^2\), which is Theorem~\ref{m2-thm:link-bound} for the data.
 \end{problem}
 
 \begin{theorem}[the tail]\label{thm:tail}
@@ -235,11 +226,36 @@ For every set \(\Sf\) of terms and every \(\Bc\subseteq\bar G\), the second mome
 
 \noindent\emph{Status}: read from the proof; not proved here.
 
-\begin{problem}\label{pr:cut}
-For the data, let \(\Bc\) avoid the scalar cosets and \(C_0\ge0\), and let the link second moment of \(\{\gamma:\disc(\gamma)\ne0\}\) over \(\Bc\) be at most \(C_0\nu^2\).  Then the second moment of \(U(Y_0)(F)\smallsetminus R(F)\) over \(\Bc\) has square root at most \(\sqrt{C_0+b^{-kf}\Did}+b^{-20}\sqrt{\Did}\le\sqrt{C_0}+b^{-15}\sqrt{\Did}\).  The bound by \(\sqrt{C_0}+b^{-15}\sqrt{\Did}\) is Theorem~\ref{m2-thm:cut} for the data.
+For \(\Omega\subseteq\bar G\), let \(L(\Omega)\) be the link second moment of the terms of nonzero discriminant over \(\Omega\), divided by \(\nu^2\).  The norm on the array of amplitude blocks is the square root of the sum of the squared block norms divided by \(\nu^2\).
+
+\begin{problem}\label{pr:assemble-amplitudes}
+For the data, the truncated blocks of \(\Gamma^*\) over \(\Omega\) have array norm at most \(\sqrt{L(\Omega)+b^{-kf}\Did}\).  If \(\Omega\) avoids the scalar cosets, the full blocks off the rational Bessel subgroup have array norm at most \(\sqrt{L(\Omega)+b^{-kf}\Did}+b^{-20}\sqrt{\Did}\).
 \end{problem}
 
-\paragraph{What has been proved.}  Theorem~\ref{thm:pairs}, and from it the two bounds of Chapter~\ref{m2-chap}, Theorems~\ref{m2-thm:link-bound} and~\ref{m2-thm:cut} (Problems~\ref{pr:link-bound} and~\ref{pr:cut}), for the data.  Taken as given: Theorems~\ref{thm:size}, \ref{thm:gain}, \ref{thm:count} and~\ref{thm:tail}, read from the proof; Hua's integral (\S\ref{sec:one-place}); Theorem~\ref{m2-thm:survivors}; the two inequalities between \(\Did\) and \(\Dmain\); and stability and summation by pieces (\S\ref{sec:back}).
+\begin{problem}\label{pr:meeting-amplitudes}
+For the data, if \(z\ge1\) is an integer and \(\mt(s)\ge z\) on \(\Omega\), then \(L(\Omega)\le(b^{2f}/z)^k\Dmain\).
+\end{problem}
+
+\begin{theorem}[full amplitudes]\label{thm:full-amplitudes}
+For the data let \(\Omega\subseteq\bar G\).  If \(\Omega\) avoids the scalar cosets, then
+\[
+ \left(\sum_{s\in\Omega}\lVert\Kc_s-\rB(s)\rVert_{\mathrm{HS}}^2\right)^{1/2}
+ \le\sqrt{L(\Omega)}+b^{-15}\sqrt{\Did}.
+\]
+If \(z\ge1\) is an integer and \(\mt(s)\ge z\) on \(\Omega\), then \(L(\Omega)\le(b^{2f}/z)^k\Dmain\).
+\end{theorem}
+
+Use the block identity in Problem~\ref{m2-pr:hs-blocks} and \(b^{-kf/2}+b^{-20}\le b^{-15}\) in Problem~\ref{pr:assemble-amplitudes}.
+
+\begin{problem}\label{pr:strip-measure}
+For the strips \(\Bc_j\) of Chapter~\ref{m2-chap}, \(L(\Bc_j)\le b^{-3kf}\Did\).
+\end{problem}
+
+\begin{corollary}[the strip estimate]\label{cor:strip-data}
+For the data and \(j=0,1\), \(\sum_{s\in\Bc_j}\lVert\Kc_s-\rB(s)\rVert_{\mathrm{HS}}^2\le b^{-12}\Did\).
+\end{corollary}
+
+By Problem~\ref{m2-pr:strip-meets} the strips avoid the scalar cosets.  Since \(kf\ge40\), Theorem~\ref{thm:full-amplitudes} and Problem~\ref{pr:strip-measure} give the bound \(4b^{-30}\Did\le b^{-12}\Did\).
 
 \begin{leanremark}
 \raggedright In \cite{GL}, the following declarations are in the namespace \texttt{New.Filling}.
@@ -278,9 +294,9 @@ Theorem~\ref{thm:pairs}(a), (b) specializes \tl{sum\_termSize\_mul\_not\_inSameL
 \subsection*{\S\ref{sec:back}}
 \begin{description}
 \item[\ref{pr:pieces}] Apply Theorem~\ref{thm:size} to the pieces.  Which squares must be kept in the expansion?
-\item[\ref{pr:cut-moment}] Problem~\ref{pr:pieces}; a term over \(c,c'\) determines its reduction \(s\).
-\item[\ref{pr:link-bound}] Theorem~\ref{thm:size} for one link, then Theorem~\ref{thm:pairs}(b).
-\item[\ref{pr:cut}] Theorem~\ref{m2-thm:survivors}, Minkowski's inequality for the array of blocks, Theorem~\ref{thm:tail} and Problem~\ref{pr:cut-moment}.
+\item[\ref{pr:assemble-amplitudes}] Sum Problem~\ref{pr:pieces} and use Theorem~\ref{thm:pairs}(a).  A term over \(c,c'\) determines its reduction.  Then use Theorem~\ref{m2-thm:survivors}, the triangle inequality and Theorem~\ref{thm:tail}.
+\item[\ref{pr:meeting-amplitudes}] Apply Theorem~\ref{thm:size} for each link, then Theorem~\ref{thm:pairs}(b).
+\item[\ref{pr:strip-measure}] Use Problem~\ref{m2-pr:strip-meets} with \(z=p_j^{2f}\ge(M/b)^f\), and \(\Dmain\le(M/b^6)^{kf}\Did\).
 \end{description}
 
 \begin{thebibliography}{GL}
