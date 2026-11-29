@@ -239,8 +239,6 @@ For $\Re s > 1$,
 For $y \ge 1$, $y R_{d,1}(y) = G(y) - G_{\chi_d}(y)$, with $G$ as in \eqref{eq:G} and $G_{\chi_d}$ as in \eqref{eq:Gchi}.
 \end{problem}
 
-For instance $R_{7,1}(y) \approx 6.27 \cdot 10^{-4}$, $1.05 \cdot 10^{-4}$ and $-7.71 \cdot 10^{-5}$ at $y = 10^4$, $10^5$ and $10^6$.
-
 \begin{problem}\label{pr:R-limit}
 (i) $\sum_{n \le y} \lambda(n)(1/n - 1/y) - \log y/\varphi(q)$ has a limit as $y \to \infty$.  (ii) The limit is $c_{d,q}$; that is, $R_{d,q}(y) \to 0$.
 \end{problem}
@@ -251,15 +249,13 @@ Let $E_{d,q}(t) := \sum_{n \le t} \lambda(n) - t/\varphi(q)$.  The prime number 
 For $y \ge 1$, $R_{d,q}(y) = -\int_y^\infty E_{d,q}(t)t^{-2} \, d t$.
 \end{problem}
 
-So $c_{d,q}$ is the constant that makes the remainder small.  The proof gives more: for every odd prime $d$, every $q \ge 1$ prime to $d$ and every integer $B \ge 0$, $\lvert R_{d,q}(y) \rvert \le (\log y)^{-B}$ for all large real $y$.  It is a case of the prime number theorem in progressions \cite{MV}; the proof derives it by a Tauberian theorem applied to $v \mapsto R_{d,q}(e^v)$ and the transform identity of Problem~\ref{pr:R-transform} for $\Re s > 2$.
-
 Now fix a point $\rho$.  The next problem is the analogue of Theorem~\ref{thm:one-sided} for the $L(s, \nu)$, at one prime $d$ whose twists do not vanish near the real axis up to the height of $\rho$.
 
 \begin{problem}\label{pr:fixed-d}
 Let $d \equiv 7 \pmod 8$ be prime, $q \ge 1$ prime to $d$, $\beta > 0$, and $\rho \ne 1$ with $\Re \rho > \beta$.  Suppose that $L(s, \nu\chi_d) \ne 0$ for every $\nu$ modulo $q$ and every $s$ with $\Re s \ge \beta$ and $\lvert \Im s \rvert \le \lvert \Im \rho \rvert$, and that $R_{d,q}(y) \le y^{\beta - 1}$ for all large real $y$.  Then $L(\rho, \nu) \ne 0$ for every $\nu$ modulo $q$.
 \end{problem}
 
-Problem~\ref{pr:fixed-d} assumes no separate exclusion of real zeros of the untwisted $L$-functions.  For $\beta > 1/2$, Theorem~\ref{ib-thm:choice} of Chapter~\ref{ib-chap} supplies the required twist nonvanishing for some prime $d$ in any residue class satisfying its hypotheses.  For a Dirichlet character $\xi$ modulo $N$ and an odd prime $d$ not dividing $N$, write $\xi\chi_d$ for their product, a character modulo $Nd$.  That theorem says: let $N \ge 1$, $\beta > 1/2$ and $t_0 \in \R$, and let $a$ be a unit modulo $N$ such that every prime $p \equiv a \pmod N$ satisfies $p \equiv 7 \pmod 8$ and $\gcd(N, p) = 1$; then there is a prime $d \equiv a \pmod N$ such that $L(s, \xi\chi_d) \ne 0$ for every character $\xi$ modulo $N$ and every $s$ with $\Re s \ge \beta$ and $\lvert \Im s \rvert \le t_0$.  It says nothing about $R_{d,q}$.
+For $\beta > 1/2$, Theorem~\ref{ib-thm:choice} of Chapter~\ref{ib-chap} supplies the required twist nonvanishing for some prime $d$ in any residue class satisfying its hypotheses.  For a Dirichlet character $\xi$ modulo $N$ and an odd prime $d$ not dividing $N$, write $\xi\chi_d$ for their product, a character modulo $Nd$.  That theorem says: let $N \ge 1$, $\beta > 1/2$ and $t_0 \in \R$, and let $a$ be a unit modulo $N$ such that every prime $p \equiv a \pmod N$ satisfies $p \equiv 7 \pmod 8$ and $\gcd(N, p) = 1$; then there is a prime $d \equiv a \pmod N$ such that $L(s, \xi\chi_d) \ne 0$ for every character $\xi$ modulo $N$ and every $s$ with $\Re s \ge \beta$ and $\lvert \Im s \rvert \le t_0$.
 
 Let $q_0$ be a positive multiple of $8$, and let $d_0 \equiv 7 \pmod 8$ be prime to $q_0$.  Every prime $d \equiv d_0 \pmod{q_0}$ is then $\equiv 7 \pmod 8$ and prime to $q_0$.  The next theorem assumes the bound for $R_{d,q_0}$ for every prime $d$ in this class.  Given $\rho$, Theorem~\ref{ib-thm:choice} with $N = q_0$, $a = d_0$ and $t_0 = \lvert \Im \rho \rvert$ chooses $d$ in the class, and Problem~\ref{pr:fixed-d} applies to it.
 
@@ -267,7 +263,7 @@ Let $q_0$ be a positive multiple of $8$, and let $d_0 \equiv 7 \pmod 8$ be prime
 Let $q_0 \ge 1$ with $8 \mid q_0$, let $d_0 \ge 0$ be an integer with $d_0 \equiv 7 \pmod 8$ and $\gcd(d_0, q_0) = 1$, and let $\beta > 1/2$.  Suppose that for every prime $d \equiv d_0 \pmod{q_0}$ there is $Y \in \R$ such that $R_{d,q_0}(x) \le x^{\beta - 1}$ for every real $x \ge Y$.  Then $L(\rho, \nu) \ne 0$ for every character $\nu$ modulo $q_0$ and every $\rho \ne 1$ with $\Re \rho > \beta$.
 \end{theorem}
 
-The hypothesis concerns every prime of one class modulo $q_0$, and the point $Y$ from which the bound holds may depend on $d$.  For $q = 1$, by Problem~\ref{pr:G-difference}, a bound $R_{d,1}(x) \le x^{\theta - 1}$ reads $G(x) - G_{\chi_d}(x) \le x^\theta$; compare Theorem~\ref{thm:one-sided}.
+For $q = 1$, by Problem~\ref{pr:G-difference}, a bound $R_{d,1}(x) \le x^{\theta - 1}$ reads $G(x) - G_{\chi_d}(x) \le x^\theta$; compare Theorem~\ref{thm:one-sided}.
 
 \begin{problem}\label{pr:rh-dirichlet}
 Let $M \ge 1$.  If for every $\beta > 1/2$ the hypothesis of Theorem~\ref{thm:dirichlet} holds for $q_0 = 8M$ and $d_0 = 8M - 1$, then $L(s, \chi) \ne 0$ for every character $\chi$ modulo $M$ and every $s \ne 1$ with $\Re s > 1/2$.
@@ -312,7 +308,7 @@ Let $0 < \theta < 1$.  If $\sum_{n \le x} \Lambda(n)(1 - n/x) \le x/2 + x^\theta
 
 {\raggedright
 \paragraph{In the Lean formalization.}
-In the Lean proof \cite{GL} (readable edition), Theorem~\ref{thm:dirichlet} is \path{New.LFunction_ne_zero_of_primeRemainder_le} in \path{New/Reduction/Zeros/Criterion.lean}; for $x > 0$, $R_{d,q}(x)$ is \path{New.primeRemainder} at $d, q, x$ in \path{New/Reduction/Zeros/PrimeError.lean}.  The finite-interval identity used in Problem~\ref{pr:R-tail} is \path{New.primeRemainder_eq_integral_countError_sub} in \path{New/Reduction/Zeros/PrimeNumberTheorem.lean}.  Theorem~\ref{thm:landau-polar} is \path{New.IsPolar.landau} in \path{Lib/Analytic/Landau.lean}, stated in the variable $v = \log x$ for $E(v) := e^{-v} A(e^v)$, so that the transform is $\int_0^\infty E(v) e^{(1-s)v} \, d v$ and the bound reads $E(v) \le e^{(\beta-1)v}$; the predicate \path{New.IsPolar} says that the poles in $\Re s > 0$ are at most simple, with residues given by a function $r$, and the conclusion is $r(\rho) = 0$.  Problem~\ref{pr:landau-taylor} and Theorem~\ref{thm:landau} are \path{New.mem_integrableExpSet_of_summable_taylor} and \path{New.exists_Ioi_subset_integrableExpSet_of_analyticAt} in the same file, in the variable $\log x$.  The bound $\lvert R_{d,q}(y) \rvert \le (\log y)^{-B}$ is \path{New.eventually_abs_primeRemainder_le} in \path{New/Reduction/Zeros/PrimeNumberTheorem.lean}.\par}
+In the Lean proof \cite{GL} (readable edition), Theorem~\ref{thm:dirichlet} is \path{New.LFunction_ne_zero_of_primeRemainder_le} in \path{New/Reduction/Zeros/Criterion.lean}; for $x > 0$, $R_{d,q}(x)$ is \path{New.primeRemainder} at $d, q, x$ in \path{New/Reduction/Zeros/PrimeError.lean}.  The finite-interval identity used in Problem~\ref{pr:R-tail} is \path{New.primeRemainder_eq_integral_countError_sub} in \path{New/Reduction/Zeros/PrimeNumberTheorem.lean}.  Theorem~\ref{thm:landau-polar} is \path{New.IsPolar.landau} in \path{Lib/Analytic/Landau.lean}, stated in the variable $v = \log x$ for $E(v) := e^{-v} A(e^v)$, so that the transform is $\int_0^\infty E(v) e^{(1-s)v} \, d v$ and the bound reads $E(v) \le e^{(\beta-1)v}$; the predicate \path{New.IsPolar} says that the poles in $\Re s > 0$ are at most simple, with residues given by a function $r$, and the conclusion is $r(\rho) = 0$.  Problem~\ref{pr:landau-taylor} and Theorem~\ref{thm:landau} are \path{New.mem_integrableExpSet_of_summable_taylor} and \path{New.exists_Ioi_subset_integrableExpSet_of_analyticAt} in the same file, in the variable $\log x$.\par}
 
 \section*{Hints}
 

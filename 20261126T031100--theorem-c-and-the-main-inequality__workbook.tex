@@ -48,7 +48,7 @@
 \refstepcounter{chap}\label{chap}
 
 \paragraph{Prerequisites.}
-Hadamard's inequality for positive definite Hermitian matrices \cite[\S7.8]{HJ}.  Dirichlet \(L\)-functions: \(L(1, \chi) \ne 0\) for \(\chi\) nonprincipal, induced and primitive characters, and the functional equation \cite[Ch.~4, Ch.~5, Ch.~8, Ch.~9]{Dav}.  From Chapter~\ref{zr-chap} the remainder \(R_{d,q}\), written \(R_q\) here for fixed \(d\), the one-sided criterion and the prime number theorem in progressions; from Chapter~\ref{gf-chap} the identity for the total remainder; from Chapter~\ref{da-chap} the data and Problem~\ref{da-pr:eps-bounds}; from Chapter~\ref{ob-chap} the objects and the target lattice (Definition~\ref{ob-def:target-lattice}); and the statements of Theorems~A, B and~C (Chapters~\ref{ta-chap}, \ref{bp-chap} and~\ref{tc-chap}).  The problems in Section~\ref{sec:toy} use no earlier chapter.
+Hadamard's inequality for positive definite Hermitian matrices \cite[\S7.8]{HJ}.  Dirichlet \(L\)-functions: \(L(1, \chi) \ne 0\) for \(\chi\) nonprincipal, induced and primitive characters, and the functional equation \cite[Ch.~4, Ch.~5, Ch.~8, Ch.~9]{Dav}.  From Chapter~\ref{zr-chap} the remainder \(R_{d,q}\), written \(R_q\) here for fixed \(d\) and the one-sided criterion; from Chapter~\ref{gf-chap} the identity for the total remainder; from Chapter~\ref{da-chap} the data and Problem~\ref{da-pr:eps-bounds}; from Chapter~\ref{ob-chap} the objects and the target lattice (Definition~\ref{ob-def:target-lattice}); and the statements of Theorems~A, B and~C (Chapters~\ref{ta-chap}, \ref{bp-chap} and~\ref{tc-chap}).  The problems in Section~\ref{sec:toy} use no earlier chapter.
 
 \medskip
 Theorems~A and~B supply many independent target forms, with upper bounds for the lengths of their untwisted lifts and for the index of the family; Theorem~C bounds the covolume plus twice the index of the family of target forms from below by the main amount (Section~\ref{da-sec:amounts}), times the dimension, less a small error.  How do the three statements give the theorem?  Comparing the two bounds gives the main inequality for the total remainder \(\rem\).  The identity of Theorem~\ref{gf-thm:remainder} then gives an upper bound for the prime-sum remainder \(R_{q_0}(x)\).  We first do the comparison in a lattice, then state the main inequality, and finally pass to the one-sided bound and to the theorem.  Parts~VII, VIII and~IX state and deduce Theorems~B, A and~C.
@@ -138,7 +138,7 @@ For every admissible datum, the main inequality gives
 \]
 \end{problem}
 
-Two further inputs.  By the prime number theorem in progressions \cite{MV}, for every prime \(d \ne 2\), every \(q \ge 1\) prime to \(d\) and every integer \(B \ge 0\), one has \(\lvert R_q(y) \rvert \le (\log y)^{-B}\) for all large \(y\) (Chapter~\ref{zr-chap}).  By Theorem~\ref{da-thm:existence}, for \(0 < \varepsilon < 1/100\) and every large integer \(x\) there are data with this \(x\), with \(\log b \le 2x^\varepsilon\), \(m \ge \sqrt x\) and \(\log x_1 \ge x^{\varepsilon/12}\) (the bounds of Problem~\ref{da-pr:eps-bounds}).
+Two further inputs.  By the prime number theorem in progressions \cite{MV}, for every prime \(d \ne 2\), every \(q \ge 1\) prime to \(d\) and every integer \(B \ge 0\), one has \(\lvert R_q(y) \rvert \le (\log y)^{-B}\) for all large \(y\).  By Theorem~\ref{da-thm:existence}, for \(0 < \varepsilon < 1/100\) and every large integer \(x\) there are data with this \(x\), with \(\log b \le 2x^\varepsilon\), \(m \ge \sqrt x\) and \(\log x_1 \ge x^{\varepsilon/12}\) (the bounds of Problem~\ref{da-pr:eps-bounds}).
 
 \begin{problem}\label{pr:PNT}
 Let \(\varepsilon > 0\).  For all large integers \(x\) and every real \(y\) with \(\log y \ge x^{\varepsilon/12}\), one has \(\lvert R_{q_0}(y) \rvert \le x^{-2}\) and \(\lvert R_1(y) \rvert \le x^{-2}\).
@@ -162,7 +162,7 @@ Let \(\varepsilon > 0\).  For all large real \(y\), \(R_{q_0}(y) \le y^{-1/2 + \
 Let \(q_0 \ge 1\) be a multiple of \(18480\), let \(d \equiv q_0/2 - 1 \pmod{q_0}\) be a prime, and let \(\varepsilon > 0\).  Then \(R_{q_0}(y) \le y^{-1/2 + \varepsilon}\) for all large real \(y\).
 \end{theorem}
 
-The criterion of Chapter~\ref{zr-chap} reads: let \(q_0 \ge 1\) be a multiple of \(8\), let \(d_0 \ge 0\) be an integer with \(d_0 \equiv 7 \pmod 8\) and prime to \(q_0\), and let \(\beta > \frac12\) (in this section only, \(\beta\) denotes this exponent); if for every prime \(d \equiv d_0 \pmod{q_0}\) one has \(R^{(d)}_{q_0}(y) \le y^{\beta - 1}\) for all large \(y\), then \(L(\rho, \psi) \ne 0\) for every character \(\psi\) modulo \(q_0\) and every \(\rho \ne 1\) with \(\operatorname{Re}\rho > \beta\).
+The criterion of Chapter~\ref{zr-chap} reads: let \(q_0 \ge 1\) be a multiple of \(8\), let \(d_0 \ge 0\) be an integer with \(d_0 \equiv 7 \pmod 8\) and prime to \(q_0\), and let \(\beta > \frac12\) (in this section only, \(\beta\) denotes this exponent); if for every prime \(d \equiv d_0 \pmod{q_0}\) one has \(R^{(d)}_{q_0}(y) \le y^{\beta - 1}\) for all large \(y\), then \(L(\rho, \nu) \ne 0\) for every character \(\nu\) modulo \(q_0\) and every \(\rho \ne 1\) with \(\operatorname{Re}\rho > \beta\).
 
 \begin{problem}\label{pr:d0}
 For \(q \ge 1\), \(q_0 := 18480q\) and \(d_0 := 9240q - 1\): \(d_0 \equiv 7 \pmod 8\), \(\gcd(d_0, q_0) = 1\), and \(d_0 = q_0/2 - 1\).
