@@ -11,24 +11,24 @@
 2227	20261125T001000	pr:F-poles
 2228	20261125T001000	pr:residue-zero
 2229	20261125T001000	thm:explicit
-222A	20261125T001000	pr:sum-rho
-222B	20261125T001000	pr:rh-bound
+222A	20261125T001000	pr:sum-rho	retired; item removed in the cleanup of 29 Nov 2026
+222B	20261125T001000	pr:rh-bound	retired; item removed in the cleanup of 29 Nov 2026
 222C	20261125T001000	pr:one-pair
 222D	20261125T001000	sec:landau
 222E	20261125T001000	pr:below
-222F	20261125T001000	pr:H
+222F	20261125T001000	pr:H	retired; item removed in the cleanup of 29 Nov 2026
 222G	20261125T001000	pr:zeta-negative
-222H	20261125T001000	pr:real-zero
+222H	20261125T001000	pr:real-zero	retired; item removed in the cleanup of 29 Nov 2026
 222J	20261125T001000	thm:one-sided
 222K	20261125T001000	thm:kp	retired; item removed in the redesign of 26 Nov 2026
 222L	20261125T001000	pr:kp-apply	retired; item removed in the redesign of 26 Nov 2026
 222M	20261125T001000	thm:intervals	retired; item removed in the redesign of 26 Nov 2026
 222N	20261125T001000	pr:rh-from
-222P	20261125T001000	sec:smoothing
-222Q	20261125T001000	pr:smooth-mellin
-222R	20261125T001000	pr:triangle-mellin
-222S	20261125T001000	thm:triangle
-222T	20261125T001000	pr:triangle-one-sided
+222P	20261125T001000	sec:smoothing	retired; item removed in the cleanup of 29 Nov 2026
+222Q	20261125T001000	pr:smooth-mellin	retired; item removed in the cleanup of 29 Nov 2026
+222R	20261125T001000	pr:triangle-mellin	retired; item removed in the cleanup of 29 Nov 2026
+222S	20261125T001000	thm:triangle	retired; item removed in the cleanup of 29 Nov 2026
+222T	20261125T001000	pr:triangle-one-sided	retired; item removed in the cleanup of 29 Nov 2026
 222U	20261125T001000	sec:dirichlet
 222V	20261125T001000	pr:coef
 222W	20261125T001000	pr:coef-bad	retired; item removed in the redesign of 26 Nov 2026
@@ -1438,3 +1438,14 @@
 23ES	20261125T001000	pr:landau-taylor
 23ET	20261125T001000	thm:landau
 23EU	20261125T001100	pr:count-twist
+23EV	20261125T001000	pr:polar
+23EW	20261125T001100	pr:simultaneous
+23EX	20261125T005000	pr:centered
+23EY	20261126T030200	pr:teich-parameter
+23EZ	20261126T030200	pr:rescale
+23F2	20261125T016500	pr:split-polynomial
+23F3	20261126T020430	pr:odd-base-change
+23F4	20261125T011000	pr:satake-polynomial
+23F5	20261126T080800	pr:crystalline-annihilators
+23F6	20261126T080800	pr:crystalline-index
+23F7	20261126T080900	pr:raised-level-trace
