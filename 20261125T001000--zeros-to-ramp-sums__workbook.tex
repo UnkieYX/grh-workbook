@@ -199,7 +199,7 @@ The analytic definitions below apply to every odd prime $d$.  For a Dirichlet ch
 \[
   G_{d,q}(s) := \frac{1}{\varphi(q)} \Bigl( \sum_{\nu} \Bigl( \frac{E_{\nu\chi_d}'}{E_{\nu\chi_d}}(s) - \frac{E_\nu'}{E_\nu}(s) \Bigr) - 1 \Bigr),
 \]
-the sum over the characters $\nu$ modulo $q$.  The $E$'s do not vanish on $\Re s \ge 1$, so $G_{d,q}$ is holomorphic there.  Let $c_{d,q} := \Re G_{d,q}(1)$, and for real $x > 0$ let
+the sum over the characters $\nu$ modulo $q$.  The $E$'s do not vanish on $\Re s \ge 1$, so $G_{d,q}$ is holomorphic there.  The characters modulo $q$ are closed under complex conjugation, and $\chi_d$ is real, so the summands at $s = 1$ indexed by $\nu$ and $\bar\nu$ are complex conjugates.  Thus $c_{d,q} := G_{d,q}(1)$ is real.  For real $x > 0$ let
 \begin{equation}\label{eq:R}
   R_{d,q}(x) := \sum_{1 \le n \le x} \lambda(n) \Bigl( \frac1n - \frac1x \Bigr) - \frac{\log x}{\varphi(q)} - c_{d,q} .
 \end{equation}
@@ -344,7 +344,7 @@ In the Lean proof \cite{GL} (readable edition), Theorem~\ref{thm:dirichlet} is \
 \item[\ref{pr:coef}] Orthogonality of the characters modulo $q$; a number $n \equiv 1 \pmod q$ is prime to $q$.
 \item[\ref{pr:dirichlet-series}] Problem~\ref{pr:coef} and $-\frac{L'}{L}(s, \chi) = \sum_n \chi(n)\Lambda(n) n^{-s}$; for the principal $\nu$, $E_\nu'/E_\nu$ and $L'/L$ differ by $1/(s-1)$.
 \item[\ref{pr:R-transform}] As Problem~\ref{pr:F}: $(1/n - 1/y)_+ y^{-s} = (y/n - 1)_+ y^{-s-1}$, so Problem~\ref{pr:ramp-mellin} applies; then Problem~\ref{pr:dirichlet-series}.
-\item[\ref{pr:product}] (i) A zero of order $m$ of an entire function at $\rho$ is a simple pole of its logarithmic derivative, with residue $m$.  At $s = 1$: the characters modulo $q$ are closed under complex conjugation, so $G_{d,q}(1)$ is real.
+\item[\ref{pr:product}] (i) A zero of order $m$ of an entire function at $\rho$ is a simple pole of its logarithmic derivative, with residue $m$.
 \item[\ref{pr:c-value}] For $q = 1$ the untwisted factor is $(s-1)\zeta(s) = 1 + \gamma(s - 1) + \cdots$.
 \item[\ref{pr:G-difference}] Problem~\ref{pr:c-value}; for $n \le y$ the ramp is $y(1/n - 1/y)$.
 \item[\ref{pr:R-limit}] (i) Partial summation, as in Problem~\ref{pr:S-integral}, with the prime number theorem with error term for the characters modulo $qd$ \cite[Ch.~20]{Dav}.  (ii) If $R_{d,q} \to \ell$, compare the behaviour of the two sides of Problem~\ref{pr:R-transform} as $s \downarrow 1$, using Problem~\ref{pr:product}.
