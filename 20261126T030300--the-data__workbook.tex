@@ -79,7 +79,11 @@ For a nonnegative integer \(s\) let \(\lfloor \log_3 s \rfloor\) be the floor of
   T(s) := 3^{\lfloor \log_3 s \rfloor + 5}\, 2^s, \qquad
   q_1 := q_0 T(s), \qquad q_2 := (q_0 d)^{s+6}.
 \]
-Let \(E = E_s := K(\zeta_{q_1})\), with \(\zeta_{q_1}\) a primitive \(q_1\)-th root of unity, let \(\Phi\) be the set of infinite places of \(E\), \(f := \#\Phi\), and let \(\rd_E := \lvert \operatorname{disc} E \rvert^{1/[E:\Q]}\) be the root discriminant.  Fix an embedding \(E \to \C\) over \(K\).  By Problem~\ref{gf-pr:cm-type} of Chapter~\ref{gf-chap}, composition with this embedding gives a bijection from \(\mathrm{Gal}(E/K)\) to \(\Phi\).  Give \(\Phi\) the transported group law.  By Problem~\ref{gf-pr:galois}, the action on \(\zeta_{q_1}\) identifies \(\mathrm{Gal}(E/K)\) with \((\Z/q_1)^\times\).  For \(\nu \in \Z\) let \([\nu] \in \Phi\) be the place of \(\nu \bmod q_1\) if \(\gcd(\nu, q_1) = 1\), and the identity otherwise.  For \(n \ge 1\) and \(\tau \in \Phi\), the \emph{partner} of \(\tau\) for \(n\) is \([-n]\tau\), as in Chapter~\ref{gf-chap}; for \(n\) prime to \(q_1\) its label is \(-n\) times that of \(\tau\).  The \emph{class} of \(\tau \in \Phi\) modulo \(n \mid q_1\) is its image in \((\Z/n)^\times\).  Let \(\Phi_a\) be the set of places of class \(1\) modulo \(q_0\).
+Let \(E = E_s := K(\zeta_{q_1})\), with \(\zeta_{q_1}\) a primitive \(q_1\)-th root of unity, let \(\Phi\) be the set of infinite places of \(E\), \(f := \#\Phi\), and let \(\rd_E := \lvert \operatorname{disc} E \rvert^{1/[E:\Q]}\) be the root discriminant.  Fix an embedding \(E \to \C\) over \(K\).  By Problem~\ref{gf-pr:cm-type} of Chapter~\ref{gf-chap}, composition with this embedding gives a bijection from \(\mathrm{Gal}(E/K)\) to \(\Phi\).  Give \(\Phi\) the transported group law.  By Problem~\ref{gf-pr:galois}, the action on \(\zeta_{q_1}\) identifies \(\mathrm{Gal}(E/K)\) with \((\Z/q_1)^\times\).  The label of a place is its image in \((\Z/q_1)^\times\).  The place with label \(1\) is the identity.  For \(k \in \Z\) let \([k] \in \Phi\) be the place with label \(k \bmod q_1\) if \(\gcd(k, q_1) = 1\), and the identity place otherwise.
+
+For an integer \(n \ge 1\) and a place \(\tau \in \Phi\), the \emph{partner} of \(\tau\) for \(n\) is the place \([-n]\tau\), the product of \([-n]\) and \(\tau\) in the group \(\Phi\).  For \(n\) prime to \(q_1\), its label is \(-n\) times the label of \(\tau\) modulo \(q_1\), and for \(n\) not prime to \(q_1\) the partner is \(\tau\) itself.
+
+The \emph{class} of \(\tau \in \Phi\) modulo \(n \mid q_1\) is its image in \((\Z/n)^\times\).  Let \(\Phi_a\) be the set of places of class \(1\) modulo \(q_0\).
 
 \begin{problem}\label{pr:l0}
 \(T(s) = 3 l_0(s) 2^s\), and \(27 s < l_0(s)\); if \(s \ge 1\), then \(l_0(s) \le 81 s\).
@@ -115,13 +119,13 @@ An \emph{admissible datum} for \((q_0, d)\) consists of the following \emph{data
 \item Integers \(x, x_1, b \ge 1\) with \(10^{12} C \le \log\log b\), \((\log b)^{100} \le x\), \(x^{10^6} \le x_1\), \(x_1^{10^6} \le b\), and \((\log x_1)^6 \le \log b\).
 \item Integers \(m, r, s \ge 0\) with \(\sqrt x \le m \le 2\sqrt x\), \(x^5 \le r \le 3x^5\), \(m = 2^{e}\) and \(s = 22e\) for some integer \(e \ge 1\), \(r = 3^{e'}\) for some integer \(e' \ge 1\), \(s \le 32 \log x\), and \(q_1 x_1 \mid b\), where \(q_1 = q_0 T(s)\).  The field is \(E = E_s\).
 \item A set \(\Phi_b \subset \Phi\) of places of class \(-1\) modulo \(q_0\), with \(T(s) \le \#\Phi_b \log b\), sparse up to \((r + 1 - m) \cdot 5r\).
-\item The weight \(\kappa \colon \Phi \to \Z_{\ge 0}\): \(\kappa(\tau) = b\) for \(\tau \in \Phi_b\), and \(\kappa(\tau) = \lfloor xb/x_1 \rfloor\) otherwise.
+\item The weight \(\kappa \colon \Phi \to \Z_{\ge 0}\) is given by \(\kappa(\tau) = b\) for \(\tau \in \Phi_b\), and \(\kappa(\tau) = \lfloor xb/x_1 \rfloor = a/x_1\) otherwise, where \(a := xb\) and \(x_1 \mid b\).
 \item Distinct primes \(p_0, p_1 \equiv 1 \pmod{q_2^2}\) in \([b^{10}, b^{11}]\), and \(\alpha \in \Oc_K\) with \(\alpha\bar\alpha = p_0 p_1\); let \(\pi_M \in \Oc_E\) be the image of \(\bar\alpha\) under the inclusion \(\Oc_K \subseteq \Oc_E\).
 \item A prime \(N \equiv 1 \pmod{q_2^2}\) with \(L_- \le \log N \le L_- + \sqrt{\log b}\), where \(L_- := L_-(\kappa, m, p_0p_1, \log b)\), and \(\pi_N \in \Oc_E\) with \(\pi_N \bar\pi_N = N\).
 \end{enumerate}
 \end{definition}
 
-Write \(a := xb\), \(M := p_0 p_1\), \(k := r + 1 - m\), \(t := 5r\), and \(n_j := k + j(t + 1)\) for nonnegative integers \(j\).  We call \(m\) the number of lifts, \(k\) the rank of the source and \(r\) the rank of the target, \(M\) the \emph{principal level} and \(N\) the \emph{level} (\S\S\ref{ob-sec:forms}, \ref{ob-sec:source}).
+Write \(M := p_0 p_1\), \(k := r + 1 - m\), \(t := 5r\), and \(n_j := k + j(t + 1)\) for nonnegative integers \(j\).  We call \(m\) the number of lifts, \(k\) the rank of the source and \(r\) the rank of the target, \(M\) the \emph{principal level} and \(N\) the \emph{level} (\S\S\ref{ob-sec:forms}, \ref{ob-sec:source}).
 
 \begin{problem}\label{pr:chain}
 \(\log b < x < x_1 < b\) and \(\log x \ge 100\log\log b \ge 3.6964 \times 10^{18}\).
@@ -146,13 +150,13 @@ Write \(\varrho := m/2 - 1\) for the number of hyperbolic planes displayed in th
 
 \section{The weights and the two amounts}\label{sec:amounts}
 
-Let \(\Lambda_K(\nu) := \Lambda(\nu)(1 - \chi_K(\nu))\).  For real \(y\), \(\sigma \in \Phi\) and integers \(j \ge 0\) let
+Let \(\Lambda\) be the von Mangoldt function, and write \(\lambda_1(n) := \Lambda(n)(1 - \chi_K(n))\) as in Chapter~\ref{gf-chap}.  For real \(u\) write \(u_+ := \max(u, 0)\).  For real \(y\), \(\sigma \in \Phi\) and integers \(j \ge 0\) let
 \[
-  \sfin(y, \sigma) := \sum_{\nu = 1}^{a} \Lambda_K(\nu) \Bigl(\frac y\nu - \kappa([-\nu]\sigma)\Bigr)_+ ,
+  \sfin(y, \sigma) := \sum_{n = 1}^{a} \lambda_1(n) \Bigl( \frac yn - \kappa\bigl([-n]\sigma\bigr) \Bigr)_+ ,
   \qquad
   s_\infty(j) := \log j! + j \log \frac M\Omega ,
 \]
-where \(\Omega := e^{\CS(d)}\, 2\pi/\rd_E\) and \([-\nu]\sigma\) is the product in the group \(\Phi\).  We call \(s_\infty(j)\) the size of a derivative of order \(j\), and use \(\sfin(\kappa(\sigma),\sigma)\) to measure its guaranteed divisibility when \(j=\kappa(\sigma)\).  We define the \emph{direction amount} and the \emph{main amount} by
+where \(\Omega := e^{\CS(d)}\, 2\pi/\rd_E\).  We call \(s_\infty(j)\) the size of a derivative of order \(j\), and use \(\sfin(\kappa(\sigma),\sigma)\) to measure its guaranteed divisibility when \(j=\kappa(\sigma)\).  We define the \emph{direction amount} and the \emph{main amount} by
 \[
   \hdir := \sum_{\sigma \in \Phi} \bigl( s_\infty(\kappa(\sigma)) - \sfin(\kappa(\sigma), \sigma) \bigr),
   \qquad
@@ -177,7 +181,7 @@ Here \(\Phi_a\) is the set of places of class \(1\) modulo \(q_0\).  Chapter~\re
 \end{problem}
 
 \begin{problem}\label{pr:sfin}
-Let \(0 \le y \le a\).  The term of \(\sfin(y, \sigma)\) at \(\nu\) vanishes unless \(\nu < x_1\), and \(0 \le \sfin(y, \sigma) \le 2y\sum_{\nu \le x_1} \Lambda(\nu)/\nu \le 2y(\log x_1 + 2) \le y \log b\).
+Let \(0 \le y \le a\).  The term of \(\sfin(y, \sigma)\) at \(n\) vanishes unless \(n < x_1\), and \(0 \le \sfin(y, \sigma) \le 2y\sum_{n \le x_1} \Lambda(n)/n \le 2y(\log x_1 + 2) \le y \log b\).
 \end{problem}
 
 \begin{problem}\label{pr:omega}
@@ -291,7 +295,7 @@ Problem~\ref{pr:chain} uses \texttt{Parameters.constantBound}
 \subsection*{\S\ref{sec:amounts}}
 \begin{description}
 \item[\ref{pr:weights}] \(q_1 x_1 \mid b\), and \(x \le x_1\).
-\item[\ref{pr:sfin}] \(0 \le \Lambda_K \le 2\Lambda\) and Problem~\ref{pr:weights}.  For an integer \(u \ge 1\), \(\log u! = \sum_{n \le u} \Lambda(n)\lfloor u/n \rfloor\), and Chebyshev's bound \(\psi(u) \le 2u\).
+\item[\ref{pr:sfin}] \(0 \le \lambda_1 \le 2\Lambda\) and Problem~\ref{pr:weights}.  For an integer \(u \ge 1\), \(\log u! = \sum_{n \le u} \Lambda(n)\lfloor u/n \rfloor\), and Chebyshev's bound \(\psi(u) \le 2u\).
 \item[\ref{pr:omega}] Problems~\ref{pr:rd} and~\ref{pr:rd-lower}, \(\lvert\CS(d)\rvert \le C\), \(2^{s} = m^{22}\), and \(q_1 x_1 \mid b\).
 \item[\ref{pr:jet}] \(y! \le y^y\) and \(a \le b^2\).
 \item[\ref{pr:hdir}] Problems~\ref{pr:sfin} and~\ref{pr:jet}; on \(\Phi_b\) the weight is \(b\); Definition~\ref{def:data}(3) and Problem~\ref{pr:degree}.

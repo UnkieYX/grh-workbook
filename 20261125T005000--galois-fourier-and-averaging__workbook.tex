@@ -48,9 +48,9 @@ Throughout, \(d \equiv 3 \pmod 4\) is a prime, \(K := \Q(\sqrt{-d})\), and \(\ch
   \lambda_q(n) := \begin{cases} \Lambda(n)\bigl(1 - \chi_K(n)\bigr), & n \equiv 1 \pmod q, \\ 0, & \text{otherwise}, \end{cases}
 \]
 and, for real \(z > 0\),
-\[
+\begin{equation}\label{eq:Rq}
   R_q(z) := \frac1z \sum_{n \ge 1} \lambda_q(n) \Bigl(\frac zn - 1\Bigr)_+ - \frac{\log z}{\varphi(q)} - c_q ,
-\]
+\end{equation}
 where \(c_q := c_{d,q}\) and \(R_q := R_{d,q}\) are the constant and the remainder of equation~\eqref{zr-eq:R}, and \(\lambda_q\) is the weight \(\lambda\) there for the modulus \(q\); we drop \(d\), which is fixed.
 
 \section{The host field and its places}\label{sec:places}
@@ -83,7 +83,7 @@ the \emph{\(a\)-places}.  Fix a set \(\Phi_b \subseteq \mathrm{cl}^{-1}(-1)\) of
 \]
 and for \(n\) not prime to \(q_1\) the partner is \(\tau\) itself.
 
-The minus sign comes from choosing the embedding over \(K\) after applying Frobenius at an inert prime (Problem~\ref{pr:frobenius-partner}).
+At an inert prime Frobenius changes the sign of \(\sqrt{-d}\), which accounts for the minus sign in the partner.
 
 \begin{problem}\label{pr:frobenius-partner}
 Let \(p\) be an odd prime inert in \(K\) with \(p \nmid q_1\), and let \(A := \Z_{(p)}[\zeta,\sqrt{-d}]\).  Modulo \(pA\), the \(p\)-th power map sends \(\zeta\) to \(\zeta^p\) and \(\sqrt{-d}\) to \(-\sqrt{-d}\).  For \(\tau \in \Phi\) write \(g_\tau\) for its embedding over \(K\).  For odd \(h \ge 1\) and \(u \in A\),
@@ -99,8 +99,6 @@ For \(\tau \in \Phi_a\) and every integer \(n \ge 1\), \(\mathrm{cl}\bigl([-n]\t
 \begin{problem}\label{pr:count}
 For every integer \(n \ge 1\), the number of \(\tau \in \Phi_a\) with \([-n]\tau \in \Phi_b\) is \(\#\Phi_b\) if \(n \equiv 1 \pmod{q_0}\), and \(0\) otherwise.
 \end{problem}
-
-Under the hypotheses of the next problem the integers \(n\) with \(\gcd(n, q_1) > 1\) have coefficient \(\lambda_1(n) = 0\) in the prime sums below, so the convention does not affect them.
 
 \begin{problem}\label{pr:coef}
 (i) If \(16 \mid q_0\), \(q_0 \mid 2(d + 1)\) and \(q_0 \nmid d + 1\), then \(d \equiv 7 \pmod 8\) and \(\chi_K(p) = 1\) for every prime \(p \mid q_0\).
@@ -130,6 +128,8 @@ an integer; the \(b\)-places carry the larger weight.  For real \(y\), define th
 \[
   s_{\mathrm{fin}}(y, \sigma) := \sum_{n = 1}^{a} \lambda_1(n) \Bigl( \frac yn - \kappa\bigl([-n]\sigma\bigr) \Bigr)_+ .
 \]
+Under the hypotheses of Problem~\ref{pr:coef}(i), the terms with \(\gcd(n, q_1) > 1\) vanish by part (ii), so the convention \([-n]\sigma = \sigma\) for such \(n\) has no effect on \(s_{\mathrm{fin}}\).
+
 For real \(z > 0\) and \(n \ge 1\) let \(H_z(n) := (a/n - a/z)_+\).
 
 \begin{problem}\label{pr:ramp}
@@ -142,7 +142,7 @@ Let \(\sigma \in \Phi\).
 (ii) For \(x \le n < x_1\), the \(n\)-th term of \(s_{\mathrm{fin}}(a, \sigma)\) is \(0\) if \([-n]\sigma \in \Phi_b\), and \(\lambda_1(n)\, a (1/n - 1/x_1)\) otherwise, which is positive unless \(\lambda_1(n) = 0\).
 \end{problem}
 
-The total over the \(a\)-places reduces to ramp sums in progressions.  By the definition of \(R_q\), for integers \(q \ge 1\) prime to \(d\) and \(A_0 \ge 1\), and real \(0 < z \le A_0\),
+The total over the \(a\)-places reduces to ramp sums in progressions.  By the definition \eqref{eq:Rq} of \(R_q\), for integers \(q \ge 1\) prime to \(d\) and \(A_0 \ge 1\), and real \(0 < z \le A_0\),
 \begin{equation}\label{eq:ramp-sum}
   \sum_{n = 1}^{A_0} \lambda_q(n) \Bigl( \frac{A_0}{n} - \frac{A_0}{z} \Bigr)_+ = A_0 \Bigl( R_q(z) + \frac{\log z}{\varphi(q)} + c_q \Bigr) .
 \end{equation}
@@ -165,7 +165,7 @@ For every integer \(n \ge 1\),
 \]
 \end{problem}
 
-At a place \(\sigma\) of weight \(\kappa = \kappa(\sigma)\), the unrestricted ramp sum \(\sum_n \lambda_1(n)(a/n - \kappa)_+\) has cutoff \(a/\kappa\), and by the definition of \(R_1\) its main term is \(a(\log(a/\kappa) + c_1)\).  The expected value is the mean of this main term over all places.  With \(f = \#\Phi\), define the \emph{expected value}
+At a place \(\sigma\) of weight \(\kappa = \kappa(\sigma)\), the unrestricted ramp sum \(\sum_n \lambda_1(n)(a/n - \kappa)_+\) has cutoff \(a/\kappa\), and by the definition \eqref{eq:Rq} of \(R_1\) its main term is \(a(\log(a/\kappa) + c_1)\).  Define the \emph{main prime sum} as the mean of this main term over all \(f\) places.
 \[
   \smain := a \Bigl( \log a - \frac1f \sum_{\sigma \in \Phi} \log \kappa(\sigma) + c_1 \Bigr) .
 \]
