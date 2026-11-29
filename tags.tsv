@@ -1006,7 +1006,7 @@
 22ZA	20261125T001100	sec:choice
 22ZB	20261125T001100	pr:gamma
 22ZC	20261125T001100	pr:theta-mellin
-22ZD	20261125T001100	pr:theta-fe
+22ZD	20261125T001100	pr:theta-fe	retired
 22ZE	20261125T001100	pr:mollifier
 22ZF	20261125T001100	pr:half-line
 22ZG	20261125T001100	pr:three-lines
@@ -1017,7 +1017,7 @@
 22ZM	20261125T001100	pr:mean-square
 22ZN	20261125T001100	pr:sum-J
 22ZP	20261125T001100	pr:count-d	retired -> 23EU; merged into pr:count-twist
-22ZQ	20261125T001100	pr:some-good
+22ZQ	20261125T001100	pr:some-good	retired
 22ZR	20261125T001100	pr:level-8	retired; folded into the text before pr:count-twist
 22ZS	20261125T001100	thm:density
 22ZT	20261125T001100	thm:choice
