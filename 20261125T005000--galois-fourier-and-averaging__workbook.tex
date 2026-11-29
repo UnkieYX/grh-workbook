@@ -55,10 +55,10 @@ where \(c_q := c_{d,q}\) and \(R_q := R_{d,q}\) are the constant and the remaind
 
 \section{The host field and its places}\label{sec:places}
 
-Let \(q_0 \ge 3\) and let \(q_1\) be a multiple of \(q_0\) such that every prime factor of \(q_1\) divides \(q_0\), and \(d \nmid q_1\).  Let \(E := K(\zeta)\) with \(\zeta\) a primitive \(q_1\)-th root of unity, regarded as a subfield of \(\C\).  For \(g \in \Gal(E/K)\) let \(e(g) \in (\Z/q_1\Z)^\times\) be the class with \(g(\zeta) = \zeta^{e(g)}\).
+Let \(q_0 \ge 3\) and let \(q_1\) be a multiple of \(q_0\) such that every prime factor of \(q_1\) divides \(q_0\), and \(d \nmid q_1\).  Let \(E := K(\zeta_{q_1})\) with \(\zeta_{q_1}\) a primitive \(q_1\)-th root of unity, regarded as a subfield of \(\C\).  For \(g \in \Gal(E/K)\) let \(e(g) \in (\Z/q_1)^\times\) be the class with \(g(\zeta_{q_1}) = \zeta_{q_1}^{e(g)}\).
 
 \begin{problem}\label{pr:galois}
-The map \(e \colon \Gal(E/K) \to (\Z/q_1\Z)^\times\) is an isomorphism, and \([E : \Q] = 2\varphi(q_1)\).
+The map \(e \colon \Gal(E/K) \to (\Z/q_1)^\times\) is an isomorphism, and \([E : \Q] = 2\varphi(q_1)\).
 \end{problem}
 
 Let \(\Phi\) be the set of infinite places of \(E\) and \(f := \lvert \Phi \rvert\).  For \(g \in \Gal(E/K)\) let \(\langle g \rangle \in \Phi\) be the place of the embedding \(g \colon E \to \C\).
@@ -67,7 +67,7 @@ Let \(\Phi\) be the set of infinite places of \(E\) and \(f := \lvert \Phi \rver
 Every infinite place of \(E\) is complex, and \(g \mapsto \langle g \rangle\) is a bijection \(\Gal(E/K) \to \Phi\).  Hence \(f = \varphi(q_1)\).
 \end{problem}
 
-We make \(\Phi\) a group through \(g \mapsto \langle g \rangle\), and identify it with \((\Z/q_1\Z)^\times\) through \(e\): the place \(\sigma \in \Phi\) has \emph{label} \(v \in (\Z/q_1\Z)^\times\) if \(\sigma = \langle g \rangle\) with \(e(g) = v\).  The place with label \(1\) is the identity.  For \(k \in \Z\) let \([k] \in \Phi\) be the place with label \(k \bmod q_1\) if \(\gcd(k, q_1) = 1\), and the identity place otherwise.  Let \(\mathrm{cl} \colon \Phi \to (\Z/q_0\Z)^\times\) be the label reduced modulo \(q_0\), and let
+We make \(\Phi\) a group through \(g \mapsto \langle g \rangle\), and identify it with \((\Z/q_1)^\times\) through \(e\): the place \(\sigma \in \Phi\) has \emph{label} \(v \in (\Z/q_1)^\times\) if \(\sigma = \langle g \rangle\) with \(e(g) = v\).  The place with label \(1\) is the identity.  For \(k \in \Z\) let \([k] \in \Phi\) be the place with label \(k \bmod q_1\) if \(\gcd(k, q_1) = 1\), and the identity place otherwise.  Let \(\mathrm{cl} \colon \Phi \to (\Z/q_0\Z)^\times\) be the label reduced modulo \(q_0\), and let
 \[
   \Phi_a := \mathrm{cl}^{-1}(1) ,
 \]
@@ -86,7 +86,7 @@ and for \(n\) not prime to \(q_1\) the partner is \(\tau\) itself.
 At an inert prime Frobenius changes the sign of \(\sqrt{-d}\), which accounts for the minus sign in the partner.
 
 \begin{problem}\label{pr:frobenius-partner}
-Let \(p\) be an odd prime inert in \(K\) with \(p \nmid q_1\), and let \(A := \Z_{(p)}[\zeta,\sqrt{-d}]\).  Modulo \(pA\), the \(p\)-th power map sends \(\zeta\) to \(\zeta^p\) and \(\sqrt{-d}\) to \(-\sqrt{-d}\).  For \(\tau \in \Phi\) write \(g_\tau\) for its embedding over \(K\).  For odd \(h \ge 1\) and \(u \in A\),
+Let \(p\) be an odd prime inert in \(K\) with \(p \nmid q_1\), and let \(A := \Z_{(p)}[\zeta_{q_1},\sqrt{-d}]\).  Modulo \(pA\), the \(p\)-th power map sends \(\zeta_{q_1}\) to \(\zeta_{q_1}^p\) and \(\sqrt{-d}\) to \(-\sqrt{-d}\).  For \(\tau \in \Phi\) write \(g_\tau\) for its embedding over \(K\).  For odd \(h \ge 1\) and \(u \in A\),
 \[
   \bigl(g_\tau(u)\bigr)^{p^h} \equiv \overline{g_{[-p^h]\tau}(u)} \pmod{pA}.
 \]
@@ -182,7 +182,7 @@ Define the \emph{total remainder} by \(\rem := \sum_{\tau \in \Phi_a} \bigl( s_{
 \begin{equation}\label{eq:rem}
   \rem = a \Bigl[ \#\Phi_b \bigl( R_{q_0}(x) - R_{q_0}(x_1) \bigr) + \#\Phi_a R_1(x_1) \Bigr] .
 \end{equation}
-In the proof the \emph{parameters} \((q_0, d)\) are a positive multiple \(q_0\) of \(18480\) and a prime \(d\) with \(q_0 \mid 2(d + 1)\) and \(q_0 \nmid d + 1\) (Definition~\ref{dt-def:parameters} of Chapter~\ref{dt-chap}).  An \emph{admissible datum} for them is a datum satisfying all the conditions of Definition~\ref{dt-def:data} there.  It supplies positive integers \(x\), \(x_1\), \(b\) and a multiple \(q_1\) of \(q_0\) with \(q_1 x_1 \mid b\); the field \(E\), its embedding into \(\C\), the primitive root \(\zeta\) and the labels of the places are then as in \S\ref{sec:places}.  It also supplies \(\Phi_b \subseteq \mathrm{cl}^{-1}(-1)\) with \(q_1/q_0 \le \#\Phi_b \log b\).  Since \(x_1 \mid b\), the prescribed weight \(\lfloor xb/x_1\rfloor\) outside \(\Phi_b\) equals \(a/x_1\).
+In the proof the \emph{parameters} \((q_0, d)\) are a positive multiple \(q_0\) of \(18480\) and a prime \(d\) with \(q_0 \mid 2(d + 1)\) and \(q_0 \nmid d + 1\) (Definition~\ref{dt-def:parameters} of Chapter~\ref{dt-chap}).  An \emph{admissible datum} for them is a datum satisfying all the conditions of Definition~\ref{dt-def:data} there.  It supplies positive integers \(x\), \(x_1\), \(b\) and a multiple \(q_1\) of \(q_0\) with \(q_1 x_1 \mid b\); the field \(E\), its embedding into \(\C\), the primitive root \(\zeta_{q_1}\) and the labels of the places are then as in \S\ref{sec:places}.  It also supplies \(\Phi_b \subseteq \mathrm{cl}^{-1}(-1)\) with \(q_1/q_0 \le \#\Phi_b \log b\).  Since \(x_1 \mid b\), the prescribed weight \(\lfloor xb/x_1\rfloor\) outside \(\Phi_b\) equals \(a/x_1\).
 
 \begin{theorem}\label{thm:remainder}
 For all parameters \((q_0, d)\) and every admissible datum for them, \eqref{eq:rem} holds, where \(a = xb\) and \(R_q\) and \(c_1\) are those of Chapter~\ref{zr-chap} for the prime \(d\).
@@ -223,7 +223,7 @@ For the parameters of the proof, the version of Problem~\ref{pr:frobenius-partne
 
 \subsection*{\S\ref{sec:places}}
 \begin{description}
-\item[\ref{pr:galois}] \(d\) ramifies in \(K\) and not in \(\Q(\zeta)\), so \(K \cap \Q(\zeta) = \Q\) \cite[Ch.~2]{Wa}.
+\item[\ref{pr:galois}] \(d\) ramifies in \(K\) and not in \(\Q(\zeta_{q_1})\), so \(K \cap \Q(\zeta_{q_1}) = \Q\) \cite[Ch.~2]{Wa}.
 \item[\ref{pr:cm-type}] Complex conjugation restricts to the nontrivial automorphism of \(K\).
 \item[\ref{pr:fibres}] \(\mathrm{cl}\) is a surjective homomorphism, and \(\varphi(q_1)/\varphi(q_0) = q_1/q_0\) when \(q_0\) and \(q_1\) have the same prime factors.
 \item[\ref{pr:frobenius-partner}] Apply Euler's criterion to \(-d\) and compare the two maps on the generators of \(A\).
