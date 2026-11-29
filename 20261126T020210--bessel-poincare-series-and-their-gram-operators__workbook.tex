@@ -84,13 +84,9 @@ In Chapter~\ref{ps-chap} a Fourier coefficient of a cusp form is, up to an expli
 
 \section{The Bessel subgroup}\label{sec:subgroup}
 
-Let \(E/F\) be a CM extension, \(\psi_F\) a nontrivial character of \(F\backslash\A_F\), and let \(V\) be a hermitian space over \(E\) of rank \(r\) with a decomposition
-\[
- V=Ev_1\oplus\dots\oplus Ev_\varrho\oplus X\oplus Ez\oplus Ev'_1\oplus\dots\oplus Ev'_\varrho ,
-\]
-where \(h(v_a,v_c)=h(v'_a,v'_c)=0\), \(h(v_a,v'_c)=\delta_{ac}\), the space \(X\) of rank \(k\) is orthogonal to the \(v_a\), \(v'_a\) and \(z\), and \(z\) is orthogonal to every \(v_a\) and \(v'_a\), with \(h(z,z)=-N\) for a prime \(N\).  So \(r=2\varrho+k+1\).  This is the shape of \(Y_0\) in Chapter~\ref{da-chap}, with \(\varrho=m/2-1\), \(X=X_0\), and \(N\) the prime of the data.
+Let \(E/F\) be a CM extension and \(\psi_F\) a nontrivial character of \(F\backslash\A_F\).  Let \(V\) be the orthogonal sum of a hermitian space \(X\) of rank \(k\) over \(E\) and the span of a string \(f_0,\dots,f_{s-1}\) of odd length \(s=2\varrho+1\) with the pairings of Section~\ref{da-sec:data} for a prime \(N\).  Write \(z:=f_\varrho\) and, for \(1\le a\le\varrho\), \(v_a:=f_{a-1}\) and \(v'_a:=f_{s-a}\).  Thus \(V\) has rank \(r=k+s\).  For \(V=Y_0\) we have \(X=X_0\) and \(s=m-1\).
 
-Let \(\Uc\) be the group of \(n\in U(V)\) such that \((n-1)v_a\) lies in the span of \(v_1,\dots,v_{a-1}\) for every \(a\), and \((n-1)y\) lies in the span of \(v_1,\dots,v_\varrho\) for every \(y\) orthogonal to all \(v_a\).  In the displayed blocks the stabilizer of the isotropic flag \(Ev_1\subset Ev_1+Ev_2\subset\cdots\) is block upper triangular, and \(\Uc\) is its subgroup with identity diagonal blocks, the unipotent radical.  Embed \(U(X)\) in \(U(V)\) as the pointwise stabilizer of the \(v_a\), the \(v'_a\) and \(z\).
+Let \(\Uc\) be the group of \(n\in U(V)\) such that \((n-1)v_a\) lies in the span of \(v_1,\dots,v_{a-1}\) for every \(a\), and \((n-1)y\) lies in the span of \(v_1,\dots,v_\varrho\) for every \(y\) orthogonal to all \(v_a\).  In block order \(Ev_1,\dots,Ev_\varrho,X\oplus Ez,Ev'_\varrho,\dots,Ev'_1\) the stabilizer of the isotropic flag \(Ev_1\subset Ev_1+Ev_2\subset\cdots\) is block upper triangular, and \(\Uc\) is its subgroup with identity diagonal blocks, the unipotent radical.  Embed \(U(X)\) in \(U(V)\) as the pointwise stabilizer of the \(v_a\), the \(v'_a\) and \(z\).
 
 \begin{problem}\label{pr:normalize}
 \(U(X)\) normalizes \(\Uc\), and \(U(X)\cap \Uc=\{1\}\).

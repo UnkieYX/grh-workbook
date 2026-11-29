@@ -8,6 +8,7 @@
 \externaldocument[bp-]{20261126T020210--bessel-poincare-series-and-their-gram-operators__workbook}
 \externaldocument[ss-]{20261126T030400--the-seesaw-identity__workbook}
 \externaldocument[ob-]{20261126T040100--spaces-forms-and-twists__workbook}
+\externaldocument[da-]{20261126T030300--the-data__workbook}
 
 % Chapter number; \ref{chap} gives it.
 \newcounter{chap}
@@ -94,14 +95,14 @@ At fixed \(h\), the coefficient \(\mathrm{cf}(h\phi)\) is the sum over \(O(Q)/\S
 For the matrix definitions and the finite examples, let \(E\) be a field with an involution \(x\mapsto\bar x\) and fixed field \(F\), and let \(N\in F^\times\); all bases are finite.
 
 \begin{definition}\label{def:string}
-A \emph{space with a string} for \(N\) is a hermitian space \(V\) over \(E\) with a basis consisting of an orthonormal basis of a subspace \(X\) and vectors \(f_0,\dots,f_{s-1}\) orthogonal to \(X\), and with a constant \(c_V\in F^\times\), such that \(f_i\) pairs only with \(f_{s-1-i}\), to \(1\), or to \(-N\) if \(i=s-1-i\).  We write \(J_V\) for the Gram matrix.  \(X\) is the \emph{definite part}, \(f_0,\dots,f_{s-1}\) is the \emph{string}, and \(\len V:=s\) is its \emph{length}.
+A \emph{space with a string} for \(N\) is a hermitian space \(V=X\perp S\) over \(E\) with an orthonormal basis of \(X\), a string basis \(f_0,\dots,f_{s-1}\) of \(S\) with the pairings of Section~\ref{da-sec:data}, and a constant \(c_V\in F^\times\).  We call \(X\) the \emph{definite part}, write \(J_V\) for the Gram matrix in the combined basis, and call \(\len V:=s\) the \emph{length}.
 \end{definition}
 
 \begin{definition}\label{def:degree}
 The \emph{grade} of a vector of the basis of \(X\) is \(0\), and that of \(f_i\) is \(s-1-2i\).  Let \(V'\) be a second space with a string, and let \(d\) be integer weights on the basis of \(V'\).  For basis vectors \(e\) of \(V\) and \(e'\) of \(V'\), the entry of a map \(w\colon V\to V'\) in the row of \(e'\) and the column of \(e\) has \emph{degree} \(d(e')-\operatorname{grade}(e)\), and \(w\) has degree \(\ge i\) if all its entries of degree \(<i\) vanish.  For maps \(V\to V\) the weights are the grades.
 \end{definition}
 
-For the shape of Section~\ref{bp-sec:subgroup} the string is \(v_1,\dots,v_\varrho,z,v'_\varrho,\dots,v'_1\); \(\Uc\) is the group of unitary \(n\) with \(n-1\) raising grades, and \(R\) that of the unitary \(g\) with \(gf_i-f_i\) in the span of the string vectors of larger grade for every \(f_i\) of grade \(\ge0\).  In the adelic setting of the proof these conditions define \(\Uc(\A_F)\) and \(R(\A_F)\) in the string basis.  We use the same matrix conditions over finite fields.
+For \(Y_0\), the group \(\Uc\) of Section~\ref{bp-sec:subgroup} consists of the unitary \(n\) with \(n-1\) raising grades, and \(R\) consists of the unitary \(g\) with \(gf_i-f_i\) in the span of the string vectors of larger grade for every \(f_i\) of grade \(\ge0\).  In the adelic setting of the proof these conditions define \(\Uc(\A_F)\) and \(R(\A_F)\) in the string basis.  We use the same matrix conditions over finite fields.
 
 \begin{definition}\label{def:stringmap}
 Let \(\len V'=\len V-1\), or \(\len V=\len V'=0\).  The \emph{string map} \(\st\colon V\to V'\) kills the definite part and sends \(f_i\) to \(f'_i\) times a scalar, and to \(0\) if \(V'\) has no vector \(f'_i\).  If \(\len V\) is odd, the scalar is \(1,\ -Nc_V,\ c_V\) for \(f_i\) of positive, zero, negative grade; if \(\len V\) is even, it is \(c_V,\ 1\) for positive, negative grade.  For a map \(w\colon V\to V'\) put \(w^*:=J_V^{-1}\bar w^{t}J_{V'}\).
