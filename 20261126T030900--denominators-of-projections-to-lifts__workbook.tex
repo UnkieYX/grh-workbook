@@ -192,7 +192,7 @@ Let \(\mathcal F\) be a finite-dimensional complex vector space, \(n_0 \ge 0\) a
 \end{problem}
 
 \begin{problem}\label{pr:negligible}
-The sum of \(2^{-\ell}\log \ell\) over all primes \(\ell\) is \(0.3776\ldots\), and for every finite set \(P_0\) of primes, \(\sum_{\ell \in P_0} \mathrm{tw}_\ell \log \ell \le (4f + 3)\,r \log \mathcal N + 0.378\).
+The sum of \(2^{-\ell}\log \ell\) over all primes \(\ell\) is less than \(1\), and for every finite set \(P_0\) of primes, \(\sum_{\ell \in P_0} \mathrm{tw}_\ell \log \ell < (4f + 3)\,r \log \mathcal N + 1\).
 \end{problem}
 
 The clearing bounds of all primes together fit the budget \(B\): the proof bounds by \(B\) the sum in Problem~\ref{pr:budget-sum}.  Let \(C_1\), the class number of \(U(1)\), be the number of double cosets of the finite adelic points of \(U(1)\) by the rational points and by the integral ideles congruent to \(1\) at every chosen place.  For a main pair at \(j\) and \(\vartheta=\theta_\iota^j\), the pairing of the projections of two test forms onto the line of the lift from \(U(1)\) has \(\ell\)-adic norm at most \(\exp((\cl_\ell+\val_\ell(C_1))\log\ell)\) (Section~\ref{tw-sec:regular}).  With \(x\) the length of the prime sum and \(b\) the weight scale of Chapter~\ref{da-chap}, consider the following five comparisons.
@@ -225,7 +225,7 @@ In the Lean proof \cite{GL} (\nolinkurl{grh/src/}, with the namespace \texttt{Ne
 \item[\ref{pr:trivial-aux}] Compute the inverse avatar of the trivial character and try the trivial finite idele character in (b).
 \item[\ref{pr:rank-one}] For (ii), a lattice of a character is the character itself.
 \item[\ref{pr:budget}] Use \(r' \ge 1\) and \(t' \le t\).
-\item[\ref{pr:negligible}] Use the factorization of \(\mathcal N\).  For the prime sum, sum through \(31\) and bound the rest by \(\sum_{k > 31} k\,2^{-k}\).
+\item[\ref{pr:negligible}] Use \(\log n \le n - 1\) and the geometric series \(\sum_{n \ge 2} (n - 1)2^{-n} = 1\).  For the second bound use the prime factorization of \(\mathcal N\).
 \item[\ref{pr:budget-sum}] Sum the four terms of \(\cl_\ell\) separately.  For \(\loc_\ell\) use Theorem~\ref{n3-thm:local-loss}; for \(\mathrm{tw}_\ell\), Problem~\ref{pr:negligible}; for \(\varepsilon_\ell\), \(n_\ell\) and \(\val_\ell(C_1)\), the inequality \(\sum_{\ell \in P_0} \val_\ell(n)\log\ell \le \log n\) for an integer \(n \ge 1\), with the bound for \(X_{\mathrm{odd}}\) of Definition~\ref{def:clearing-bound}.
 \end{description}
 

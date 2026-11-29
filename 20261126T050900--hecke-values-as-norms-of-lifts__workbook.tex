@@ -68,14 +68,10 @@ In this section only, \(c_a\), \(\vartheta_0\) and \(L(\bar\upsilon_n, s)\) have
   \frac{c_4^2}{16} = 2100\,\vartheta_0^2\,(2\pi)^{-8}\,L(\bar\upsilon_8, 8) .
 \]
 
-\begin{problem}\label{pr:gauss}
-To the precision shown, \(c_4 \approx 0.14319133702\), \(\vartheta_0 \approx 1.18034059902\), \(L(\bar\upsilon_8, 8) \approx 1.06394325884\), and both sides of the display are \(\approx 0.00128148493742\).
-\end{problem}
-
-This lift has rank one, which Theorem~\ref{thm:pair} excludes (it needs rank \(2z \ge 4\)); it shows only the shape of part (i), a squared norm equal to a fixed constant times a Hecke value.  The size of the \(L\)-value itself is controlled by its Euler product, once the coefficients are unitary.
+This lift has rank one.  Its Hecke value is bounded by the Euler product.
 
 \begin{problem}\label{pr:gauss-euler}
-\(L(\bar\upsilon_8, 8) = \sum_{\mathfrak a} (\bar\alpha/\lvert\alpha\rvert)^8\, \Nm\mathfrak a^{-4}\), the sum over the nonzero ideals \(\mathfrak a = (\alpha)\) of \(\Z[\ii]\), with coefficients of absolute value \(1\).  Hence \(\log L(\bar\upsilon_8, 8) \le \log\zeta_{\Q(\ii)}(4)\); numerically \(0.0620 \le 0.0680\).
+\(L(\bar\upsilon_8, 8) = \sum_{\mathfrak a} (\bar\alpha/\lvert\alpha\rvert)^8\, \Nm\mathfrak a^{-4}\), the sum over the nonzero ideals \(\mathfrak a = (\alpha)\) of \(\Z[\ii]\), with coefficients of absolute value \(1\).  Hence \(\log L(\bar\upsilon_8, 8) \le \log\zeta_{\Q(\ii)}(4)\).
 \end{problem}
 
 In the proof the character is lifted to a definite space of rank \(n\), with a finite datum on columns of length \(n\) at finitely many places.  At each such place \(w\), with residue field \(\F_q\), three factors enter: the mean of the squared absolute value of the datum on \(\F_q^n\), the index of the target level in the integral group, and \((1 - q^{-n})^{-1}\), restored from the denominator Euler product in the vacuum sum.  At a \emph{chosen} place the datum is the indicator of a fixed basis vector, and the level fixes that vector.  At a place of the modulus \(Q_\xi\) it is the residue character of one coordinate, extended by zero, whose squared absolute value is the indicator of the complement of the coordinate hyperplane; the level preserves the hyperplane.
@@ -197,7 +193,6 @@ Let \(1 \le j \le m\) and let \(\vartheta\) be a twist.
   \frac{\Hc_j(\vartheta)}{\Hc_j(1)} = (\Nm Q_\vartheta)^{z_\varnothing^2 + z_+^2 + z_-^2} \Bigl(\prod_{i}\prod_{v=1}^{z_i} R_{(\nu_i, v)}(\vartheta, \epsilon_i)\Bigr)^2 .
 \]
 \textup{(b)} All these pairs are ramified; the \(k/2\) pairs \((\nu_\varnothing, v)\) with \(7m/2 < v \le z_\varnothing\) are moreover main for \(j\), and the remaining indices number \(5m\).
-\textup{(c)} Formally for \(m = 2\), \(k = 4\): \((z_\varnothing, z_+, z_-) = (9, 2, 1)\), the exponent is \(86\), and the index range \(7m/2 < v \le z_\varnothing\) has \(2\) positions, leaving \(10\) others.
 \end{problem}
 
 At \(\vartheta_\iota = \theta_\iota^j\) for a regular family, the inverse of \(\Hc_j(\vartheta_\iota)/\Hc_j(1)\) has the factor \((\Nm Q_{\vartheta_\iota})^{-(z_\varnothing^2+z_+^2+z_-^2)}\), a unit at \(\iota \mid \ell\).  For the \(5m\) remaining factors, regularity bounds the height of the inverse ratios by \(x_1\) (Definition~\ref{l5-def:small-ratios}).  For the \(k/2\) main factors see Theorem~\ref{l5-thm:main-pair}.
@@ -218,7 +213,7 @@ We have proved Theorem~\ref{thm:pair} and the factorization of Problem~\ref{pr:h
 \item[\ref{pr:jet-mono}] Problem~\ref{da-pr:omega}.  \item[\ref{pr:row-range}] \(z \le r\); \(\kappa_j - \kappa = (j+\tfrac12)\Delta\) (Section~\ref{ob-sec:weights}); Definition~\ref{da-def:data}.
 \item[\ref{pr:budget-size}] \(B = fxb\log^3 b/(mk)\) with \(mk \le 6x^{11/2}\), and \(b \ge x^{10^{12}}\).
 \item[\ref{pr:height}] Subtract the displayed formulas for \(P_0\) and \(P\) (same \(z\)); then Problems~\ref{pr:jet-mono}, \ref{pr:row-range}, \ref{pr:budget-size}, and~\ref{pr:alg} at \(\xi = 1\).  An automorphism not fixing \(K\) is complex conjugation composed with one that does.
-\item[\ref{pr:hecke-product}] (a) \(\Mcal\) and \(Q_\vartheta\) are disjoint; divide each factor by its value at \(\vartheta = 1\).  (b) Problem~\ref{ob-pr:ramified-pair}, also for \(\omega^{-j}\).  For the weights, \(\mu_j^0\) has weight \(-\kappa_j\) and \(\upsilon\) weight \(1\); use \(r \ge x^5\), \(m \le 2\sqrt x\) (Definition~\ref{da-def:data}).
+\item[\ref{pr:hecke-product}] (a) Since \(\Mcal\) and \(Q_\vartheta\) are disjoint, divide each factor by its value at \(\vartheta = 1\).  (b) Use Problem~\ref{ob-pr:ramified-pair}, also for \(\omega^{-j}\).  The negative weight of \(\nu_\varnothing\) is \(\kappa_j - j - (t - 11m - 1)/2\), and those of \(\nu_+\) and \(\nu_-\) are \(z_+\) and \(z_-\).  For the main-pair conditions use \(r \ge x^5\) and \(m \le 2\sqrt x\) (Definition~\ref{da-def:data}).  Count the indices \(v \le 7m/2\) for \(\nu_\varnothing\) and all indices for \(\nu_\pm\).
 \end{description}
 
 \begin{thebibliography}{Ne}
