@@ -1508,8 +1508,9 @@
     const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
     svg.setAttribute("viewBox", "0 0 16 16");
     svg.setAttribute("aria-hidden", "true");
+    svg.setAttribute("class", className);
     const path = document.createElementNS(svg.namespaceURI, "path");
-    path.setAttribute("d", "M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10");
+    path.setAttribute("d", d);
     svg.append(path);
     return svg;
   }
