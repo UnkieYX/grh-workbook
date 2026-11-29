@@ -42,151 +42,154 @@
 \maketitle
 \refstepcounter{chap}\label{chap}
 
-Chapter~\ref{d2-chap} bounds the derivatives of a theta function by using a normal form for its Taylor series.  Chapter~\ref{nf-chap} starts with the theta function of one curve.  Here we show how a product of copies of that function produces the normal form over all infinite places.  The main calculation turns powers of linear forms into the couplings used to count divisibility.
-
 \paragraph{Prerequisites.}
-Chapter~\ref{nf-chap}, Sections~\ref{nf-sec:curve} and~\ref{nf-sec:general}: the CM theta function \(\tth\), its negative logarithm \(g\), the parameter \(y\), the one-curve expansion and the ring closed under differentiation.  Chapter~\ref{pf-chap}, Section~\ref{pf-sec:count} and Problem~\ref{pf-pr:exp-integral}: normal form, couplings and integral exponentials.  Chapter~\ref{da-chap}, Section~\ref{da-sec:field}: \(E=K(\zeta_{q_1})\) and its infinite places \(\Phi\).  Chapter~\ref{d1-chap}, Problem~\ref{d1-pr:gamma-sum}: the credit \(\gamma_p\) and the scaling valuation.  Chapter~\ref{ob-chap}: the ring map \(\eta\colon\C\to\C_p\), the normalized valuation \(\val\), the ring \(\Oc_\eta\) and the integral vacuum.  Chapter~\ref{d2-chap}, Section~\ref{d2-sec:kernel}: standard data, jet series and the jet scale.  For cyclotomic fields see \cite{Wa}.  A series is integral if its coefficients belong to \(\Op\), the ring of integers of \(\C_p\).
+Section~\ref{nf-sec:curve} gives the CM theta function \(\tth\), its negative logarithm \(g\), the parameter \(y\), the scaled expansion and the ring closed under differentiation.
+Section~\ref{pf-sec:count} defines the normal form and Problem~\ref{d1-pr:gamma-sum} gives the scaling valuation.
+Use \(K=\Q(\sqrt{-d})\), \(E=K(\zeta_{q_1})\) and the embeddings \(\Phi\) over \(K\) of Section~\ref{da-sec:field}.
+Chapter~\ref{ob-chap} gives the coefficient embedding \(\eta\colon\C\to\C_p\), the normalized valuation \(\val\), the ring \(\Oc_\eta\) and the integral vacuum.
+Section~\ref{d2-sec:kernel} defines the standard data, jet series and jet scale.
+A series is integral if its coefficients lie in \(\Op\), the ring of integers of \(\C_p\).
 
 \section{A frame for two places}\label{sec:model}
 
-How can the same pair of linear forms give different couplings at different primes? We start with the matrix identity that fixes the pair.
-
 \begin{definition}\label{def:resolution}
-Use the resolution of the identity of Definition~\ref{nf-def:resolution}, with vectors \(w_i\in E^n\) and multiplicities \(c_i\in\Z_{\ge0}\) indexed by a finite set.  In this notation the weighted identity and the associated linear forms are
+A \emph{resolution of the identity} on \(E^n\) is a finite family of vectors \(w_i\in E^n\) and multiplicities \(c_i\in\Z_{\ge0}\) with
 \[
- \sum_i c_i\,\tau(w_{i,a})\,\overline{\sigma(w_{i,b})}
-   =[\tau=\sigma][a=b],\qquad
- \mu_i(z)=\sum_{\tau,a}\eta\bigl(\overline{\tau(w_{i,a})}\bigr)z_{\tau,a}.
+  \sum_i c_i\,\tau(w_{i,a})\,\overline{\sigma(w_{i,b})}=[\tau=\sigma][a=b]
+  \qquad (\tau,\sigma\in\Phi,\ 1\le a,b\le n).
 \]
-The coordinate indices \(a,b\) run from \(1\) to \(n\), and \(\tau,\sigma\) run over \(\Phi\), viewed as embeddings over \(K\).  The vectors with their multiplicities form a \emph{tight frame} of bound \(B>0\) if the weighted matrix in the first identity is \(B\) times the identity.  For a resolution of the identity, \(B=1\).  We also call the associated family of linear forms, with those multiplicities, a \emph{frame}.  A resolution is integral above \(p\) if every coordinate of every \(w_i\) is integral at all places above \(p\).
+Its associated linear forms are \(\mu_i(z):=\sum_{\tau,a}\eta(\overline{\tau(w_{i,a})})z_{\tau,a}\).
+We call the family of forms with those multiplicities a \emph{frame}.
+A resolution is integral above \(p\) if the coordinates of every \(w_i\) are integral at all places above \(p\).
 \end{definition}
 
-For the model take \(E_0=\Q(\sqrt{-7},\ii)\), with embeddings over \(\Q(\sqrt{-7})\) sending \(\ii\) to \(\ii\) and \(-\ii\), in that order.  Take \(n=1\), \(w_1=1/2\), \(w_2=\ii/2\), \(c_1=c_2=2\) and variables \(z_1,z_2\).  Write \(\ii\) also for its image through \(\eta\).  We use \(E_0\) only for the model.
+For the model take \(E_0=\Q(\sqrt{-7},\ii)\), with its two embeddings over \(\Q(\sqrt{-7})\) sending \(\ii\) to \(\ii\) and \(-\ii\), in that order.
+Take \(n=1\), \(w_1=1/2\), \(w_2=\ii/2\), \(c_1=c_2=2\) and variables \(z_1,z_2\).
+Write \(\ii\) also for its image through \(\eta\).
 
 \begin{problem}\label{pr:frame}
-The matrix \(A=\frac12\left(\begin{smallmatrix}1&\ii\\1&-\ii\end{smallmatrix}\right)\) satisfies \(2AA^*=I_2\).  The vectors \(w_1,w_2\) with multiplicities \(c_1,c_2\) give a resolution integral above every odd prime, with forms \(\mu_1=(z_1+z_2)/2\) and \(\mu_2=\ii(z_2-z_1)/2\).
+The matrix \(A=\frac12\left(\begin{smallmatrix}1&\ii\\1&-\ii\end{smallmatrix}\right)\) satisfies \(2AA^*=I_2\).
+The two vectors with multiplicities \(2,2\) give a resolution integral above every odd prime, with forms \(\mu_1=(z_1+z_2)/2\) and \(\mu_2=\ii(z_2-z_1)/2\).
 \end{problem}
 
 \begin{problem}\label{pr:five}
-The sum \(2(\mu_1^6+\mu_2^6)=\frac38(z_1^5z_2+z_1z_2^5)+\frac54 z_1^3z_2^3\) reduces to \(z_1^5z_2+z_1z_2^5\) modulo \(5\).
+At the inert prime \(5\), the map \([-5]\) exchanges the two places and the weighted sum \(2(\mu_1^6+\mu_2^6)\) reduces to \(z_1^5z_2+z_2^5z_1\) modulo \(5\).
 \end{problem}
 
 \begin{problem}\label{pr:three-seven}
-At \(3\), the sum \(2(\mu_1^4+\mu_2^4)=(z_1^4+6z_1^2z_2^2+z_2^4)/4\) reduces to \(z_1^4+z_2^4\).  At \(7\), the sum \(2(\mu_1^8+\mu_2^8)\) reduces to \(z_1^8+z_2^8\).  In degree two the exact sum is \(2(\mu_1^2+\mu_2^2)=2z_1z_2\).
+At the ramified prime \(7\), the map \([-1]\) exchanges the two places and the degree-two sum is \(2(\mu_1^2+\mu_2^2)=2z_1z_2\).
+\end{problem}
+
+\section{The two-place theta product}\label{sec:check}
+
+Take the curve \(y_{\mathrm W}^2+xy_{\mathrm W}=x^3-x^2-2x-1\), with CM by the integers of \(\Q(\sqrt{-7})\) \cite[App.~A, \S3]{ATAEC}, and its point \(t=(2,-1)\) of order two.
+In the coordinate \(u\) for the differential \(dx/(2y_{\mathrm W}+x)\), write \(\wp_0(u):=\wp(u+t)-\wp(t)\).
+The Weierstrass uniformization gives \(\wp(t)=7/4\) and \(g_2=35/4\), so \(\wp_0''=6\wp_0^2+21\wp_0+14\), with \(\wp_0(0)=\wp_0'(0)=0\).
+Let \(g_0\) be the series with \(g_0(0)=g_0'(0)=0\) and \(g_0''=2+\wp_0\).
+Set \(\tth_0:=\exp(-g_0)\) and \(\Thm(z_1,z_2):=\tth_0(\mu_1(z))^2\tth_0(\mu_2(z))^2\).
+
+\begin{problem}\label{pr:jets}
+Through degree four the product \(\Thm\) is
+\[
+  1-2z_1z_2+\tfrac98 z_1^2z_2^2-\tfrac7{48}(z_1^4+z_2^4).
+\]
+The coefficient \([z_1^5z_2]\Thm=133/960\) has valuation \(-1\) at \(5\), and \(\partial_1^6\Thm(0)=0\).
 \end{problem}
 
 \section{From powers to couplings}\label{sec:couplings}
 
-The next problems relate powers of the linear forms to the couplings by a congruence.  Use \(E,\Phi,q_1,d\) of Chapter~\ref{da-chap}, and take \(p\) non-split in \(K\).  By Problem~\ref{da-pr:split}, \(p\) is odd and \(p\nmid q_1\).  For \(e\in I_p^\circ\) of Section~\ref{pf-sec:count}, the partner of \(\tau\) is \(\tau_e=[-p^e]\tau\) and the coupling is \(\Gamma_e=\sum_{\tau,a}z_{\tau,a}^{p^e} z_{\tau_e,a}\).  Use the modulus \(\pi_p\) of Chapter~\ref{d1-chap} and take congruences coefficientwise.  For resolutions integral above \(p\), the weighted power sums of degree \(p^e+1\) are independent of the resolution modulo \(\pi_p\).
-
-\emph{Ring of integers.} For the field \(E\) above, \(\Oc_E=\Oc_K[\zeta_{q_1}]\).  \emph{Status.} Read from the proof as part of the computation of the relative different \cite{GL}.  For the cyclotomic background see \cite{Wa}.
+Let \(p\) be non-split in \(K\).
+All primes dividing \(q_1\) split in \(K\) by Problem~\ref{da-pr:split}(i), so \(p\nmid q_1\).
+For \(e\in I_p^\circ\) let \(\tau_e:=[-p^e]\tau\) and \(\Gamma_e:=\sum_{\tau,a}z_{\tau,a}^{p^e}z_{\tau_e,a}\).
+Use coefficientwise congruences modulo \(\pi_p\), where \(\pi_p=p\) at inert primes and \(\pi_p=\pi_d=\eta(\sqrt{-d})\) at \(p=d\).
+Since \(K\) and \(\Q(\zeta_{q_1})\) have coprime discriminants, \(\Oc_E=\Oc_K[\zeta_{q_1}]\) \cite[Prop.~I.2.11]{Ne}.
 
 \begin{problem}\label{pr:frobenius}
-For \(x\in E\) integral above \(p\), \(\eta(\overline{\tau(x)})^{p^e}\equiv\eta(\tau_e(x))\pmod{\pi_p}\).
-In the model, for odd \(e\) the partner exchanges the places at \(5\) and fixes both at \(3\).  At \(7\) it exchanges the places for even \(e\ge0\) and fixes both for odd \(e\).  The degree-\(p+1\) sums in Problems~\ref{pr:five} and~\ref{pr:three-seven} are congruent to \(\Gamma_1\) modulo \(\pi_p\) for \(p=3,5,7\).  In degree two at \(7\) the sum is congruent to \(\Gamma_0\) modulo \(\pi_7\).
-\end{problem}
-
-For the frame of roots of unity, use the finite idele \(\alpha_0\) of the Weil data from Section~\ref{nf-sec:general}.  At the places dividing \((1+\sqrt{-d})/2\) its inverse is the derivative of the \(q_1\)-th cyclotomic polynomial evaluated at \(\zeta_{q_1}\).  At all other finite places its inverse is \(1\).  \emph{Status.} The formula for the idele is read from the proof \cite{GL}.
-
-\begin{problem}\label{pr:roots}
-Every prime dividing \(q_1\) splits in \(K\).  The \(q_1\) powers \(\zeta_{q_1}^k\), \(0\le k<q_1\), each taken once, form a tight frame of bound \(q_1\).  That is, their weighted matrix in the resolution identity for one coordinate is \(q_1\) times the identity and every finite image \(\alpha_0^{-1}\zeta_{q_1}^k\) is integral at every finite place.
+For \(b\in E\) integral above \(p\), \(\tau\in\Phi\) and \(e\in I_p^\circ\), one has
+\(\eta(\overline{\tau(b)})^{p^e}\equiv\eta(\tau_e(b))\pmod{\pi_p}\).
 \end{problem}
 
 \begin{problem}\label{pr:coupling-congruence}
-For a resolution integral above \(p\),
+For a resolution integral above \(p\) and \(e\in I_p^\circ\),
 \[
- \sum_i c_i\,\eta(\tau_e(w_{i,a}))\,\mu_i(z)=z_{\tau_e,a}.
+  \sum_i c_i\,\eta(\tau_e(w_{i,a}))\mu_i(z)=z_{\tau_e,a},
+  \qquad
+  \sum_i c_i(\mu_i^{p^e+1})^{p^j}\equiv\Gamma_e^{p^j}\pmod{\pi_p}
+  \quad(j\ge0).
 \]
-Deduce \(\sum_i c_i\mu_i^{p^e+1}\equiv\Gamma_e\pmod{\pi_p}\), and \(\sum_i c_i(\mu_i^{p^e+1})^{p^j}\equiv\Gamma_e^{p^j}\pmod{\pi_p}\) for every \(j\ge0\).
+At \(p=d\), the case \(e=0\) gives the degree-two coupling
+\(\Gamma_0=\sum_{\tau,a}z_{\tau,a}z_{[-1]\tau,a}\).
 \end{problem}
 
-The next two problems use the one-curve expansion of Section~\ref{nf-sec:curve}.  Use its \(\varpi\), \(c_\varpi=\varpi^{p+1}/p\), and integral series \(\mathcal E\) with zero constant term in the exponent \(c_\varpi\mathcal E\).  Write \(\mathfrak l_{e,j}\) for the coefficients \(\lambda_{ej}\) in the one-curve congruence for \(\mathcal E\) modulo \(\pi_p\).  Let \(\tth,g,y\) belong to the curve of lattice \(\Omega_0\Oc_K\) in Definition~\ref{d2-def:jet-series}, read through \(\eta\).  As in Definition~\ref{nf-def:resolution}, \(\Op[[y(\mu_i(z)) : i]]\) denotes the substitutions of the series \(y(\mu_i(z))\) into integral series.
+Use \(\tth,g,y\) for the curve of lattice \(\Omega_0\Oc_K\) in Definition~\ref{d2-def:jet-series}, read through \(\eta\).
+Take \(\varpi,c_\varpi,\mathcal E\) and the array \(\lambda\) from its one-curve expansion in Section~\ref{nf-sec:curve}.
+Write \(\Op[[y(\mu_i(z)):i]]\) for the substitutions of \(y(\mu_i(z))\) into integral series.
 
 \begin{problem}\label{pr:exponent}
 For a resolution integral above \(p\),
 \[
- \sum_i c_i\mathcal E(\mu_i(z))\equiv
-    \sum_{e\in I_p^\circ}\sum_{j\ge0}\mathfrak l_{e,j}\Gamma_e^{p^j}\pmod{\pi_p}.
+  \sum_i c_i\mathcal E(\mu_i(z))\equiv
+     \sum_{e\in I_p^\circ}\sum_{j\ge0}\lambda_{ej}\Gamma_e^{p^j}\pmod{\pi_p}.
 \]
+The difference of the two exponents after multiplication by \(c_\varpi\) has integral exponential.
 \end{problem}
 
 \begin{problem}\label{pr:products}
-For any integral series \(G\) in finitely many variables with \(G(0)=0\), the series \(\exp(c_\varpi\pi_p G)\) is integral.  With \(\varpi\) and \(\mathfrak l\) fixed by the one-curve expansion, for every \(n\ge0\), every resolution on \(E^n\) integral above \(p\), and every \(H\in\Op[[y(\mu_i(z)):i]]\), the product \(\bigl(\prod_i\tth(\mu_i(z))^{c_i}\bigr)H\) has the normal form for \((I_p^\circ,([-p^e]\cdot)_e,\varpi,\mathfrak l)\).  If \(p\) is inert, then \(\mathfrak l_{e,0}\) is a unit for every odd \(e\).
+For a resolution integral above \(p\) and \(H\in\Op[[y(\mu_i(z)):i]]\), set \(F=\bigl(\prod_i\tth(\mu_i(z))^{c_i}\bigr)H\).
+Then \(F(\varpi z)\exp\bigl(-c_\varpi\sum_i c_i\mathcal E(\mu_i(z))\bigr)\) is integral.
 \end{problem}
 
-\section{Checking the exponential on two variables}\label{sec:check}
+Problems~\ref{pr:exponent} and~\ref{pr:products} give the following.
 
-We return to the model to check how adding a multiple of the first coupling to the exponent changes the coefficient valuations.  Use the curve of conductor \(49\) and the point \(t=(2,-1)\) of Chapter~\ref{nf-chap}.  In the unscaled coordinate \(u\) of Problem~\ref{nf-pr:curve}, let \(\wp_0(u)=\wp(u+t)-\wp(t)\).  Use a formal negative logarithm \(g_0\) with \(g_0(0)=g_0'(0)=0\), \(g_0''=2+\wp_0\), choosing \(2\) for the constant of integration in \(g_0''\).  The equation of Problem~\ref{nf-pr:g-coeff} in the unscaled coordinate is \(\wp_0''=6\wp_0^2+21\wp_0+14\), with \(\wp_0(0)=\wp_0'(0)=0\).  Let \(\tth_0=\exp(-g_0)\) and \(\Thm(z_1,z_2)=\tth_0(\mu_1(z))^2\tth_0(\mu_2(z))^2\), with \(\mu_1=(z_1+z_2)/2\) and \(\mu_2=\ii(z_2-z_1)/2\) as in Problem~\ref{pr:frame}.
-
-\begin{problem}\label{pr:jets}
-Through total degree six, the product \(\Thm\) is
-\[
- 1-2z_1z_2+\tfrac98 z_1^2z_2^2-\tfrac7{48}(z_1^4+z_2^4)
-   -\tfrac3{32}z_1^3z_2^3+\tfrac{133}{960}(z_1^5z_2+z_1z_2^5).
-\]
-By machine, the jets \(\partial_1^5\partial_2\Thm(0)\), \(\partial_1^6\Thm(0)\) and \(\partial_1^8\Thm(0)\) are \(133/8\), \(0\) and \(7105/32\).  At \(5\) the first is a unit and the last has valuation \(1\).
-\end{problem}
-
-At an inert prime \(p\), the valuation of a coefficient of degree \(a+b\) after rescaling is its original valuation plus \((a+b)/(p^2-1)\), by the inert scale of Section~\ref{pf-sec:count}.
-
-\begin{problem}\label{pr:remove-five}
-At \(5\) the only non-integral coefficients of \(\Thm\) through degree eight are those of \(z_1^5z_2,z_1z_2^5,z_1^6z_2^2,z_1^2z_2^6\), each of valuation \(-1\).
-By machine, for \(W=\Thm\exp\bigl(\frac{49}{120}(z_1^5z_2+z_1z_2^5)\bigr)\),
-\[
- \val[z_1^a z_2^b]W+\frac{a+b}{24}\ge0\qquad(a+b\le29).
-\]
-For \(\Thm\) the same expression has minimum \(-3\) in that range.
-\end{problem}
-
-\begin{problem}\label{pr:remove-three}
-At \(3\) the only non-integral coefficients of \(\Thm\) through degree four are those of \(z_1^4,z_2^4\), and \(\partial_1^4\Thm(0)=-7/2\) is a unit.  By machine, \(W=\Thm\exp(\frac7{12}(z_1^4+z_2^4))\) satisfies \(\val[z_1^a z_2^b]W+(a+b)/8\ge0\) for \(a+b\le11\).
-\end{problem}
+\begin{theorem}[Theta products]\label{thm:products}
+Fix the field parameters, a non-split prime \(p\) and \(\eta\).
+There are \(\varpi\) with \(\val\varpi=1/(p-1)-\gamma_p\) and an integral array \(\lambda\), with \(\lambda_{e0}\) a unit for every odd \(e\) at inert \(p\), such that for every \(n\ge0\), every resolution on \(E^n\) integral above \(p\), and every \(H\in\Op[[y(\mu_i(z)):i]]\), the product \(\bigl(\prod_i\tth(\mu_i(z))^{c_i}\bigr)H\) has the normal form for \((I_p^\circ,([-p^e]\cdot)_e,\varpi,\lambda)\).
+\end{theorem}
 
 \section{The jet series of a standard datum}\label{sec:standard}
 
-A product formula transfers the calculation from the curve to the jet series used in Chapter~\ref{d2-chap}.  Use the standard data and scales of Definitions~\ref{d2-def:standard} and~\ref{d2-def:jet-series} on a standard positive definite space \(V\) over \(E\) with \(n\) coordinates, all signs \(+1\) and the identity matrix as adelic point (Section~\ref{ob-sec:spaces}).
+Use the standard data and scales of Definitions~\ref{d2-def:standard} and~\ref{d2-def:jet-series} on a standard positive definite space \(V\) over \(E\), with \(n\) coordinates and the identity as adelic point (Section~\ref{ob-sec:spaces}).
 
-\emph{The theta product of a standard datum.}
-Fix a prime \(p\), a ring homomorphism \(\eta\colon\C\to\C_p\), a nonzero denominator \(\delta\in\Oc_K\) and a standard datum \(\varphi\) of denominator \(\delta\) on \(V\).  There is a resolution \((w_i,c_i)\) on \(E^n\) whose finite adelic vectors \(\alpha_0^{-1}w_i\) are integral above \(p\), where \(\alpha_0\) is the finite idele of the Weil data.  The norm \(\delta\bar\delta\) is a positive integer.  The jet series of \(\varphi\) at scale \(\bar\delta\sqrt{2\pi/\sqrt d}/\Omega_0\), read through \(\eta\), is
+\emph{Theta product of a standard datum.}
+For any prime \(p\), fix a standard datum \(\varphi\) of denominator \(0\ne\delta\in\Oc_K\).
+The jet series of \(\varphi\) at scale \(\bar\delta\sqrt{2\pi/\sqrt d}/\Omega_0\), read through \(\eta\), is
 \[
- \left(\prod_i \tth(\mu_i(z))^{c_i}\right)^{\delta\bar\delta} H,
- \qquad H\in\Op[[y(\mu_i(z)):i]].
+  \left(\prod_i\tth(\mu_i(z))^{c_i}\right)^{\delta\bar\delta} H,
+  \qquad H\in\Op[[y(\mu_i(z)):i]],
 \]
-For \(p\nmid q_1\) the vectors \(w_i\) are integral above \(p\) and \(\lvert\eta(\cper)\rvert=1\) for the period factor \(\cper\) of Definition~\ref{d2-def:jet-series}.
-\emph{Status.} Read from the proof \cite{GL}.  For background on the theta group see Mumford \cite{Mu}, and for related integrality results on CM theta functions see Finis \cite{Fi}.
-
-The next problems give the two conclusions on standard data.
+for a resolution on \(E^n\), where \(\delta\bar\delta\) is a positive integer.
+The forms \(\eta(\cper)\mu_i\) have integral coefficients, and for \(p\nmid q_1\) the resolution is integral above \(p\) and \(\lvert\eta(\cper)\rvert=1\).
+The product formula uses Fourier inversion for theta functions \cite{GL,Mu}.
 
 \begin{problem}\label{pr:rescale}
-If \(F\) has the normal form with \(\varpi,\mathfrak l\), and \(c'\in\Op\), then \(F(c'z)\) has the normal form for the same partners, exponents and \(\varpi\), with coefficients \((c')^{(p^e+1)p^j}\mathfrak l_{e,j}\).  For \(c'=0\) the resulting series is integral and constant.
+If \(F\) has the normal form with \(\varpi,\lambda\), and \(c'\in\Op\), then \(F(c'z)\) has the normal form for the same partners, exponents and \(\varpi\), with coefficients \((c')^{(p^e+1)p^j}\lambda_{ej}\).
 \end{problem}
 
-\begin{problem}\label{pr:datum}
-For \(p\) non-split and \(c\in\Oc_\eta\), the jet series at scale \(c\cjet\) of a standard datum of denominator \(1\) has the normal form asserted in Theorem~\ref{thm:normal-form}.
-\end{problem}
+For a datum of denominator \(1\) at a non-split prime, Theorem~\ref{thm:products} applies to the product formula.
+To pass to scale \(c\cjet\) for \(\lvert\eta c\rvert\le1\), use Problem~\ref{pr:rescale} with \(c'=\eta(c\cper)\).
+
+\begin{theorem}[Normal form]\label{thm:normal-form}
+Let \(\chi_K(p)\ne1\), \(\varphi\) be a standard datum of denominator \(1\) and \(c\in\C\) with \(\lvert\eta c\rvert\le1\).
+The jet series of \(\varphi\) at scale \(c\cjet\), read in \(\C_p\) through \(\eta\), has the normal form of Section~\ref{pf-sec:count} for the exponents \(I_p^\circ\), the partner rule \(([-p^e]\cdot)_e\), some \(\varpi\) with \(\val\varpi=1/(p-1)-\gamma_p\), and some integral array of coefficients.
+\end{theorem}
 
 \begin{problem}\label{pr:jet-ring}
-Let \((\nu_i)_i\) be a finite family of linear forms in the variables \(z\), with coefficients in \(\Op\).  The ring generated by \(\Op[[y(d\nu_i(z)):i]]\) and by the series \(\tth(d\nu_i(z))\) and \(g'(d\nu_i(z))\) is closed under partial differentiation and has integral constant terms.  Deduce Theorem~\ref{thm:integral} for \(p\nmid q_1\).
+Let \((\nu_i)_i\) be a finite family of linear forms with coefficients in \(\Op\).
+The ring generated by \(\Op[[y(d\nu_i(z)):i]]\) and the series \(\tth(d\nu_i(z)),g'(d\nu_i(z))\) is closed under partial differentiation and has integral constant terms.
 \end{problem}
 
-Problem~\ref{pr:datum} gives the normal form used in Chapter~\ref{d2-chap}.  Problem~\ref{pr:jet-ring} gives jet integrality for \(p\nmid q_1\).
-\nopagebreak
-\begin{theorem}[Normal form]\label{thm:normal-form}
-Let \(\chi_K(p) \ne 1\), \(\varphi\) a standard datum of denominator \(1\) and \(c \in \C\) with \(\lvert \eta c \rvert \le 1\).  Then the jet series of \(\varphi\) at scale \(c\cjet\), read in \(\C_p\) through \(\eta\), has the normal form of Section~\ref{pf-sec:count} for the exponents \(I_p^\circ\), the partner rule \(([-p^e]\cdot)_e\), some \(\varpi\) with \(\val \varpi = 1/(p-1) - \gamma_p\), and some integral family of coefficients.
-\end{theorem}
+At scale \(\bar\delta d\cjet\), the product formula uses the forms \(d\nu_i\) with \(\nu_i=\eta(\cper)\mu_i\).
+Problem~\ref{pr:jet-ring} gives the following by taking constant terms of iterated partial derivatives.
 
 \begin{theorem}[Integrality]\label{thm:integral}
-If \(\delta \ne 0\) and \(\varphi\) is standard of denominator \(\delta\), then every jet of its jet series at scale \(\bar\delta d \cjet\), along a polynomial with coefficients in \(\Oc_\eta\), is integral at \(\eta\).
+If \(\delta\ne0\) and \(\varphi\) is standard of denominator \(\delta\), every jet of its jet series at scale \(\bar\delta d\cjet\), along a polynomial with coefficients in \(\Oc_\eta\), is integral at \(\eta\).
 \end{theorem}
-
-\emph{Status.} The case \(p\mid q_1\) of integrality is read from the proof.
-
-\paragraph{Inputs used.}
-From Section~\ref{nf-sec:curve} we used the one-curve expansion, integrality of the scaled parameter, and closure of \(\Op[[y]]\) under differentiation.  We took as given the ring-of-integers and idele formulas, and the theta product of a standard datum with its integrality and unit conditions away from \(q_1\).  Chapter~\ref{d2-chap} uses the resulting normal form to bound jets along products of minors.
 
 \begin{leanremark}
 \begin{sloppypar}
-In the Lean proof \cite{GL} (namespace \path{New.} omitted), the resolution and forms are \path{IsResolution} and \path{daggerForms}.  The integer ring comes from \path{Parameters.differentIdeal_eq_span_and_adjoin_eq_top}.  Problem~\ref{pr:products} gives \path{Parameters.exists_hasNormalForm}.  The idele formula is \path{Parameters.inv_alpha_apply}.  The product formula is \path{Parameters.exists_jetSeries_map_eq_thetaProd_pow_mul}.  The two assertions away from \(q_1\) are \path{Parameters.isIntegralAbove_of_finiteImage_mem} and \path{Parameters.norm_iota_periodFactor_eq_one}.  The two theorems are \path{Parameters.exists_hasNormalForm_jetSeries} and \path{Parameters.norm_jet_jetSeries_le_one}.
+The resolution and forms are \path{IsResolution} and \path{daggerForms} in \cite{GL}, with namespace \path{New.} omitted.
+The product formula is \path{Parameters.exists_jetSeries_map_eq_thetaProd_pow_mul}.
+The theorems correspond to \path{Parameters.exists_hasNormalForm}, \path{Parameters.exists_hasNormalForm_jetSeries} and \path{Parameters.norm_jet_jetSeries_le_one}.
 \end{sloppypar}
 \end{leanremark}
 
@@ -194,20 +197,22 @@ In the Lean proof \cite{GL} (namespace \path{New.} omitted), the resolution and 
 \section*{Hints}
 
 \begin{description}
-\item[\ref{pr:frame}--\ref{pr:three-seven}] Use the column embeddings and the binomial theorem.
-\item[\ref{pr:frobenius}] Compare the two maps on integral generators after clearing denominators prime to \(p\).  In the model reduce \(-p^e\) modulo \(4\).
-\item[\ref{pr:roots}] Use a geometric sum for two distinct embeddings.
-\item[\ref{pr:coupling-congruence}] Raise a linear form to the \(p^e\)-th power in the quotient where \(p=0\).
-\item[\ref{pr:products}] Problem~\ref{d1-pr:gamma-sum} and the scaled-parameter clause of the one-curve statement.
-\item[\ref{pr:jets}--\ref{pr:remove-three}] In SageMath use `\texttt{PowerSeriesRing}' with total-degree precision and \texttt{exp}.  Start with the differential equation for \(\wp_0\).  For the jets multiply the coefficients by the corresponding factorials.
-\item[\ref{pr:datum}] Compare the two scales using Definition~\ref{d2-def:jet-series}.
-\item[\ref{pr:jet-ring}] Apply the chain rule using Problem~\ref{nf-pr:jet-ring}.  For the jets use the product formula and Problem~\ref{nf-pr:derivatives}.
+\item[\ref{pr:frame}] Use the column embeddings to compute \(AA^*\).
+\item[\ref{pr:five}] Apply the binomial theorem modulo \(5\).
+\item[\ref{pr:three-seven}] Compare the two squares.
+\item[\ref{pr:jets}] Find \(g_0\) through degree six from \(\wp_0''\), then expand the logarithm of the product.
+\item[\ref{pr:frobenius}] Compare the maps on \(\zeta_{q_1}\) and \(\sqrt{-d}\), after clearing denominators prime to \(p\).  On \(\Oc_K/p\) at an inert prime the odd Frobenius acts by conjugation.  At \(p=d\) both images of \(\sqrt{-d}\) vanish modulo \(\pi_d\).
+\item[\ref{pr:coupling-congruence}] Contract the resolution identity with \(z\).  Use Frobenius modulo \(\pi_p\), where \(p=0\) and \(c_i^{p^j}=c_i\).
+\item[\ref{pr:exponent}] Substitute the forms into the one-curve congruence.  Use Problem~\ref{d1-pr:gamma-sum} and Legendre's formula for the exponential of the difference.
+\item[\ref{pr:products}] Apply the one-curve factorization and scaled-parameter clause after substitution of each integral form.
+\item[\ref{pr:rescale}] Use homogeneity as in Problem~\ref{pf-pr:coupling}(i).
+\item[\ref{pr:jet-ring}] Use the chain rule and Problem~\ref{nf-pr:jet-ring}.
 \end{description}
 
-\begin{thebibliography}{GL}
-\bibitem[Fi]{Fi} T.~Finis, \emph{Divisibility of anticyclotomic \(L\)-functions and theta functions with complex multiplication}, Ann. of Math.  \textbf{163} (2006), 767--807.
+\begin{thebibliography}{ATAEC}
+\bibitem[ATAEC]{ATAEC} J.~H.~Silverman, \emph{Advanced Topics in the Arithmetic of Elliptic Curves}, Springer, 1994.
 \bibitem[GL]{GL} L.~Sernau, \emph{GRH for Dirichlet \(L\)-functions, in Lean~4}, \url{https://github.com/lsernau/grh-lean}, commit \texttt{72fead1}, readable edition \texttt{grh/}.
 \bibitem[Mu]{Mu} D.~Mumford, \emph{On the equations defining abelian varieties.  I}, Invent.  Math.  \textbf{1} (1966), 287--354.
-\bibitem[Wa]{Wa} L.~C.~Washington, \emph{Introduction to Cyclotomic Fields}, 2nd ed., Springer, 1997.
+\bibitem[Ne]{Ne} J.~Neukirch, \emph{Algebraic Number Theory}, Springer, 1999.
 \end{thebibliography}
 \end{document}
