@@ -508,9 +508,17 @@
     const toggle = solutionLink("Write solution");
     const viewer = make("div", "solution-preview solution-viewer mathjax_ignore");
     viewer.hidden = true;
-    area.append(view, toggle, viewer);
+    // While the editor is open, Done and the save status take the place
+    // of the links in this row.
+    const actions = make("span", "solution-actions");
+    actions.hidden = true;
+    const done = solutionLink("Done");
+    const status = make("span", "solution-status");
+    status.setAttribute("role", "status");
+    actions.append(done, status);
+    area.append(view, toggle, actions, viewer);
     problem.append(area);
-    let editor, input, note, preview, status, timer, revision = 0, viewRevision = 0;
+    let editor, input, note, preview, timer, revision = 0, viewRevision = 0;
     let saved = "";
     let dirty = false;
     const change = make("div", "solution-statement-change");
@@ -617,6 +625,8 @@
       clearTimeout(timer);
       revision++;
       editor.hidden = true;
+      actions.hidden = true;
+      status.textContent = "";
       preview.replaceChildren();
       change.hidden = true;
       toggle.hidden = false;
@@ -635,12 +645,7 @@
         input.setAttribute("aria-label", `Solution for ${label} (Markdown and TeX)`);
         input.placeholder = "Markdown and TeX";
         preview = make("div", "solution-preview mathjax_ignore");
-        const actions = make("div", "solution-actions");
-        const done = solutionLink("Done");
-        status = make("span", "solution-status");
-        status.setAttribute("role", "status");
-        actions.append(done, status);
-        editor.append(note, input, preview, actions);
+        editor.append(note, input, preview);
         area.append(editor);
         input.addEventListener("input", () => {
           grow();
@@ -661,6 +666,7 @@
         status.textContent = saved ? "Saved" : "";
         hideViewer();
         editor.hidden = false;
+        actions.hidden = false;
         toggle.hidden = true;
         view.hidden = true;
         grow();
