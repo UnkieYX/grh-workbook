@@ -221,7 +221,9 @@ export function startSync({endpoint, storage, isProgressKey, stampPrefix, backup
   async function download(id, key) {
     const {status, etag, body} = await request(id, {}, async response => {
       const status = response.status;
-      const etag = response.headers.get("ETag");
+      // Cloudflare weakens the ETag (W/"...") when it compresses a response.
+      // The Worker compares If-Match with the strong tag.
+      const etag = response.headers.get("ETag")?.replace(/^W\//, "");
       return {status, etag, body: status === 200 && etag ? await response.text() : null};
     });
     if (status === 404) return null;

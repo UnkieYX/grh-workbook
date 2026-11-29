@@ -255,6 +255,26 @@ test("client reruns a 412 against the latest cloud snapshot and uploads the merg
   assert.match(status.textContent, /^Synced/);
 });
 
+test("client strips the weak ETag prefix that Cloudflare adds when compressing", {timeout: 5000}, async t => {
+  const remote = await cloud();
+  const traffic = [];
+  await remote.store({});
+  const {advance, status} = client(t, async (address, options) => {
+    const response = await remote.fetch(address, options);
+    traffic.push([options.method ?? "GET", response.status]);
+    const etag = response.headers.get("ETag");
+    if (!etag) return response;
+    const headers = new Headers(response.headers);
+    headers.set("ETag", "W/" + etag);
+    return new Response(response.body, {status: response.status, headers});
+  }, [[mark, "1"], [stampPrefix + mark, "10"]]);
+
+  await advance(0);
+  assert.deepEqual(traffic, [["GET", 200], ["PUT", 200]]);
+  assert.deepEqual(await remote.entries(), {[mark]: [10, "1"]});
+  assert.match(status.textContent, /^Synced/);
+});
+
 test("client backs up replaced values and leaves newer cloud entries intact", {timeout: 5000}, async t => {
   const remote = await cloud();
   const newer = {[solution]: [20, "Newer cloud solution"], [mark]: [20, null]};
