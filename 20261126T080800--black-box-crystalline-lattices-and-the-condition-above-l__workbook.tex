@@ -105,7 +105,6 @@ If \(n^-\) is the number of negative jumps, counted with multiplicity, then
 \]
 \end{theorem}
 
-Rank and finite generation are read from the proof \cite{GL}.
 Write \(H^1_f(F_v,L)=Z_f(L)/B^1(F_v,L)\). The classical rational local
 condition \(H^1_f(F_v,V)\) is the kernel of extension of scalars to
 \(\Bcris\) on \(H^1(F_v,V)\). The map from \(H^1(F_v,L)\) to \(H^1(F_v,V)\)
@@ -114,7 +113,8 @@ pulls back the rational local condition to \(H^1_f(F_v,L)\) and induces
 Bloch and Kato give the rational condition and its inverse image
 \cite[\S3]{BK}. The comparison of period rings in
 Definition~\ref{def:crystalline} also gives the same kernel on cohomology
-\cite{Co}. For the trivial representation the
+\cite{Co}. The rank formula follows from the dimension of \(H^1_f(F_v,V)\)
+\cite[Corollary~3.8.4]{BK} by adding coboundaries. For the trivial representation the
 rational condition consists of unramified homomorphisms, which factor
 through \(G_{F_v}\) modulo inertia. For \(\Q_\ell(1)\) the rational
 condition is the image under the Kummer map of the units of \(F_v\)
@@ -168,9 +168,6 @@ For a Tate twist over \(\Q_\ell\) the product is \(\ell^{3n}\) for every \(e\).
 
 \section{Orthogonality}\label{sec:duality}
 
-Local duality converts a restriction on cup products into a bound on an index
-of crystalline cocycles.
-
 \begin{theorem}[Crystalline local duality]\label{thm:duality}
 Let \(L\) be potentially crystalline, let \(L'=L^*(1)\), and put
 \(V'=L'\otimes_{\Z_\ell}\Q_\ell\).
@@ -182,38 +179,36 @@ exact annihilators.
 The annihilator statement is the lattice form of the classical rational
 duality of Bloch and Kato \cite[Proposition~3.8]{BK}.
 
-For the index form keep \(L\) and \(L'\) as in Theorem~\ref{thm:duality}
-and let \(n\ge 0\) be an integer. Let \(\mathcal Q\) be an additive
-subgroup of maps \(G_{F_v}\to L'\), and \(\mathcal S\) an additive subgroup
-of \(Z^1(F_v,L/\ell^n L)\). Suppose the cup product of every
-\(s\in\mathcal S\cup\mathrm{red}_n Z_f(L)\) with \(\mathrm{red}_n c\) for
-every \(c\in\mathcal Q\), evaluated in the group \(\mu_{\ell^n}\) of
-\(\ell^n\)-th roots of unity, is the coboundary of a continuous \(1\)-cochain
-in the discrete \(G_{F_v}\)-module \(\overline{\Q}_\ell^\times\). Then
+Keep \(L\) and \(L'\) as in Theorem~\ref{thm:duality}. For \(n\ge 1\) put \(M=L/\ell^n L\) and \(M'=L'/\ell^nL'\).
+Cup product and the local invariant pair \(Z^1(F_v,M)\) with \(Z^1(F_v,M')\)
+through the perfect pairing on their cohomology groups
+(Theorem~\ref{bg-thm:local-duality}).  On \(H^2\) the local invariants
+identify the map from \(\Z_\ell(1)\) to \(\Q_\ell(1)\) with
+\(\Z_\ell\hookrightarrow\Q_\ell\), by inverse limit and inverting \(\ell\).
+Here finiteness of \(H^1(F_v,\mu_{\ell^n})\) makes the derived inverse
+limit vanish.
+
+\begin{problem}\label{pr:crystalline-annihilators}
+The images
+\(\mathrm{red}_n Z_f(L)\) and \(\mathrm{red}_n Z_f(L')\) are exact
+annihilators in the pairing on cocycles.
+\end{problem}
+
+\begin{problem}\label{pr:crystalline-index}
+Let \(\mathcal S\subseteq Z^1(F_v,M)\) and let \(\mathcal Q\) be an
+additive subgroup of maps \(G_{F_v}\to L'\).  Suppose \(\mathcal S\) is
+orthogonal to \(\mathrm{red}_n(Z_f(L')\cap\mathcal Q)\) in the pairing on
+cocycles.  Then
 \[
   [\mathcal S:\mathcal S\cap \mathrm{red}_n Z_f(L)]
-  \ \mid\ [Z_f(L'):Z_f(L')\cap\mathcal Q] .
+  \ \mid\ [Z_f(L'):Z_f(L')\cap\mathcal Q],
 \]
-An index of an infinite quotient is recorded as zero.
-The index form is read from the proof \cite{GL}.
-
-For the finite example take \(F_v=\Q_\ell\) and \(\ell\) odd. The two
-modules are \(M=\Z/\ell\) with trivial action, and its dual \(\mu_\ell\).
-
-\begin{problem}\label{pr:finite-counts}
-Both first cohomology groups have order \(\ell^2\). The cocycle groups
-of \(M\) and \(\mu_\ell\) have orders \(\ell^2\) and \(\ell^3\),
-respectively. For \(\ell=5\) the cocycle orders are \(25\) and \(125\).
+with the right-hand index recorded as zero if infinite.
 \end{problem}
 
-\begin{problem}\label{pr:finite-annihilators}
-The reductions modulo \(\ell\) of \(Z_f(\Z_\ell)\) and \(Z_f(\Z_\ell(1))\)
-are exact annihilators for the pairing of \(Z^1(\Q_\ell,M)\) and
-\(Z^1(\Q_\ell,\mu_\ell)\) induced by cup product and the local invariant.
-Their orders are \(\ell\) and \(\ell^2\), respectively, and their images in
-cohomology are the unramified classes and the Kummer classes of units.
-For \(\ell=5\) the two orders are \(5\) and \(25\).
-\end{problem}
+A cup product in \(\mu_{\ell^n}\) that becomes a coboundary in
+\(\overline{\Q}_\ell^\times\) has zero local invariant, by Hilbert~90
+and the Kummer sequence.
 
 \section{Modules over the Kisin ring}\label{sec:kisin}
 
@@ -394,13 +389,13 @@ For \(e=1\) and a basis vector \(y\) of \(L\),
 For the crystalline conditions and the equation defining \(Z_f(L)\),
 see \cite{GL}. The rank formula is
 \path{crysCocycles.finrank_eq} in \path{BlochKato.lean}.
-For the index see \path{relIndex_dvd_of_orthogonal} in
+For the index bound of Problem~\ref{pr:crystalline-index}, see \path{relIndex_dvd_of_orthogonal} in
 \path{CrystallineDuality.lean}.
 \end{leanremark}
 
 \paragraph{What was taken as given.}
 The inputs are the classical crystalline period and jump facts, the
-Bloch--Kato local conditions, the integral rank and index statements,
+Bloch--Kato local conditions, the integral rank statement,
 the Breuil--Kisin module and the chart frame, and the two limit statements.
 
 {\small
@@ -422,6 +417,10 @@ the Breuil--Kisin module and the chart frame, and the two limit statements.
 \begin{description}
 \item[\ref{pr:negative}] Use \(\Z_\ell^\times=\mu_{\ell-1}\times(1+\ell\Z_\ell)\) to find the least valuation of
 \(\chi_{\mathrm{cyc}}(g)^e-1\).
+\item[\ref{pr:reduction}] Use saturation in Theorem~\ref{thm:rank}.
+\item[\ref{pr:dual-jump}] Dualize the Hodge--Tate decomposition and twist by \(\Z_\ell(1)\).
+\item[\ref{pr:crystalline-annihilators}] Reduce rational orthogonality using the injection on \(H^2\).  Both reductions contain the coboundaries.  Compare the product of the two orders from Problem~\ref{pr:dual-jump} with \(\#H^1(F_v,M)\) times the orders of the two coboundary groups.
+\item[\ref{pr:crystalline-index}] Restrict the pairing to \(\mathcal S\) and \(\mathrm{red}_n Z_f(L')\), then quotient the second group by \(\mathrm{red}_n(Z_f(L')\cap\mathcal Q)\).
 \item[\ref{pr:chart-period}] Start with \(j=1\).
 \item[\ref{pr:chart-tate}] Evaluate a chart functional on a basis of \(L\).
 \end{description}

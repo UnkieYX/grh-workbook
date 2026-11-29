@@ -8,7 +8,6 @@
 \externaldocument[ob-]{20261126T040100--spaces-forms-and-twists__workbook}
 \externaldocument[dp-]{20261126T030900--denominators-of-projections-to-lifts__workbook}
 \externaldocument[tw-]{20261126T031000--twists-with-few-congruences__workbook}
-\externaldocument[c3-]{20261126T050600--the-exchange-identity__workbook}
 \externaldocument[l3-]{20261126T050900--hecke-values-as-norms-of-lifts__workbook}
 \externaldocument[w2-]{20261126T060600--lengths-as-values-of-polynomials__workbook}
 \externaldocument[w3-]{20261126T060700--tied-primes__workbook}
@@ -23,7 +22,6 @@
 \renewcommand{\thesection}{\thechap.\arabic{section}}
 \theoremstyle{definition}
 \newtheorem{problem}{Problem}[section]
-\newtheorem{definition}{Definition}[section]
 \theoremstyle{plain}
 \newtheorem{theorem}{Theorem}[section]
 \theoremstyle{remark}
@@ -42,7 +40,6 @@
 \newcommand{\Nc}{\mathcal{N}}
 \newcommand{\St}{\mathrm{St}}
 \newcommand{\bd}{\mathrm{bd}}
-\newcommand{\ms}{\mathrm{ms}}
 \newcommand{\alg}{\mathrm{alg}}
 \newcommand{\Fr}{\mathrm{Fr}}
 \newcommand{\Cl}{\mathrm{Cl}}
@@ -61,12 +58,12 @@
 \refstepcounter{chap}\label{chap}
 
 \paragraph{Prerequisites.}
-Weierstrass functions and local torsion \cite[Thm.~VII.3.4, Prop.~VII.4.1]{Si1}; cyclic norms \cite{La}.  Chapter~\ref{ec-chap}: Probs.~\ref{ec-pr:wp-laurent}, \ref{ec-pr:square}, \ref{ec-pr:varpi}, \ref{ec-pr:hurwitz}.  Chapter~\ref{da-chap}: the data \(D\) (\(E\) with \(f\) infinite places, \(r\), \(m\), \(M = p_0p_1\), \(N\)).  Chapter~\ref{ob-chap}: \(\val\), \(\val_+\), \(\Oc^{[q]}\); \(\Mcal\), \(\Nc\) (\S\ref{ob-sec:chosen}), gauge (Def.~\ref{ob-def:gauge}), tame characters and twists (\S\ref{ob-sec:twists}), \(\upsilon\) (\S\ref{ob-sec:characters}), critical pairs and ratios (Def.~\ref{ob-def:pair}).  Chapter~\ref{dp-chap}: \(G_E := \mathrm{Gal}(\bar{\Q}/E)\), \(s_w\), \(\mathrm{Art}\), \(\val_\ell\) (\S\ref{dp-sec:statement}), \(\mathrm{tw}_\ell\) (Def.~\ref{dp-def:clearing-bound}), \(\hat\xi\) and auxiliary twists (Def.~\ref{dp-def:aux-twist}), Defs.~\ref{dp-def:main-summand-like}, \ref{dp-def:selmer-bound}.  Chapter~\ref{l3-chap}: \(\phi_{P,\xi}\), \(d_P\), \(\alg_P\), Thm.~\ref{l3-thm:pair}.  Chapter~\ref{c3-chap}: \(\mathrm{ex}_h\) (Def.~\ref{c3-def:exchange-factor}).  Chapter~\ref{w2-chap}: characters for \(Q\), \(\Cl_Q\), Stickelberger systems (Defs.~\ref{w2-def:chi}, \ref{w2-def:system}), Probs.~\ref{w2-pr:euler-line}, \ref{w2-pr:ratio-from-system}, Thm.~\ref{w2-thm:polynomials}; Chapter~\ref{w3-chap}: Thm.~\ref{w3-thm:tied}; Chapter~\ref{tw-chap}: Thm.~\ref{tw-thm:twisting}.
+Weierstrass functions and local torsion \cite[Thm.~VII.3.4, Prop.~VII.4.1]{Si1}; cyclic norms \cite{La}.  Chapter~\ref{ec-chap}: Probs.~\ref{ec-pr:wp-laurent}, \ref{ec-pr:square}, \ref{ec-pr:varpi}, \ref{ec-pr:hurwitz}.  Chapter~\ref{da-chap}: the data \(D\) (\(E\) with \(f\) infinite places, \(r\), \(m\), \(M = p_0p_1\), \(N\)).  Chapter~\ref{ob-chap}: \(\val\), \(\val_+\), \(\Oc^{[q]}\); \(\Mcal\), \(\Nc\) (\S\ref{ob-sec:chosen}), gauge (Def.~\ref{ob-def:gauge}), tame characters and twists (\S\ref{ob-sec:twists}), \(\upsilon\) (\S\ref{ob-sec:characters}), critical pairs and ratios (Def.~\ref{ob-def:pair}).  Chapter~\ref{dp-chap}: \(G_E := \mathrm{Gal}(\bar{\Q}/E)\), \(s_w\), \(\mathrm{Art}\), \(\val_\ell\) (\S\ref{dp-sec:statement}), \(\mathrm{tw}_\ell\) (Def.~\ref{dp-def:clearing-bound}), \(\hat\xi\) and auxiliary twists (Def.~\ref{dp-def:aux-twist}), Defs.~\ref{dp-def:main-summand-like}, \ref{dp-def:selmer-bound}.  Chapter~\ref{l3-chap}: \(\phi_{P,\xi}\), \(d_P\), \(\alg_P\), Thm.~\ref{l3-thm:pair}.  Chapter~\ref{w2-chap}: characters for \(Q\), \(\Cl_Q\), Stickelberger systems (Defs.~\ref{w2-def:chi}, \ref{w2-def:system}), Prob.~\ref{w2-pr:ratio-from-system}, Thm.~\ref{w2-thm:polynomials}; Chapter~\ref{w3-chap}: Thm.~\ref{w3-thm:tied}; Chapter~\ref{tw-chap}: Thm.~\ref{tw-thm:twisting}.
 
 \medskip
 In the twisting theorem (Theorem~\ref{tw-thm:twisting} of Chapter~\ref{tw-chap}), fix the data \(D\) of Chapter~\ref{da-chap}, a prime \(\ell\), \(\iota \colon \C \simeq \Ql\), and a finite family \(R_i\) of main-summand-like \(\ell\)-adic representations of \(G_E\) (Definition~\ref{dp-def:main-summand-like}).  Write \(\mathrm{tw}_\ell := (4f + 3)r\,\val_\ell(\Nc) + 2^{-\ell}\), as in Definition~\ref{dp-def:clearing-bound}.  The theorem gives one \(m\)-fold twist \(\vartheta\) such that, for each \(1 \le j \le m\), \(\vartheta^j\) is auxiliary with ramification at most \(\mathrm{tw}_\ell\) (Definition~\ref{dp-def:aux-twist}), every twisted representation \(\widehat{\vartheta^j}R_i\) has Selmer bound \(\mathrm{tw}_\ell\) (Definition~\ref{dp-def:selmer-bound}), and \(\val_+(\iota(R_P(\vartheta^j, \epsilon))) \le \mathrm{tw}_\ell\) for every ramified critical pair \(P = (\nu, z)\) and each sign \(\epsilon = \pm 1\).  The proof uses a Stickelberger system for each ramified pair and sign, the polynomial input of Theorem~\ref{w2-thm:polynomials}, and the simultaneous choice of roots of unity in Chapter~\ref{tw-chap}.
 
-How do twisted partial Hecke \(L\)-values give a measure (Definition~\ref{def:measure}) whose coefficients at modulus \(Q\) are integral away from \(\Nm Q\)?  How does this measure give elements \(\St_Q \in \Zl[\Cl_Q]\) obeying Euler-factor insertion, and where does the construction use ramification at a chosen place \(w_0 \in \Mcal\) away from \(\ell\)?  This chapter works out unramified and ramified models over \(\Q(\ii)\), defines the measure of a critical pair, and states Theorem~\ref{thm:pair-system}.
+At fixed modulus \(Q\), the lift norm for \(z\ge 2\) and the squared period for \(z=1\) give coefficients in the norm-one class group algebra.  Euler-factor insertion relates these coefficients as the modulus varies.
 
 Throughout, \(\ell\) is a prime, \(\val\) is the valuation of \(\Ql\) with \(\val(\ell) = 1\) and \(\val(0) = \infty\), \(\Zl\) is its valuation ring, \(\val_+ := \max(\val, 0)\), \(\lVert y\rVert := \ell^{-\val(y)}\), and \(\val_\ell\) is the \(\ell\)-adic valuation on \(\Q\); inner products \(\langle\cdot, \cdot\rangle\) are conjugate-linear in the first variable.
 
@@ -139,64 +136,60 @@ The next problem identifies \(\chi(\St^\nu_q)/1(\St^\nu_\varnothing)\) with an \
 \textup{(c)} By machine, the product of \(\chi(\St^\nu_{13})/1(\St^\nu_\varnothing)\) over the two characters \(\chi\) of order \(3\) is \(62939569/13^7 = 7^2\cdot 11\cdot 23\cdot 5077/13^7\), and both order-\(3\) ratios are \(3\)-adic units.
 \end{problem}
 
-\section{Measures and Stickelberger systems}\label{sec:measures}
+\section{Signed coefficients}\label{sec:measures}
 
-We return to the data \(D\) of Chapters~\ref{da-chap} and~\ref{ob-chap}: the CM field \(E\) with infinite places \(\Phi\), \(M = p_0p_1\), \(N\), \(\Mcal\), \(\Nc\), tame characters \(\tau\) of modulus \(Q_\tau\) and norm \(\Nm Q_\tau\) (\S\ref{ob-sec:twists}; \(\tau\) is a tame character below), twists \(\xi\), and critical pairs \(P = (\nu, z)\) of negative weight \(\mathrm{wt}_P \colon \Phi \to \Z_{\ge 0}\) (ramified when the tame part of \(\nu\) is nontrivial precisely on \(\Mcal\)), with \(L^S(z, \mu)\) and \(R_P(\xi, \epsilon) = \lvert L^{\Mcal \cup Q_\xi}(z, (\nu\xi^{\epsilon})^{-1})\rvert / \lvert L^{\Mcal}(z, \nu^{-1})\rvert\) (Definition~\ref{ob-def:pair}).  Put \((L_z, n_z) := ([0, 1], 2)\) if \(z = 1\) and \(([z], 1)\) if \(z \ge 2\); for \(v \notin \Mcal \cup \bar\Mcal \cup Q_\tau \cup \bar Q_\tau\), let \(c_v(\nu\tau)\) be the value of \(x \mapsto (\nu\tau)(x/\bar x)\) at a uniformizer at \(v\).  The following definition states the axioms of a measure.
+Use the data of Chapter~\ref{ob-chap}, a ramified critical pair \(P=(\nu,z)\), and an isomorphism \(\iota\colon\C\simeq\Ql\).  Let \(\Sigma_0\) consist of the places dividing \(\ell MN\), and let \(g_0=s_{w_0}\) for \(w_0\in\Mcal\) prime to \(\ell\).  For \(Q\) admissible for \(\Sigma_0\), write \(q_Q=\Nm Q\).  A tame character \(\tau\) of modulus \(Q\) is evaluated with the tests at all places of \(Q\), including those where its tame part is trivial.  Write \([u]\in\Cl_Q\) for the class of a norm-one finite idele \(u\).  Every character of \(\Cl_Q\) is \( [u]\mapsto\iota(\tau(u))^{-1}\) for a tame character \(\tau\) of modulus \(Q\), by restriction to the norm-one units at each split place of \(Q\).  We write \(\hat\tau\) also for this character of \(\Cl_Q\), in accordance with the Artin formula of Definition~\ref{dp-def:aux-twist}.
 
-\begin{definition}\label{def:measure}
-Let \(P = (\nu, z)\) be a critical pair.  A \emph{measure} of \(P\) is a function \(\ms_P\) from tame characters to \(\C\) such that:
-\begin{enumerate}
-\item \(\ms_P(1) \ne 0\), where \(1\) is the trivial tame character (\(Q_1 = \varnothing\));
-\item for every modulus \(Q\) of a tame character, there are finitely many norm-one ideles \(u_i\) of \(E\) and \(c_i \in \Oc^{[\Nm Q]}\) such that \(\ms_P(\tau) = \sum_i c_i\,\tau(u_i)\) whenever \(Q_\tau = Q\);
-\item if \(\tau, \tau'\) have the same underlying character and tame part and \(Q_{\tau'} = Q_\tau \cup \{v\}\) for \(v \notin Q_\tau\), then
+For \(z\ge 2\), write \(A_{P,Q}(\tau)=\alg_P(\tau)\), the squared lift norm scaled by \(\Nc d_P^2/q_Q^{2z-1}\) (Theorem~\ref{l3-thm:pair}).  At fixed \(Q\) the lift is \(\sum_i\tau(u_i)^{-1}K_i\), where \(u_i=\det g_i\) for source representatives \(g_i\) and \(K_i\) is the scaled theta kernel at \(g_i\) for the trivial character at modulus \(Q\) \cite[Measured norm of the line lift]{Liu}.  Let \(B_{ij}\) be the class sum of \(\langle K_i(h),K_j(h)\rangle\), with weights the inverse orders of the stabilizers.  Set \(c_{ij}:=\Nc d_P^2 B_{ij}/q_Q^{2z-1}\).  These coefficients are integral away from \(q_Q\), by the gauge bound on \(d_P K_i\), Gram integrality and the divisibility of the stabilizer orders by \(\Nc\) (Chapter~\ref{l3-chap}).
+
+For \(z=1\), take the determinant theta period \(\Lambda_Q(\tau)\) on the standard definite group of rank \(2\), for \(\nu\tau\upsilon\), with determinant exponents \(\mathrm{wt}_P(\sigma)-1\) and modulus \(\prod_{w\in\Mcal}w^2\prod_{w\in Q}w\).  Its class sum gives \(\Nc N_P\Lambda_Q(\tau)=\sum_i a_i\tau(u_i)\), where \(i\) runs over the class representatives and invertible residue classes in the period, and \(u_i\) is the determinant of the class representative multiplied by a split integral lift of the residue class.  Each \(a_i\) is the point kernel scaled by \(\Nc N_P\) and divided by the class stabilizer order.  The integral jet bound gives a nonzero scale \(N_P\) independent of \(Q\) and \(\tau\) for which all \(a_i\) are integral away from \(q_Q\) \cite[Integral coefficients of the rank-two norm]{Liu}.  Set \(A_{P,Q}(\tau):=|\Nc N_P\Lambda_Q(\tau)|^2\) and \(c_{ij}:=a_i\bar a_j\).  The coefficients \(c_{ij}\) are integral away from \(q_Q\) since the bound holds at every embedding.
+
+For either choice of \(c_{ij}\) and \(\epsilon=\pm1\), set
 \[
-  \ms_P(\tau') = \ms_P(\tau) \prod_{e \in L_z} \prod_{\epsilon = \pm 1} \bigl(1 - c_v(\nu\tau)^{\epsilon}\,(\#k_v)^{-e}\bigr) ;
+  \Theta_{\epsilon,Q}:=\sum_{i,j}\iota(c_{ij})\,[(u_i/u_j)^{-\epsilon}]
+  \in\Zl[\Cl_Q].
 \]
-\item for every twist \(\xi\), \(\ms_P(\xi) = \ms_P(1)\,(\Nm Q_\xi)^{n_z - 1}\,R_P(\xi, 1)^{n_z}\).
-\end{enumerate}
-\end{definition}
 
-Fix \(\iota \colon \C \simeq \Ql\), let \(\Sigma_0\) be the finite places of \(E\) dividing \(\ell MN\), let \(w_0 \in \Mcal\) not divide \(\ell\), and let \(g_0 = s_{w_0}\) be its tame generator (\S\ref{dp-sec:statement}).  A character \(\chi\) for \(Q\) has \(\chi([y/\bar y]) = \chi(\mathrm{Art}\,y)\) on \(\Cl_Q\) (\S\ref{w2-sec:systems}), and \(\hat\xi(\mathrm{Art}\,y) = \iota(\xi(y/\bar y))^{-1}\) (Definition~\ref{dp-def:aux-twist}); for \(\epsilon = \pm 1\), \(\xi^{\epsilon}\) denotes the tame character of modulus \(Q_\xi\) with character \(\xi^{\epsilon}\) and tame part \((\psi_w^{\epsilon})\).  The next problem bounds \(\bd(\St) = \val(1(\St_\varnothing)) + 2\,\#L\,\val(\alpha(g_0) - 1)\) at a root of unity \(\alpha(g_0) \ne 1\).
+\begin{problem}\label{pr:signed-class-sum}
+For every tame character \(\tau\) of modulus \(Q\), the signed class sum satisfies
+\[
+  \hat\tau(\Theta_{\epsilon,Q})=\iota\bigl(A_{P,Q}(\tau^\epsilon)\bigr),
+\]
+where \(\tau^\epsilon\) is taken at modulus \(Q\).
+\end{problem}
+
+\section{The Stickelberger systems}\label{sec:systems}
+
+Let \((L_z,n_z)=([z],1)\) for \(z\ge2\) and \(([0,1],2)\) for \(z=1\).  The norm formulas give \(A_{P,\varnothing}(1)\ne0\) and, for a twist \(\xi\) of modulus \(Q\),
+\[
+  A_{P,Q}(\xi^\epsilon)
+  =A_{P,\varnothing}(1)\,q_Q^{n_z-1}R_P(\xi,\epsilon)^{n_z}.
+\]
+For \(z\ge2\) this is Theorem~\ref{l3-thm:pair}; for \(z=1\) the functional equation gives the factor \(q_Q\) in the squared period ratio \cite[the determinant period ratio]{Liu}.
+
+For a character \(\tau\) at \(Q\), write \(\tau'\) for the same character at \(Q\cup\{v\}\) when \(v\notin Q\) and \(Q\cup\{v\}\) is admissible.  Put \(a=(\nu\tau)(y_v/\bar y_v)\) for a uniformizer idele \(y_v\) at \(v\), and \(q_v=\#k_v\).  If \(z\ge2\), the lift norm formula at the two moduli gives the multiplier \(\prod_{\delta=\pm1}(1-a^\delta q_v^{-z})\) on \(A_{P,Q}(\tau)\), by deletion of the Euler factors at \(v,\bar v\).  If \(z=1\), the local period test gives \(\Lambda_{Q\cup\{v\}}(\tau')=(1-a^{-1})(1-a^{-1}q_v^{-1})\Lambda_Q(\tau)\) \cite[Doubling and the local integrals]{Liu}.
+
+Let \(\alpha\) be the \(\ell\)-adic avatar of \(x\mapsto\nu(x/\bar x)^{-\epsilon}\).  It is unramified outside \(\Sigma_0\), and \(\alpha(g_0)\) is a nontrivial root of unity of order dividing \(\#k_{w_0}-1\) by the ramification of \(P\) at \(w_0\).  For \(b_v\) and arithmetic Frobenius as in Section~\ref{w2-sec:systems}, the inverse uniformizer gives \(\alpha(\Fr_v)\hat\tau(b_v)=\iota\bigl((\nu\tau^\epsilon)(y_v/\bar y_v)^\epsilon\bigr)\).
+
+\begin{problem}\label{pr:signed-insertion}
+With the list \(L_z\) and character \(\alpha\), the \(\Theta_{\epsilon,Q}\) satisfy the pushforward identity of Definition~\ref{w2-def:system}.
+\end{problem}
 
 \begin{problem}\label{pr:root-val}
 For every \(n \ge 1\), \(\prod_{\zeta^n = 1,\, \zeta \ne 1} (1 - \zeta) = n\) in \(\Ql\), so every \(u \ne 1\) in \(\Ql\) with \(u^n = 1\) satisfies \(\val(u - 1) \le \val_\ell(n)\).  Hence any Stickelberger system \(\St\) for \((\Sigma_0, g_0)\) with \(\alpha(g_0)^{\#k_{w_0} - 1} = 1\) and \(\#L \le 2\) satisfies \(\bd(\St) \le \val(1(\St_\varnothing)) + 4\val_\ell(\#k_{w_0} - 1)\).
 \end{problem}
 
-The next problem passes from a measure at a fixed modulus prime to \(\ell\) to \(\Zl[\Cl_Q]\).
-
-\begin{problem}\label{pr:measure-to-st}
-Every finite idele \(u\) of \(E\) with \(u\bar u = 1\) equals \(y/\bar y\) for a finite idele \(y\).  Let \(\ms_P\) be a measure of \(P\), \(\epsilon = \pm 1\), and \(Q\) the modulus of a tame character with \(\ell \nmid \Nm Q\); write \(\ms_P(\tau) = \sum_i c_i\,\tau(u_i)\) on modulus \(Q\), with finite part \(y_i/\bar y_i\) for each \(u_i\).  Then \(\St_Q := \sum_i \iota(c_i)\,\bigl[(y_i/\bar y_i)^{-\epsilon}\bigr] \in \Zl[\Cl_Q]\), and \(\hat\xi(\St_Q) = \iota(\ms_P(\xi^{\epsilon}))\) for every tame character \(\xi\) of modulus \(Q\) whose \(\hat\xi\) is a character for \(Q\).
-\end{problem}
-
-\section{Norms of lifts, a period at \texorpdfstring{\(1\)}{1}, and the systems of the ratios}\label{sec:systems}
-
-Let \(P = (\nu, z)\) be a critical pair with \(z \ge 2\), with lift \(\phi_{P,\tau}\) in rank \(2z\), denominator \(d_P\), and \(\alg_P(\tau) = \Nc\,d_P^2\,\lVert\phi_{P,\tau}\rVert^2/(\Nm Q_\tau)^{2z-1} \in \Oc^{[\Nm Q_\tau]}\) satisfying \(R_P(\tau, 1) = \alg_P(\tau)/\alg_P(1)\) (Theorem~\ref{l3-thm:pair}).  For tame characters \(\tau\) of a fixed modulus \(Q\), the proof writes the value of the lift at each finite adelic point \(h\) of the target as \(\phi_{P,\tau}(h) = \sum_i \tau(\det g_i)^{-1} K_i(h)\).  Here the \(g_i\) are adelic points of \(\mathrm U(1)\) with infinite component \(1\), and \(K_i(h)\) is the scaled theta kernel at \((g_i, h)\) for the trivial character regarded as a tame character of modulus \(Q\).  The points and kernel functions are fixed once \(P\) and \(Q\) are fixed.  At every \(h\) and every ring homomorphism \(\eta \colon \C \to \C_\ell\) for a prime \(\ell \nmid \Nm Q\), the value \(d_P K_i(h)\) has gauge at most \(1\).  The next problem gives the pointwise inner product identity.
-
-\begin{problem}\label{pr:norm-measure}
-For \(K_1, \dots, K_n\) in a complex inner product space \(V\), \(g_1, \dots, g_n\) in the adelic points of a unitary group for \(E/E^+\), where \(E^+\) is the maximal real subfield of \(E\), and a unitary character \(\tau\) of the norm-one ideles of \(E\), \(T(\tau) := \sum_{i=1}^n \tau(\det g_i)^{-1} K_i\) has \(\lVert T(\tau)\rVert^2 = \sum_{i, j = 1}^n \langle K_j, K_i\rangle\,\tau(\det g_j / \det g_i)\).
-\end{problem}
-
-At fixed representatives of the classes for the level of the lift, let \(B_{ji}\) be the class sum of the Gram pairings \(\langle K_j(h), K_i(h)\rangle\), weighted by the inverse orders of the class stabilizers.  The proof uses the coefficients \(\Nc\,d_P^2 B_{ji}/(\Nm Q)^{2z-1}\), which are integral away from \(\Nm Q\), for clause~(2) of Definition~\ref{def:measure}.  Together with Theorem~\ref{l3-thm:pair} and the deletion of the Euler factors at \(v\) and \(\bar v\) when the same tame character is regarded at modulus \(Q_\tau \cup \{v\}\), this gives that \(\ms_P := \alg_P\) is a measure of \(P\) for \(z \ge 2\).  \emph{Status}: read from the proof; not proved here.
-
-When \(z = 1\), rank \(2z = 2\) falls outside Theorem~\ref{l3-thm:pair}.  For a ramified critical pair \(P = (\nu, 1)\), let \(\Lambda(\tau)\) be the determinant theta period at the standard level on the definite unitary group of rank \(2\), for the character \(\nu\tau\upsilon\), the determinant exponents \(\mathrm{wt}_P(\sigma) - 1\) (\(\sigma \in \Phi\)), and the product of the tame parts of \(\nu\) and \(\tau\).  Its datum has modulus \(\prod_{w \in \Mcal} w^2 \prod_{w \in Q_\tau} w\).  The proof chooses a nonzero scalar \(N_P \in \C\) independent of \(\tau\) and its modulus, with which \(\ms_P(\tau) := \lvert\Nc N_P \Lambda(\tau)\rvert^2\) is a measure with \(L_1 = [0, 1]\) and \(n_1 = 2\).  There is a real constant \(C_P \ne 0\) such that, for every twist \(\xi\), \(\Lambda(\xi) \ne 0\) and \(C_P\lvert\Lambda(\xi)\rvert^2 = \mathrm{ex}_1(\Mcal \cup Q_\xi, (\nu\xi)^{-1})\), with \(\mathrm{ex}_1\) as in Definition~\ref{c3-def:exchange-factor}.  If \(\tau'\) has the same underlying character and tame part as \(\tau\) and \(Q_{\tau'} = Q_\tau \cup \{v\}\) for \(v \notin Q_\tau\), then \(\Lambda(\tau') = (1 - X)(1 - qX)\Lambda(\tau)\), where \(q = \#k_v\) and \(X = c_v(\nu\tau)^{-1}/q\), with \(c_v(\nu\tau)\) the value of \(x\mapsto(\nu\tau)(x/\bar x)\) at a uniformizer at \(v\).  \emph{Status}: read from the proof; not proved here (for \(p\)-adic CM measures, see \cite{Ka,Hi}).  The next problem checks the squared-modulus Euler identity for \(L_1 = [0, 1]\).
-
-\begin{problem}\label{pr:z-one}
-For \(q > 0\), \(a \in \C\) with \(\lvert a\rvert = 1\) and \(X := a^{-1}/q\), \(\lvert (1 - X)(1 - qX)\rvert^2 = \prod_{e \in \{0, 1\}} \prod_{\epsilon = \pm 1} (1 - a^{\epsilon} q^{-e})\); in \(\Ql\) for \(\ell = 3\), \(q = 19\) and \(a = \zeta_9\) of exact order \(9\), the \(e = 1\) pair and the full product have valuations \(1/3\) and \(2/3\).
-\end{problem}
-
-For a ramified pair \(P = (\nu, z)\) and \(\epsilon = \pm 1\), the proof takes \(\alpha \colon G_E \to \Ql^\times\) to be the \(\ell\)-adic avatar via \(\iota\) of the base change of \(\nu^{-\epsilon}\): \(\alpha\) is continuous and unramified outside \(\Sigma_0\), satisfies \(\alpha(g_0) \ne 1\) and \(\alpha(g_0)^{\#k_{w_0} - 1} = 1\) since \(P\) is ramified, and has \(\alpha(\Fr_v)\,\hat\tau(\Fr_v) = \iota(c_v(\nu\tau^{\epsilon}))^{\epsilon}\) at arithmetic Frobenius \(\Fr_v\) for \(v \notin \Sigma_0 \cup Q_\tau \cup \bar Q_\tau\); moreover every character for an admissible \(Q\) is \(\hat\tau\) for some \(\tau\) with \(Q_\tau = Q\).  \emph{Status}: read from the proof; not proved here.  The following theorem supplies the Stickelberger systems for Chapters~\ref{w2-chap} and~\ref{tw-chap}.
+Take \(\St_Q=\Theta_{\epsilon,Q}\) at admissible \(Q\) and zero elsewhere.  The norm formula and Problems~\ref{pr:signed-class-sum}, \ref{pr:signed-insertion} and~\ref{pr:root-val} give the following theorem, since \(q_Q\) is an \(\ell\)-adic unit.
 
 \begin{theorem}[the systems of the ratios]\label{thm:pair-system}
-Use the data and notation of Chapter~\ref{ob-chap}, and let \(\iota \colon \C \simeq \Ql\).  Let \(\Sigma_0\) be the finite places of \(E\) dividing \(\ell MN\), \(w_0\) a chosen place not above \(\ell\), and \(g_0 = s_{w_0}\) its tame generator at the fixed place above \(w_0\).  For every ramified critical pair \(P = (\nu, z)\) and sign \(\epsilon = \pm 1\), put \(n_z := 2\) if \(z = 1\) and \(n_z := 1\) otherwise; there is a Stickelberger system \(\St\) for \((\Sigma_0, g_0)\) with \(\bd(\St) \le \val(1(\St_\varnothing)) + 4\val_\ell(\#k_{w_0} - 1)\) such that, for every twist \(\xi\) whose set \(Q_\xi\) is admissible for \(\Sigma_0\) and whose inverse avatar \(\hat\xi\) is a character for \(Q_\xi\),
+Use the data and notation of Chapter~\ref{ob-chap}, and let \(\iota \colon \C \simeq \Ql\).  Let \(\Sigma_0\) be the finite places of \(E\) dividing \(\ell MN\), \(w_0\in\Mcal\) a chosen place not above \(\ell\), and \(g_0 = s_{w_0}\) its tame generator at the fixed place above \(w_0\).  For every ramified critical pair \(P = (\nu, z)\) and sign \(\epsilon = \pm 1\), put \(n_z := 2\) if \(z = 1\) and \(n_z := 1\) otherwise; there is a Stickelberger system \(\St\) for \((\Sigma_0, g_0)\) with \(\bd(\St) \le \val(1(\St_\varnothing)) + 4\val_\ell(\#k_{w_0} - 1)\) such that, for every twist \(\xi\) whose set \(Q_\xi\) is admissible for \(\Sigma_0\) and whose inverse avatar \(\hat\xi\) is a character for \(Q_\xi\),
 \[
   \bigl\lVert \hat\xi(\St_{Q_\xi}) \bigr\rVert = \bigl\lVert 1(\St_\varnothing) \bigr\rVert \cdot \bigl\lVert \iota\bigl(R_P(\xi, \epsilon)\bigr) \bigr\rVert^{n_z} .
 \]
 \end{theorem}
 
-\emph{Status}: read from the proof; not proved here.  Problems~\ref{pr:clq}--\ref{pr:ram-ratios} establish in the \(\Q(\ii)\) models the insertion law for \(\St_Q\) and its ramified analogue at the trivial character, torsion integrality, the \(3\)-adic loss for \(q \equiv 1 \pmod{12}\), and the \(3\)-adic unit ratios in the example at \(q = 13\) of the sum ramified at \(w_0 = (2 + \ii)\); Problems~\ref{pr:norm-measure} and~\ref{pr:z-one} give the inner-product sum and the \(z = 1\) Euler identity.  Problems~\ref{pr:root-val} and~\ref{pr:measure-to-st} give the bound on \(\bd(\St)\) and the evaluation of the group-ring element at a fixed modulus.  In the proof the elements are taken to be zero at nonadmissible sets, and the norm identity uses clause~(4) of Definition~\ref{def:measure}.  Taken as given: Hurwitz's formula, the local bounds on torsion coordinates stated above \cite[Thm.~VII.3.4]{Si1}, the unramifiedness of torsion of order prime to the residue characteristic at places of good reduction \cite[Prop.~VII.4.1]{Si1}, cyclic norms \cite{La}, Theorem~\ref{l3-thm:pair}, and, from the proof, \(\ms_P\), the avatar facts, and Theorem~\ref{thm:pair-system}, which with Problem~\ref{w2-pr:ratio-from-system} and Theorems~\ref{w2-thm:polynomials} and~\ref{w3-thm:tied} supplies the Stickelberger input to Theorem~\ref{tw-thm:twisting}.
-
 \begin{leanremark}
-\raggedright In the Lean proof \cite{GL} (\tl{grh/src/}, namespace \tl{New.} omitted): Theorem~\ref{thm:pair-system} is \tl{Selmer.exists\_stickelbergerSystem\_}\(\beta\)\tl{\_le\_and\_norm\_eq}.  The lemma \tl{Selmer.ellVal\_le\_of\_norm\_eq\_mul\_pow} states that if \(x_0 \in \Zl\) is nonzero, \(i \ge 1\) is an integer, \(c \in [0,\infty]\), \(\lVert x\rVert = \lVert x_0\rVert\lVert y\rVert^i\), and \(\val_+(x) \le \val_+(x_0) + c\), then \(\val_+(y) \le c\).  The corollary \tl{Selmer.exists\_stickelbergerSystem\_ellVal\_ratio\_le} applies this lemma and the bound on \(\bd(\St)\) to obtain the implication in Problem~\ref{w2-pr:ratio-from-system}, with an allowance in \([0,\infty]\).  Definition~\ref{def:measure} specializes \tl{Data.CriticalPair.IsTwistMeasure} (which takes a finite set of nonnegative integer exponents and a nonnegative integer \(m\), with clause~(2) given by \tl{Data.TameChar.IsIntegralMeasure}) to \(L_z\) and \(m = n_z - 1\).  The existence of a measure for a ramified critical pair is \tl{Data.CriticalPair.exists\_isTwistMeasure}, which also specifies \(\ms_P = \alg_P\) for \(z \ge 2\) at rank \(2z\).  It uses \tl{Data.CriticalPair.isTwistMeasure\_integralAlgebraicPart} for every critical pair with \(z \ge 2\) and \tl{Data.CriticalPair.exists\_isTwistMeasure\_of\_z\_eq\_one} for ramified pairs with \(z = 1\); the fixed-modulus calculation of Problem~\ref{pr:measure-to-st} is used in \tl{Selmer.exists\_groupRingEval\_eq\_of\_isIntegralMeasure}.  That lemma gives one family \(\St_Q\) with \(1(\St_\varnothing) = \iota(\ms_P(1))\).  At an admissible \(Q\), it interpolates every tame character whose tame part is trivial outside \(Q\) and whose inverse avatar is a character for \(Q\), evaluating the signed character with modulus \(Q\).
+\raggedright In the Lean proof \cite{GL} (\tl{grh/src/}, namespace \tl{New.} omitted): The norm and bound of Theorem~\ref{thm:pair-system} are given by \tl{Selmer.exists\_stickelbergerSystem\_}\(\beta\)\tl{\_le\_and\_norm\_eq}.  The lemma \tl{Selmer.ellVal\_le\_of\_norm\_eq\_mul\_pow} states that if \(x_0 \in \Zl\) is nonzero, \(i \ge 1\) is an integer, \(c \in [0,\infty]\), \(\lVert x\rVert = \lVert x_0\rVert\lVert y\rVert^i\), and \(\val_+(x) \le \val_+(x_0) + c\), then \(\val_+(y) \le c\).  The corollary \tl{Selmer.exists\_stickelbergerSystem\_ellVal\_ratio\_le} applies this lemma and the bound on \(\bd(\St)\) to obtain the implication in Problem~\ref{w2-pr:ratio-from-system}, with an allowance in \([0,\infty]\).
 \end{leanremark}
 
 \section*{Hints}
@@ -241,17 +234,15 @@ G4 = column(C(0), True).real()
 \item[\ref{pr:ram-empty}] Compare \(\St^\nu_\varnothing\) with \(\St_5\) via Problem~\ref{pr:poly}; for (b), proceed as in Problem~\ref{pr:insert}.
 \item[\ref{pr:ram-ratios}] Sum over nonzero ideals prime to \(5q\) and pair conjugate primes.  For (b), use Problem~\ref{pr:clq}\textup{(b)} to choose representatives that are units at every finite place.  Check both factors of \(\nu\) on the principal unit \(\ii\).  Divide a uniformizer idele's norm-one part by \(\lambda/\bar\lambda\) before evaluating the characters.  At \(q=13\), repeat Problem~\ref{pr:weierstrass}\textup{(a)} at modulus \(65\) with the quadratic weight at \(w_0\).  Galois acts by \(u_m\mapsto v_m u_m^s\) on each residue label \(u_m\in\Cl_m\) for \(m=5,13\), with \(s=1\) or \(-1\) according as it fixes or conjugates \(\ii\).  The quadratic weight contributes the sign \((v_5\mid w_0)\) to each Fourier value.  Check that its square and the cubic phases for the two inverse characters cancel, giving a rational product.  The torsion points have exact order \(65\), so their coordinates are integral by \cite[Thm.~VII.3.4(a)]{Si1}.  Thus \(65^4\) clears each Fourier value into the algebraic integers and \(65^8\) clears their product into \(\Z\).  At modulus \(65\), use the row sums from the hint to Problem~\ref{pr:poly} and the quadratic weight above.  Recover the product of the two Fourier values with scale \(65^8\), then divide by \(1(\St^\nu_\varnothing)^2\).  Compare the two valuations as in the hint to Problem~\ref{pr:unram-vals}, using \(65\)-torsion at \(3\).
 \item[\ref{pr:root-val}] Factor \(X^n - 1\) over \(\Ql\), and check \(1 - \zeta \in \Zl\).
-\item[\ref{pr:measure-to-st}] Apply \cite{La} place by place over the maximal real subfield of \(E\), rescaling at unramified nonsplit places so almost all coordinates are units; tame characters have weight \(0\).
-\item[\ref{pr:norm-measure}] Recall that \(\langle\cdot, \cdot\rangle\) is conjugate-linear in the first variable.
-\item[\ref{pr:z-one}] Write \(\bar a = a^{-1}\), and use Problem~\ref{w2-pr:euler-line} for the valuations.
+\item[\ref{pr:signed-class-sum}] Expand the Gram pairing for \(z\ge2\) and the squared modulus for \(z=1\).  Use the inverse avatar on the class of \((u_i/u_j)^{-\epsilon}\).
+\item[\ref{pr:signed-insertion}] Evaluate the two sides at every character of the smaller class group.  For \(z=1\), use \(\bar a=a^{-1}\) in squaring the period multiplier.  Use Fourier inversion over \(\Ql\).
 \end{description}
 
 {\small
 \begin{thebibliography}{Sage}
 \bibitem[GL]{GL} L.~Sernau, \emph{GRH for Dirichlet \(L\)-functions, in Lean~4}, a shorter rewriting of the Lean proof, text by Claude, \url{https://github.com/lsernau/grh-lean/blob/72fead1/grh/README.md}, commit \texttt{72fead1}, readable edition \texttt{grh/}.
-\bibitem[Hi]{Hi} H.~Hida, \emph{\(p\)-Adic Automorphic Forms on Shimura Varieties}, Springer Monogr.\ Math., Springer, 2004.
-\bibitem[Ka]{Ka} N.~M.~Katz, \emph{\(p\)-adic \(L\)-functions for CM fields}, Invent.\ Math.\ \textbf{49} (1978), 199--297.
 \bibitem[La]{La} S.~Lang, \emph{Algebra}, 3rd ed., Grad.\ Texts in Math.\ 211, Springer, 2002.
+\bibitem[Liu]{Liu} B.~Liu, \emph{On a complete written proof of the Generalized Riemann Hypothesis for Dirichlet \(L\)-functions}, Hexagon preprint 2611.01218v1, 2026, \url{https://hexagonmath.org/2611.01218v1}.
 \bibitem[Sage]{Sage} The Sage Development Team, \emph{SageMath}, \url{https://www.sagemath.org/}.
 \bibitem[Si1]{Si1} J.~H.~Silverman, \emph{The Arithmetic of Elliptic Curves}, 2nd ed., Grad.\ Texts in Math.\ 106, Springer, 2009.
 \end{thebibliography}

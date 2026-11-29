@@ -71,12 +71,13 @@ Fix a prime \(\ell\) and a ring isomorphism \(\iota \colon \C \simeq \bar{\Q}_\e
 A \emph{coefficient ring} \(\Oc\) is the ring of integers of a finite Galois extension of \(\Q_\ell\) in \(\bar{\Q}_\ell\), and a statement holds \emph{for all large \(\Oc\)} if it holds for all coefficient rings containing a fixed one.  The \emph{normalized length} of an \(\Oc\)-module of finite length is its length divided by the ramification index \(e_{\Oc}\) of \(\Oc\) over \(\Z_\ell\); so \(\Oc/\ell\) has normalized length \(1\), and the normalized length does not change when \(\Oc\) is enlarged and the module extended.  An \(\Oc\)-module of infinite length has normalized length \(+\infty\).
 
 \begin{definition}\label{def:clearing-bound}
-Let \(X_{\mathrm{odd}}\) be the positive integer of Theorem~\ref{tt-thm:oddsha} at cyclotomic modulus \(q_1d\), with \(X_{\mathrm{odd}} \le 2^{4(q_1d + t + 3)^{27}} h_E\) and \(h_E\) the class number of \(E\), and put \(n_\ell := \val_\ell(\mathcal N)\).  Let \(\mathrm{Int}_b\) be the product of the integers \(i\) with \(\max(0, b - 30(\Delta/2)^3) < i \le b + 30(\Delta/2)^3\), for the weight scale \(b\), and put
+Let \(X_{\mathrm{odd}}\) be the positive integer of Theorem~\ref{tt-thm:oddsha} at cyclotomic modulus \(q_1d\), with \(X_{\mathrm{odd}} \le 2^{4(q_1d + t + 3)^{27}} h_E\) and \(h_E\) the class number of \(E\), and put \(n_\ell := \val_\ell(\mathcal N)\).  Use the local allowance \(\loc_\ell\) of Definition~\ref{n3-def:loss}.
 \[
-  \mathrm{crys}_\ell := \val_\ell\bigl((2b)!\,\mathrm{Int}_b^{(\Delta/2)^3}\bigr), \qquad \mathrm{defect}_\ell := 10^6\,\frac mk\,\bigl(b\,\val_\ell(M) + \mathrm{crys}_\ell\bigr), \qquad \loc_\ell := 4f\,\mathrm{defect}_\ell ,
-\]
-\[
-  \mathrm{tw}_\ell := (4f + 3)\,r\,n_\ell + 2^{-\ell}, \qquad \varepsilon_\ell := t\,\val_\ell(X_{\mathrm{odd}}) + 8ft\,n_\ell + 2n_\ell + \bigl((4t + 1)(\Delta/2)^{22} + \Delta/2\bigr)n_\ell .
+  \begin{aligned}
+    \mathrm{tw}_\ell &:= (4f + 3)\,r\,n_\ell + 2^{-\ell},\\
+    \varepsilon_\ell &:= t\,\val_\ell(X_{\mathrm{odd}}) + 8ft\,n_\ell + 2n_\ell
+      + \bigl((4t + 1)(\Delta/2)^{22} + \Delta/2\bigr)n_\ell .
+  \end{aligned}
 \]
 Define the \emph{clearing bound} by \(\cl_\ell := \loc_\ell + (1 + 2t)\,\mathrm{tw}_\ell + \varepsilon_\ell + n_\ell\).
 \end{definition}
@@ -209,7 +210,12 @@ The clearing bounds of all primes together fit the budget \(B\): the proof bound
 \begin{problem}\label{pr:budget-sum}
 Granting the five displayed inequalities, for every finite set \(P_0\) of primes
 \[
-  \sum_{\ell \in P_0} \bigl(\cl_\ell + \val_\ell(C_1)\bigr)\log\ell \;\le\; 4\cdot 10^6 e^{180} f\,\frac mk\, b\log b + (1 + 2t)\,x^{999} + x^{4000} + \log\mathcal N + x^{30} \;\le\; B .
+  \begin{aligned}
+    \sum_{\ell \in P_0} \bigl(\cl_\ell + \val_\ell(C_1)\bigr)\log\ell
+    &\le 4\cdot 10^6 e^{180} f\,\frac mk\, b\log b + (1 + 2t)\,x^{999}\\
+    &\quad {}+ x^{4000} + \log\mathcal N + x^{30}
+    \le B .
+  \end{aligned}
 \]
 \end{problem}
 
