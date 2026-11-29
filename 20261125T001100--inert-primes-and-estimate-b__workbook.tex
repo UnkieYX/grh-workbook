@@ -80,6 +80,8 @@ $\Gamma_j(s) = \frac12 \pi^{-(s+j)/2}\, \Gamma\bigl(\frac{s+j}{2}\bigr)$ for $\R
 (ii) For every character $\chi$ and $\Re s > 1$, $\int_0^\infty \Theta_{\chi\mu}(u)\, u^{s - 1/2}\, du/u = \Gamma_j(s)/L(s, \chi)$.
 \end{problem}
 
+For a primitive character \(\chi\) modulo \(q\) of parity \(j\), the transformation formula of the theta function \cite[Ch.~9]{Dav} reads, in this normalization, \(\Theta_{\bar\chi}(1/(qu)) = \varepsilon_\chi \Theta_\chi(u)\) for \(u > 0\), with a constant \(\varepsilon_\chi\) of modulus \(1\).
+
 \begin{problem}\label{pr:theta-fe}
 Let $\chi$ be a primitive nonprincipal character modulo $q$ of parity $j$.  Then $\lvert \Theta_\chi(1/(q u)) \rvert = \lvert \Theta_\chi(u) \rvert$ for $u > 0$.  Hence the integrals of $\lvert \Theta_\chi(u) \rvert\, du/u$ over $u < q^{-1/2}$ and over $u > q^{-1/2}$ are equal.
 \end{problem}
@@ -90,7 +92,7 @@ For $T > 0$ define the \emph{tail integral} of a sequence $c$ and the \emph{moll
   \qquad
   \mathcal{M}_T(s) := \int_{1/T}^\infty \Theta_{\chi\mu}(u)\, u^{s - 1/2} \, \frac{du}{u} .
 \]
-By Problem~\ref{pr:theta-mellin}(ii), for $\Re s > 1$, $\mathcal{M}_T(s)$ is the integral for $\Gamma_j(s)/L(s, \chi)$ cut at $u = 1/T$.  For $\Re z > 0$ where $L(z, \chi)$ is finite, let $\Phi(z) := \Gamma_j(z) L(z, \chi) \mathcal{M}_T(z) - \Gamma_j(z)^2$.
+By Problem~\ref{pr:theta-mellin}(ii), for $\Re s > 1$, $\mathcal{M}_T(s)$ is the integral for $\Gamma_j(s)/L(s, \chi)$ cut at $u = 1/T$.  For $\Re z > 0$ where $L(z, \chi)$ is finite, let $\Phi(z) := \Gamma_j(z) L(z, \chi) \mathcal{M}_T(z) - \Gamma_j(z)^2$.  The mollifier makes $\Phi$ small on the line $\Re z = 2$, while at a zero $s$ of $L(s, \chi)$ the value is $\Phi(s) = -\Gamma_j(s)^2$.
 
 \begin{problem}\label{pr:mollifier}
 (i) $\sum_{n \ge 1} \lvert w_j(n u) \rvert \le 3 e^{-u}/u$ for $u > 0$.
@@ -101,6 +103,8 @@ By Problem~\ref{pr:theta-mellin}(ii), for $\Re s > 1$, $\mathcal{M}_T(s)$ is the
 Let $\chi$ be a primitive nonprincipal character modulo $q$ of parity $j$, and $T > 0$ with $q \le T^2$.  On $\Re z = \frac12$: $\lvert \Gamma_j(z) L(z, \chi) \rvert \le 2 J(\chi, T)$ and $\lvert \mathcal{M}_T(z) \rvert \le J(\chi, T)$.
 \end{problem}
 
+The three-lines theorem \cite[Ch.~12]{Ru}: if $\Phi$ is bounded and continuous on the strip $a \le \Re z \le b$ and holomorphic inside, with $\lvert \Phi \rvert \le M_a$ on $\Re z = a$ and $\lvert \Phi \rvert \le M_b$ on $\Re z = b$, then $\lvert \Phi(z) \rvert \le M_a^{1-\vartheta} M_b^{\vartheta}$ on $\Re z = (1 - \vartheta)a + \vartheta b$, for $0 \le \vartheta \le 1$.
+
 \begin{problem}\label{pr:three-lines}
 There is a constant $C_j$ with the following property.  Let $\delta > 0$ and $T > 0$, and let $\chi$ be a primitive nonprincipal character modulo $q$ of parity $j$, with $q \le T^2$ and $J(\chi, T) \le T^{2\delta}$.  If $L(s, \chi) = 0$ and $\frac12 + 9\delta \le \Re s \le 1$, then $\lvert \Gamma_j(s) \rvert^2 \le C_j T^{-2\delta}$.
 \end{problem}
@@ -109,7 +113,7 @@ There is a constant $C_j$ with the following property.  Let $\delta > 0$ and $T 
 Let $\delta > 0$ and $t_0 \in \R$.  For all $T$ large in terms of $\delta$ and $t_0$ the following holds for every $q$ and every primitive nonprincipal character $\chi$ modulo $q$ of parity $j$ with $q \le T^2$: if $L(s, \chi)$ vanishes somewhere on $\Bx(\frac12 + 9\delta, t_0)$, then $J(\chi, T) > T^{2\delta}$.
 \end{problem}
 
-A zero in the box therefore forces a large tail integral.  It remains to show that the tail integrals of the characters $\chi_d$ are small on average over $d$.  Write $n^\circ := n/2^{v_2(n)}$ for the odd part of $n \ge 1$, and $\leg{b}{m}$ for the Jacobi symbol, $m \ge 1$ odd.
+A zero in the box therefore forces a large tail integral.  It remains to show that the tail integrals of the characters $\chi_d$ are small on average over $d$.  Write $n^\circ := n/2^{v_2(n)}$ for the odd part of $n \ge 1$, and $\leg{b}{m}$ for the Jacobi symbol, $m \ge 1$ odd.  It satisfies reciprocity \cite[Ch.~5]{IR}: $\leg{a}{b}\leg{b}{a} = (-1)^{(a-1)(b-1)/4}$ for coprime odd $a, b \ge 1$, and $\leg{-1}{b} = (-1)^{(b-1)/2}$.
 
 \begin{problem}\label{pr:recip-d}
 Let $d \equiv 7 \pmod 8$ be prime.  For every $n \ge 1$, $\leg{n}{d} = \leg{-d}{n^\circ}$.
@@ -143,7 +147,7 @@ Let $\delta > 0$ and $t_0 \ge 0$, and let $\nu^*$ be a primitive character of co
 For every $\beta > \frac12$ and $t_0 \ge 0$ there are infinitely many primes $d \equiv 7 \pmod 8$ with $L(s, \chi_d) \ne 0$ on $\Bx(\beta, t_0)$.
 \end{problem}
 
-Density estimates for quadratic twists far stronger than Problem~\ref{pr:count-twist} are known; they rest on mean values of real character sums \cite{Ju}, \cite{HB}.  Applied to each of the finitely many $\nu$ modulo $q_0$, Problem~\ref{pr:count-twist} gives the exceptional count, and the simultaneous choice of $d$ follows as in Problem~\ref{pr:some-good}.
+Zero-density estimates far stronger than Problem~\ref{pr:count-twist} are known for the family of real characters; they rest on mean values of real character sums \cite{Ju}, \cite{HB}.  Here only a power saving is needed, for the twists by every $\nu^*$: it makes $\sum \log p/p$ over the bad primes of a class converge, while the sum over the whole class diverges.  Applied to each of the finitely many $\nu$ modulo $q_0$, Problem~\ref{pr:count-twist} gives the exceptional count, and the simultaneous choice of $d$ follows as in Problem~\ref{pr:some-good}.
 
 \begin{theorem}\label{thm:density}
 Let $q_0$ be a positive multiple of $8$, let $d_0 \equiv 7 \pmod 8$ be prime to $q_0$, and let $\delta > 0$ and $t_0 \in \R$.  Call a prime $d \equiv d_0 \pmod{q_0}$ \emph{bad} if for some character $\nu$ modulo $q_0$ the function $L(s, \nu\chi_d)$ vanishes somewhere on $\Bx(\frac12 + 9\delta, t_0)$.  Then the number of bad primes $d \le X$ is $O(X^{1 - \delta/2})$ as $X \to \infty$ through the positive integers.
@@ -162,8 +166,8 @@ In the readable edition of the Lean proof \cite{GL}, the file \tl{grh/src/Lib/An
 \subsection*{\S\ref{sec:choice}}
 \begin{description}
 \item[\ref{pr:theta-mellin}] Integrate term by term where the sum converges absolutely.  For (i) with $0 < \Re s \le 1$, bound $\sum_n \chi(n) w_j(nu)$ for small $u$ by partial summation, using that the partial sums of $\chi$ are bounded.
-\item[\ref{pr:theta-fe}] The transformation formula for the theta function of a primitive character \cite[Ch.~9]{Dav}; then substitute $u \mapsto 1/(qu)$.
-\item[\ref{pr:mollifier}] (i) Compare the sum with an integral; $w_j$ is unimodal on $(0, \infty)$.  (ii) The difference is the integral over $0 < u \le 1/T$; use (i) on both integrals.
+\item[\ref{pr:theta-fe}] The transformation formula, and \(\Theta_{\bar\chi} = \overline{\Theta_\chi}\) since \(w_j\) is real; then substitute \(u \mapsto 1/(qu)\).
+\item[\ref{pr:mollifier}] (i) Compare the sum with an integral, using that $w_j$ increases up to its maximum and then decreases on $(0, \infty)$ (for $j = 0$ it only decreases).  (ii) The difference is the integral over $0 < u \le 1/T$; use (i) on both integrals.
 \item[\ref{pr:half-line}] On $\Re z = \frac12$ the factor $u^{z - 1/2}$ has modulus $1$.  Use Problem~\ref{pr:theta-fe} and $q^{-1/2} \ge 1/T$.
 \item[\ref{pr:three-lines}] Evaluate $\Phi$ at the given zero $s$.  Apply the three-lines theorem to $\Phi$ on $\frac12 \le \Re z \le 2$, with Problems~\ref{pr:mollifier} and~\ref{pr:half-line} on the two edges.  The weight of the right edge at $\Re s$ is $(\Re s - \frac12)/\frac32 \ge 6\delta$.
 \item[\ref{pr:zero-forces}] For $t_0 < 0$ the box is empty.  For $t_0 \ge 0$, use $L(s, \chi) \ne 0$ for $\Re s \ge 1$ and the positive minimum of $\lvert \Gamma_j \rvert$ on the compact rectangle $\frac12 \le \Re s \le 1$, $\lvert \Im s \rvert \le t_0$.
