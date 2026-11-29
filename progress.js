@@ -387,7 +387,7 @@
     // math packages without the HTML and dynamic package-loading commands.
     mathDocument ??= engine.document(document, {
       InputJax: new main.inputJax[0].constructor({
-        macros: {eps: "\\varepsilon", O: "\\operatorname{O}", ...(mj.config.tex?.macros ?? {})},
+        macros: {eps: "\\varepsilon", O: "\\operatorname{O}", transpose: "{\\raise{0.2em}{\\intercal}}", ...(mj.config.tex?.macros ?? {})},
         packages: ["base", "ams", "newcommand", "configmacros", "noundefined"],
       }),
       OutputJax: main.outputJax,
