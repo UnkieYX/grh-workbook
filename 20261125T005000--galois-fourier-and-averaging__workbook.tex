@@ -49,7 +49,7 @@ Throughout, \(d \equiv 3 \pmod 4\) is a prime, \(K := \Q(\sqrt{-d})\), and \(\ch
   \qquad
   R_q(z) := \sum_{1 \le n \le z} \lambda_q(n) \Bigl(\frac1n - \frac1z\Bigr) - \frac{\log z}{\varphi(q)} - c_q
 \]
-for real \(z > 0\), where \(c_q := c_{d,q}\) and \(R_q := R_{d,q}\) are the constant and the remainder of equation~\eqref{zr-eq:R}, and \(\lambda_q\) is the weight \(\lambda\) there for the modulus \(q\); we drop \(d\), which is fixed.  The value of \(c_q\) plays no role in the identities of this chapter.  We write \(u_+ := \max(u, 0)\) for real \(u\).
+for real \(z > 0\), where \(c_q := c_{d,q}\) and \(R_q := R_{d,q}\) are the constant and the remainder of equation~\eqref{zr-eq:R}, and \(\lambda_q\) is the weight \(\lambda\) there for the modulus \(q\); we drop \(d\), which is fixed.  We write \(u_+ := \max(u, 0)\) for real \(u\).
 
 \section{The host field and its places}\label{sec:places}
 
@@ -65,7 +65,7 @@ Let \(\Phi\) be the set of infinite places of \(E\) and \(f := \lvert \Phi \rver
 Every infinite place of \(E\) is complex, and \(g \mapsto \langle g \rangle\) is a bijection \(\Gal(E/K) \to \Phi\).  Hence \(f = \varphi(q_1)\).
 \end{problem}
 
-We make \(\Phi\) a group through \(g \mapsto \langle g \rangle\), and identify it with \((\Z/q_1\Z)^\times\) through \(e\): the place \(\sigma \in \Phi\) has \emph{label} \(v \in (\Z/q_1\Z)^\times\) if \(\sigma = \langle g \rangle\) with \(e(g) = v\).  The place with label \(1\) is the identity.  For \(\nu \in \Z\) let \([\nu] \in \Phi\) be the place with label \(\nu \bmod q_1\) if \(\gcd(\nu, q_1) = 1\), and the identity place otherwise.  Let \(\mathrm{cl} \colon \Phi \to (\Z/q_0\Z)^\times\) be the label reduced modulo \(q_0\), and let
+We make \(\Phi\) a group through \(g \mapsto \langle g \rangle\), and identify it with \((\Z/q_1\Z)^\times\) through \(e\): the place \(\sigma \in \Phi\) has \emph{label} \(v \in (\Z/q_1\Z)^\times\) if \(\sigma = \langle g \rangle\) with \(e(g) = v\).  The place with label \(1\) is the identity.  For \(k \in \Z\) let \([k] \in \Phi\) be the place with label \(k \bmod q_1\) if \(\gcd(k, q_1) = 1\), and the identity place otherwise.  Let \(\mathrm{cl} \colon \Phi \to (\Z/q_0\Z)^\times\) be the label reduced modulo \(q_0\), and let
 \[
   \Phi_a := \mathrm{cl}^{-1}(1) ,
 \]
@@ -79,7 +79,7 @@ the \emph{\(a\)-places}.  Fix a set \(\Phi_b \subseteq \mathrm{cl}^{-1}(-1)\) of
 \[
   \text{label of } [-n]\tau \;=\; -n \cdot (\text{label of } \tau) \pmod{q_1} ,
 \]
-and for \(n\) not prime to \(q_1\) the partner is \(\tau\) itself.  This notation is used throughout the later chapters, mostly for \(\tau \in \Phi_a\) and \(n = p^e\) a prime power.
+and for \(n\) not prime to \(q_1\) the partner is \(\tau\) itself.
 
 The minus sign comes from choosing the embedding over \(K\) after applying Frobenius at an inert prime (Problem~\ref{pr:frobenius-partner}).
 
@@ -98,7 +98,7 @@ For \(\tau \in \Phi_a\) and every integer \(n \ge 1\), \(\mathrm{cl}\bigl([-n]\t
 For every integer \(n \ge 1\), the number of \(\tau \in \Phi_a\) with \([-n]\tau \in \Phi_b\) is \(\#\Phi_b\) if \(n \equiv 1 \pmod{q_0}\), and \(0\) otherwise.
 \end{problem}
 
-When \(\gcd(n, q_1) > 1\), our convention gives \([-n]\tau = \tau\).  Under the hypotheses of the next problem such \(n\) have coefficient \(\lambda_1(n) = 0\) in the prime sums below, so the convention does not affect them.
+Under the hypotheses of the next problem such \(n\) have coefficient \(\lambda_1(n) = 0\) in the prime sums below, so the convention does not affect them.
 
 \begin{problem}\label{pr:coef}
 (i) If \(16 \mid q_0\), \(q_0 \mid 2(d + 1)\) and \(q_0 \nmid d + 1\), then \(d \equiv 7 \pmod 8\) and \(\chi_K(p) = 1\) for every prime \(p \mid q_0\).
@@ -147,13 +147,6 @@ For integers \(q \ge 1\) prime to \(d\), \(A_0 \ge 1\), and real \(0 < z \le A_0
 \[
   \sum_{n = 1}^{A_0} \lambda_q(n) \Bigl( \frac{A_0}{n} - \frac{A_0}{z} \Bigr)_+ = A_0 \Bigl( R_q(z) + \frac{\log z}{\varphi(q)} + c_q \Bigr) .
 \]
-For \(d = 7\), \(q = 4\), \(A_0 = 60\), \(z = 20\), both sides equal \(18 \log 5 + \frac{42}{13} \log 13 + \frac{18}{17} \log 17 = 40.2565\ldots\).
-\end{problem}
-
-In the average over the \(a\)-places, the place \([-n]\tau\) selects the residue class of \(n\).
-
-\begin{problem}\label{pr:select}
-Let \(q_0 = 10\), \(q_1 = 20\), \(x = 2\), \(x_1 = 3\), \(b = 6\) and \(\Phi_b = \{[9]\}\), so that \(a = 12\), \(\Phi_a = \{[1], [11]\}\), and \(\kappa\) is \(6\) at \([9]\) and \(4\) elsewhere.  For \(1 \le n \le 12\) and \(\tau \in \Phi_a\), the term \((60/n - \kappa([-n]\tau))_+\) differs from \((60/n - 4)_+\) only for \(n \in \{1, 11\}\), and then for one \(\tau\) only: at \(n = 1\) it is \(54\) instead of \(56\) (for \(\tau = [11]\)), at \(n = 11\) it is \(0\) instead of \(16/11\) (for \(\tau = [1]\)).  At \(n = 3\) both terms are \(16\).
 \end{problem}
 
 \begin{problem}\label{pr:thick-avg}
@@ -172,17 +165,13 @@ For every integer \(n \ge 1\),
 \]
 \end{problem}
 
-\begin{problem}\label{pr:toy-sum}
-In the toy example with \(x = 20\), \(x_1 = 60\), \(b = 960\), so that \(a = 19200\) and the weights are \(960\) and \(320\), the four prime sums \(s_{\mathrm{fin}}(a, \tau)\) at the places \(\tau\) with labels \(1, 5, 9, 13\) rounded to the nearest hundredth, are \(45108.01\), \(45591.18\), \(47772.92\), \(46814.23\).  Their total and the right side of Problem~\ref{pr:sum-A} both round to \(185286.35\).
-\end{problem}
-
 The expected value uses the mean of the logarithms of the weights over all places.  With \(f = \#\Phi\), define the \emph{expected value}
 \[
   \smain := a \Bigl( \log a - \frac1f \sum_{\sigma \in \Phi} \log \kappa(\sigma) + c_1 \Bigr) .
 \]
 
 \begin{problem}\label{pr:log-mean}
-\(\sum_{\sigma \in \Phi} \log \kappa(\sigma) = f \log (a/x_1) - \#\Phi_b \log (x/x_1)\).  In the toy example both sides equal \(47.24518\ldots\).
+\(\sum_{\sigma \in \Phi} \log \kappa(\sigma) = f \log (a/x_1) - \#\Phi_b \log (x/x_1)\).
 \end{problem}
 
 \begin{problem}\label{pr:main}
@@ -193,8 +182,6 @@ Define the \emph{total remainder} by \(\rem := \sum_{\tau \in \Phi_a} \bigl( s_{
 \begin{equation}\label{eq:rem}
   \rem = a \Bigl[ \#\Phi_b \bigl( R_{q_0}(x) - R_{q_0}(x_1) \bigr) + \#\Phi_a R_1(x_1) \Bigr] .
 \end{equation}
-In the toy example, \(\rem + 76800\, c_1 = -118612.63\ldots\).
-
 In the proof the \emph{parameters} \((q_0, d)\) are a positive multiple \(q_0\) of \(18480\) and a prime \(d\) with \(q_0 \mid 2(d + 1)\) and \(q_0 \nmid d + 1\) (Definition~\ref{dt-def:parameters} of Chapter~\ref{dt-chap}).  An \emph{admissible datum} for them is a datum satisfying all the conditions of Definition~\ref{dt-def:data} there.  We record the components used here.  The scales \(x\), \(x_1\), \(b\) are positive integers.  The number \(m\) of theta lifts in each chain is a power of \(2\) with \(\sqrt x \le m \le 2\sqrt x\), and the tower exponent is \(s = 22 \log_2 m\) (logarithm to base \(2\)).  With \(e_s := \lfloor \log_3 s \rfloor\) (logarithm to base \(3\)), let \(q_1 := q_0\,3^{e_s+5}2^s\); the field \(E\), its embedding into \(\C\), the primitive root \(\zeta\) and the labels of the places are as in \S\ref{sec:places}.  We have \(q_1 x_1 \mid b\).  The datum supplies \(\Phi_b \subseteq \mathrm{cl}^{-1}(-1)\) with \(q_1/q_0 \le \#\Phi_b \log b\).  Since \(x_1 \mid b\), the prescribed weight \(\lfloor xb/x_1\rfloor\) outside \(\Phi_b\) equals \(a/x_1\).
 
 \begin{theorem}\label{thm:remainder}
@@ -211,23 +198,10 @@ Chapter~\ref{zr-chap} needs an upper bound for \(R_{q_0}(x)\).  When \(\Phi_b\) 
 If \(\#\Phi_b > 0\), then \(R_{q_0}(x) = \dfrac{\rem}{a\,\#\Phi_b} + R_{q_0}(x_1) - \dfrac{\#\Phi_a}{\#\Phi_b} R_1(x_1)\).
 \end{problem}
 
-For \(\#\Phi_b>0\), the coefficient of \(R_1(x_1)\) has magnitude \(\#\Phi_a/\#\Phi_b\), the reciprocal of the proportion of the \(-1\) fibre occupied by \(\Phi_b\); this is why \(\Phi_b\) must be dense.
-
 \begin{problem}\label{pr:dense}
 If \(b > 1\) and \(\#\Phi_a \le \#\Phi_b \log b\), then \(\#\Phi_b > 0\) and
 \[
   R_{q_0}(x) \le \frac{\rem}{a\,\#\Phi_b} + \lvert R_{q_0}(x_1) \rvert + \log b \, \lvert R_1(x_1) \rvert .
-\]
-In the toy example \(\#\Phi_a/\#\Phi_b = 4 \le \log 960 = 6.8669\ldots\).
-\end{problem}
-
-Write \(\theta := \#\Phi_b/\#\Phi_a\) in this section.  The main inequality \(m \cdot \rem \le fa(\log b)^5\) bounds the mean excess over the \(a\)-places in units of \(a\), with a saving of \(1/m\).  Under the density hypothesis of Problem~\ref{pr:dense}, isolating \(R_{q_0}(x)\) costs a factor \(1/\theta \le \log b\), which gives the sixth logarithm in the bound at \(x\).
-
-\begin{problem}\label{pr:mean-main}
-For a positive integer \(m\), the main inequality implies
-\[
-  R_1(x_1) + \theta \bigl(R_{q_0}(x) - R_{q_0}(x_1)\bigr)
-  \le \frac{\varphi(q_0)(\log b)^5}{m}.
 \]
 \end{problem}
 
@@ -263,10 +237,8 @@ For the parameters of the proof, the version of Problem~\ref{pr:frobenius-partne
 \begin{description}
 \item[\ref{pr:thin}] (i) Compare \(y/n\) and \(\kappa([-n]\sigma)\) with \(a/x_1\).  (ii) Use the two possible weights at \([-n]\sigma\).
 \item[\ref{pr:ramp-sum}] Problem~\ref{pr:ramp} with \(A_0\) in place of \(a\), and the definition of \(R_q\).
-\item[\ref{pr:select}] \([-n]\tau = [9]\) exactly when \(n\tau \equiv 11 \pmod{20}\).
 \item[\ref{pr:thick-avg}] Write \((a/n - \kappa(\sigma))_+\) as \(H_{x_1}(n)\) plus a correction supported on \(\Phi_b\); Problem~\ref{pr:count}, and \(\lambda_{q_0}(n) = \lambda_1(n)\) for \(n \equiv 1 \pmod{q_0}\).
 \item[\ref{pr:sum-A}] Exchange the sums over \(\tau\) and \(n\); Problem~\ref{pr:ramp-sum} three times, with \((q, z) = (1, x_1), (q_0, x), (q_0, x_1)\).
-\item[\ref{pr:toy-sum}] Only the \(n < 60\) with \(\lambda_1(n) \ne 0\) contribute (Problems~\ref{pr:table} and~\ref{pr:thin}).
 \item[\ref{pr:main}] Problems~\ref{pr:fibres} and~\ref{pr:log-mean}.
 \end{description}
 
@@ -274,8 +246,7 @@ For the parameters of the proof, the version of Problem~\ref{pr:frobenius-partne
 \begin{description}
 \item[\ref{pr:solve}] Equation~\eqref{eq:rem}.
 \item[\ref{pr:dense}] \(\#\Phi_a > 0\).
-\item[\ref{pr:mean-main}] Divide by \(ma\,\#\Phi_a\) and use \eqref{eq:rem} and Problem~\ref{pr:fibres}.
-\item[\ref{pr:with-main}] Use Problem~\ref{pr:mean-main} and the density bound on \(1/\theta\).
+\item[\ref{pr:with-main}] Problem~\ref{pr:dense}, with \(\rem \le f a (\log b)^5/m\) and \(f/\#\Phi_b = \varphi(q_0)\,\#\Phi_a/\#\Phi_b \le \varphi(q_0) \log b\) (Problem~\ref{pr:fibres}).
 \end{description}
 
 \subsection*{Theorems}

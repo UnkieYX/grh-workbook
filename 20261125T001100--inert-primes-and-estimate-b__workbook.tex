@@ -39,7 +39,7 @@
 
 
 \paragraph{Prerequisites.}
-Chapter~\ref{zr-chap}, \emph{From zeros to a one-sided bound}, Sections~\ref{zr-sec:ramp}, \ref{zr-sec:landau} and~\ref{zr-sec:dirichlet}: the functions $G$ and $G_\chi$ of its equations \eqref{zr-eq:G} and \eqref{zr-eq:Gchi}, the transform $F$ of \eqref{zr-eq:F}, Landau's theorem and the argument of Problem~\ref{zr-pr:real-zero}.  Quadratic reciprocity with its supplements \cite[Ch.~I, \S3]{SeA}, the Jacobi symbol and its reciprocity law \cite[Ch.~5]{IR}, and the splitting of primes in an imaginary quadratic field \cite[Ch.~I, \S8]{Ne}.  From Davenport \cite{Dav}: Dirichlet's theorem in the form that $\sum \log p/p$ over the primes of an invertible class diverges (Ch.~4), primitive characters (Ch.~5), the theta functions of a primitive character and their transformation formula (Ch.~9), and the P\'olya--Vinogradov inequality (Ch.~23).  The three-lines theorem \cite[Ch.~12]{Ru}. % check-numbers: ok (Davenport, Rudin): Ch.~4; Ch.~5; Ch.~9; Ch.~23; Ch.~12
+Chapter~\ref{zr-chap}, \emph{From zeros to a one-sided bound}, Sections~\ref{zr-sec:ramp}, \ref{zr-sec:landau} and~\ref{zr-sec:dirichlet}: the functions $G$ and $G_\chi$ of its equations \eqref{zr-eq:G} and \eqref{zr-eq:Gchi}, the remainder $R_{d,q}$ of \eqref{zr-eq:R}, the box \eqref{zr-eq:box}, and Problems~\ref{zr-pr:product}, \ref{zr-pr:G-difference} and~\ref{zr-pr:fixed-d}.  Quadratic reciprocity with its supplements \cite[Ch.~I, \S3]{SeA}, the Jacobi symbol and its reciprocity law \cite[Ch.~5]{IR}, and the splitting of primes in an imaginary quadratic field \cite[Ch.~I, \S8]{Ne}.  From Davenport \cite{Dav}: Dirichlet's theorem in the form that $\sum \log p/p$ over the primes of an invertible class diverges (Ch.~4), primitive characters (Ch.~5), the theta functions of a primitive character and their transformation formula (Ch.~9), and the P\'olya--Vinogradov inequality (Ch.~23).  The three-lines theorem \cite[Ch.~12]{Ru}. % check-numbers: ok (Davenport, Rudin): Ch.~4; Ch.~5; Ch.~9; Ch.~23; Ch.~12
 
 \medskip
 The criterion of Theorem~\ref{zr-thm:dirichlet} assumes a one-sided bound for a remainder of a sum with coefficients $\Lambda(n)(1 - \chi_d(n))$ over the $n \equiv 1 \pmod{q_0}$, where $\chi_d(n) := \bigl(\frac{n}{d}\bigr)$ is the Legendre symbol for the prime $d$.  We first study the unrestricted sum with these coefficients, which are supported on odd powers of primes inert in an imaginary quadratic field and on powers of the ramified prime.  How does its centered value compare with $G$, and what information does it give about the zeros of $\zeta$?
@@ -57,40 +57,18 @@ The ramp sum over odd powers of inert primes, with weight $2$, and over powers o
 \[
   S_d(x) := \sum_r \Lambda(r) \bigl(1 - \chi_d(r)\bigr) \Bigl(\frac{x}{r} - 1\Bigr)_+ .
 \]
-For a primitive nonprincipal character $\chi$ let $\Psi_\chi(t) := \sum_{n \le t} \Lambda(n) \chi(n)$, and let $c_\chi$ and $G_\chi$ be as in \eqref{zr-eq:Gchi}.
-
-\begin{problem}\label{pr:Gchi-min}
-$G_\chi(x) = -\sum_n \Lambda(n) \chi(n) \min(1, x/n) = -x \int_x^\infty \Psi_\chi(t) \, t^{-2} \, d t$.
-\end{problem}
-
-\begin{problem}\label{pr:G-minus}
-$S_d(x) - x \log x + (1 + \gamma - c_{\chi_d}) x = G(x) - G_{\chi_d}(x)$.
-\end{problem}
-
-An upper bound for $S_d$ minus its main term is thus an upper bound for $G - G_{\chi_d}$, not for $G$.  How much does such a bound say about the zeros of $\zeta$?
-
-\begin{problem}\label{pr:fixed-d}
-Let $0 < \theta < 1$.  Suppose that $L(s, \chi_d)$ has no real zero in $(\theta, 1)$, and that $G(x) - G_{\chi_d}(x) \le x^\theta$ for all large $x$.  Then every zero of $\zeta(s)$ or of $L(s, \chi_d)$ in $\Re s > \theta$ is a zero of both, with the same multiplicity.
-\end{problem}
-
-Problem~\ref{pr:fixed-d} leaves the possibility of a shared zero of equal multiplicity.  We next consider a region free of zeros of $L(s, \chi_d)$: a box $\Bx(\beta, t_0)$ as in \eqref{zr-eq:box}.
-
-\begin{problem}\label{pr:box-d}
-Let $0 < \theta < \beta$ and $t_0 \ge 0$.  Suppose that $L(s, \chi_d) \ne 0$ on $\Bx(\beta, t_0)$, and that $G(x) - G_{\chi_d}(x) \le x^\theta$ for all large $x$.  Then $\zeta$ has no zero in $\Bx(\beta, t_0)$.
-\end{problem}
-
-Fix $\theta > 0$.  If the bound $G - G_{\chi_d} \le x^\theta$ holds for every prime $d$ of some class, and every box $\Bx(\beta, t_0)$ with $\beta > \theta$ is free of zeros of $L(s, \chi_d)$ for at least one $d$ of the class, then $\zeta$ has no zero in $\Re s > \theta$.  The choice of $d$ depends on the box.  Section~\ref{sec:choice} shows that the box is free of zeros of $L(s, \chi_d)$ for some prime $d \equiv 7 \pmod 8$ when $\theta \ge \frac12$.  This class is used for the following reason.
+By the definition \eqref{zr-eq:R} of $R_{d,1}$ and Problem~\ref{zr-pr:G-difference}, the centered sum is $S_d(x) - x \log x - c_{d,1} x = x R_{d,1}(x) = G(x) - G_{\chi_d}(x)$, with $G$ and $G_{\chi_d}$ as in \eqref{zr-eq:G} and \eqref{zr-eq:Gchi}.  By the residue formula of Problem~\ref{zr-pr:product} for $q = 1$, an upper bound for it excludes a zero of $\zeta$ only where $L(s, \chi_d)$ does not vanish: a common zero of equal multiplicity cancels.  This is why $d$ is chosen so that $L(s, \chi_d)$ has no zero in a box $\Bx(\beta, t_0)$ as in \eqref{zr-eq:box}; Problem~\ref{zr-pr:fixed-d} then applies.  Section~\ref{sec:choice} shows that such a prime $d \equiv 7 \pmod 8$ exists for every $\beta > \frac12$.  This class is used for the following reason.
 
 \begin{problem}\label{pr:congruences}
 Let $d \equiv 7 \pmod 8$.  Then $\chi_d(2) = 1$ and $\chi_d(-1) = -1$.  Hence $2$ splits in $K$, $1 - \chi_d(r)$ vanishes at every power of $2$, and $\chi_d$ is an odd character.
 \end{problem}
 
-In the proof the weight is restricted further, to prime powers $n \equiv 1 \pmod{q_0}$, and the characters that occur are all $\nu$ modulo $q_0$ and their twists $\nu\chi_d$.  Its criterion, Theorem~\ref{zr-thm:dirichlet}, takes $q_0$ a positive multiple of $8$, a nonnegative integer $d_0 \equiv 7 \pmod 8$ prime to $q_0$, and $\beta > \frac12$, and assumes, for every prime $d \equiv d_0 \pmod{q_0}$, that the remainder $R_{d, q_0}(x)$ of \eqref{zr-eq:R} is at most $x^{\beta - 1}$ for all sufficiently large $x$.  Given $\rho \ne 1$ with $\Re \rho > \beta$, its proof uses one such $d$, given by Theorem~\ref{thm:choice} below at the same $\beta$, with $t_0 = \lvert \Im\rho \rvert$.
+In the proof the weight is restricted further, to prime powers $n \equiv 1 \pmod{q_0}$ with $q_0$ as in Theorem~\ref{zr-thm:dirichlet}, and the characters that occur are all $\nu$ modulo $q_0$ and their twists $\nu\chi_d$.  Given $\rho$, the proof of Theorem~\ref{zr-thm:dirichlet} applies Theorem~\ref{thm:choice} below with $t_0 = \lvert \Im\rho \rvert$.
 
 
 \section{The choice of \texorpdfstring{$d$}{d}}\label{sec:choice}
 
-Is there a prime $d \equiv 7 \pmod 8$ for which $L(s, \chi_d)$ has no zero in a given box $\Bx(\beta, t_0) = \{s \in \C : \Re s \ge \beta,\ \lvert \Im s \rvert \le t_0\}$ with $\beta > \frac12$?  Problem~\ref{pr:count-d} bounds the number of exceptional primes $d \equiv 7 \pmod 8$ up to $X$.  The quantity that detects a zero is built from theta series.
+Is there a prime $d \equiv 7 \pmod 8$ for which $L(s, \chi_d)$ has no zero in a given box $\Bx(\beta, t_0) = \{s \in \C : \Re s \ge \beta,\ \lvert \Im s \rvert \le t_0\}$ with $\beta > \frac12$?  Problem~\ref{pr:count-twist} bounds the number of exceptional primes $d \equiv 7 \pmod 8$ up to $X$.  The quantity that detects a zero is built from theta series.
 
 For $j \in \{0, 1\}$ let $w_j(z) := z^j e^{-\pi z^2}$ for $z \in \R$, and let
 \[
@@ -143,7 +121,7 @@ Let $\delta > 0$ and $t_0 \in \R$.  For all $T$ large in terms of $\delta$ and $
 A zero in the box therefore forces a large tail integral.  It remains to show that the tail integrals of the characters $\chi_d$ are small on average over $d$.  Write $n^\circ := n/2^{v_2(n)}$ for the odd part of $n \ge 1$, and $\leg{b}{m}$ for the Jacobi symbol, $m \ge 1$ odd.
 
 \begin{problem}\label{pr:recip-d}
-Let $d \equiv 7 \pmod 8$ be prime.  For every $n \ge 1$, $\leg{n}{d} = \leg{-d}{n^\circ}$.  For instance $\leg{12}{7} = \leg{-7}{3} = -1$.
+Let $d \equiv 7 \pmod 8$ be prime.  For every $n \ge 1$, $\leg{n}{d} = \leg{-d}{n^\circ}$.
 \end{problem}
 
 For a sequence $\alpha$ with $\lvert \alpha(n) \rvert \le 1$ and $v \ge 1$ let $c_v(n) := \alpha(n) \leg{-v}{n^\circ}$.  The mean over $1 \le v \le T^2$ below runs over all integers $v$.  The P\'olya--Vinogradov inequality \cite[Ch.~23]{Dav} states that $\lvert \sum_{v \le X} \omega(v) \rvert \le C \sqrt{m} \log m$ for every nonprincipal character $\omega$ modulo $m \ge 2$ and every $X$, with $C$ absolute.
@@ -164,31 +142,17 @@ Let $\delta > 0$, $T > 0$ and $u \ge 1/T$.  Then $\sum_{1 \le v \le T^2} \lvert 
 Let $\delta > 0$.  For $T > 0$ and every $\alpha$ with $\lvert \alpha(n) \rvert \le 1$, $\sum_{1 \le v \le T^2} J(c_v, T) \le C_\delta\, T^{2 + \delta}$, with $C_\delta$ depending only on $\delta$ and $j$.
 \end{problem}
 
-We return to the primes.  For a prime $d \equiv 7 \pmod 8$, $\chi_d$ is nonprincipal modulo the prime $d$, hence primitive, and Problem~\ref{pr:congruences} gives its odd parity.
+We return to the primes.  Let $\nu$ run over the characters modulo $q_0$, as at the end of Section~\ref{sec:inert}.  Here $\nu\chi_d$ denotes the character $n \mapsto \nu(n)\leg{n}{d}$ modulo $q_0 d$; for an odd prime $d \nmid q_0$ it is not principal, so $L(s, \nu\chi_d)$ is entire.  The character $\nu$ is induced by a primitive character $\nu^*$ of conductor $f \mid q_0$.  For a prime $d \equiv 7 \pmod 8$ with $d \nmid q_0$, $\chi_d$ is primitive modulo $d$ and odd (Problem~\ref{pr:congruences}), and the twist $\nu^*\chi_d$ is primitive modulo $fd$, with parity opposite to that of $\nu^*$.  The functions $L(s, \nu\chi_d)$ and $L(s, \nu^*\chi_d)$ have the same zeros in $\Re s > 0$, since the Euler factors removed on passing to level $q_0 d$ are nonzero there; for instance, for $q_0 = 8$ and $\nu$ principal, $L(s, \nu\chi_d) = (1 - 2^{-s}) L(s, \chi_d)$.
 
-\begin{problem}\label{pr:count-d}
-Let $\delta > 0$ and $t_0 \ge 0$.  For all large $X$, at most $C X^{1 - \delta/2}$ primes $d \le X$ with $d \equiv 7 \pmod 8$ have a zero of $L(s, \chi_d)$ on $\Bx(\frac12 + 9\delta, t_0)$; here $C$ depends on $\delta$ and $t_0$.
+\begin{problem}\label{pr:count-twist}
+Let $\delta > 0$ and $t_0 \ge 0$, and let $\nu^*$ be a primitive character of conductor $f$.  For all large $X$, at most $C X^{1 - \delta/2}$ primes $d \le X$ with $d \equiv 7 \pmod 8$ and $d \nmid f$ have a zero of $L(s, \nu^*\chi_d)$ on $\Bx(\frac12 + 9\delta, t_0)$; here $C$ depends on $\delta$, $t_0$ and $f$.
 \end{problem}
 
 \begin{problem}\label{pr:some-good}
 For every $\beta > \frac12$ and $t_0 \ge 0$ there are infinitely many primes $d \equiv 7 \pmod 8$ with $L(s, \chi_d) \ne 0$ on $\Bx(\beta, t_0)$.
 \end{problem}
 
-Density estimates for quadratic twists far stronger than Problem~\ref{pr:count-d} are known; they rest on mean values of real character sums \cite{Ju}, \cite{HB}.
-
-Now let $\nu$ run over the characters modulo $q_0$, as at the end of Section~\ref{sec:inert}.  Here $\nu\chi_d$ denotes the character $n \mapsto \nu(n)\leg{n}{d}$ modulo $q_0 d$; for an odd prime $d \nmid q_0$ it is not principal, so $L(s, \nu\chi_d)$ is entire.  The smallest case is $q_0 = 8$ and $d_0 = 7$.
-
-\begin{problem}\label{pr:level-8}
-Let $d \equiv 7 \pmod 8$ be prime, $\nu$ a character modulo $8$, and $\nu^*$ the primitive character inducing $\nu$, of conductor $f \in \{1, 4, 8\}$.  Then $\nu^*\chi_d$ is primitive modulo $fd$; $L(s, \nu\chi_d) = (1 - 2^{-s}) L(s, \chi_d)$ if $\nu$ is principal, and $L(s, \nu\chi_d) = L(s, \nu^*\chi_d)$ otherwise.  Hence for $\beta > 0$ the four twists have no zero on $\Bx(\beta, t_0)$ exactly when the four $L(s, \nu^*\chi_d)$ have none.
-\end{problem}
-
-For general $q_0$, a character $\nu$ modulo $q_0$ is induced by a primitive character $\nu^*$ of conductor $f \mid q_0$.  For a prime $d \equiv 7 \pmod 8$ with $d \nmid q_0$, the twist $\nu^*\chi_d$ is primitive modulo $fd$ and has parity opposite to that of $\nu^*$.  The functions $L(s, \nu\chi_d)$ and $L(s, \nu^*\chi_d)$ have the same zeros in $\Re s > 0$, since the Euler factors removed on passing to level $q_0 d$ are nonzero there.  The count of Problem~\ref{pr:count-d} extends to each such twist.
-
-\begin{problem}\label{pr:count-twist}
-Let $\delta > 0$ and $t_0 \ge 0$, and let $\nu^*$ be a primitive character of conductor $f$.  For all large $X$, at most $C X^{1 - \delta/2}$ primes $d \le X$ with $d \equiv 7 \pmod 8$ and $d \nmid f$ have a zero of $L(s, \nu^*\chi_d)$ on $\Bx(\frac12 + 9\delta, t_0)$; here $C$ depends on $\delta$, $t_0$ and $f$.
-\end{problem}
-
-Applied to each of the finitely many $\nu$ modulo $q_0$, Problem~\ref{pr:count-twist} gives the exceptional count, and the simultaneous choice of $d$ follows as in Problem~\ref{pr:some-good}.
+Density estimates for quadratic twists far stronger than Problem~\ref{pr:count-twist} are known; they rest on mean values of real character sums \cite{Ju}, \cite{HB}.  Applied to each of the finitely many $\nu$ modulo $q_0$, Problem~\ref{pr:count-twist} gives the exceptional count, and the simultaneous choice of $d$ follows as in Problem~\ref{pr:some-good}.
 
 \begin{theorem}\label{thm:density}
 Let $q_0$ be a positive multiple of $8$, let $d_0 \equiv 7 \pmod 8$ be prime to $q_0$, and let $\delta > 0$ and $t_0 \in \R$.  Call a prime $d \equiv d_0 \pmod{q_0}$ \emph{bad} if for some character $\nu$ modulo $q_0$ the function $L(s, \nu\chi_d)$ vanishes somewhere on $\Bx(\frac12 + 9\delta, t_0)$.  Then the number of bad primes $d \le X$ is $O(X^{1 - \delta/2})$ as $X \to \infty$ through the positive integers.
@@ -207,10 +171,6 @@ In the readable edition of the Lean proof \cite{GL}, the file \tl{grh/src/Lib/An
 \subsection*{\S\ref{sec:inert}}
 \begin{description}
 \item[\ref{pr:kronecker}] For odd $p \ne d$ compare $\bigl(\frac{-d}{p}\bigr)$ with $\bigl(\frac{p}{d}\bigr)$ by reciprocity.  For $p = 2$ use $\mathcal{O}_K = \Z[(1 + \sqrt{-d})/2]$.
-\item[\ref{pr:Gchi-min}] Use $\sum_n \Lambda(n)\chi(n)/n = -c_\chi$, convergent by the prime number theorem for $\chi$.
-\item[\ref{pr:G-minus}] Write $S_d$ as the ramp sum with coefficient $1$ minus the one with coefficient $\chi_d$, and use \eqref{zr-eq:G} and \eqref{zr-eq:Gchi}.
-\item[\ref{pr:fixed-d}] The Mellin transform of $G - G_{\chi_d}$ is $F(s) + \frac{L'}{L}(s, \chi_d)/(s(s-1)) - c_{\chi_d}/(s-1)$, with $F$ as in \eqref{zr-eq:F}.  Follow Problem~\ref{zr-pr:real-zero}: a real zero of $\zeta$ gives the residue sign of that problem, but a real zero of $L(s, \chi_d)$ gives the opposite sign.
-\item[\ref{pr:box-d}] As in Problem~\ref{pr:fixed-d}, with $A(x) := x^\theta - G(x) + G_{\chi_d}(x)$.  Show that the abscissa $\sigma_c$ is less than $\beta$: a real singularity $\sigma_c \ge \beta$ would be a real zero of $\zeta$ that is not a zero of $L(s, \chi_d)$.
 \item[\ref{pr:congruences}] The supplementary laws.
 \end{description}
 
@@ -227,10 +187,8 @@ In the readable edition of the Lean proof \cite{GL}, the file \tl{grh/src/Lib/An
 \item[\ref{pr:square-pairs}] Write $n = 2^a g k^2$ and $n' = 2^b g k'^2$ with $g$ odd and squarefree; the terms with $n$ or $n'$ much larger than $1/u$ are negligible.
 \item[\ref{pr:mean-square}] Expand the square, so that the inner sum over $v$ is $\sum_v \leg{-v}{(nn')^\circ}$.  Bound it by $T^2$ for the pairs of Problem~\ref{pr:square-pairs} and by Problem~\ref{pr:pv-jacobi} for the others, and use $u^{-2} \le T^2$.
 \item[\ref{pr:sum-J}] Cauchy--Schwarz over $v$, Problem~\ref{pr:mean-square} for $\alpha$ and for $\alpha\mu$, then integrate over $u > 1/T$.
-\item[\ref{pr:count-d}] Use Problem~\ref{pr:recip-d} with $\alpha = 1$.  Take $T = \sqrt X$, and compare Problems~\ref{pr:zero-forces} and~\ref{pr:sum-J}.
-\item[\ref{pr:some-good}] Reduce to $\beta < 1$ and put $\delta := (\beta - \frac12)/9$.  If all large primes of the class were bad, partial summation and Problem~\ref{pr:count-d} would make $\sum \log p/p$ over the class converge.
-\item[\ref{pr:level-8}] $\chi_d(2) = 1$.  The characters $\nu^*$ and $\chi_d$ have coprime conductors, and $\nu^*\chi_d(n) = 0$ for even $n$ when $f > 1$.
-\item[\ref{pr:count-twist}] Problem~\ref{pr:recip-d} with $\alpha = \nu^*$, so that $c_d = \nu^*\chi_d$ for primes $d \equiv 7 \pmod 8$.  Take $T = \sqrt{fX}$: then $\nu^*\chi_d$ is primitive modulo $fd \le T^2$, of parity opposite to that of $\nu^*$.  Then argue as for Problem~\ref{pr:count-d}.
+\item[\ref{pr:some-good}] Reduce to $\beta < 1$ and put $\delta := (\beta - \frac12)/9$.  If all large primes of the class were bad, partial summation and Problem~\ref{pr:count-twist} with $\nu^* = 1$ would make $\sum \log p/p$ over the class converge.
+\item[\ref{pr:count-twist}] Problem~\ref{pr:recip-d} with $\alpha = \nu^*$, so that $c_d = \nu^*\chi_d$ for primes $d \equiv 7 \pmod 8$.  Take $T = \sqrt{fX}$: then $\nu^*\chi_d$ is primitive modulo $fd \le T^2$, of parity opposite to that of $\nu^*$.  By Problem~\ref{pr:zero-forces} each bad $d \le X$ has $J(c_d, T) > T^{2\delta}$, and Problem~\ref{pr:sum-J} bounds the sum of $J(c_v, T)$ over $v \le T^2$ by $C_\delta T^{2 + \delta}$.
 \end{description}
 
 \begin{thebibliography}{SeA}

@@ -45,9 +45,9 @@
 2239	20261125T001100	
 223A	20261125T001100	sec:inert
 223B	20261125T001100	pr:kronecker
-223C	20261125T001100	pr:Gchi-min
-223D	20261125T001100	pr:G-minus
-223E	20261125T001100	pr:fixed-d
+223C	20261125T001100	pr:Gchi-min	retired
+223D	20261125T001100	pr:G-minus	retired; replaced by a reference to Chapter 1
+223E	20261125T001100	pr:fixed-d	retired; replaced by a reference to Chapter 1
 223F	20261125T001100	pr:congruences
 223G	20261125T001100	pr:translates	retired; item removed in the redesign of 26 Nov 2026
 223H	20261125T001100	pr:Rqd	retired; item removed in the redesign of 26 Nov 2026
@@ -1002,7 +1002,7 @@
 22Z6	20261125T001000	pr:R-limit
 22Z7	20261125T001000	pr:fixed-d
 22Z8	20261125T001000	pr:rh-dirichlet
-22Z9	20261125T001100	pr:box-d
+22Z9	20261125T001100	pr:box-d	retired; replaced by a reference to Chapter 1
 22ZA	20261125T001100	sec:choice
 22ZB	20261125T001100	pr:gamma
 22ZC	20261125T001100	pr:theta-mellin
@@ -1016,9 +1016,9 @@
 22ZL	20261125T001100	pr:square-pairs
 22ZM	20261125T001100	pr:mean-square
 22ZN	20261125T001100	pr:sum-J
-22ZP	20261125T001100	pr:count-d
+22ZP	20261125T001100	pr:count-d	retired -> 23EU; merged into pr:count-twist
 22ZQ	20261125T001100	pr:some-good
-22ZR	20261125T001100	pr:level-8
+22ZR	20261125T001100	pr:level-8	retired; folded into the text before pr:count-twist
 22ZS	20261125T001100	thm:density
 22ZT	20261125T001100	thm:choice
 22ZU	20261125T005000	sec:places
@@ -1035,7 +1035,7 @@
 2327	20261125T005000	pr:ramp-sum
 2328	20261125T005000	pr:thick-avg
 2329	20261125T005000	pr:sum-A
-232A	20261125T005000	pr:toy-sum
+232A	20261125T005000	pr:toy-sum	retired
 232B	20261125T005000	pr:log-mean
 232C	20261125T005000	pr:main
 232D	20261125T005000	thm:remainder
@@ -1226,7 +1226,7 @@
 2386	20261125T011000	pr:trivial-instance
 2387	20261125T011000	pr:most-frobenii
 2388	20261125T001000	pr:two-poles
-2389	20261125T005000	pr:select
+2389	20261125T005000	pr:select	retired
 238A	20261125T014100	pr:repeated
 238B	20261125T014700	pr:trace-form
 238C	20261126T080700	
@@ -1433,7 +1433,7 @@
 23EM	20261127T100000	sec:trust
 23EN	20261127T100000	sec:notation
 23EP	20261125T001000	pr:R-tail	retired -> 22Z6; merged into pr:R-limit
-23EQ	20261125T005000	pr:mean-main
+23EQ	20261125T005000	pr:mean-main	retired; pr:with-main follows from pr:dense
 23ER	20261125T005000	pr:frobenius-partner
 23ES	20261125T001000	pr:landau-taylor
 23ET	20261125T001000	thm:landau
