@@ -1295,25 +1295,26 @@
   }
 
   function addHintTool(problem, entries) {
-    const tools = problem.querySelector(":scope > .item-tools");
-    if (!tools) return;
+    const area = problem.querySelector(":scope > .problem-solution");
+    if (!area) return;
     const panel = make("details", "problem-hint");
     panel.id = `hint-${problem.id}`;
     panel.append(make("summary", "", "Hint"));
     const body = make("div", "problem-hint-body");
     panel.append(body);
-    const area = problem.querySelector(":scope > .problem-solution");
-    if (area) area.before(panel);
-    else problem.append(panel);
-
-    const control = button("item-tool item-hint");
+    const control = button("solution-link problem-hint-link");
     control.setAttribute("aria-controls", panel.id);
-    control.append(glyph("M6 12v-1.3c0-.8-.4-1.3-1-1.9A4.3 4.3 0 1 1 11 8.8c-.6.6-1 1.1-1 1.9V12zM6.5 14.5h3", "item-hint-glyph"));
+    area.prepend(control);
+    // Below the row of links, above the editor or solution that follows.
+    const place = () => {
+      const next = [...area.children].find(node => node !== panel && !node.matches("button, span"));
+      if (next) next.before(panel);
+      else area.append(panel);
+    };
+    place();
     const sync = () => {
+      control.textContent = panel.open ? "Hide hint" : "Hint";
       control.setAttribute("aria-expanded", String(panel.open));
-      control.setAttribute("aria-label", panel.open ? "Hide the hint" : "Show the hint");
-      control.title = panel.open ? "Hide hint" : "Hint";
-      control.classList.toggle("item-tool-on", panel.open);
     };
     const fill = () => {
       if (body.hasChildNodes()) return;
@@ -1326,13 +1327,16 @@
       if (/\\[(\[]/.test(body.textContent)) window.MathJax?.typesetPromise?.([body]).catch(() => {});
     };
     panel.addEventListener("toggle", () => {
-      if (panel.open) fill();
+      if (panel.open) {
+        place();
+        fill();
+      }
       sync();
     });
     control.addEventListener("click", () => { panel.open = !panel.open; });
     sync();
-    tools.append(control);
   }
+
 
   function activate(index) {
     if (index === current) return;
@@ -1614,7 +1618,6 @@
     tools.append(focus);
   }
   labelFocus();
-  // Last, so that the hint sits next to the stable tag.
   for (const [problem, entries] of collectHints(hintElements())) addHintTool(problem, entries);
 
   toggle.addEventListener("click", () => {

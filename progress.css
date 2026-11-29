@@ -298,6 +298,10 @@ h1 > :is(.progress-count, .reading-toggle, .reading-position) {
     margin-inline-start: 1.2em;
 }
 
+.problem-solution > .solution-link:not([hidden]) ~ .solution-actions:not([hidden]) {
+    margin-inline-start: 1.2em;
+}
+
 @media (pointer: coarse) {
     .solution-link,
     .progress-panel button {
@@ -808,18 +812,12 @@ details.leanremark > summary {
     display: block;
 }
 
-/* The hint control stays visible, since it also says that a hint exists. */
-.item-tool-on {
-    color: #555;
-    color: light-dark(#555, #ddd);
-}
-
 .problem-hint > summary {
     display: none;
 }
 
 .problem-hint[open] {
-    margin-block: 0.6em 0.4em;
+    margin-block: 0.35em 0.5em;
     padding-inline-start: 0.75rem;
     border-inline-start: 2px solid light-dark(#ddd, #4b4b4b);
 }
@@ -843,8 +841,7 @@ details.leanremark > summary {
     }
     .has-item-tools:hover > .item-tools > .item-tool,
     .item-tools-active > .item-tool,
-    .item-tool:focus-visible,
-    .item-tools > .item-hint {
+    .item-tool:focus-visible {
         opacity: 1;
     }
     .item-tool:hover {
