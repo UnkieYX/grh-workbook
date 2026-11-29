@@ -16,7 +16,6 @@
 \externaldocument[tc-]{20261126T040200--theorem-c__workbook}
 \externaldocument[w1-]{20261126T040300--roots-of-unity-for-many-polynomials__workbook}
 \externaldocument[w2-]{20261126T060600--lengths-as-values-of-polynomials__workbook}
-\externaldocument[w3-]{20261126T060700--tied-primes__workbook}
 \externaldocument[n1-]{20261126T060400--congruences-bounded-by-lengths__workbook}
 \externaldocument[ob-]{20261126T040100--spaces-forms-and-twists__workbook}
 \externaldocument[l5-]{20261126T051100--test-forms-and-the-height-of-a-hecke-ratio__workbook}
@@ -78,16 +77,6 @@ For a nontrivial character \(\chi\) of \((\Z/u)^\times\) and a prime \(v \nmid u
 
 The polynomial input is Theorem~\ref{w2-thm:polynomials}; it is read from the proof and developed in Chapter~\ref{w2-chap}.  It holds for any finite \(\Sigma_0\) with \(g_0\) inertial at a place of \(\Sigma_0\) prime to \(\ell\); we use it with \(\Sigma_0\) containing the places above \(\ell\).  Fix a torsion level \(\ctor\) for the data.  The theorem gives an integer \(s_0 \ge 1\) and, for every rational \(\rho > 0\) with \(s_0\rho < 1\) and every sufficiently large \(h_1\), a set \(Q\) with homomorphisms \(\lg_w\colon G_E \to \Z/\ell^{h_1}\), \(w \in Q\), and for each datum and each system a polynomial \(F\) and a point, with the properties (1)--(3) stated there.  For \(\ell^{h_1}\)-th roots of unity \(\zeta_w\), the product \(\chi_\zeta := \prod_{w \in Q} \zeta_w^{\lg_w}\) is a character for \(Q\) in the sense of Definition~\ref{w2-def:chi}.  Each \(\lg_w\) is a character for \(\{w\}\) with the value \(1\) at an element of an inertia group at \(w\); thus it is onto on inertia at \(w\), anticyclotomic (meaning \(\lg_w(g^c) = -\lg_w(g)\)), unramified outside \(w\) and \(\bar w\), and trivial on the decomposition groups above \(\ell\).
 
-Two local conditions of the same dimension can give Selmer groups of different lengths.
-
-The tame quotient of \(G_{\Q_{11}}\) is the semidirect product of tame inertia \(\prod_{r\ne11}\Z_r\), over primes \(r\), by the procyclic group \(\widehat{\Z}\), whose arithmetic Frobenius generator acts by \(s\mapsto s^{11}\) \cite[Ch.~II, \S7]{Ne}.
-
-\begin{problem}\label{pr:tilted-line}
-A continuous cocycle of \(G_{\Q_{11}}\) with values in \(\mathbb F_5\) and trivial action is a homomorphism; it is trivial on wild inertia and is determined by its values \((a, b)\) at a Frobenius lift and at a generator of tame inertia, and all \(25\) pairs occur.  The unramified classes form the line \(b = 0\), and the line \(b = 2a\) meets it only in \(0\).
-\end{problem}
-
-If restriction maps a space of global classes onto the line \(b = 0\), the classes satisfying \(b = 2a\) form the kernel of restriction, of codimension one in that space.  Problem~\ref{w3-pr:decrease} gives conditions under which some choice of slope at a new tied prime decreases the sum of the tied Selmer lengths.
-
 \begin{problem}\label{pr:psi-power}
 For \(\chi_\zeta = \prod_{w} \zeta_w^{\lg_w}\) and \(n \ge 1\), \(\chi_\zeta^n = \prod_{w} (\zeta_w^n)^{\lg_w}\), and \(\chi_\zeta^{\ell^{h_1}} = 1\).  For \(w \in Q\) some \(g\) in an inertia group at \(w\) has \(\chi_\zeta(g) = \zeta_w\).
 \end{problem}
@@ -127,14 +116,6 @@ Let \(\iota\colon \C \simeq \Ql\), and let \(R_1, \dots, R_n\) (\(n \ge 0\); not
 \end{theorem}
 
 \emph{Status}: deduced in Chapter~\ref{w5-chap}, Problems~\ref{w5-pr:assemble} and~\ref{w5-pr:twisting}.  It uses Theorem~\ref{thm:small} at \(\varepsilon = 2^{-\ell}\), Selmer data supplied by Theorem~\ref{w5-thm:datum}, and the systems supplied by Theorem~\ref{w4-thm:pair-system}.
-
-\begin{problem}\label{pr:selmer-input}
-For each \(R_i\) in Theorem~\ref{thm:twisting}, let \(\TS\) be the datum supplied for \(R_i\) by Problem~\ref{w5-pr:torsion}, with the bound of Theorem~\ref{w5-thm:datum}.  Show that \(\bd(\TS) + 2^{-\ell} \le \mathrm{tw}_\ell\).
-\end{problem}
-
-\begin{problem}\label{pr:ratio-input}
-For a system supplied by Theorem~\ref{w4-thm:pair-system} and a twist \(\xi\) satisfying its hypotheses, suppose \(\val(\hat\xi(\St_{Q_\xi})) \le \bd(\St) + 2^{-\ell}\).  Show that \(\val_+(\iota(R_P(\xi,\epsilon))) \le \mathrm{tw}_\ell\).
-\end{problem}
 
 The integer \(\mathcal N\) of Chapter~\ref{ob-chap} is the order of a product of finite general linear groups; the next problem is a numerical example of such an order and its valuation.
 
@@ -186,12 +167,9 @@ In the Lean proof \cite{GL} (\nolinkurl{grh/src/}, namespace \texttt{New.Selmer}
 \subsection*{Section~\ref{sec:twisting}}
 \begin{description}
 \item[\ref{pr:insertion-model}] Write \(a\) modulo \(uv\) as \(b + ku\) with \(0 \le k < v\), and remove the \(a\) divisible by \(v\).
-\item[\ref{pr:tilted-line}] Reduce \(11\) modulo \(5\).
 \item[\ref{pr:psi-power}] For the last claim, the \(\lg_{w'}\) with \(w' \ne w\) are unramified at \(w\) because \(Q\) is admissible.
 \item[\ref{pr:inertia-sum}] \(\lg_w\) is trivial on wild inertia, and a generator of tame inertia at \(w\) maps to a generator of \(\Z/\ell^{h_1}\); so \(\chi_\zeta(s_w) = \zeta_w^a\) with \(a\) prime to \(\ell\), and \(\zeta_w^{an}\), \(\zeta_w^n\) have the same order.  At \(\bar w\) use \(\lg_w(g^c) = -\lg_w(g)\).  Then Problem~\ref{w1-pr:powers-far}.
-\item[\ref{pr:twist-from-roots}] Choose \(s_0\) as in Theorem~\ref{w2-thm:polynomials}, then a rational \(\rho > 0\) with \(s_0\rho \le \varepsilon/2\), then \(h_0\) by Corollary~\ref{w1-pr:powers} with the bounds \(\bd + 1 \ge 0\) (the polynomial input supplies for each \(F\) a point \(x_F\) with \(0\le\val(F(x_F))\le\bd+s_0\rho\)) and \(\varepsilon/2\), then a sufficiently large \(h_1 \ge h_0\) and the data of the input at level \(\ell^{h_1}\).  Use Problem~\ref{pr:psi-power}; for the ramification, Problem~\ref{w1-pr:powers-far}; for the last sum, Problem~\ref{pr:inertia-sum} and \(2\,\#Q \le s_0\).
-\item[\ref{pr:selmer-input}] Use the bound in Theorem~\ref{w5-thm:datum} and \(\operatorname{rk} R_i \le r\).
-\item[\ref{pr:ratio-input}] Combine Problem~\ref{w2-pr:ratio-from-system} and the first inequality in Problem~\ref{w5-pr:twisting}.
+\item[\ref{pr:twist-from-roots}] Fix \(s_0\) from Theorem~\ref{w2-thm:polynomials} and a rational \(\rho>0\) with \(s_0\rho\le\varepsilon/2\).  Fix \(h_0\) by Corollary~\ref{w1-pr:powers} using \(\beta_i=\bd+1\) for each datum or system and allowance \(\varepsilon/2\).  Then take \(h_1\ge h_0\) sufficiently large and choose \(Q\) and the polynomials by Theorem~\ref{w2-thm:polynomials}.  Use its strict cutoff \(\bd(\TS)+1\) for the lengths, and Problems~\ref{pr:psi-power}, \ref{w1-pr:powers-far} and~\ref{pr:inertia-sum} for the ramification, with \(2\,\#Q\le s_0\).
 \item[Theorem~\ref{thm:small}] How do the three bounds change when \(\varepsilon\) increases?
 \end{description}
 

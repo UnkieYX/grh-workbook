@@ -193,8 +193,13 @@ The map \(a \mapsto a\Oc_w^n/\varpi_w\Oc_w^n\) is a bijection from \(D_j/\GL_n(\
 Let \(n = 1\).  Then \(T_{w,0}\phi = \phi\), \((T_{w,1}\phi)(g) = \phi(g\, b_w(\varpi_w))\) and \(T_{w,j}\phi = 0\) for \(j \ge 2\).  A nonzero \(\phi\) fixed by \(\Kc_w\) has a Hecke polynomial at \(w\) if and only if \(\phi(g\,b_w(\varpi_w)) = t_1\phi(g)\) for a constant \(t_1\) and all \(g\), and then the polynomial is \(X - t_1\).
 \end{problem}
 
-\begin{problem}\label{pr:heckepoly}
-\(H(q, 2, t) = t(0)X^2 - t(1)X + q\,t(2)\).  If \(q \ge 1\), \(\beta_1, \dots, \beta_N \in \C\), and \(t(j) = q^{-\binom{j}{2}} e_j(\beta_1, \dots, \beta_N)\) for \(0 \le j \le N\), with \(e_j\) the elementary symmetric polynomials, then \(H(q, N, t) = \prod_{i=1}^{N} (X - \beta_i)\).
+Let \(\lambda_1,\dots,\lambda_n\) be the normalized Satake parameters of an irreducible unramified representation of \(\GL_n(F_w)\), as in Section~\ref{sec:global}.  For \(0\le j\le n\), the eigenvalue \(t(j)\) of \(T_{w,j}\) on its spherical line is \(q_w^{j(n-j)/2}e_j(\lambda_1,\dots,\lambda_n)\), since \(D_j\) has partition \((1^j)\), whose Hall--Littlewood polynomial is the elementary symmetric polynomial \(e_j\) \cite[Ch.~III, (2.8) and Ch.~V, (2.7), (3.3)]{Mac}.
+
+\begin{problem}\label{pr:satake-polynomial}
+For these Hecke eigenvalues,
+\[
+ H(q_w,n,t)=\prod_{i=1}^n\bigl(X-q_w^{(n-1)/2}\lambda_i\bigr).
+\]
 \end{problem}
 
 Away from \(\ell\), the split-place clause of Theorem~\ref{thm:spherical} below evaluates the local polynomial on a \emph{geometric} Frobenius, whose inverse acts on the residue field by \(x \mapsto x^{q_w}\).  For \(E = X_0(11)\) and \(p \notin \{11, \ell\}\), taking \(t = (1, a_p, 1, 0, 0, \dots)\) gives \(H(p, 2, t) = X^2 - a_pX + p\), which kills the arithmetic Frobenius on \(V_\ell(E)\) by Problem~\ref{pr:annihilate}.
@@ -285,7 +290,7 @@ Thus \((\iota P_v)(r(s)) = 0\) for most Frobenius data \((v, A, s)\): the Hecke 
 \begin{description}
 \item[\ref{pr:cosets}] The lattice \(a\Oc_w^n\) determines the coset \(a\GL_n(\Oc_w)\); it lies between \(\varpi_w\Oc_w^n\) and \(\Oc_w^n\), with index \(q_w^j\) in \(\Oc_w^n\).
 \item[\ref{pr:rank-one}] Problem~\ref{pr:cosets} with \(n = 1\).
-\item[\ref{pr:heckepoly}] Expand the product and compare coefficients.
+\item[\ref{pr:satake-polynomial}] Add \(j(n-j)/2\) to \(\binom{j}{2}\).
 \item[\ref{pr:geometric}] Transpose the equation for \(\Phi\).
 \item[\ref{pr:U1-forms}] \(\Kc_w = b_w(\Oc_w^\times)\), and \(\mu\) is multiplicative.
 \item[\ref{pr:split}] If \(\bar v = v\), conjugation induces an automorphism of the residue field \(\F_p\); take a root \(\zeta\) of order \(5040\) and consider \(\zeta^2 - 1\); \(1 - \zeta^2\) is a unit because \(2520\) is not a prime power.
@@ -307,6 +312,7 @@ Thus \((\iota P_v)(r(s)) = 0\) for most Frobenius data \((v, A, s)\): the Hecke 
 \bibitem[HT]{HT} M.~Harris and R.~Taylor, \emph{The Geometry and Cohomology of Some Simple Shimura Varieties}, Ann.\ of Math.\ Stud.\ 151, Princeton Univ.\ Press, 2001.
 \bibitem[IR]{IR} K.~Ireland and M.~Rosen, \emph{A Classical Introduction to Modern Number Theory}, 2nd ed., Grad.\ Texts in Math.\ 84, Springer, 1990.
 \bibitem[Ko]{Ko} R.~E.~Kottwitz, \emph{Points on some Shimura varieties over finite fields}, J.\ Amer.\ Math.\ Soc.\ \textbf{5} (1992), 373--444.
+\bibitem[Mac]{Mac} I.~G.~Macdonald, \emph{Symmetric Functions and Hall Polynomials}, 2nd ed., Oxford University Press, 1995.
 \bibitem[Ne]{Ne} J.~Neukirch, \emph{Algebraic Number Theory}, Grundlehren Math.\ Wiss.\ 322, Springer, 1999.
 \bibitem[Sh]{Sh} G.~Shimura, \emph{Introduction to the Arithmetic Theory of Automorphic Functions}, Princeton Univ.\ Press, 1971.
 \bibitem[Shi]{Shi} S.~W.~Shin, \emph{Galois representations arising from some compact Shimura varieties}, Ann.\ of Math.\ (2) \textbf{173} (2011), 1645--1741.

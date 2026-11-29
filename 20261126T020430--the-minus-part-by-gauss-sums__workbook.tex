@@ -46,7 +46,7 @@
 \refstepcounter{chap}\label{chap}
 
 \paragraph{Prerequisites.}
-Chapter~\ref{tt-chap}: Theorem~\ref{tt-thm:MW}, and from Section~\ref{tt-sec:odd} the notation, Definition~\ref{tt-def:shaodd}, Problem~\ref{tt-pr:c-action}, Theorem~\ref{tt-thm:e0} and Problem~\ref{tt-pr:sum-ell}.  Chapter~\ref{ds-chap}: the Stickelberger element and Problems~\ref{ds-pr:c-twist} and~\ref{ds-pr:irregular}.  Generalized Bernoulli numbers and the Hurwitz zeta function \cite[Ch.~4]{Wa}, Gauss sums \cite[Ch.~6]{Wa}, and Hilbert symbols \cite[Ch.~III]{Se}.  Throughout, \(\ell\) is a prime, \(2\) included unless said otherwise, and \(\Oc\) is the ring of integers of a finite extension of \(\Ql\), with valuation \(v_\Oc\) normalized by \(v_\Oc(\pi)=1\) on a uniformizer; for an integer \(X\ne0\), \(v_\Oc(X)=v_\Oc(\ell)\,v_\ell(X)\).
+Chapter~\ref{tt-chap}: Theorem~\ref{tt-thm:MW}, and from Section~\ref{tt-sec:odd} the notation, Definition~\ref{tt-def:shaodd}, Problem~\ref{tt-pr:c-action} and Theorem~\ref{tt-thm:e0}.  Chapter~\ref{ds-chap}: the Stickelberger element and Problems~\ref{ds-pr:c-twist} and~\ref{ds-pr:irregular}.  Generalized Bernoulli numbers and the Hurwitz zeta function \cite[Ch.~4]{Wa}, Gauss sums \cite[Ch.~6]{Wa}, and Hilbert symbols \cite[Ch.~III]{Se}.  Throughout, \(\ell\) is a prime, \(2\) included unless said otherwise, and \(\Oc\) is the ring of integers of a finite extension of \(\Ql\), with valuation \(v_\Oc\) normalized by \(v_\Oc(\pi)=1\) on a uniformizer.  For an integer \(X\ne0\), \(v_\Oc(X)=v_\Oc(\ell)\,v_\ell(X)\).
 
 \section{Odd classes}\label{sec:signs}
 
@@ -164,7 +164,7 @@ For \(N=3\) and \(e=1\) this \(X\) is \(311040\).
 
 \section{Gauss sums and the Euler system}\label{sec:euler}
 
-How does an integer such as \(X\) bound a module of cocycles from above, without the main conjecture?  The proof uses Kolyvagin's method for Gauss sums, in Rubin's version for class groups \cite{Ru91}, \cite[Appendix]{La}, \cite{Gr}, with a Tate twist as in \cite{BG}.  At level \(\ell^n\), let \(u\ge1\) be an auxiliary exponent, \(P\) a finite set of primes \(q\equiv1\pmod{uN\ell^n}\), and \(p\) a prime congruent to \(1\) modulo \(N\ell^n\prod_{q\in P}q\).  The Gauss sums at \(p\) give elements of known valuation.  For a Dirichlet character \(\psi\) modulo \(N\) and \(S\subseteq P\), the derivative cocycle \(\kappa_S\) has character \(\chi_\ell^{e+1}(\psi\circ\chi_N)\); over \(\Q(\mu_N)\) it is unramified outside \(\ell\), \(p\) and \(S\); and at \(q\in P\setminus S\) its value at a Frobenius is a value of \(\kappa_{S\cup\{q\}}\) on inertia at the same place.
+How does an integer such as \(X\) bound a module of cocycles from above, without the main conjecture?  We use Kolyvagin's derivative method for Gauss sums \cite{Ru91}.  For the twisted Jacobi construction and its local comparison, see \cite[``The Jacobi derivative cocycles'' and ``Comparison of Frobenius and inertia'']{Liu}.  At level \(\ell^n\), let \(u\ge1\) be an auxiliary exponent, \(P\) a finite set of primes \(q\equiv1\pmod{uN\ell^n}\), and \(p\) a prime congruent to \(1\) modulo \(N\ell^n\prod_{q\in P}q\).  The Gauss sums at \(p\) give elements of known valuation.  For a Dirichlet character \(\psi\) modulo \(N\) and \(S\subseteq P\), the derivative cocycle \(\kappa_S\) has character \(\chi_\ell^{e+1}(\psi\circ\chi_N)\); over \(\Q(\mu_N)\) it is unramified outside \(\ell\), \(p\) and \(S\); and at a place above \(q\in P\setminus S\) its value on a lift of arithmetic Frobenius equals a value of \(\kappa_{S\cup\{q\}}\) on inertia there.
 
 For \(x\in\Q/\Z\) let \(\langle x\rangle\in[0,1)\) be its representative, and for an integer \(u\ge0\) put
 \[
@@ -196,7 +196,7 @@ The reciprocity law used in the proof is Artin reciprocity over \(\Q(\mu_{Nm})\)
 Let \(Z\) be an \(\Oc\)-submodule of the functions \(G_E\to\Oc_n\), killed by an integer \(m\ge1\), and let \(g_1,\dots,g_k\in G_E\) be such that the only \(z\in Z\) with \(z(g_1)=\dots=z(g_k)=0\) is \(z=0\).  Then \(\len_\Oc Z\le v_\Oc(m^k)\).
 \end{problem}
 
-If \(X\le2^{y^6}\), \(y\ge4\) and \(N\le y\), there are at most \(\varphi(N)^2(y^6+1)\le y^{20}\) triples.  So for \(0<e<t\), every \(\ell\) and \(y=N+t+3\), \(\len_\Oc\So_{e,n}\le v_\Oc(Y_e^{y^{20}})\), where \(X_e\) is an integer as in Theorem~\ref{thm:stick} for \(N\) and \(e\), and \(Y_e=4\varphi(N)\cdot4X_e^2\).  One integer for all \(0<e<t\) is \(\bigl(\prod_{0<e<t}Y_e\bigr)^{y^{20}}\).
+If \(X\le2^{y^6}\), \(y\ge4\) and \(N\le y\), there are at most \(\varphi(N)^2(y^6+1)\le y^{20}\) triples.  So for \(0<e<t\), every \(\ell\) and \(y=N+t+3\), \(\len_\Oc\So_{e,n}\le v_\Oc(Y_e^{y^{20}})\), where \(X_e\) is an integer as in Theorem~\ref{thm:stick} for \(N\) and \(e\), and \(Y_e=4\varphi(N)\cdot4X_e^2\).
 
 \begin{problem}\label{pr:sum-e}
 Let \(N\ge1\), \(t\ge0\), \(y=N+t+3\), and let \(1\le X_e\le2^{(N+e+3)^6}\) for \(0<e<t\).  Then
@@ -205,7 +205,22 @@ Let \(N\ge1\), \(t\ge0\), \(y=N+t+3\), and let \(1\le X_e\le2^{(N+e+3)^6}\) for 
 \]
 \end{problem}
 
-Theorem~\ref{tt-thm:e0}, Problems~\ref{pr:exponent-rank} and~\ref{pr:sum-e}, Theorem~\ref{thm:stick} and the statements above prove Theorem~\ref{tt-thm:oddsha}, with \(X_{\mathrm{odd}}=\bigl(\prod_{0<e<t}Y_e\bigr)^{y^{20}}h_E\): one integer \(X_{\mathrm{odd}}\le2^{4(N+t+3)^{27}}h_E\) bounds \(\len_\Oc\Shao_\ell(E,\Oc;e,n)\) by \(v_\Oc(X_{\mathrm{odd}})\) for every prime \(\ell\), \(2\) and the primes dividing \(N\) included, every \(\Oc\) as in that theorem, every \(0\le e<t\) and every \(n\ge0\).
+By Theorem~\ref{tt-thm:e0} and Problem~\ref{pr:sum-e},
+\[
+ X_{\mathrm{odd}}=h_E\Bigl(\prod_{0<e<t}Y_e\Bigr)^{y^{20}}
+ \le 2^{4(N+t+3)^{27}}h_E
+\]
+gives the bound \(\len_\Oc\So_{e,n}\le v_\Oc(X_{\mathrm{odd}})\) when \(\Oc\) contains the character values modulo \(N\).
+
+\begin{problem}\label{pr:odd-base-change}
+For a finite extension of coefficient rings \(\Oc\subseteq\Oc'\) with ramification index \(a\), extension of scalars identifies
+\[
+ \Shao_\ell(E,\Oc;e,n)\otimes_\Oc\Oc' \simeq \Shao_\ell(E,\Oc';e,n).
+\]
+If the length over \(\Oc'\) is finite, it equals \(a\) times the length over \(\Oc\).
+\end{problem}
+
+Adjoin the character values to \(\operatorname{Frac}(\Oc)\) and use the ring of integers \(\Oc'\) of the resulting field.  Since \(v_{\Oc'}(X_{\mathrm{odd}})=a\,v_\Oc(X_{\mathrm{odd}})\), Problem~\ref{pr:odd-base-change} gives Theorem~\ref{tt-thm:oddsha} for every coefficient ring.
 
 \section{Examples, and the main conjecture}\label{sec:examples}
 
@@ -227,14 +242,10 @@ For odd \(e\ge1\) with \((\ell-1)\nmid(e+1)\), the number \(B_{e+1}/(e+1)\) is \
 If \(\ell\) is odd, \(e\) is odd and \((\ell-1)\nmid(e+1)\) (so \(\ell\ge5\)), the value of Problem~\ref{pr:psi-one} exceeds the value \(h_{\ell,e}(\Q)\) given by Theorem~\ref{tt-thm:MW} by exactly \(1+v_\ell\bigl((e+2)!\bigr)+v_\ell(e+1)\).
 \end{problem}
 
-For each \(0<e<t\), one may take \(X_e\) to be the determinant multiple of Section~\ref{sec:bernoulli}; each eigenvalue for that \(e\) divides \(X_e\) in its character ring, and the witness above contains the squares \(X_e^2\) in a product raised to the power \(y^{20}\).  Why is so coarse a bound good enough, and why does a bound at finite level replace the main conjecture?  The proof applies Theorem~\ref{tt-thm:oddsha} to choose a witness \(X_{\mathrm{odd}}\) for the data of Chapter~\ref{da-chap}.  At every prime \(\ell\), \(v_\Oc(X_{\mathrm{odd}})\) bounds the lengths in that theorem for all sufficiently large coefficient rings \(\Oc\) in the tower of finite Galois subextensions of \(\overline{\Q}_\ell/\Ql\), ordered by inclusion.  The denominator error at \(\ell\) includes \(t\,v_\ell(X_{\mathrm{odd}})\) (Chapter~\ref{dp-chap}) \cite{GL}.  The main conjecture of Mazur and Wiles \cite{MW} gives the formula of Theorem~\ref{tt-thm:MW} for the rational Tate twists; the proof notes that for large \(\ell\) a bound of this kind follows from it, and proves only an upper bound at finite level.  To bound the valuations \(v_\ell(X_{\mathrm{odd}})\) with weights \(\log\ell\) it uses the size of \(X_{\mathrm{odd}}\), by Problem~\ref{tt-pr:one-number}:
-\[
- \sum_{\ell\in\mathcal L}v_\ell(X_{\mathrm{odd}})\log\ell\le\log X_{\mathrm{odd}}\le4(N+t+3)^{27}\log2+\log h_E
-\]
-for every finite set \(\mathcal L\) of primes.  For the data, \(\log h_E\le x^{30}\), the sum is at most \(x^{2000}\), and \(x^{10^6}\le x_1\), \(x_1^{10^6}\le b\) \cite{GL}.  So the sum is at most \(b^{1/(5\cdot10^8)}\), and its contribution to the denominator errors, weighted by \(\log\ell\), is at most \(t\,x^{2000}\).
+For the data of Chapter~\ref{da-chap}, the bound on \(X_{\mathrm{odd}}\) gives \(\log X_{\mathrm{odd}}\le x^{2000}\), using \(\log h_E\le x^{30}\) \cite{GL}.  The denominator error of Chapter~\ref{dp-chap} includes \(t\,v_\ell(X_{\mathrm{odd}})\).  Its sum with weights \(\log\ell\) is at most \(t\log X_{\mathrm{odd}}\le t\,x^{2000}\) by prime factorization.
 
 \paragraph{In the Lean formalization.}
-In the Lean proof \cite{GL}, Theorem~\ref{tt-thm:oddsha} is \tl{New.\allowbreak{}exists\_\allowbreak{}length\_\allowbreak{}shaOdd\_\allowbreak{}le}, in \tl{Lib/\allowbreak{}Cyclotomic/\allowbreak{}OddSha.lean}, and Theorem~\ref{thm:stick} is \tl{New.\allowbreak{}OddPart.\allowbreak{}exists\_\allowbreak{}isStickelbergerBound}, in \tl{Lib/\allowbreak{}Cyclotomic/\allowbreak{}Voronoi.lean}.
+In \cite{GL}, \tl{New.\allowbreak{}exists\_\allowbreak{}length\_\allowbreak{}shaOdd\_\allowbreak{}le}, in \tl{Lib/\allowbreak{}Cyclotomic/\allowbreak{}OddSha.lean}, gives the bound before coefficient extension and descent.  Theorem~\ref{thm:stick} is \tl{New.\allowbreak{}OddPart.\allowbreak{}exists\_\allowbreak{}isStickelbergerBound}, in \tl{Lib/\allowbreak{}Cyclotomic/\allowbreak{}Voronoi.lean}.
 
 \section*{Hints}
 {\small
@@ -265,6 +276,7 @@ In the Lean proof \cite{GL}, Theorem~\ref{tt-thm:oddsha} is \tl{New.\allowbreak{
 \item[\ref{pr:derivative}] Telescope, using \(\sigma^M=1\).
 \item[\ref{pr:exponent-rank}] Evaluate at \(g_1,\dots,g_k\).
 \item[\ref{pr:sum-e}] Bound one factor by a power of \(2\).
+\item[\ref{pr:odd-base-change}] Use an \(\Oc\)-basis of \(\Oc'\) to check the conditions of Definition~\ref{tt-def:shaodd} coordinatewise.  For length, extend a composition series over \(\Oc\).
 \end{description}
 
 \noindent\S\ref{sec:examples}.
@@ -277,13 +289,10 @@ In the Lean proof \cite{GL}, Theorem~\ref{tt-thm:oddsha} is \tl{New.\allowbreak{
 
 {\small
 \begin{thebibliography}{Ru91}
-\bibitem[BG]{BG} G.~Banaszak and W.~Gajda, \emph{Euler systems for higher \(K\)-theory of number fields}, J.\ Number Theory \textbf{58} (1996), 213--252.
 \bibitem[Dav]{Dav} H.~Davenport, \emph{Multiplicative Number Theory}, 3rd ed., revised by H.~L.~Montgomery, Grad.\ Texts in Math.\ 74, Springer, 2000.
 \bibitem[GL]{GL} L.~Sernau, \emph{GRH for Dirichlet \(L\)-functions, in Lean~4}, a shorter rewriting of the Lean proof, text by Claude, \url{https://github.com/lsernau/grh-lean}, commit \texttt{72fead1}, readable edition \texttt{grh/}.
-\bibitem[Gr]{Gr} C.~Greither, \emph{Class groups of abelian fields, and the main conjecture}, Ann.\ Inst.\ Fourier (Grenoble) \textbf{42} (1992), 449--499.
 \bibitem[IR]{IR} K.~Ireland and M.~Rosen, \emph{A Classical Introduction to Modern Number Theory}, 2nd ed., Grad.\ Texts in Math.\ 84, Springer, 1990.
-\bibitem[La]{La} S.~Lang, \emph{Cyclotomic Fields I and II}, combined 2nd ed., with an appendix by K.~Rubin, Grad.\ Texts in Math.\ 121, Springer, 1990.
-\bibitem[MW]{MW} B.~Mazur and A.~Wiles, \emph{Class fields of abelian extensions of \(\mathbf{Q}\)}, Invent.\ Math.\ \textbf{76} (1984), 179--330.
+\bibitem[Liu]{Liu} B.~Liu, \emph{On a complete written proof of the Generalized Riemann Hypothesis for Dirichlet \(L\)-functions}, Hexagon preprint 2611.01218v1, 2026, \url{https://hexagonmath.org/2611.01218v1}.
 \bibitem[Ru91]{Ru91} K.~Rubin, \emph{Kolyvagin's system of Gauss sums}, in: Arithmetic Algebraic Geometry (Texel, 1989), Progr.\ Math.\ 89, Birkh\"auser, 1991, 309--324.
 \bibitem[Se]{Se} J.-P.~Serre, \emph{A Course in Arithmetic}, Grad.\ Texts in Math.\ 7, Springer, 1973.
 \bibitem[Wa]{Wa} L.~C.~Washington, \emph{Introduction to Cyclotomic Fields}, 2nd ed., Grad.\ Texts in Math.\ 83, Springer, 1997.
