@@ -88,7 +88,7 @@ If \(L\) and \(L'\) are unimodular, then with \(h(x,y) = \tr(y^*x)\), \(\Hom_\Oc
 \end{problem}
 
 \begin{problem}\label{pr:entries}
-In Schur bases of \(V_\lambda(L)\) and \(V_\lambda(L')\) obtained over \(\Q\) from \(\Oc\)-bases of \(L\) and \(L'\), each entry of \(\vartheta_\lambda(L,L')\) is \(P(\partial)\Theta_{L,L'}(0)\) for a polynomial \(P\), homogeneous of degree \(\lvert\lambda\rvert\), with rational coefficients.  Moreover \(\vartheta_\lambda(L, L') = 0\) unless \(4 \mid \lvert\lambda\rvert\).
+Choose \(\Oc\)-bases of \(L\) and \(L'\), identifying \(L_\C\) with \(\C^n\) and \(L'_\C\) with \(\C^{n'}\), and bases of \(V_\lambda(L)\) and \(V_\lambda(L')\) that lie in \(\Sc_\lambda(\Q^n)\) and \(\Sc_\lambda(\Q^{n'})\).  In these bases each entry of \(\vartheta_\lambda(L,L')\) is \(P(\partial)\Theta_{L,L'}(0)\) for a polynomial \(P\), homogeneous of degree \(\lvert\lambda\rvert\), with rational coefficients.  Moreover \(\vartheta_\lambda(L, L') = 0\) unless \(4 \mid \lvert\lambda\rvert\).
 \end{problem}
 
 \begin{problem}\label{pr:equiv}
@@ -298,7 +298,7 @@ For \(a\) tending to infinity through multiples of \(4\), does \(\log c_a^2 = a\
 \begin{description}
 \item[\ref{pr:hom}] Use the duality criterion for unimodularity of Section~\ref{dt-sec:lattices}: identify \(\Hom_\Oc(\Hom_\Oc(L,L'),\Oc)\) with \(\Hom_\Oc(L',L)\) by the trace pairing, and \(L\), \(L'\) with their duals.
 \item[\ref{pr:jet}] Differentiate under the sum; \(\partial/\partial Z_{\alpha\beta}\) brings down \(x_{\beta\alpha}\).
-\item[\ref{pr:entries}] The entries of \(x^{\otimes k}\) are monomials in the entries of \(x\).  For the vanishing, replace \(x\) by \(\ii x\).
+\item[\ref{pr:entries}] The Young symmetrizer of Section~\ref{dt-sec:forms} has rational coefficients, and the entries of \(x^{\otimes\lvert\lambda\rvert}\) in the tensor bases are monomials of degree \(\lvert\lambda\rvert\) in the entries of \(x\); then apply Problem~\ref{pr:jet}.  For the vanishing, replace \(x\) by \(\ii x\).
 \item[\ref{pr:equiv}] Substitute \(x \mapsto \gamma' x\) and \(x \mapsto x\gamma\); both preserve \(\Hom_\Oc(L,L')\) and \(h(x,x)\).
 \item[\ref{pr:adjoint}] \(\Sc_\lambda(x)^* = \Sc_\lambda(x^*)\).  What does \(x \mapsto x^*\) do to \(\Hom(L,L')\) when \(L\) and \(L'\) are unimodular?
 \end{description}
