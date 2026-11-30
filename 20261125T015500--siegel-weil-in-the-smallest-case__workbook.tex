@@ -5,7 +5,7 @@
 \usepackage[hidelinks]{hyperref}
 \externaldocument[dt-]{20261125T002000--definite-theta-lifts__workbook}
 \externaldocument[bp-]{20261126T020210--bessel-poincare-series-and-their-gram-operators__workbook}
-\externaldocument[dc-]{20261126T030700--the-determinant-of-a-chain__workbook}
+\externaldocument[nl-]{20261126T050400--the-norm-of-one-lift__workbook}
 
 % Chapter number; \ref{chap} gives it.
 \newcounter{chap}
@@ -149,7 +149,7 @@ For Hermitian lattices Siegel's theorem is due to Braun \cite{Br}, and it is a c
 with the densities of \(I_n\) defined as in \S\ref{sec:densities} on the underlying \(\Z\)-lattice of rank \(2n\), with \(Q(x) := h(x,x)\), and \(E^{(n)}\) an Eisenstein series in \(\Mf_n(4,\chi^n)\).  The condition \(n \ge 3\) is where Eisenstein series of weight \(n\) converge absolutely.
 
 \begin{problem}\label{pr:converge}
-For \(\tau\) in the upper half-plane and \(s\in\R\), the sum \(\sum_{(c,d)\in\Z^2\setminus\{(0,0)\}}\lvert c\tau+d\rvert^{-s}\) converges if and only if \(s>2\).
+For \(\tau\) in the upper half-plane and \(s\in\R\), the sum of \(\lvert c\tau+d\rvert^{-s}\) over nonzero integer pairs \((c,d)\) converges if and only if \(s>2\).
 \end{problem}
 
 \begin{problem}\label{pr:theta-L}
@@ -159,7 +159,11 @@ For \(\tau\) in the upper half-plane and \(s\in\R\), the sum \(\sum_{(c,d)\in\Z^
 For \(n = 3\) and \(4\), \(\Cl_n = \{I_n\}\) (Problem~\ref{dt-pr:class-one}), so \eqref{eq:sw-herm} says that \(\theta^{2n}\) is itself an Eisenstein series.  This is Jacobi's formula for sums of \(2n\) squares; for \(n = 4\) and positive odd \(j\) it reads \(r_8(j) = 16\,\sigma_3(j)\).  Here are its local factors.
 
 \begin{problem}\label{pr:r8-odd}
-For \(I_4\) and positive odd \(j\), \(\alpha_\infty(j) = \pi^4j^3/6\) and \(\alpha_\infty(j)\prod_{p \text{ odd}}\alpha_p(j) = 16\,\sigma_3(j)\).
+For \(I_4\) and positive odd \(j\),
+\[
+  \alpha_\infty(j) = \pi^4j^3/6, \qquad
+  \alpha_\infty(j)\prod_{p \text{ odd}}\alpha_p(j) = 16\,\sigma_3(j).
+\]
 \end{problem}
 
 \begin{problem}\label{pr:mod8}
@@ -176,18 +180,18 @@ In \(\Cl_5\), the weights \(\lvert\Gamma_L\rvert^{-1}/M_5\) are \(3/5\) for \(I_
 \(\frac35\,\theta^{10} + \frac25\,E_4(2\tau)\theta^2 = G_5\).  The coefficients of \(q\) in \(\theta^{10}\), \(E_4(2\tau)\theta^2\) and \(G_5\) are \(20\), \(4\) and \(68/5\).
 \end{problem}
 
-In rank \(5\) the mass-weighted average is therefore Eisenstein.  To identify the cusp parts of the individual theta series, consider the following form.  Let \(f := \frac14\sum_{\alpha \in \Oc}\alpha^4 q^{\lvert\alpha\rvert^2} = q - 4q^2 + 16q^4 - 14q^5 + \cdots\), the theta series of \(\Oc\) with the harmonic polynomial \(\alpha^4\); it is a cusp form in \(\Mf_5(4,\chi)\) \cite[Ch.~10]{Iw}.
+To identify the cusp parts, use the theta series \(f := \frac14\sum_{\alpha \in \Oc}\alpha^4 q^{\lvert\alpha\rvert^2} = q - 4q^2 + \cdots\) of \(\Oc\) with the harmonic polynomial \(\alpha^4\), a cusp form in \(\Mf_5(4,\chi)\) \cite[Ch.~10]{Iw}.
 
 \begin{problem}\label{pr:cusp5}
 \(\theta^{10} - E_4(2\tau)\theta^2 = 16f\).  Hence \(\theta^{10} = G_5 + \frac{32}{5}f\) and \(E_4(2\tau)\theta^2 = G_5 - \frac{48}{5}f\).
 \end{problem}
 
-The identity for \(\theta^{10}\) in Problem~\ref{pr:cusp5} is the theta-series form of Liouville's ten-square formula \cite{Liouville}, \(r_{10}(j) = \frac45(e_4(j) + 16e_4'(j)) + \frac85\sum_{\lvert\alpha\rvert^2 = j}\alpha^4\).  The cusp parts \(\frac{32}{5}f\) and \(-\frac{48}{5}f\) cancel in the average with weights \(3/5\) and \(2/5\), and only there.  Since \(f\ne0\), neither individual theta series is Eisenstein.
+The identity for \(\theta^{10}\) in Problem~\ref{pr:cusp5} is the theta-series form of Liouville's ten-square formula \cite{Liouville}, \(r_{10}(j) = \frac45(e_4(j) + 16e_4'(j)) + \frac85\sum_{\lvert\alpha\rvert^2 = j}\alpha^4\).  Each theta series has a nonzero cusp part.  The weights \(3/5\) and \(2/5\) cancel these parts in the genus average.
 
 
 \section{Gram rows and nonvanishing}\label{sec:gram}
 
-In the definite model of Chapter~\ref{dt-chap} the theta lifts go from forms on \(\Cl_n\) to forms on \(\Cl_{n'}\).  Their Gram matrices are sums over the target class set, which can be large even when its mass is explicit (Chapter~\ref{dt-chap}, \S\ref{dt-sec:mass}).  We take \(n=1\).
+We use a genus average to compute the norm of a lift from \(\Cl_1\) to \(\Cl_{n'}\).
 
 Let \(n'\ge1\).  For an integer \(a\ge0\) and \(L' \in \Cl_{n'}\) let
 \[
@@ -203,21 +207,27 @@ with \(x^a\) as in \S\ref{dt-sec:forms}.  For \(4\mid a\), let \(\varphi(I_1)\) 
 \end{problem}
 
 \begin{problem}\label{pr:gram}
-\(\lVert v_a\rVert^2 = \sum_T R_{n'}(T)\, T_{12}^a\, e^{-\pi \operatorname{tr} T}\), the sum running over positive semi-definite \(T\).
+\(\lVert v_a\rVert^2 = \sum_T R_{n'}(T)\, T_{12}^a\, e^{-\pi \operatorname{tr} T}\), the sum running over positive semidefinite \(T\).
 \end{problem}
 
-Let \(W\) be a split Hermitian space with a polarization of rank \(d\) over a CM extension \(E/F\), let \(V\) be a Hermitian target of rank \(n'\), and let \(P\) be the parabolic stabilizing the chosen maximal isotropic space in \(\operatorname{U}(W)\).  For the Weil action \(\omega\) in the Schr\"odinger model on \(V^d(\mathbb A_F)\) with compatible splitting characters, multiply the form on \(W\) by a fixed \(\delta\in E^\times\) with \(\bar\delta=-\delta\) to make it skew-Hermitian.  For a Schwartz--Bruhat test \(\Phi\) let \(E(g,s;\Phi)\) be the Eisenstein series for \(P\) of the standard section with value \((\omega(g,1)\Phi)(0)\) at \(s_0=(n'-d)/2\).  In the range \(n'>2d\), both sides of the Siegel--Weil formula converge absolutely \cite[\S52, Theorem~5]{We65}, \cite[Theorem~2]{Ya13}.
+Squaring produces pairs \((x,y)\), and their Gram matrix \(T\) indexes the Fourier coefficients of the degree-two lattice theta series.  The genus average weights each \(L'\) by \(1/(M_{n'}\lvert\Gamma_{L'}\rvert)\), so its coefficient at \(T\) is \(R_{n'}(T)/M_{n'}\), including for singular \(T\).  To identify the degree-two average with an Eisenstein series as in the rank-five calculation of \S\ref{sec:hermitian}, we use the unitary Siegel--Weil formula.
+
+Over a CM extension \(E/F\), a Hermitian space \(W\) is \emph{split} if it has a polarization \(W = W^+ \oplus W^-\) into complementary totally isotropic subspaces, each of rank \(d\).  The \emph{Siegel parabolic} \(P\) is the stabilizer of \(W^+\) in \(\operatorname{U}(W)\).
+
+Let \(V\) be the Hermitian target of rank \(n'\), and multiply the form on \(W\) by a fixed \(\delta \in E^\times\) with \(\bar\delta = -\delta\) to make it skew-Hermitian.  With compatible splitting characters, \(\operatorname{U}(W)(\mathbb A_F) \times \operatorname{U}(V)(\mathbb A_F)\) acts by the Weil representation \(\omega\) on Schwartz--Bruhat functions on \(V^d(\mathbb A_F)\) in the Schr\"odinger model.  For \(d=2\) the variables are pairs of target vectors.  The local construction of this action and its splitting characters are background for this section \cite[\S\S1--2]{HKS}.
+
+For a test function \(\Phi\) let \(E(g,s;\Phi)\) be the Eisenstein series for \(P\) attached to the standard section with value \((\omega(g,1)\Phi)(0)\) at \(s_0=(n'-d)/2\).  For \(n'>2d\) the Siegel--Weil formula is an absolutely convergent identity \cite[\S52, Theorem~5]{We65}, \cite[Theorem~2]{Ya13}.
 \begin{equation}\label{eq:sw-unitary}
   E(g,s_0;\Phi)= I(g,\Phi), \qquad
   I(g,\Phi):=\int_{[\operatorname{U}(V)]}
            \sum_{x\in V^d}(\omega(g,h)\Phi)(x)\,d h ,
 \end{equation}
-where \([\operatorname{U}(V)]=\operatorname{U}(V)(F)\backslash\operatorname{U}(V)(\mathbb A_F)\) has measure of total mass one.  Indeed \(n'-\operatorname{Witt}(V)\ge n'/2>d\), and \(s_0>d/2\) is in the range of absolute convergence of the Siegel series.  For \(n'=d=2\) and \(V\) definite, the quotient is compact, and for polynomial Fock vectors at infinity the holomorphic value is given by \cite[Theorem~2]{Ya13}, \cite[\S1.3 and Proposition~5.8(i)]{Ya11}.
+where \([\operatorname{U}(V)]=\operatorname{U}(V)(F)\backslash\operatorname{U}(V)(\mathbb A_F)\) has measure of total mass one.  Indeed \(n'-\operatorname{Witt}(V)\ge n'/2>d\), and \(s_0>d/2\) is in the range of absolute convergence of the Siegel series.  For \(n'=d=2\) with \(V\) definite and polynomial Fock vectors at infinity, the value by holomorphic continuation satisfies \cite[Theorem~2]{Ya13}, \cite[\S1.3 and Proposition~5.8(i)]{Ya11}
 \begin{equation}\label{eq:sw-unitary-rank-two}
   E(g,0;\Phi)=2I(g,\Phi).
 \end{equation}
 
-For the degree-two lattice theta series of the genus \(\Cl_{n'}\), the probability average in~\eqref{eq:sw-unitary} weights each class by \(1/(M_{n'}\lvert\Gamma_{L'}\rvert)\).  Its Fourier coefficient at a positive definite integral Hermitian \(T\), for \(n'>4\), gives
+For the degree-two lattice theta series with \(n'>4\), the Fourier coefficient in \eqref{eq:sw-unitary} at a positive definite integral Hermitian \(T\) gives
 \[
   R_{n'}(T)=M_{n'}\,\alpha_\infty(T)\prod_p\alpha_p(T).
 \]
@@ -227,7 +237,7 @@ Here \(\alpha_p(T)\) is the limit, as \(r\to\infty\), of \(p^{r(4-4n')}\) times 
 Let \(1_2\) be the identity matrix.  Then \(I_5\) contains \(320\) pairs \((x,y)\) with \(\Gram(x,y) = 1_2\), and \(\Lambda \perp I_1\) contains none.  Hence \(R_5(1_2) = 1/384\).
 \end{problem}
 
-For \(a = 0\) one can take the lift one step further and pair it with the constant form.
+Pairing \(v_0\) with the constant form uses the degree-one average \eqref{eq:sw-herm}.
 
 \begin{problem}\label{pr:period}
 For the Hermitian Eisenstein series \(E^{(n')}\) of Section~\ref{sec:hermitian}, \(n' \ge 3\), one has \(\langle v_0, 1\rangle = M_{n'}\,E^{(n')}(\ii/2)\).  Since \(E^{(5)} = G_5\), the rank-five value is \(G_5(\ii/2)/73728\), and \(G_5(\ii/2) = 2.06195\ldots\).
@@ -235,7 +245,7 @@ For the Hermitian Eisenstein series \(E^{(n')}\) of Section~\ref{sec:hermitian},
 
 The classical Rallis inner product formula gives a nonvanishing criterion.  Let \(\varphi\) be a nonzero form on \(\Cl_n\) that is a decomposable vector in an irreducible automorphic representation, and form its theta lift \(\Theta\varphi\) to \(\Cl_{n'}\), \(n'>4n\), with decomposable test data.  In the doubling calculation of \(\lVert\Theta\varphi\rVert^2\), one integrates the doubled theta kernel over the target unitary quotient.  For the lattice data at the standard stabilizer level this inner integral is a genus average, as in Problem~\ref{pr:gram}.  Equation~\eqref{eq:sw-unitary} evaluates the theta integral.  With the standard doubling normalization, the ratio \(\lVert\Theta\varphi\rVert^2/\lVert\varphi\rVert^2\) is, up to a nonzero measure constant, a partial twisted standard \(L\)-value divided by the unramified normalizing product of Tate \(L\)-values, times the local integrals at the remaining places \cite[\S2.4]{Li24}.  In this range the Euler products converge absolutely and are nonzero, so nonvanishing of those local integrals implies nonvanishing of the lift.  For sums of decomposable data or vectors, expand the pairing by sesquilinearity.
 
-The genus averages in this chapter illustrate two steps of the proof: the estimate for the main term of the second moment (Chapter~\ref{bp-chap}) and the norms of the single lifts of the chain (Chapter~\ref{dc-chap}).
+Chapter~\ref{nl-chap} doubles the source \(V^\flat\) by taking \(V^\flat \oplus (V^\flat)^-\), with the opposite form on the second summand.  The diagonal and antidiagonal give the polarization.  The squared lift norm gives a doubled theta sum, and \eqref{eq:sw-unitary} turns its integral over the target into an Eisenstein series that unfolds to give the single-lift norm operator (Theorem~\ref{nl-thm:one-lift}).  The main term of the second moment (Chapter~\ref{bp-chap}) is likewise a genus average.
 
 \begin{leanremark}
 \raggedright The corresponding statements of the Lean proof \cite{GL} are \texttt{IsFillingData.mul\_sum\_norm\_sum\_cosetAmplitude\_sq\_le} in \texttt{grh/src/New/Spanning/MainTerm/EnergyEstimate.lean} for the main term, \texttt{exists\_adjoint\_singleLift\_comp\_eq} in \texttt{grh/src/New/Determinant/Norms/AdjointThetaLift.lean} for the single lifts, and \texttt{inner\_product\_formula} in \texttt{grh/src/Lib/SiegelWeil/RallisInner/Doubling.lean} for the unfolding by doubling.
@@ -287,6 +297,7 @@ The genus averages in this chapter illustrate two steps of the proof: the estima
 \bibitem[CoS]{CoS} J.~H.~Conway and N.~J.~A.~Sloane, \emph{Sphere Packings, Lattices and Groups}, 3rd ed., Grundlehren Math.\ Wiss.\ 290, Springer, 1999.
 \bibitem[DS]{DS} F.~Diamond and J.~Shurman, \emph{A First Course in Modular Forms}, Grad.\ Texts in Math.\ 228, Springer, 2005.
 \bibitem[GL]{GL} L.~Sernau, \emph{GRH for Dirichlet \(L\)-functions, in Lean~4}, a shorter rewriting of the Lean proof, text by Claude, \url{https://github.com/lsernau/grh-lean}, commit \texttt{72fead1}, readable edition \texttt{grh/}.
+\bibitem[HKS]{HKS} M.~Harris, S.~S.~Kudla and W.~J.~Sweet, \emph{Theta dichotomy for unitary groups}, J.\ Amer.\ Math.\ Soc.\ \textbf{9} (1996), 941--1004.
 \bibitem[Iw]{Iw} H.~Iwaniec, \emph{Topics in Classical Automorphic Forms}, Grad.\ Stud.\ Math.\ 17, Amer.\ Math.\ Soc., 1997.
 \bibitem[Ko]{Ko} N.~Koblitz, \emph{Introduction to Elliptic Curves and Modular Forms}, 2nd ed., Grad.\ Texts in Math.\ 97, Springer, 1993.
 \bibitem[Li]{Li24} C.~Li, \emph{Geometric and arithmetic theta correspondences}, arXiv:2402.12159, 2024.

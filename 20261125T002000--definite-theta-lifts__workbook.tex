@@ -7,6 +7,7 @@
 \externaldocument[sw-]{20261125T015500--siegel-weil-in-the-smallest-case__workbook}
 \externaldocument[tn-]{20261125T002100--definite-theta-lifts-and-norms__workbook}
 \externaldocument[c32-]{20261126T030300--the-data__workbook}
+\externaldocument[gt-]{20261126T052100--good-forms-and-the-count-of-the-target__workbook}
 % Chapter number; \ref{chap} gives it.
 \newcounter{chap}
 \input{chapters}\chapnumber{20261125T002000}
@@ -44,7 +45,7 @@
 \paragraph{Prerequisites.}
 Hermitian forms over the Gaussian integers, at the level of definitions.  The classification of positive definite unimodular \(\Z\)-lattices of rank at most \(8\) \cite[Ch.~16]{CoS}.  Schur functors and the Weyl dimension formula for \(\mathrm{GL}_n(\C)\) \cite[Theorem~6.3 and Eq.~(15.17)]{FH}.  The values of Dirichlet \(L\)-functions at negative integers \cite[Theorem~4.2]{Wa}, and the functional equations of \(\zeta(s)\) and \(L(s,\chi)\) \cite[Ch.~8, 9]{Dav}.  Stirling's formula.  No earlier chapter is used.
 
-Chapter~\ref{ch-chap} introduces a chain of linear maps.  Chapter~\ref{tn-chap}, \emph{Definite theta lifts and their norms}, studies theta lifts between definite unitary groups; the corresponding construction of the proof is the composite lift of Chapter~\ref{c32-chap}.  For the definite spaces we take definite unitary groups over \(\Z[\ii]\) as a model.  The genus of the standard lattice has finitely many classes.  At the level given by the stabilizer of that lattice, a form of a fixed weight assigns an invariant vector in the weight representation to each class.  How many forms are there?  For fixed positive rank, when \(4\) divides the total degree of the weight and its gaps are large, the answer is asymptotically four times the product of a mass and a Weyl dimension, and both factors carry \(\prod_{j<n} j!\), which cancels.  Chapter~\ref{sw-chap} evaluates examples of genus averages and relates them to a rank-one lift norm.
+Chapter~\ref{ch-chap} introduces a chain of linear maps.  Chapter~\ref{tn-chap}, \emph{Definite theta lifts and their norms}, studies theta lifts between definite unitary groups; the corresponding construction of the proof is the composite lift of Chapter~\ref{c32-chap}.  We take definite unitary groups over \(\Z[\ii]\) as a model.  At the level given by the stabilizer of the standard lattice, a form of a fixed weight assigns an invariant vector in the weight representation to each class in the genus.  How many forms are there?  For large weights, about four times the product of the mass and the Weyl dimension; both carry \(\prod_{j<n} j!\), which cancels in the product, so the count grows with the rank only through differences of weights.  Chapter~\ref{sw-chap} uses the same class sets to compute genus averages.
 
 \section{Hermitian lattices over \texorpdfstring{\(\Z[\ii]\)}{Z[i]}}\label{sec:lattices}
 
@@ -130,7 +131,6 @@ By \eqref{eq:mass} and Problem~\ref{pr:FE}, \(\kappa_r = (\delta_r/\delta_{r-1})
 \begin{equation}\label{eq:mass-product}
   M_n = \pi^{-n(n+1)/2} \prod_{j=0}^{n-1} j! \, \prod_{j=1}^{n} \kappa_j .
 \end{equation}
-After removing \((r-1)!\) from the mass ratio, the logarithm of the remaining factor is \(-r\log\pi+\log\kappa_r\).
 
 \begin{problem}\label{pr:kappa}
 For \(r \le 4\), \(\kappa_r = \pi^r/(4 \cdot r!)\); thus \(\kappa_1, \dots, \kappa_4\) are \(\pi/4\), \(\pi^2/8\), \(\pi^3/24\), \(\pi^4/96\).  With \(\delta_5 = 1\), \(\kappa_5 = \pi^5/288\).
@@ -139,8 +139,6 @@ For \(r \le 4\), \(\kappa_r = \pi^r/(4 \cdot r!)\); thus \(\kappa_1, \dots, \kap
 \begin{problem}\label{pr:kappa-bound}
 For every \(r \ge 1\), \(3/4 \le \kappa_r \le 2\); in particular \(\log \kappa_r = O(1)\).
 \end{problem}
-
-  By \eqref{eq:mass-product}, \(\log M_n\) grows like \(\tfrac12 n^2 \log n\); for \(n \ge 1\) every \(\Gamma_L\) contains \(\mu_4\), so the class set has at least \(4M_n\) elements, more than \(8 \cdot 10^5\) for \(n = 15\).
 
 \section{Forms and the Weyl dimension formula}\label{sec:forms}
 
@@ -188,15 +186,17 @@ Let \(j \ge 1\), \(\lambda := (8j, 0)\) and \(\lambda' := (4j, 4j)\).  Then \(\d
 
 These weights have the same total degree and different gaps.
 
-Fix a positive rank \(n\).  When \(4 \mid \lvert\lambda\rvert\) and all the gaps \(\lambda_k - \lambda_{k+1}\) tend to infinity, the Weyl character formula shows that each non-scalar \(\gamma\) contributes \(o(\dim V_\lambda)\), so \(\dim \Ac_\lambda(n) \sim 4 M_n \dim V_\lambda\).  The count of forms is thus asymptotically four times the product of the mass and the Weyl dimension.  By \eqref{eq:mass-product} and \eqref{eq:weyl} each factor contains \(\prod_{j<n} j!\), once in the numerator and once in the denominator; \S\ref{sec:count} returns to this.
+Fix a positive rank \(n\).  When \(4 \mid \lvert\lambda\rvert\) and all the gaps \(\lambda_k - \lambda_{k+1}\) tend to infinity, the Weyl character formula shows that each non-scalar \(\gamma\) contributes \(o(\dim V_\lambda)\), so \(\dim \Ac_\lambda(n) \sim 4 M_n \dim V_\lambda\).
 
 \section{The count of forms}\label{sec:count}
 
-When \(4 \mid \lvert\lambda\rvert\) and the gaps of \(\lambda\) are large, the space of forms of weight \(\lambda\) has dimension about \(4 M_n \dim V_\lambda\) (\S\ref{sec:forms}).  The mass contains the product \(\prod_{j<n} j!\), whose logarithm is about \(\tfrac12 n^2 \log n\), and the Weyl dimension contains its inverse.  How does \(M_rD_r\) change when the rank increases?
+How does \(M_rD_r\), the product governing the large-weight count at level one, change when the rank increases?
 
 \begin{problem}\label{pr:stirling}
 \(\sum_{j=0}^{n-1} \log j! = \tfrac12 n^2 \log n - \tfrac34 n^2 + O(n \log n)\).
 \end{problem}
+
+The product \(\prod_{j<r} j!\) cancels between the mass \eqref{eq:mass-product} and Weyl's formula \eqref{eq:weyl}.
 
 \begin{problem}\label{pr:count}
 Let \(r_0 < r_1\), and let \(u \in \Z^{r_0}\) and \(w \in \Z^{r_1}\) be strictly decreasing.  Then
@@ -216,9 +216,7 @@ For every \(r \ge 1\) and every strictly decreasing \(z \in \Z^r\),
 \]
 \end{theorem}
 
-No factorial survives: what remains is a product of differences of weights, a power of \(\pi\) and the factors \(\kappa_j\).
-
-The simplest instance adds one rank, with one large new weight.
+Consider a rank increase by one that keeps the old shifted weights.
 
 \begin{problem}\label{pr:one-row}
 Fix \(r_0\ge1\) and a strictly decreasing \(u\in\Z^{r_0}\).  For an integer \(w_1>u_1\), let \(w=(w_1,u_1,\dots,u_{r_0})\).  Then
@@ -228,10 +226,12 @@ Fix \(r_0\ge1\) and a strictly decreasing \(u\in\Z^{r_0}\).  For an integer \(w_
 \]
 \end{problem}
 
-For fixed \(r_0\) and \(u\), the sum in this formula grows like \(r_0\log w_1\) as \(w_1\to\infty\), and the remaining term \(\log\kappa_{r_0+1}-\log\pi\) is constant.
+The ratio is \(\pi^{-(r_0+1)}\) times the product of the new differences, up to the factor \(\kappa_{r_0+1}\) bounded above and below uniformly in rank by Problem~\ref{pr:kappa-bound}.  For fixed \(r_0\) and \(u\), the ratio grows as a constant times \(w_1^{r_0}\).
+
+At the free principal level of Chapter~\ref{gt-chap}, the dimension of the principal forms is exactly the level index times the mass at the standard level times the dimension of the coefficient representation (Problem~\ref{gt-pr:count-toy}).  This count gives the upper bound for the target dimension \(d_T\) used alongside the second-moment estimate.
 
 \begin{leanremark}
-\raggedright This chapter serves the bound for the dimension \(d_T\) of the target forms \(T\) of Chapter~\ref{c32-chap}, which the Lean proof \cite{GL} combines with a second-moment estimate in \texttt{targetDim\_mul\_sum\_hilbertSchmidtNorm\_sq\_le}.  For parameters and data as in Chapter~\ref{c32-chap}, with \(\bar G\) and the definite space \(W_m\) as there, \texttt{finrank\_principalForms\_spaceW} states that the complex dimension of the principal forms \(H(W_m)\) equals \(\#\bar G\cdot\texttt{mass D.E D.r}\cdot\prod_{v}\texttt{(toHCParam 1 (D.paramW v)).formalDegree}\), the product over the infinite places \(v\); and \texttt{targetDim\_le\_card\_mul\_besselDegree\_mul\_mass} states \(d_T\le\#\bar G\cdot\texttt{D.filling.besselDegree}\cdot\texttt{mass D.E D.r}\).  Both are in \texttt{New/Spanning/SecondMoment/SpanningTheorem.lean} of the readable edition.
+\raggedright In the Lean proof \cite{GL}, the count of principal forms and the bound for \(d_T\) are \texttt{finrank\_principalForms\_spaceW} and \texttt{targetDim\_le\_card\_mul\_besselDegree\_mul\_mass} in \texttt{New/Spanning/SecondMoment/SpanningTheorem.lean}.  The second-moment application is \texttt{targetDim\_mul\_sum\_hilbertSchmidtNorm\_sq\_le}.
 \end{leanremark}
 
 \section*{Hints}
