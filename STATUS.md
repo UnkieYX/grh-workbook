@@ -10,6 +10,10 @@ Proved here in general are the deductions: the theorem from A, B and C; Theorem 
 
 ## What changed
 
+### 30 November 2026. The theta lift
+
+Chapter 37 gives the theta integral used for the lower chain and the single lift, including their test vectors and measure normalizations. A compact-group exercise starts from the lattice kernel of Chapter 23 and computes the dimension factor in passing from scalar coefficients to the matrix on algebraic forms. Chapters 22, 52 and 69 refer to the new subsection.
+
 ### 30 November 2026. Chapters 21–23: payoffs and unimodularity
 
 Chapter 21 now says what its count is for: the factorials \(\prod_{j<n} j!\) in the mass and in Weyl's dimension cancel in \(M_rD_r\), and the exact free-level count of Chapter 48 gives the bound for \(d_T\). Chapter 22 explains why the lift norm leads to the unitary Siegel–Weil formula (pairs \((x,y)\), their Gram matrix \(T\), and the genus coefficient \(R_{n'}(T)/M_{n'}\)), defines split spaces and the Siegel parabolic, and ends with the doubling used in Chapter 69. Chapter 21 also recalls the classification of unimodular lattices of rank at most \(8\), defines odd and even lattices, states the duality and Gram-determinant criteria for unimodularity, and gives a fuller hint for the \(L\)-values. In Chapter 23 the undefined "Schur bases" are replaced by explicit rational bases. No labels changed.
