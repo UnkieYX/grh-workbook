@@ -10,6 +10,18 @@ Proved here in general are the deductions: the theorem from A, B and C; Theorem 
 
 ## What changed
 
+### 30 November 2026. Chapters 21–23: payoffs and unimodularity
+
+Chapter 21 now says what its count is for: the factorials \(\prod_{j<n} j!\) in the mass and in Weyl's dimension cancel in \(M_rD_r\), and the exact free-level count of Chapter 48 gives the bound for \(d_T\). Chapter 22 explains why the lift norm leads to the unitary Siegel–Weil formula (pairs \((x,y)\), their Gram matrix \(T\), and the genus coefficient \(R_{n'}(T)/M_{n'}\)), defines split spaces and the Siegel parabolic, and ends with the doubling used in Chapter 69. Chapter 21 also recalls the classification of unimodular lattices of rank at most \(8\), defines odd and even lattices, states the duality and Gram-determinant criteria for unimodularity, and gives a fuller hint for the \(L\)-values. In Chapter 23 the undefined "Schur bases" are replaced by explicit rational bases. No labels changed.
+
+### 30 November 2026. Chapters 2, 3 and 20
+
+In Chapter 3, \([k]\) and the partners are defined only for \(k\) prime to \(q_1\), and the prime sums run over \((n,q_1)=1\); the same convention is used in the sheets that repeat it. The main prime sum is spelled out, the total-remainder problem has three parts (the constant \(c_{q_0}\) cancels between the two cutoffs, \(s_{\mathrm{main}}\) is evaluated, the parts are assembled), and an unspecific citation was dropped. Chapter 20 explains why the CM comparison cannot exclude real zeros (the period absorbs \(L'/L(1,\chi)\)), with a new problem. Chapter 2 notes that for real characters the twist count follows from Jutila's Theorem 2. Chapter 89 is now titled *Stickelberger systems for Hecke values*.
+
+### 30 November 2026. Recalled inputs
+
+Twenty sheets now state, before the problems that need them, outside inputs that were used without being recalled (the Frobenius polynomial, Brauer–Nesbitt, Chow's theorem, \(q\)-binomial identities, Bernoulli values, differents, conductors) and formulas from earlier chapters.
+
 ### 29 November 2026. Notation recalled where it is used
 
 In 87 sheets, symbols that were used before their definition, or in a section far from it, now carry a short reminder at the point of use, with a reference when the definition is in another chapter. In Chapter 1 the Dirichlet characters modulo $q$ are written $\nu$. No statements or labels changed.
