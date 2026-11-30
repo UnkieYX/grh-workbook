@@ -70,17 +70,19 @@ For the application to Theorem~A, we show that for every prime \(p\) and every r
 
 \section{The gain at a prime}\label{sec:gain}
 
-We use \(q_0\), \(d\), \(K\), \(\chi_K\), \(q_1\), \(E\), \(\Phi\), \(f\), \([\nu]\) and the partner \([-n]\sigma\), \(\Phi_a\), \(\Phi_b\), the weight \(\kappa\) and \(\sfin\) as in Chapter~\ref{da-chap}; recall that \(a/x_1 \le \kappa(\sigma) \le b \le a\) and that \(q_1\) is \(q_0\) times a product of powers of \(2\) and \(3\).  For a natural number \(p\), let \(c_p = 1/2\) if \(p = d\) and \(c_p = 1\) otherwise, and let \(I_p\) be the set of integers \(e \ge 1\) such that \(p = d\), or \(\chi_K(p) = -1\) and \(e\) is odd.  For \(y \in \mathbb R\) and \(\sigma \in \Phi\), with \(z_+ = \max(z, 0)\), define the \emph{local prime sum} and the \emph{gain} by
+We use \(q_0\), \(d\), \(K\), \(\chi_K\), \(q_1\), \(E\), \(\Phi\), \(f\), \([\nu]\) for \(\nu\) prime to \(q_1\), the partner \([-n]\sigma\) for \(n\) prime to \(q_1\), \(\Phi_a\), \(\Phi_b\), the weight \(\kappa\) and \(\sfin\) as in Chapter~\ref{da-chap}; recall that \(a/x_1 \le \kappa(\sigma) \le b \le a\) and that \(q_1\) is \(q_0\) times a product of powers of \(2\) and \(3\).
+
+\begin{problem}\label{pr:qone-split}
+Every prime dividing \(q_1\) splits in \(K\).  Hence a prime \(p\) with \(\chi_K(p) \ne 1\) is prime to \(q_1\), and \([-p^e]\) is the place of the class of \(-p^e\).
+\end{problem}
+
+For a prime \(p\), let \(c_p = 1/2\) if \(p = d\) and \(c_p = 1\) otherwise, and let \(I_p\) be the set of integers \(e \ge 1\) such that \(p = d\), or \(\chi_K(p) = -1\) and \(e\) is odd.  By Problem~\ref{pr:qone-split}, \(p \nmid q_1\) whenever \(e \in I_p\).  For \(y \in \mathbb R\) and \(\sigma \in \Phi\), with \(z_+ = \max(z, 0)\), define the \emph{local prime sum} and the \emph{gain} by
 \[
   \sfp(y, \sigma) = c_p \sum_{e \in I_p} \Bigl(\frac{y}{p^e} - \kappa([-p^e]\sigma)\Bigr)_+ ,
   \qquad
   \gain(p) = m\Bigl(\sum_{\tau \in \Phi_a} \sfp(a, \tau) + k \sum_{\sigma \in \Phi} \sfp(\kappa(\sigma), \sigma)\Bigr) .
 \]
 The first sum records the \(a\) columns of height one at each \(a\)-place; the second counts the local term at \(\kappa(\sigma)\) with multiplicity \(k\) at every place.
-
-\begin{problem}\label{pr:qone-split}
-Every prime dividing \(q_1\) splits in \(K\).  Hence a prime \(p \ne d\) with \(\chi_K(p) \ne 1\) is prime to \(q_1\), and \([-p^e]\) is the place of the class of \(-p^e\).
-\end{problem}
 
 \begin{problem}\label{pr:shape}
 Let \(p \ne d\) be inert in \(K\), \(\tau \in \Phi_a\), and suppose that \(\kappa([-p^e]\tau) = w\) for every positive odd integer \(e\).  Then \(\sfp(a, \tau) = \sum_{e \ge 1,\ e\ \mathrm{odd}} (a/p^e - w)_+\), the first sum of Theorem~\ref{ip-thm:main} without the integer parts.  Evaluated at \(p = 13\), \(a = 13^4\) and \(w = 1\), the sum is \(2208\).
@@ -91,7 +93,7 @@ Let \(p \ne d\) be inert in \(K\), \(\tau \in \Phi_a\), and suppose that \(\kapp
 \end{problem}
 
 \begin{problem}\label{pr:part-at-p}
-Let \(p\) be prime and \(y \le a\).  The terms of \(\sfin(y, \sigma)\) with \(\nu\) a power of \(p\) add up to \(2\, \sfp(y, \sigma) \log p\).
+Let \(p\) be prime and \(y \le a\).  The terms of \(\sfin(y, \sigma)\) indexed by powers of \(p\) add up to \(2\, \sfp(y, \sigma) \log p\).
 \end{problem}
 
 Let \(\Pi\) be the set of primes \(p < x_1\) with \(\chi_K(p) \ne 1\).  By Problems~\ref{pr:part-at-p} and~\ref{pr:gain-zero}, summing over primes gives \(2\sum_{p \in \Pi} \gain(p)\log p = m\sum_{\tau \in \Phi_a} \sfin(a, \tau) + mk \sum_{\tau \in \Phi} \sfin(\kappa(\tau), \tau)\); the contribution of the powers of \(p\) to the right-hand side is \(2\gain(p)\log p\).
@@ -102,7 +104,7 @@ In this section \(p\) is a prime.  For a set \(\Phi' \subseteq \Phi\), a \emph{c
 \[
   C_p(\Phi') = \sum_{(\tau, e)\ \text{collision outside}\ \Phi'} \frac{a}{p^e} .
 \]
-Let \(o_p\) be the order of the image of \([-p]\) in \((\Z/q_0)^\times\), and \(r_p\) the least integer \(h \ge 0\) with \(m \le p^h\).  The prime \(p\) is \emph{exceptional} if \(\chi_K(p) = -1\), \(p \not\equiv \pm 1 \pmod m\), and \(o_p\) is odd with \(o_p \le r_p\).  Define the \emph{local loss allowance} at \(p\) by
+For \(p \nmid q_1\), let \(o_p\) be the order of the image of \([-p]\) in \((\Z/q_0)^\times\).  Let \(r_p\) be the least integer \(h \ge 0\) with \(m \le p^h\).  An inert prime \(p\) is \emph{exceptional} if \(p \not\equiv \pm 1 \pmod m\) and \(o_p\) is odd with \(o_p \le r_p\).  Define the \emph{local loss allowance} at \(p\) by
 \[
   L_p = f(\log b)^2\, \frac{a}{p} \cdot \begin{cases} m & \text{if } m \mid p - 1 \text{ or } m \mid p + 1,\\ 1 & \text{otherwise.}\end{cases}
 \]
@@ -277,7 +279,7 @@ In the Lean proof \cite{GL}, Theorem~\ref{thm:divisibility} is \tl{New.Data.exis
 \item[\ref{pr:qone-split}] Show \(d \equiv q_0/2 - 1 \pmod{q_0}\), so \(d \equiv -1\) modulo \(8\) and modulo each odd prime dividing \(q_0\).  Then quadratic reciprocity.
 \item[\ref{pr:shape}] \(I_p\) is the set of odd \(e \ge 1\), and \(c_p = 1\).
 \item[\ref{pr:gain-zero}] If \(\chi_K(p) = 1\), \(I_p\) is empty.  If \(p \ge x_1\), compare \(y/p^e\) with \(a/x_1\).
-\item[\ref{pr:part-at-p}] Compute \(1 - \chi_K(p^e)\) in the three cases inert, ramified, split.  For \(p^e > a\) the term of \(\sfp\) vanishes.
+\item[\ref{pr:part-at-p}] By Problem~\ref{pr:qone-split}, the powers of \(p\) with nonzero coefficient are prime to \(q_1\).  Compute \(1 - \chi_K(p^e)\) in the three cases inert, ramified, split.  For \(p^e > a\) the term of \(\sfp\) vanishes.
 \end{description}
 
 \subsection*{\S\ref{sec:collisions}}

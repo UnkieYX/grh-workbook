@@ -161,7 +161,7 @@ divisibility: the prime power \(n\) contributes about \(u/n\).
 
 The theta functions of the proof have complex multiplication by
 \(K\) and variables indexed by the infinite places \(\tau\) of a CM
-field \(E \supseteq K\).  Each place has a \emph{weight}
+field \(E = K(\zeta_{q_1})\) of Chapter~\ref{ovh-chap}.  Each place has a \emph{weight}
 \(\kappa(\tau)\), a nonnegative integer that sets the degree of
 differentiation in the variables at \(\tau\), and at some places there
 are extra derivatives of a large order \(u\).  The sizes of such
@@ -177,10 +177,12 @@ is complex conjugation times the element \([-p]\) of
 of the squared lengths of the derivatives of order \(u\) at \(\tau\)
 is, on a logarithmic scale and up to smaller losses,
 \[
-  \sum_{n} \Lambda(n) (1 - \chi_K(n))
+  \sum_{(n,q_1)=1} \Lambda(n) (1 - \chi_K(n))
   \Bigl( \frac{u}{n} - \kappa([-n]\tau) \Bigr)_+ ,
 \]
-where \(t_+ := \max(t, 0)\).  The term \(u/n\) is the gain at \(n\), as for \(u!\).  Frobenius
+where \(t_+ := \max(t, 0)\).  The condition \((n,q_1)=1\) makes
+\([-n]\tau\) defined and loses nothing (Problem~\ref{ovh-pr:coef}(ii)).  The term \(u/n\) is the gain at \(n\),
+as for \(u!\).  Frobenius
 couples \(n\) degrees at \(\tau\) with one degree at the partner,
 which has \(\kappa([-n]\tau)\) degrees; the positive part is the
 excess left uncoupled.  For orders near the weights, the sharpness
@@ -608,6 +610,7 @@ The numbers are defined in
   Chapter~\ref{ovk-chap} (\emph{Spaces,
   forms and twists}); a chapter that uses one of these letters otherwise
   says so.
+
 
 \section*{Hints}
 \begin{description}

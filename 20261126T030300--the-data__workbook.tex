@@ -81,9 +81,9 @@ For a nonnegative integer \(s\) let \(\lfloor \log_3 s \rfloor\) be the floor of
   T(s) := 3^{\lfloor \log_3 s \rfloor + 5}\, 2^s, \qquad
   q_1 := q_0 T(s), \qquad q_2 := (q_0 d)^{s+6}.
 \]
-Let \(E = E_s := K(\zeta_{q_1})\), with \(\zeta_{q_1}\) a primitive \(q_1\)-th root of unity, let \(\Phi\) be the set of infinite places of \(E\), \(f := \#\Phi\), and let \(\rd_E := \lvert \operatorname{disc} E \rvert^{1/[E:\Q]}\) be the root discriminant.  Fix an embedding \(E \to \C\) over \(K\).  By Problem~\ref{gf-pr:cm-type} of Chapter~\ref{gf-chap}, composition with this embedding gives a bijection from \(\mathrm{Gal}(E/K)\) to \(\Phi\).  Give \(\Phi\) the transported group law.  By Problem~\ref{gf-pr:galois}, the action on \(\zeta_{q_1}\) identifies \(\mathrm{Gal}(E/K)\) with \((\Z/q_1)^\times\).  The label of a place is its image in \((\Z/q_1)^\times\).  The place with label \(1\) is the identity.  For \(k \in \Z\) let \([k] \in \Phi\) be the place with label \(k \bmod q_1\) if \(\gcd(k, q_1) = 1\), and the identity place otherwise.
+Let \(E = E_s := K(\zeta_{q_1})\), with \(\zeta_{q_1}\) a primitive \(q_1\)-th root of unity, let \(\Phi\) be the set of infinite places of \(E\), \(f := \#\Phi\), and let \(\rd_E := \lvert \operatorname{disc} E \rvert^{1/[E:\Q]}\) be the root discriminant.  Fix an embedding \(E \to \C\) over \(K\).  By Problem~\ref{gf-pr:cm-type} of Chapter~\ref{gf-chap}, composition with this embedding gives a bijection from \(\mathrm{Gal}(E/K)\) to \(\Phi\).  Give \(\Phi\) the transported group law.  By Problem~\ref{gf-pr:galois}, the action on \(\zeta_{q_1}\) identifies \(\mathrm{Gal}(E/K)\) with \((\Z/q_1)^\times\).  The label of a place is its image in \((\Z/q_1)^\times\).  The place with label \(1\) is the identity.  For \(k \in \Z\) prime to \(q_1\) let \([k] \in \Phi\) be the place with label \(k \bmod q_1\).
 
-For an integer \(n \ge 1\) and a place \(\tau \in \Phi\), the \emph{partner} of \(\tau\) for \(n\) is the place \([-n]\tau\), the product of \([-n]\) and \(\tau\) in the group \(\Phi\).  For \(n\) prime to \(q_1\), its label is \(-n\) times the label of \(\tau\) modulo \(q_1\), and for \(n\) not prime to \(q_1\) the partner is \(\tau\) itself.
+For an integer \(n \ge 1\) prime to \(q_1\) and a place \(\tau \in \Phi\), the \emph{partner} of \(\tau\) for \(n\) is the product \([-n]\tau\) in \(\Phi\).  Its label is \(-n\) times the label of \(\tau\) modulo \(q_1\).
 
 For \(q' \mid q_1\), let \(\mathrm{cl}_{q'} \colon \Phi \to (\Z/q'\Z)^\times\) send a place to its label reduced modulo \(q'\).  Let \(\Phi_a := \mathrm{cl}_{q_0}^{-1}(1)\).
 
@@ -166,11 +166,11 @@ Write \(\varrho := m/2 - 1\) for the number of hyperbolic planes in \(S_0\).
 
 Let \(\Lambda\) be the von Mangoldt function, and write \(\lambda_1(n) := \Lambda(n)(1 - \chi_K(n))\) as in Chapter~\ref{gf-chap}.  For real \(u\) write \(u_+ := \max(u, 0)\).  For real \(y\), \(\sigma \in \Phi\) and integers \(j \ge 0\) let
 \[
-  \sfin(y, \sigma) := \sum_{n = 1}^{a} \lambda_1(n) \Bigl( \frac yn - \kappa\bigl([-n]\sigma\bigr) \Bigr)_+ ,
+  \sfin(y, \sigma) := \sum_{n \le a,\ (n,q_1)=1} \lambda_1(n) \Bigl( \frac yn - \kappa\bigl([-n]\sigma\bigr) \Bigr)_+ ,
   \qquad
   s_\infty(j) := \log j! + j \log \frac M\Omega ,
 \]
-where \(\Omega := e^{\CS(d)}\, 2\pi/\rd_E\).  We call \(s_\infty(j)\) the size of a derivative of order \(j\), and use \(\sfin(\kappa(\sigma),\sigma)\) to measure its guaranteed divisibility when \(j=\kappa(\sigma)\).  We define the \emph{direction amount} and the \emph{main amount} by
+where \(\Omega := e^{\CS(d)}\, 2\pi/\rd_E\).  The condition \((n,q_1)=1\) ensures that \([-n]\sigma\) is defined and loses nothing, since \(\lambda_1(n)=0\) for the other \(n\) by Problem~\ref{gf-pr:coef}(ii).  We call \(s_\infty(j)\) the size of a derivative of order \(j\), and use \(\sfin(\kappa(\sigma),\sigma)\) to measure its guaranteed divisibility when \(j=\kappa(\sigma)\).  We define the \emph{direction amount} and the \emph{main amount} by
 \[
   \hdir := \sum_{\sigma \in \Phi} \bigl( s_\infty(\kappa(\sigma)) - \sfin(\kappa(\sigma), \sigma) \bigr),
   \qquad
@@ -195,7 +195,7 @@ Here \(\Phi_a = \mathrm{cl}_{q_0}^{-1}(1)\).  Chapter~\ref{gf-chap} expresses \(
 \end{problem}
 
 \begin{problem}\label{pr:sfin}
-Let \(0 \le y \le a\).  The term of \(\sfin(y, \sigma)\) at \(n\) vanishes unless \(n < x_1\), and \(0 \le \sfin(y, \sigma) \le 2y\sum_{n \le x_1} \Lambda(n)/n \le 2y(\log x_1 + 2) \le y \log b\).
+Let \(0 \le y \le a\).  For \(1 \le n \le a\) prime to \(q_1\), the term of \(\sfin(y, \sigma)\) at \(n\) vanishes unless \(n < x_1\).  Moreover, \(0 \le \sfin(y, \sigma) \le 2y\sum_{n \le x_1} \Lambda(n)/n \le 2y(\log x_1 + 2) \le y \log b\).
 \end{problem}
 
 \begin{problem}\label{pr:omega}
@@ -283,6 +283,7 @@ Let \((q_0, d)\) be parameters and \(0 < \varepsilon < 1/100\).  For every suffi
 Problem~\ref{pr:chain} uses \texttt{Parameters.constantBound}
 (\texttt{New/Reduction/Data/AdmissibleData.lean}) and \texttt{Data.scale\_inequalities}
 (\texttt{New/Reduction/Data/Magnitudes.lean}).  The bound at Problem~\ref{pr:split}(ii) is \texttt{Parameters.thirteen\_le\_of\_chiK\_ne\_one} (\texttt{New/Reduction/Data/FieldsAndPlaces.lean}).  The bounds using the window for \(\log N\) are \texttt{Data.mul\_jetSize\_sub\_mainPrimeSum\_sub\_le} (\texttt{New/UpperBound/Size/ArchimedeanSize.lean}) and \texttt{Data.mainSecondMoment\_div\_identitySecondMoment\_mem\_Icc} (\texttt{New/Spanning/Unfolding/FillingAdmissible.lean}).  Problems~\ref{pr:class}, \ref{pr:rd}, \ref{pr:rd-lower}, \ref{pr:smain}, \ref{pr:alpha}, \ref{pr:least}, \ref{pr:eps}, \ref{pr:window} and~\ref{pr:eps-bounds} are derived here.
+The formalization extends \([k]\) to all integers \(k\), taking the identity place when \(k\) is not prime to \(q_1\), so that the definitions are total.
 \end{leanremark}
 
 \section*{Hints}
