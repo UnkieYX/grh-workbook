@@ -246,7 +246,7 @@ For fixed \(r_0\) and \(u\), the sum in this formula grows like \(r_0\log w_1\) 
 
 \subsection*{\S\ref{sec:mass}}
 \begin{description}
-\item[\ref{pr:Lvalues}] For odd \(j\) only \(a=1,3\) contribute, and \(B_j(3/4)=-B_j(1/4)\), so \(L(1-j,\chi) = -2\cdot 4^{j-1}B_j(1/4)/j\).  Use \(B_1(x)=x-\frac12\), \(B_3(x)=x^3-\frac32x^2+\frac12x\), \(B_5(x)=x^5-\frac52x^4+\frac53x^3-\frac16x\), \(B_2=\frac16\) and \(B_4=-\frac1{30}\).  For instance \(B_3(1/4)=3/64\) and \(L(-2,\chi)=-\frac12\).
+\item[\ref{pr:Lvalues}] Compute the Bernoulli polynomials from \(B_0(x)=1\), \(B_j'(x)=jB_{j-1}(x)\) and \(\int_0^1 B_j(x)\,dx=0\).  For odd \(j\), only \(a=1,3\) contribute and \(B_j(3/4)=-B_j(1/4)\); for even \(j\), evaluate at \(0\).  For instance \(B_3(x)=x^3-\frac32x^2+\frac12x\), so \(B_3(1/4)=3/64\) and \(L(-2,\chi)=-\frac12\).
 \item[\ref{pr:delta}] Compare \eqref{eq:mass} with \(M_n = 1/(4^n n!)\).
 \item[\ref{pr:FE}] For \(\zeta\) use \(\zeta(1-s) = 2(2\pi)^{-s}\cos(\pi s/2)\Gamma(s)\zeta(s)\).  For the odd character \(\chi\) of conductor \(4\), whose Gauss sum is \(2\ii\), complete \(L(s,\chi)\) by \((4/\pi)^{(s+1)/2}\Gamma(\tfrac{s+1}{2})\), and use the reflection and duplication formulas for \(\Gamma\).  Check the case \(j = 1\): \(L(1, \chi) = \pi/4\).
 \item[\ref{pr:rank-five}] \(\Lambda\) is even.  For the second part, compare with the mass \(M_5\).
