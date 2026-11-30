@@ -296,7 +296,7 @@ For \(a\) tending to infinity through multiples of \(4\), does \(\log c_a^2 = a\
 
 \subsection*{\S\ref{sec:kernel}}
 \begin{description}
-\item[\ref{pr:hom}] In bases, \(h(x,y) = \sum_{\alpha,\beta} x_{\beta\alpha} \bar y_{\beta\alpha}\) when \(L\) and \(L'\) are standard.  In general, if \(G\) and \(G'\) are the Gram matrices of \(L\) and \(L'\), so that \(h(u,v) = \bar v^{t} G u\), then \(y^* = G^{-1}\bar y^{t} G'\); compute the Gram matrix of \(\Hom(L,L')\), a Kronecker product of \(G'\) and \(G^{-1}\) up to transposition, and its determinant \((\det G')^n(\det G)^{-n'}\); use the determinant criterion for unimodularity of Section~\ref{dt-sec:lattices}.
+\item[\ref{pr:hom}] Use the duality criterion for unimodularity of Section~\ref{dt-sec:lattices}: identify \(\Hom_\Oc(\Hom_\Oc(L,L'),\Oc)\) with \(\Hom_\Oc(L',L)\) by the trace pairing, and \(L\), \(L'\) with their duals.
 \item[\ref{pr:jet}] Differentiate under the sum; \(\partial/\partial Z_{\alpha\beta}\) brings down \(x_{\beta\alpha}\).
 \item[\ref{pr:entries}] The entries of \(x^{\otimes k}\) are monomials in the entries of \(x\).  For the vanishing, replace \(x\) by \(\ii x\).
 \item[\ref{pr:equiv}] Substitute \(x \mapsto \gamma' x\) and \(x \mapsto x\gamma\); both preserve \(\Hom_\Oc(L,L')\) and \(h(x,x)\).
