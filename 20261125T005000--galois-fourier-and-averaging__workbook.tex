@@ -147,7 +147,11 @@ For every integer \(n \ge 1\) prime to \(q_1\),
 \end{multline*}
 \end{problem}
 
-At a place \(\sigma\) of weight \(\kappa = \kappa(\sigma)\), the unrestricted ramp sum \(\sum_n \lambda_1(n)(a/n - \kappa)_+\) has cutoff \(a/\kappa\), and by the definition \eqref{eq:Rq} of \(R_1\) its main term is \(a(\log(a/\kappa) + c_1)\).  Define the \emph{main prime sum} as the mean of this main term over all \(f\) places.
+Suppose that every summand of \(s_{\mathrm{fin}}(a, \sigma)\) used the weight \(\kappa = \kappa(\sigma)\) of \(\sigma\) itself in place of the weight of the partner, and that \(n\) ran over all positive integers.  Since \((a/n - \kappa)_+ = a H_{a/\kappa}(n)\), the definition \eqref{eq:Rq} of \(R_1\) gives
+\[
+  \sum_{n \ge 1} \lambda_1(n) \Bigl( \frac an - \kappa \Bigr)_+ = a \Bigl( \log \frac a\kappa + c_1 + R_1\Bigl(\frac a\kappa\Bigr) \Bigr) .
+\]
+Define the \emph{main prime sum} as the mean over all \(f\) places of this sum without the remainder term \(R_1\):
 \[
   \smain := a \Bigl( \log a - \frac1f \sum_{\sigma \in \Phi} \log \kappa(\sigma) + c_1 \Bigr) .
 \]
