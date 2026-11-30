@@ -176,6 +176,8 @@ Fix short bases, and read \(\mathsf X^{(\tau)}\) with \(j\) the identity.  For \
 \end{enumerate}
 \end{problem}
 
+If \(E\subseteq\Q(\zeta_n)\), then \(n\in\mathfrak D_E\) by the formula for the cyclotomic different \cite[Ex.~2.8(b)]{Wa} and transitivity of the different in towers \cite[Ch.~III, \S2]{Ne}.
+
 \begin{problem}\label{pr:data-bound}
 For the data, \(N'=q_1d\) lies in the different of \(E\), and with \(n=k\), \(4^f\csb^{6(kf+fa)}\le e^U\) with \(U=fa\log^3 b\) from Section~\ref{da-sec:amounts}.
 \end{problem}
@@ -220,7 +222,7 @@ In the proof \cite{GL} (prefix \tl{New.} omitted), Theorem~\ref{thm:short-span}(
 \begin{description}
 \item[\ref{pr:eval-span}] Which polynomial corresponds to a linear functional that annihilates all these evaluations?
 \item[\ref{pr:eval-short}] (a) At \(\eta\), compare the determinant factor with that of the integral matrix \(g^{-\kappa_{\tau,n}}\B_\tau\) under the same embedding.  (b) After applying \(\sigma\), use Hadamard's inequality on the determinants and a QR decomposition of each \(z_\tau=\sigma(\B(g)^{(\tau)}y_\tau)\).  If \(z_\tau=Q_\tau R_\tau\) with \(Q_\tau\) unitary and \(R_\tau\) upper triangular, which flag minors of \(R_\tau\) can be nonzero?
-\item[\ref{pr:data-bound}] \(E\subseteq\Q(\zeta_{q_1d})\), whose different divides \(q_1d\).  Then \(f\le q_1\le b\), \(q_1d\le b\), \(k\le r\le a<b^2\) (Definition~\ref{da-def:data} and Problems~\ref{da-pr:chain} and~\ref{da-pr:m-big}) and \(\log b\ge 10\).
+\item[\ref{pr:data-bound}] Use Problem~\ref{da-pr:rd} for the cyclotomic containment.  Then \(f\le q_1\le b\), \(q_1d\le b\), \(k\le r\le a<b^2\) (Definition~\ref{da-def:data} and Problems~\ref{da-pr:chain} and~\ref{da-pr:m-big}) and \(\log b\ge 10\).
 \end{description}
 
 \begin{thebibliography}{LLS}
@@ -229,6 +231,8 @@ In the proof \cite{GL} (prefix \tl{New.} omitted), Theorem~\ref{thm:short-span}(
 \bibitem[Fu]{Fu} W.~Fulton, \emph{Young Tableaux}, London Math.\ Soc.\ Student Texts~35, Cambridge University Press, 1997.
 \bibitem[GL]{GL} L.~Sernau, \emph{GRH for Dirichlet \(L\)-functions, in Lean~4}, a shorter rewriting of the Lean proof, text by Claude, \url{https://github.com/lsernau/grh-lean}, commit \texttt{72fead1}, readable edition \texttt{grh/}.
 \bibitem[LLS]{LLS} J.~C.~Lagarias, H.~W.~Lenstra and C.~P.~Schnorr, \emph{Korkin--Zolotarev bases and successive minima of a lattice and its reciprocal lattice}, Combinatorica \textbf{10} (1990), 333--348.
+\bibitem[Ne]{Ne} J.~Neukirch, \emph{Algebraic Number Theory}, Grundlehren Math.\ Wiss.\ 322, Springer, 1999.
+\bibitem[Wa]{Wa} L.~C.~Washington, \emph{Introduction to Cyclotomic Fields}, 2nd ed., Grad.\ Texts in Math.\ 83, Springer, 1997.
 \end{thebibliography}
 
 \end{document}

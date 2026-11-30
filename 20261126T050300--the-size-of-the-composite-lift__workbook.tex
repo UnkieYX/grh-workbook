@@ -174,6 +174,8 @@ Let \(j < m\), \(\tau \in \Phi\) and \(0 \le i < n_j\).  Then \(\row_\tau(0) \le
 
 For a form \(F\) on \(X_j\) or on \(Y_m\) and a ring homomorphism \(\sigma\colon \C \to \C\), \(\lvert\sigma F(g)\rvert^2\) denotes the Weyl squared norm of the conjugate value.
 
+The restriction of Definition~\ref{ss-def:composite} multiplies the branched value at \(\diag(h,1)\) by \(\prod_{\tau\in\Phi}\tau(\bar\pi_N)^{mr^8-a_\tau}\), with \(\tau\) read as the embedding of the CM type.
+
 \begin{problem}\label{pr:restriction}
 For a form \(F\) on \(X_m\), a ring homomorphism \(\sigma\colon \C \to \C\) and \(h \in G_f(Y_m)\), the restriction of \(F\) to \(Y_m\) satisfies
 \[
@@ -225,7 +227,7 @@ In the Lean proof \cite{GL} (prefix \tl{New.} omitted), Theorem~\ref{thm:size} i
 \item[\ref{pr:jet-size-add}] Compare \(l!\) with \((l_0 + l_1)!\); what is the sign of \(\log(M/\Omega)\)?
 \item[\ref{pr:row-bound}] Definition~\ref{ob-def:diagram}: which heights below \(n_{j+1}\) carry columns, and how many?  Use \(\kappa_1(\tau) = \kappa(\tau) + \frac32\Delta\), \(\kappa(\tau) \le b\) and the sizes of \(m\), \(r\), \(x\), \(b\) in Definition~\ref{da-def:data}.
 \item[\ref{pr:row-sum}] Problem~\ref{pr:jet-size-add} with \(l_0 = a_\tau\) in row \(0\), \(l_0 = \kappa(\tau)\) for \(0 < i < k\) and \(l_0 = 0\) otherwise; how much can one extra box cost (Problem~\ref{da-pr:omega})?  Note \(k - 1 \le k\).  Then \(\sinf(0) = 0\), \(\sinf(\kappa) \ge 0\), and \(m \le 2\sqrt x\), \(a = xb\).
-\item[\ref{pr:restriction}] The scalar of the restriction; \(\lvert\psi(\bar\pi_N)\rvert^2 = N\) for every embedding \(\psi\colon E \to \C\), since \(\pi_N\bar\pi_N = N\) and every complex embedding of \(E\) respects complex conjugation.  An integral matrix commutes with \(\sigma\).
+\item[\ref{pr:restriction}] Use \(\lvert\psi(\bar\pi_N)\rvert^2 = N\) for every embedding \(\psi\colon E \to \C\), since \(\pi_N\bar\pi_N = N\) and every complex embedding of \(E\) respects complex conjugation.  An integral matrix commutes with \(\sigma\).
 \item[\ref{pr:scale-check}] Problem~\ref{da-pr:MN} for \(\log N\); compare each term with \(fa\log^3 b\), using \(b \ge x_1^{10^6}\).
 \end{description}
 

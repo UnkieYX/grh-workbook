@@ -209,6 +209,11 @@ The number of edges \((L_1, L')\) of type \(i\) with \(xL \subset L_1\) is \(\qb
 
 For any \(x\), let \(A_i(x)\) and \(B_i(x)\) be the two counts in Problem~\ref{pr:split-count}.  Both vanish if \(xL\not\subset L'\).  Let \(G_d(U):=\prod_{l=0}^{d-1}(1-Q^l U)\), and let \(\alpha,\beta\) be nonzero scalars.
 
+For \(d \ge 0\), the finite \(q\)-binomial theorem \cite[Ch.~3]{Andr} gives
+\[
+  G_d(U) = \sum_{i=0}^d Q^{\binom i2}\qbinom{d}{i}{Q}(-U)^i .
+\]
+
 \begin{problem}\label{pr:split-polynomial}
 With the generating polynomials
 \[
@@ -271,7 +276,7 @@ This chapter serves one step of the proof: at the exceptional primes below the s
 \subsection*{\S\ref{sec:split}}
 \begin{description}
 \item[\ref{pr:split-count}] Reduce the two edges modulo \(p\) and use the image and kernel of \(\bar x\), respectively.
-\item[\ref{pr:split-polynomial}] Apply the finite \(q\)-binomial theorem \cite[Ch.~3]{Andr} to the counts of Problem~\ref{pr:split-count}, then split the product at \(g\).
+\item[\ref{pr:split-polynomial}] Use the counts of Problem~\ref{pr:split-count} and split the product for \(G_{N+g-\rho}(\alpha X)\) at \(g\).
 \item[\ref{pr:split-chain}] Compose the identities in increasing stage order and invert the resulting scalar series.
 \end{description}
 

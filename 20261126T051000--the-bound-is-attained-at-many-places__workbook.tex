@@ -82,6 +82,12 @@ For \(p \equiv 3 \pmod 4\), \(w \ge 0\) and \(G \in \Z_p[\ii][[X_1, X_2]]\) with
 
 For a prime \(p \equiv 3 \pmod 8\) and integers \(a, w \ge 0\), Theorem~\ref{ip-thm:main} gives in particular \(v_p(t(a,w)) \ge \sum_{i \ge 1,\ i \text{ odd}} (\lfloor a/p^i\rfloor - w)_+\) for the moments of Section~\ref{st-sec:moments}, where \(w\) is the order of the derivative in the partner direction.
 
+The moments of Section~\ref{st-sec:moments} are
+\[
+  t(a,w) = a!\,w!\,[s^a t^w]\,F(s+t)F\bigl(\zeta(s-t)\bigr),
+\]
+where \(\zeta = e^{2\pi\ii/8}\) and \(F=\sigma^2\wp\) for the lemniscate lattice, with \(\wp=\sll^{-2}\) by Problem~\ref{st-pr:wp-sl}.
+
 \begin{problem}\label{pr:one-partner}
 \(v_{11}(t(27,1)) = v_{11}(t(38,2)) = v_{11}(t(49,3)) = 1\), and in each case the bound of Theorem~\ref{ip-thm:main} at \(p = 11\) is \(1\): in these three cases the theta function itself attains the bound.
 \end{problem}
@@ -266,7 +272,7 @@ Taken as given: the normal form, the isotropic scalings, the tight frame, the si
 \subsection*{\S\ref{sec:lemniscate}}
 \begin{description}
 \item[\ref{pr:coupling-exp}] Expand the exponential; for the integral series use Problem~\ref{ba-pr:product} and \(\mu(6) \ge E_3(6)\).
-\item[\ref{pr:one-partner}] By machine: the series of \(F = \sigma^2\wp\) through degree \(52\) from \(\wp = \sll^{-2}\) and \((\log\sigma)'' = -\wp\) (Section~\ref{st-sec:moments}), then \(F(s+t)F(\zeta(s-t))\).
+\item[\ref{pr:one-partner}] By machine, expand \(F\) through degree \(52\) using \((\log\sigma)'' = -\wp\).
 \end{description}
 
 \subsection*{\S\ref{sec:partners}}

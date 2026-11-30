@@ -156,6 +156,12 @@ Suppose \(\omega^X(z_w,z_w)\) acts trivially on the data of every lift \(X_k\to 
 
 For \(w\mid\pi_N\), the diagonal scaling \(\omega^X(z_w,z_w)\) is the identity on every lift: the base changes of the characters of the lifts are unramified at the places above \(N\).  For \(0\le i<\varrho\), embed \(U(X_{2i+2})\) into \(U(Y_{2i+2})\) by the identity on the string.  If \(y_{2i+2}^{-1}z_wy_{2i+2}\in\KY{2i+2}\), then \(\omega^X(1,z_w)\) on the second tensor factor fixes \(\phi^{\ev}_i(\xi,y)\).
 
+For even \(0\le j<m\), let \(\mathcal U\) be the unipotent factor of \(R_j\), with Bessel character \(\psi_{\mathcal U}\).  By Section~\ref{s2-sec:stage} and Problem~\ref{s2-pr:odd},
+\[
+  \Wc_j(nr(g_\infty,x)) = \psi_{\mathcal U}(n)\Wc_j(r(g_\infty,x))
+  \qquad (n\in\mathcal U(\A),\ r\in R_j(\A)).
+\]
+
 \begin{problem}\label{pr:vanish}
 Let \(\varphi\in\Sr\), \(2\le j\le m-1\) even, and \(\Lambda(x)\) split at some \(w\mid\pi_N\).  Then \(\Wc_j(\gamma(g_\infty,x))=0\) for every \(\gamma\in R_j(\A)\) and every archimedean point \(g_\infty\).
 \end{problem}
@@ -268,7 +274,7 @@ This proves Theorem~\ref{thm:proportional} from the statements taken as given: t
 \item[\ref{pr:lower}] Apply Problem~\ref{pr:dual} to the upper bound at stage \(j\).
 \item[\ref{pr:upper}] Dualize the lower bound; work at a place above \(N\) (where \(\uu\) is a unit) at which \(\uu^{\,j}v\) is nonzero in the local quotient; the quotients at \(w\) and \(\bar w\) are dual (Problem~\ref{pr:dual}).  \(m\) is even.
 \item[\ref{pr:kills}] Problems~\ref{ss-pr:mean-several} and~\ref{ss-pr:fixed}, and the equivariance \(\Theta(\omega^X(g,h)f)=h\circ\Theta(f)\circ g^{-1}\) of each lift.  Note \(T_w^{N-1}=1\) on \(S\).
-\item[\ref{pr:vanish}] Take \((g_\infty,x)\) as outer point at stage \(j\).  Apply Theorem~\ref{s2-thm:two-lifts} on the definite subgroup and use the \glu{Seesaw/UnfoldingStages}{657}{equivariance of the translated restriction} \(r\mapsto\Wc_j(r(g_\infty,x))\) on \(R_j(\A)\).
+\item[\ref{pr:vanish}] Take \((g_\infty,x)\) as outer point at stage \(j\) and apply Theorem~\ref{s2-thm:two-lifts} on \(U(X_j)(\A)\).
 \item[\ref{pr:bounds}] Strong induction.  At stage zero the point \(\gamma_fy_0\) has the translate \(y_0\), with lattice \(\Lambda(1)\).  Later, use (i) and the earlier bounds where the integrand is nonzero, then Problems~\ref{pr:lower}, \ref{pr:upper} and~\ref{pr:vanish}.
 \end{description}
 

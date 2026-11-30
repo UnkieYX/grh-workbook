@@ -85,6 +85,12 @@ How does \(M_n\) grow?  Let \(\chi\) be the non-trivial character modulo \(4\), 
 \end{equation}
 where \(\delta_n\) is a positive rational number, a local factor at the prime \(2\), which is ramified in \(K\).  This is the Hermitian analogue of Siegel's mass formula for quadratic forms \cite{Si}, with the local factors computed by Gan and Yu \cite{GY} and, at the ramified prime \(2\), by Cho \cite{Cho}.  We set \(\delta_0 := 1\), so that \eqref{eq:mass} also holds for \(n = 0\), where \(M_0 = 1\).
 
+By \cite[Thm.~4.2]{Wa}, for \(j \ge 1\) the Bernoulli polynomials \(B_j(x)\) give
+\[
+  L(1-j,\chi) = -\frac{4^{j-1}}{j}\sum_{a=1}^4 \chi(a) B_j(a/4).
+\]
+For even \(j \ge 2\), \(L(1-j,\chi^j) = \zeta(1-j) = -B_j(0)/j\).
+
 \begin{problem}\label{pr:Lvalues}
 For \(j = 1, 2, 3, 4, 5\), the numbers \(\lvert L(1-j, \chi^j) \rvert / 2\) are \(1/4\), \(1/24\), \(1/4\), \(1/240\), \(5/4\).
 \end{problem}
@@ -240,7 +246,7 @@ For fixed \(r_0\) and \(u\), the sum in this formula grows like \(r_0\log w_1\) 
 
 \subsection*{\S\ref{sec:mass}}
 \begin{description}
-\item[\ref{pr:Lvalues}] For odd \(j\) use \(B_{j,\chi} = 4^{j-1}\sum_{a=1}^{4} \chi(a) B_j(a/4)\).  For even \(j\) use \(\zeta(1-j) = -B_j/j\).
+\item[\ref{pr:Lvalues}] For odd \(j\) only \(a=1,3\) contribute, and \(B_j(3/4)=-B_j(1/4)\).
 \item[\ref{pr:delta}] Compare \eqref{eq:mass} with \(M_n = 1/(4^n n!)\).
 \item[\ref{pr:FE}] For \(\zeta\) use \(\zeta(1-s) = 2(2\pi)^{-s}\cos(\pi s/2)\Gamma(s)\zeta(s)\).  For the odd character \(\chi\) of conductor \(4\), whose Gauss sum is \(2\ii\), complete \(L(s,\chi)\) by \((4/\pi)^{(s+1)/2}\Gamma(\tfrac{s+1}{2})\), and use the reflection and duplication formulas for \(\Gamma\).  Check the case \(j = 1\): \(L(1, \chi) = \pi/4\).
 \item[\ref{pr:rank-five}] \(\Lambda\) is even.  For the second part, compare with the mass \(M_5\).

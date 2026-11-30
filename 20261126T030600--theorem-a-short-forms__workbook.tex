@@ -152,6 +152,8 @@ Fix \(\err\) as in input~4 and \(c_{\mathrm{ss}}\) as in input~2.  Following \ci
 For data, \(\sum_{p \in \Pi \cup \{N\}}\log p \le b\) and \(x^{99} + 4U + 2b \le fa\log^4 b\).
 \end{problem}
 
+By Theorem~\ref{dl-thm:divisibility}(c), \(\sum_{p\in A}\err(p)\log p\le U\) for every finite set \(A\) of primes.
+
 \begin{problem}\label{pr:short-lifts}
 Every \(e^U\)-short \(\varphi \in \Sram\) lies in \(\Sram^{\mathrm{int}}\) and satisfies \(\lVert\Theta_1 A_s\varphi\rVert_\sigma^2 \le \exp(\hm - m\,\rem + fa\log^4 b)\) for all \(s \in \Gb\) and \(\sigma \in \Aut(\C)\).
 \end{problem}
@@ -212,7 +214,7 @@ Neither part asks the forms to be independent or the images to span; Theorem~B o
 \item[\ref{pr:translate-short}] Compare the gauge of a fixed value vector at \(g\) and at \(gz_w\).  What does the triangle inequality give for the norm before squaring?
 \item[\ref{pr:ramify-short}] Use the splitting of \(N\) in \(E\) and \(\pi_N\bar\pi_N=N\) to count the places above \(\pi_N\).  Compare Problems~\ref{ss-pr:ram-image} and~\ref{pr:short-span}.
 \item[\ref{pr:scales}] There are fewer than \(x_1\) primes \(p < x_1\), each with \(\log p < x_1\); \(\log N \le 30m\log b\) (Problem~\ref{da-pr:MN}), \(m \le 2\sqrt x\) and \(x_1^{10^6} \le b\) (Definition~\ref{da-def:data}).  For the second inequality, \(U = fa\log^3 b\) with \(\log b \ge 6\), and \(2a = 2xb \ge x^{99} + 2b\), as \(b \ge x^{98}\).
-\item[\ref{pr:short-lifts}] Use the seesaw at the trivial twist, Theorem~\ref{d6-thm:size} with \(c=U\), and the good-part estimate.  Bound the correction from Problem~\ref{pr:cB-local} using \(\gain(N)=0\), Theorem~\ref{dl-thm:divisibility}(c) and Problem~\ref{pr:scales}.
+\item[\ref{pr:short-lifts}] Use the seesaw at the trivial twist, Theorem~\ref{d6-thm:size} with \(c=U\), and the good-part estimate.  Bound the correction from Problem~\ref{pr:cB-local} using \(\gain(N)=0\), the error budget and Problem~\ref{pr:scales}.
 \item[\ref{pr:dim-ramified}] Input~5.
 \item[\ref{pr:integral-image}] Apply the valuation identity of Problem~\ref{pr:cB-local} to the seesaw and divisibility bounds for each twist of level prime to \(p\), then use the good-part input.
 \item[\ref{pr:index-one-translate}] Use input~4 on the tuple of preimages and Problem~\ref{pr:integral-image} on its cleared entries.  Take \(\delta_p=D_X\err(p)\) and use Problem~\ref{pr:dim-ramified}.

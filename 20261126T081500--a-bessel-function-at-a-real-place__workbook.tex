@@ -62,6 +62,8 @@ The first model recovers the seed of a holomorphic Poincar\'e series from a matr
 \]
 The representation \((\pi_k(g)f)(z)=j(g^{-1},z)^{-k}f(g^{-1}z)\) and its unit kernel vector \(v_{\ii}=h_\ii/\lVert h_\ii\rVert\) are as in Chapter~\ref{ps-chap}, with the slash action on \(\mathrm{SL}_2(\R)\).  Use the conjugate coefficient \(\cf(g)=\langle v_{\ii},\pi_k(g)v_{\ii}\rangle\) and formal degree \(d=(k-1)/(4\pi)\) for \(dw\,dy/y^2\) times stabilizer probability (Problem~\ref{ps-pr:formal-degree}).
 
+For \(h_\ii(z) = ((z+\ii)/(2\ii))^{-k}\), the kernel evaluation is \(\langle f,h_\ii\rangle = \frac{4\pi}{k-1}f(\ii)\) by Problem~\ref{ps-pr:cayley}.
+
 \begin{problem}\label{pr:half-coeff}
 For \(w\in\R\) and \(y>0\),
 \[
@@ -241,7 +243,7 @@ and \tl{BesselSystem.orthonormal}.
 \section*{Hints}
 
 \begin{description}
-\item[\ref{pr:half-coeff}, \ref{pr:seed}] Kernel covariance and evaluation at \(\ii\).
+\item[\ref{pr:half-coeff}, \ref{pr:seed}] Use kernel covariance (Problem~\ref{ps-pr:covariance}) and \(h_\ii(\ii)=1\).
 \item[\ref{pr:half-integral}] Conjugate Problem~\ref{ps-pr:lipschitz}.  Use SageMath quadrature.
 \item[\ref{pr:half-norm}, \ref{pr:tail}] The gamma integral, with scale \(4\pi m\).
 \item[\ref{pr:stirling}] Stirling's upper bound with remainder.

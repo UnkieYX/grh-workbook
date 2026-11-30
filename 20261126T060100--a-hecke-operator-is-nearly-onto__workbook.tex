@@ -101,6 +101,12 @@ In the model with \(\mu = 1\), \(\Ac\) restricts a vector to the \(26\) edges, t
 with elementary divisors \(2, 10, 30, 15976950\) over \(\Z\); over \(O\), with \(\val(5) = 1\), their valuations are \(0, 1, 1, 2\).
 \end{problem}
 
+In the model \(5=\varpi^2\), so the colength criterion of Problem~\ref{hn-pr:onto-vertex} counts \(\varpi\)-adic length in units of two.  For an endomorphism of a finite free \(O\)-module with elementary divisors \(t_i\), the least colength bound modulo \(5^u\) is
+\[
+  \left\lceil \sum_i \min\bigl(\val(t_i),u\bigr) \right\rceil,
+  \qquad \val(5)=1 .
+\]
+
 \begin{problem}\label{pr:colength-model}
 For \(\mu = 1\), \(\Ac\) is onto \(O^4\) modulo \(5^u\) up to colength \(3\) for \(u = 1\) and \(4\) for \(u \ge 2\), and these are the least such numbers.
 \end{problem}
@@ -240,7 +246,7 @@ In the Lean proof \cite{GL}, Theorem~\ref{thm:elementary-divisors} is \tl{Froben
 \item[\ref{pr:cycle-model}] \(\Z[\sqrt2]/5 = \F_{25}\).
 \item[\ref{pr:factor}] For \(\mu = 1\), \(\rho(\gamma) = \iota_0(\gamma) \otimes \iota_1((\gamma^{-1})^{\mathsf T})\).
 \item[\ref{pr:edge-matrix}] Sage's \texttt{elementary\_\allowbreak divisors}.
-\item[\ref{pr:colength-model}] As in Problem~\ref{hn-pr:onto-vertex}; count lengths in powers of \(\varpi\), \(5 = \varpi^2\).
+\item[\ref{pr:colength-model}] Use the elementary divisor valuations of Problem~\ref{pr:edge-matrix}.
 \end{description}
 
 \subsection*{\S\ref{sec:ends}}

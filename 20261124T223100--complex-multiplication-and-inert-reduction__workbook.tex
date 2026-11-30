@@ -129,6 +129,8 @@ For \(p \equiv 1 \pmod 4\) one has \(a_p = \gamma + \bar\gamma\), where \(\gamma
 
 Now let \(p \equiv 3 \pmod 4\), let \(\phi(x, y) := (x^p, y^p)\) be the Frobenius endomorphism of \(E\) over \(\F_p\), and reduce \([\ii]\) modulo \(p\) into \(\F_{p^2}\).
 
+The Frobenius endomorphism satisfies \(\phi^2 - [a_p]\circ\phi + [p] = 0\) in \(\End(E)\), with \(a_p = p+1-\#E(\F_p)\) \cite[Thm.~V.2.3.1(b)]{Si1}.
+
 \begin{problem}\label{pr:frob}
 \(\phi^2 = [-p]\) and \(\phi \circ [\ii] = [-\ii] \circ \phi\).  Hence \(\End(E_{\bar\F_p})\) is not commutative.
 \end{problem}
@@ -184,7 +186,7 @@ In the model logarithm the denominators occur only in the degrees \(q, q^2, \dot
 \item[\ref{pr:count}] \(x^3 - x\) is odd, and \(-1\) is not a square modulo \(p\).
 \item[\ref{pr:hasse-x3x}] Problem~\ref{pr:log}.  For the non-vanishing, \(2m < p\).
 \item[\ref{pr:ap-split}] Count the solutions of \(y^2 = x^3 - x\) over \(\F_5\) and \(\F_{13}\).
-\item[\ref{pr:frob}] \(\phi^2 - a_p\phi + p = 0\) in \(\End(E)\) \cite[\S V.2]{Si1}, and Problem~\ref{pr:count}.  For the second relation, \(\ii^p = -\ii\) in \(\F_{p^2}\).
+\item[\ref{pr:frob}] Use Problem~\ref{pr:count}.  For the second relation, \(\ii^p = -\ii\) in \(\F_{p^2}\).
 \item[\ref{pr:p-series}] In the parameter \(z\), \(\phi\) acts on the formal group over \(\F_p\) by \(z \mapsto z^p\), and \([-1](z) = -z\).
 \item[\ref{pr:LT}] Problem~\ref{pr:p-series}.  For the last statement, use the uniqueness in (ii).
 \item[\ref{pr:model-log}] Use (iii).  A formal group over a \(\Q\)-algebra has only one logarithm with linear term \(z\).  For the consequence, expand \(\ell_{-p}(\theta(z))\) up to degree \(q\).
