@@ -62,7 +62,7 @@ The optional Overview precedes Part I on the site and in the collected PDF.  It 
 
 ### 27 November 2026. The twisting theorem (batch 13)
 
-*A measure for Hecke values* computes models over \(\mathbb{Q}(i)\) and states the general systems for the Hecke ratios. *From a representation to a Selmer datum* bounds the terms of the datum and combines it with the small-twists theorem and the systems for the ratios. *Twists with few congruences* now cites this deduction.
+*Stickelberger systems for Hecke values* (formerly *A measure for Hecke values*) computes models over \(\mathbb{Q}(i)\) and states the general systems for the Hecke ratios. *From a representation to a Selmer datum* bounds the terms of the datum and combines it with the small-twists theorem and the systems for the ratios. *Twists with few congruences* now cites this deduction.
 
 ### 27 November 2026. The root lemma in small cases (batch 16)
 

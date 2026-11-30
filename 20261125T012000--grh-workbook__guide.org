@@ -206,7 +206,7 @@ Each chapter of Parts VI–IX states its results in the form of the Lean proof, 
   The length of a Selmer module of a twist by roots of unity $\zeta_w$ is at most the valuation of one polynomial at the point $(\zeta_w - 1)_w$, a minor that is sharp on a line; the values of Stickelberger systems are values of polynomials too.  The polynomial input of the twisting theorem.
 - [[file:20261126T060700--tied-primes__workbook.html][88. Tied primes]] \\
   Boundedly many auxiliary primes, each with a tie between the values of a cocycle at its tame generator and at its Frobenius element, bound the tied Selmer modules by their global and local terms, whatever the level of the characters: a descent on the total length, a count, and a mirror form.
-- [[file:20261126T081200--a-measure-for-hecke-values__workbook.html][89. A measure for Hecke values]] \\
+- [[file:20261126T081200--a-measure-for-hecke-values__workbook.html][89. Stickelberger systems for Hecke values]] \\
   A measure gives the Stickelberger systems for the Hecke ratios.  The models over $\mathbb{Q}(i)$ check the insertion law and compare the valuations with and without ramification.
 - [[file:20261126T081300--from-a-representation-to-a-selmer-datum__workbook.html][90. From a representation to a Selmer datum]] \\
   Bounds on the global, local and first-prime terms give a Selmer datum on a lattice.  Together with the Stickelberger systems and the small-twists theorem, this gives the twisting theorem.
