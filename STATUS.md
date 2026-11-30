@@ -10,6 +10,10 @@ Proved here in general are the deductions: the theorem from A, B and C; Theorem 
 
 ## What changed
 
+### 30 November 2026. Chain costs, roots of unity and theta derivatives
+
+Chapter 8 and the Overview account for the archimedean comparison cost at the chosen chain length. Chapter 36 gives the primitive \(5040\)-th root used for Weil data, and Chapter 60 adds a theta derivative integrality exercise.
+
 ### 30 November 2026. The theta lift
 
 Chapter 37 gives the theta integral used for the lower chain and the single lift, including their test vectors and measure normalizations. A compact-group exercise starts from the lattice kernel of Chapter 23 and computes the dimension factor in passing from scalar coefficients to the matrix on algebraic forms. Chapters 22, 52 and 69 refer to the new subsection.

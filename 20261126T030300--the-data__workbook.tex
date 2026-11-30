@@ -10,6 +10,7 @@
 \externaldocument[ob-]{20261126T040100--spaces-forms-and-twists__workbook}
 \externaldocument[sz-]{20261126T050300--the-size-of-the-composite-lift__workbook}
 \externaldocument[mo-]{20261126T051900--unfolding-twice-gram-operators-as-sums-over-rational-points__workbook}
+\externaldocument[bp-]{20261126T020210--bessel-poincare-series-and-their-gram-operators__workbook}
 
 % Chapter number; \ref{chap} gives it.
 \newcounter{chap}
@@ -81,7 +82,9 @@ For a nonnegative integer \(s\) let \(\lfloor \log_3 s \rfloor\) be the floor of
   T(s) := 3^{\lfloor \log_3 s \rfloor + 5}\, 2^s, \qquad
   q_1 := q_0 T(s), \qquad q_2 := (q_0 d)^{s+6}.
 \]
-Let \(E = E_s := K(\zeta_{q_1})\), with \(\zeta_{q_1}\) a primitive \(q_1\)-th root of unity, let \(\Phi\) be the set of infinite places of \(E\), \(f := \#\Phi\), and let \(\rd_E := \lvert \operatorname{disc} E \rvert^{1/[E:\Q]}\) be the root discriminant.  Fix an embedding \(E \to \C\) over \(K\).  By Problem~\ref{gf-pr:cm-type} of Chapter~\ref{gf-chap}, composition with this embedding gives a bijection from \(\mathrm{Gal}(E/K)\) to \(\Phi\).  Give \(\Phi\) the transported group law.  By Problem~\ref{gf-pr:galois}, the action on \(\zeta_{q_1}\) identifies \(\mathrm{Gal}(E/K)\) with \((\Z/q_1)^\times\).  The label of a place is its image in \((\Z/q_1)^\times\).  The place with label \(1\) is the identity.  For \(k \in \Z\) prime to \(q_1\) let \([k] \in \Phi\) be the place with label \(k \bmod q_1\).
+Since \(1680 \mid 18480 \mid q_0\) and \(3 \mid T(s)\), and \(3 \cdot 1680 = 5040\), we have \(5040 \mid q_1\).
+Let \(E = E_s := K(\zeta_{q_1})\), with \(\zeta_{q_1}\) a primitive \(q_1\)-th root of unity, let \(\Phi\) be the set of infinite places of \(E\), \(f := \#\Phi\), and let \(\rd_E := \lvert \operatorname{disc} E \rvert^{1/[E:\Q]}\) be the root discriminant.  The power \(\zeta_{q_1}^{q_1/5040}\) is the primitive \(5040\)-th root of unity needed for the Weil data in Definition~\ref{bp-def:filling}.
+Fix an embedding \(E \to \C\) over \(K\).  By Problem~\ref{gf-pr:cm-type} of Chapter~\ref{gf-chap}, composition with this embedding gives a bijection from \(\mathrm{Gal}(E/K)\) to \(\Phi\).  Give \(\Phi\) the transported group law.  By Problem~\ref{gf-pr:galois}, the action on \(\zeta_{q_1}\) identifies \(\mathrm{Gal}(E/K)\) with \((\Z/q_1)^\times\).  The label of a place is its image in \((\Z/q_1)^\times\).  The place with label \(1\) is the identity.  For \(k \in \Z\) prime to \(q_1\) let \([k] \in \Phi\) be the place with label \(k \bmod q_1\).
 
 For an integer \(n \ge 1\) prime to \(q_1\) and a place \(\tau \in \Phi\), the \emph{partner} of \(\tau\) for \(n\) is the product \([-n]\tau\) in \(\Phi\).  Its label is \(-n\) times the label of \(\tau\) modulo \(q_1\).
 
@@ -286,6 +289,7 @@ Problem~\ref{pr:chain} uses \texttt{Parameters.constantBound}
 (\texttt{New/Reduction/Data/AdmissibleData.lean}) and \texttt{Data.scale\_inequalities}
 (\texttt{New/Reduction/Data/Magnitudes.lean}).  The bound at Problem~\ref{pr:split}(ii) is \texttt{Parameters.thirteen\_le\_of\_chiK\_ne\_one} (\texttt{New/Reduction/Data/FieldsAndPlaces.lean}).  The bounds using the window for \(\log N\) are \texttt{Data.mul\_jetSize\_sub\_mainPrimeSum\_sub\_le} (\texttt{New/UpperBound/Size/ArchimedeanSize.lean}) and \texttt{Data.mainSecondMoment\_div\_identitySecondMoment\_mem\_Icc} (\texttt{New/Spanning/Unfolding/FillingAdmissible.lean}).  Problems~\ref{pr:class}, \ref{pr:rd}, \ref{pr:rd-lower}, \ref{pr:smain}, \ref{pr:alpha}, \ref{pr:least}, \ref{pr:eps}, \ref{pr:window} and~\ref{pr:eps-bounds} are derived here.
 The formalization extends \([k]\) to all integers \(k\), taking the identity place when \(k\) is not prime to \(q_1\), so that the definitions are total.
+The primitive \(5040\)-th root of unity is supplied by the \path{HasPrimitiveRoot5040} instance for \path{Parameters.E} in \path{New/Derivatives/Field/PrimeDecomposition.lean}.
 \end{leanremark}
 
 \section*{Hints}

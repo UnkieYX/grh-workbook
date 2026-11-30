@@ -59,10 +59,11 @@ Read all coefficients through \(\eta\).
 In the integral CM model, \(a_1\) and \(\eta(\sqrt{-d})g''(0)\) are integral, and \(x\) belongs to the ring \(\Op[[y]]\) of integral series in \(y(z)\), which is closed under differentiation by the invariant differential on the Weierstrass model \cite{GL}.
 
 \begin{problem}\label{pr:g-coeff}
-The normalization \(g_2=12\wp_\Lambda(t)^2-4\) gives \(x=z^2+O(z^4)\) and
+(i) The normalization \(g_2=12\wp_\Lambda(t)^2-4\) gives \(x=z^2+O(z^4)\) and
 \[
   (x')^2=4x^3+a_1^2x^2+4x,\qquad x''=6x^2+a_1^2x+2.
 \]
+(ii) For every integer \(j\ge0\), \(\tth^{(2j+1)}(0)=0\) and \(\eta(\sqrt{-d})^j\tth^{(2j)}(0)\in\Op\).
 \end{problem}
 
 Let \(p\) be non-split in \(K\), and write \(\pi_p=p\) at an inert prime and \(\pi_p=\pi_d:=\eta(\sqrt{-d})\) at the ramified prime.
@@ -119,7 +120,7 @@ The one-curve factorization, exponent congruence and inert unit condition are \t
 \section*{Hints}
 
 \begin{description}
-\item[\ref{pr:g-coeff}] Use the Weierstrass equation and \(\wp_\Lambda'(t)=0\).
+\item[\ref{pr:g-coeff}] (i) Use the Weierstrass equation and \(\wp_\Lambda'(t)=0\).  (ii) Differentiate the equation for \(x''\) and use \(g''=g''(0)+x\).  Expand the derivatives of \(\tth=\exp(-g)\) at \(0\) and count the copies of \(g''(0)\) in a term of order \(2j\).
 \item[\ref{pr:support}] Multiply the even and odd Frobenius powers of \(z\), and recover the indices from the two nonzero base-\(p\) digits.
 \item[\ref{pr:first-coefficient}] Extract \([z^{p-1}](x^j x')'\) using Problem~\ref{pr:g-coeff}.  Reduce the recurrence in the residue field of \(\Op\) and compare \(h_0\) and \(h_{(p-1)/2}\).  For \(\Ec\), use \(g''=g''(0)+x\).
 \item[\ref{pr:jet-ring}] Use \(\tth'=-g'\tth\), \(g''=g''(0)+x\), and \(d=-\eta(\sqrt{-d})^2\).
