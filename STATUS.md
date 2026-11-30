@@ -10,6 +10,10 @@ Proved here in general are the deductions: the theorem from A, B and C; Theorem 
 
 ## What changed
 
+### 30 November 2026. A direct route
+
+The Overview has a short reading route through the deductions: Chapters 1–3, *The data*, the main inequality from Theorems A, B and C, the three theorem statements, then their inputs as needed, with the model chapters for specific questions.
+
 ### 30 November 2026. Chain costs, roots of unity and theta derivatives
 
 Chapter 8 and the Overview account for the archimedean comparison cost at the chosen chain length. Chapter 36 gives the primitive \(5040\)-th root used for Weil data, and Chapter 60 adds a theta derivative integrality exercise.
