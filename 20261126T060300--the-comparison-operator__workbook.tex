@@ -13,6 +13,7 @@
 \externaldocument[l1-]{20261126T050800--compressions-and-false-lifts__workbook}
 \externaldocument[l3-]{20261126T050900--hecke-values-as-norms-of-lifts__workbook}
 \externaldocument[dp-]{20261126T030900--denominators-of-projections-to-lifts__workbook}
+\externaldocument[l6-]{20261201T010100--products-span__workbook}
 
 \newcounter{chap}
 \input{chapters}
@@ -144,11 +145,13 @@ integrated over the adelic unitary group of \(W_j\) modulo its rational points. 
 \begin{equation}\label{eq:period-lift}
   c'_\vt\, g_\vt^*u_{\vt,j} = \per_j := c'_1\, g_1^*u_{1,j} .
 \end{equation}
-Third, \(\per_j\) is injective on \(H_g(W_j)\).  The proof shows that if a good form \(y\ne0\) had \(\int yF_i\Theta^\circ(\zeta_i)=0\) for all \(i,\zeta_i\), a function \(F_0\) with \(F_0(1)\ne0\) would satisfy \(|F_0(1)|\le 2(4b_*+1)b_*^{-19}|F_0(1)|\), where \(b_*:=b^{2ft^3}>10\).  \emph{Status}: read from the code \cite[ProductsSpan, lines 717, 855--907]{GL}.  For stable-range nonvanishing compare \cite{Li92}.
+Third, \(\per_j\) is injective on \(H_g(W_j)\) (Theorem~\ref{l6-thm:products-span}).  The proof shows that if a good form \(y\ne0\) had \(\int yF_i\Theta^\circ(\zeta_i)=0\) for all \(i,\zeta_i\), a function \(F_0\) with \(F_0(1)\ne0\) would satisfy \(|F_0(1)|\le 2(4b_*+1)b_*^{-19}|F_0(1)|\), where \(b_*:=b^{2ft^3}>10\).  \emph{Status}: read from the code \cite[ProductsSpan, lines 717, 855--907]{GL}.  For stable-range nonvanishing compare \cite{Li92}.
 
 \begin{problem}\label{pr:peak}
 For \(b_*>10\), \(2(4b_*+1)<b_*^2\le b_*^{19}\).  At \(b_*=2\) the factor \(2(4b_*+1)b_*^{-19}\) is about \(3.4\cdot10^{-5}\).
 \end{problem}
+
+See also Problem~\ref{l6-pr:small-error} for the same estimate with \(B=b_*\).
 
 \begin{problem}\label{pr:nonzero}
 If \eqref{eq:period-lift} holds for every twist, \(\per_j\) is injective and \(\dim H_g(W_j) = d_T > 0\) (Corollary~\ref{c2-cor:equal}; positivity by \cite[SpanningTheorem, line 307]{GL}), then \(c'_\vt\ne0\) for every twist.

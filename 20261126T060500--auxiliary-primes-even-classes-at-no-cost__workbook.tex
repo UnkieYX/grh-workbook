@@ -9,6 +9,7 @@
 \externaldocument[tt-]{20261125T004100--tate-twists-and-sha__workbook}
 \externaldocument[cp-]{20261126T070000--clearing-a-projection-two-classes__workbook}
 \externaldocument[n1-]{20261126T060400--congruences-bounded-by-lengths__workbook}
+\externaldocument[n5-]{20261201T010300--the-operator-at-one-auxiliary-place__workbook}
 
 \newcounter{chap}
 \input{chapters}
@@ -171,7 +172,7 @@ Let \(\Nm_j, \partial_j\) (\(j \in \Kc\)) be pairwise commuting operators, and w
 Let a finite group \(H\) act on a finite set \(\Omega\), with stabilizers \(H_x\) of orders dividing \(n_{\mathrm{st}}\).  Define \(\omega\colon\Omega\to\Z\) by giving one representative \(x\) of each orbit weight \(n_{\mathrm{st}}/|H_x|\) and the other points weight zero.  On functions \(\Omega\to\Z\), let \(H\) act by \((h\varphi)(x)=\varphi(h^{-1}x)\).  Multiplication by \(\omega\) satisfies \(\sum_{h\in H}h^{-1}\Psi h=n_{\mathrm{st}}\operatorname{id}\), where \(\Psi\) denotes the multiplication operator.
 \end{problem}
 
-In the proof \(\partial_j\) comes from a parahoric Hecke calculation that uses local--global compatibility at parahoric level, and the comparison with the product of the norms uses the integral operator of Problem~\ref{bh-pr:raised-level-trace}.  \emph{Status}: read from the proof.  One more cost would seem to appear: the proof removes the base-level systems \(\pi\) for which \(U_\pi\) is not a weak lift (Definition~\ref{n1-def:weak}) by an integral operator.
+In the proof \(\partial_j\) comes from a parahoric Hecke calculation that uses local--global compatibility at parahoric level, and the comparison with the product of the norms uses the integral operator of Problem~\ref{bh-pr:raised-level-trace}.  \emph{Status}: read from the proof.  See Theorem~\ref{n5-thm:family} for the family of operators and its comparison with the product of the norms.  One more cost would seem to appear: the proof removes the base-level systems \(\pi\) for which \(U_\pi\) is not a weak lift (Definition~\ref{n1-def:weak}) by an integral operator.
 
 \begin{problem}\label{pr:weak}
 For finitely many systems \(\pi_k\) that are not weak lifts choose \(g_k\) with \(b_k := \det(1 - U_{\pi_k}(g_k)) \ne 0\), and let \(\beta_k(\pi) := \det(1 - U_\pi(g_k))\) (in this sheet).  Then \(\delta_0 := \prod_k(b_k - \beta_k)\) vanishes at every \(\pi_k\) and equals \(n_0 := \prod_k b_k\) at every weak lift.  For the two classes at \(11\), over \(\Q\) with \(\ell = 5\), let \(g\) be an arithmetic Frobenius element at \(2\), \(U = 1 \oplus \cyc\) on the constant function (a weak lift) and \(U = \rho_{11}\) on \(\varphi_{11}\) (Problem~\ref{cp-pr:eleven-adjoint}), with \(\det\rho_{11} = \cyc\).  Let \(\beta\) also denote the operator acting on each of these lines by its value at the corresponding system.  Then \(b = \det(1 - \rho_{11}(g)) = 5\), \(\beta = 3 - B(2)\), and \(b - \beta = B(2) + 2 = 5\,\mathrm{pr}\).

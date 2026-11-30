@@ -1,0 +1,318 @@
+\documentclass[reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[textwidth=6in,textheight=9.25in,centering]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xr-hyper}
+\usepackage[hidelinks]{hyperref}
+\externaldocument[gr-]{20261125T011000--galois-representations-black-box__workbook}
+\externaldocument[bh-]{20261126T080900--black-box-galois-representations-of-eigenforms-ii__workbook}
+\externaldocument[dp-]{20261126T030900--denominators-of-projections-to-lifts__workbook}
+\externaldocument[n1-]{20261126T060400--congruences-bounded-by-lengths__workbook}
+\externaldocument[n2-]{20261126T060500--auxiliary-primes-even-classes-at-no-cost__workbook}
+
+\newcounter{chap}
+\input{chapters}
+\ifcsname chapters@20261201T010300\endcsname
+  \chapnumber{20261201T010300}
+\else
+  \renewcommand{\thechap}{?}
+\fi
+\renewcommand{\thesection}{\thechap.\arabic{section}}
+\theoremstyle{definition}
+\newtheorem{problem}{Problem}[section]
+\newtheorem{definition}{Definition}[section]
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\theoremstyle{remark}
+\newtheorem*{leanremark}{In the Lean formalization}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Oc}{\mathcal O}
+\newcommand{\Kc}{\mathcal K}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Fr}{\mathrm{Fr}}
+\newcommand{\Nm}{\mathrm{Nm}}
+\newcommand{\Uw}{\mathrm U_w}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Tb}{\mathbb T}
+\newcommand{\qbinom}[2]{\genfrac{[}{]}{0pt}{}{#1}{#2}_q}
+\newcommand{\leansrc}[3]{\href{https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/#1\#L#2}{#3}}
+\setlength{\emergencystretch}{3em}
+
+\title{The operator at one auxiliary place}
+\author{}
+\date{December 1, 2026}
+
+\begin{document}
+\maketitle
+\refstepcounter{chap}\label{chap}
+
+\paragraph{Prerequisites.}
+Finite group rings and elementary linear algebra.  From Chapter~\ref{gr-chap}, Section~\ref{gr-sec:spherical}, use the spherical Hecke polynomial, the coset count and the rank-one forms.  From Chapter~\ref{bh-chap}, use the tame comparison, the raised-level trace identity and the bound on chains of Hecke roots.  From Chapters~\ref{n1-chap} and~\ref{n2-chap}, use weak lifts and the Taylor--Wiles places with their first-order variables.
+
+\medskip
+Chapter~\ref{n2-chap} uses auxiliary places to bound congruences without paying for the even classes.  At the raised level, the operator at each place must turn a tame inertia trace into a Frobenius trace.  We work out the weighted group norm that makes this possible, then state the family of operators used to clear projections in Theorem~\ref{dp-thm:denominators}.
+
+\section{A norm with integer weights}\label{sec:weights}
+
+\begin{definition}\label{def:weighted}
+For \(m\ge1\) and \(x\in\Z/m\), let \(\langle x\rangle_m\) denote the representative in \((-m/2,m/2]\).  If \(\Gamma\) is a finite group and \(a:\Gamma\to\Z/m\) is a homomorphism, the \emph{weighted norm} for a function \(f:\Z/m\to\Z\) is
+\[
+  \Nm_\Gamma[f]:=\sum_{g\in\Gamma}f(a(g))\,g \quad\text{in }\Z[\Gamma].
+\]
+Write \(\Nm_\Gamma=\Nm_\Gamma[1]\).  We use the same notation for its action in a representation of \(\Gamma\).
+\end{definition}
+
+\begin{problem}\label{pr:cubic}
+In \(\Z[z]/(z^3-1)\) let \(L=z-z^2\) and \(\Nm=1+z+z^2\).  Then \((z-1)\Nm=0\) and \((z-1)L=3z^2-\Nm\).
+\end{problem}
+
+\begin{problem}\label{pr:residues}
+For \(j=0,\dots,m-1\), use \(j\bmod m\) in the weight \(L_m:=\sum_j\langle j\rangle_m z^j\) in \(\Z[z]/(z^m-1)\).  Then
+\[
+   (z-1)L_m+\sum_{j=0}^{m-1}z^j=mz^{\lfloor m/2\rfloor+1}.
+\]
+For \(m=4,5,9\) the right-hand sides are \(4z^3,5z^3,9z^5\), respectively.  Choosing different representatives changes \(L_m\) by a multiple of \(m\).
+\end{problem}
+
+\begin{problem}\label{pr:weighted-norm}
+For the data of Definition~\ref{def:weighted} and \(\gamma\in\Gamma\), both left and right multiplication by \(\gamma\) send \(\Nm_\Gamma[f]\) to \(\Nm_\Gamma[f(\,\cdot-a(\gamma))]\).  In particular, if \(a(\gamma)=1\), then
+\[
+   (\gamma-1)\Nm_\Gamma[\langle\,\cdot\,\rangle_m]
+      \equiv -\Nm_\Gamma \pmod{m\Z[\Gamma]} .
+\]
+\end{problem}
+
+\begin{problem}\label{pr:shift}
+Let \(A\) be an abelian group, \(k\) an integer and \(\mathcal E:\Z^{\Z/m}\to A\) additive.  If \(\mathcal E(f(\,\cdot-k)-f)=0\) for every \(f:\Z/m\to\Z\), then \(2k\,\mathcal E(\langle\,\cdot\,\rangle_m)\in m A\).
+\end{problem}
+
+\section{Transfer from the stabilizer of a line}\label{sec:transfer}
+
+Let \(G=\GL_{n'}(\F_q)\), \(n'\ge1\), and let \(P\) stabilize \(\F_q e_1\).  For each line \(L\) choose \(s_L\in G\) carrying \(\F_q e_1\) to \(L\).  Write \(\chi(p)=p_{11}\) on \(P\), and set \(p(g,L)=s_{gL}^{-1}g s_L\in P\).  The transfer of \(\chi\) at \(g\) is by definition \(\prod_L\chi(p(g,L))\).  The identity \(p(gh,L)=p(g,hL)p(h,L)\) makes this product a character, and replacing \(s_L\) by \(s_Lp_L\), \(p_L\in P\), introduces factors that cancel over all lines.
+
+\begin{problem}\label{pr:transfer}
+The transfer of \(\chi\) is \(\det:G\to\F_q^\times\).  For \(n'=2\), check the product on all matrices of \(G\) for \(q=2,3,4,5\), using \(q+1\) line representatives in each case.
+\end{problem}
+
+\begin{problem}\label{pr:transfer-norm}
+Given a homomorphism \(a:\F_q^\times\to\Z/m\), use \(a\circ\chi\) to weight the norm over \(P\) and \(a\circ\det\) for \(G\).  Let \(C=\sum_L s_L\) and \(C'=\sum_L s_L^{-1}\).  For any \(f\), the coefficient of \(g\) in \(C\,\Nm_P[f]\,C'\) is \(\sum_L f(a(\chi(p(g,L))))\).  In particular,
+\[
+   C\,\Nm_P[\langle\,\cdot\,\rangle_m]\,C'
+      \equiv \Nm_G[\langle\,\cdot\,\rangle_m]\pmod{m\Z[G]} .
+\]
+\end{problem}
+
+\section{The raised level and the spherical roots}\label{sec:chains}
+
+Fix a prime \(\ell\), an isomorphism \(\iota:\C\simeq\overline{\Q}_\ell\), and let \(\Oc\) be the valuation ring in \(\overline{\Q}_\ell\).  Use the standard definite unitary group of rank \(n'\ge1\) over \(E^+\), with CM field \(E\) and Weil data, and fix a weight.  The base data consist of a finite set of places and a subspace of the forms of this weight.  Some open subgroup, acting through its components at those places and their conjugates, acts on the subspace by a character.  The subspace is preserved by every endomorphism of the forms that commutes with the standard compact group at those places and their conjugates.  In Section~\ref{bh-sec:auxiliary} the finite set consists of the old and twist places.  Let \(n_{\mathrm{st}}\) be a common multiple of the standard compact stabilizer orders, as in that section.
+
+Let \((w_j,\tilde w_j,\Fr_{w_j})_{j\in\Kc}\) be Taylor--Wiles places of level \(\ell^\nu\) (Definition~\ref{n2-def:tw}), and let \(s_{w_j}\) be their distinguished tame generators.  The base-level space is the part of the specified subspace fixed by the maximal compact group away from the prescribed places and their conjugates.  In the raised-level space the maximal compact condition is replaced by principal level at the auxiliary places.  A system of the raised level is an isotypic space for the Hecke eigenvalues at almost all places that contains a nonzero raised-level form.  A base-level system contains a nonzero base-level form.  Assume the \(w_j\) are off the base level, meaning that both places of each pair are away from the prescribed places and from \(\ell\), and every base-level form in a system has that system's spherical eigenvalues at \(w_j\).
+
+Write \(\Gamma_j=\GL_{n'}(k_{w_j})\), \(\Gamma=\prod_j\Gamma_j\), and \(\rho\) for the action by right translation with lifts of residue matrices (Section~\ref{bh-sec:auxiliary}).  Let \(\Nm_j=\sum_{h\in\Gamma_j}\rho(h)\) with \(h\) in the \(j\)-th factor, and let \(\Nm=\prod_j\Nm_j=\sum_{h\in\Gamma}\rho(h)\).
+
+For any subgroup \(D\) of \(\Gamma\), there is an integral operator \(\Psi\) with \(\sum_{h\in D}\rho(h^{-1})\Psi\rho(h)=n_{\mathrm{st}}\operatorname{id}\).  Problem~\ref{bh-pr:raised-level-trace} gives this identity for the old and twist character spaces.  For the general base subspace, see \leansrc{Lib/GaloisRep/TaylorWiles.lean}{778}{\nolinkurl{exists_higman_operator}} in \cite{GL}.  An operator is integral when it preserves the forms integral at \(\iota\) in the sense of Section~\ref{bh-sec:auxiliary}.
+
+\begin{problem}\label{pr:higman}
+For such a \(D\), write \(\Nm_D=\sum_{h\in D}\rho(h)\).  If \(v\) is \(D\)-fixed and \(d\,v\) is integral for \(d\in\Z\), then \(u=\Psi(d\,v)\) is integral and \(\Nm_D u=d\,n_{\mathrm{st}}v\).
+\end{problem}
+
+\begin{definition}\label{def:chain}
+Let \(P,H\in\C[X]\), \(q>1\), \(b_0\in\C^\times\) and \(t'\ge1\).  The polynomial \(P\) has a \emph{root chain} of length \(t'\) from \(b_0\) with cofactor dividing \(H\) if
+\[
+   P(b_0 X)=\prod_{0\le i<t'}(X-q^i)\,S(X),\qquad S\mid H \quad\text{in }\C[X].
+\]
+\end{definition}
+
+For \(w\) split, let \(q=q_w\), let \(T_{w,i}\) be the spherical Hecke operator of Section~\ref{gr-sec:spherical}, and let \(\qbinom{d}{i}\) denote the number of codimension-\(i\) subspaces of \(\F_q^d\), taken to be zero for \(i>d\).  Problem~\ref{gr-pr:cosets} gives the coset count \(\qbinom{n'}{i}\) for \(T_{w,i}\).  With eigenvalues \(t(i)\), the spherical Hecke polynomial has coefficient \((-1)^i q^{\binom i2}t(i)\) at \(X^{n'-i}\), as in Section~\ref{gr-sec:spherical}.
+
+For the constant-vector calculations, use the trivial local representation with \(v_0=1\).
+
+\begin{problem}\label{pr:trivial-chain}
+On \(v_0\) the spherical eigenvalue is \(t(i)=\qbinom{n'}{i}\), and the Hecke polynomial is \(\prod_{0\le i<n'}(X-q^i)\).  For \((q,n')=(2,3),(3,3)\), the polynomials are, respectively,
+\[
+  X^3-7X^2+14X-8,\qquad X^3-13X^2+39X-27.
+\]
+See Problem~\ref{bh-pr:chain} for \((q,n')=(3,2)\).
+\end{problem}
+
+Let \(I_1\) be the preimage of the upper unitriangular subgroup under reduction at \(w\).  On \(I_1\)-fixed vectors, \(\Uw\) sums translates by representatives of \(I_1 b I_1/I_1\), where \(b=\operatorname{diag}(\varpi_w,1,\ldots,1)\).  For a spherical vector \(v_0\), let \(v_i\) be the partial sum in \(T_{w,i}v_0\) over the lattices whose reduction contains \(e_1\).  These vectors are \(I_1\)-fixed because \(I_1\) preserves the set of lattices in each sum.
+
+\begin{problem}\label{pr:constant-recurrence}
+For \(v_0=1\), one has \(v_i=\qbinom{n'-1}{i}\,v_0\) and \(\Uw v_0=q^{n'-1}v_0\).  In this case prove the recurrence \(\Uw v_i=q^i(t(i+1)v_0-v_{i+1})\) by counting the subspaces of codimension \(i+1\) whose intersection with \(\F_q e_1\) is zero.  For \(q=2,n'=3,i=1\), the scalar identity is \(12=2(7-1)\).
+\end{problem}
+
+For a spherical eigenvector \(v_0\) in a smooth unitary representation with eigenvalues \(t(i)\), the same recurrence \(\Uw v_i=q^i(t(i+1)v_0-v_{i+1})\) holds for every \(i\ge0\), by the recurrence in \leansrc{Lib/LocalGL/SphericalChainLemma.lean}{474}{\nolinkurl{chain_lemma}} in \cite{GL}.
+
+\begin{problem}\label{pr:recurrence}
+Under this recurrence set \(P_h=\sum_{i=0}^h(-1)^i q^{\binom i2}t(i)X^{h-i}\), where \(t(0)=1\).  Then \(P_h(\Uw)v_0=(-1)^h q^{\binom h2}v_h\).  In particular \(P_{n'}(\Uw)v_0=0\).
+\end{problem}
+
+Theorem~\ref{bh-thm:chain} says that for a spherical vector in a smooth unitary representation, a root \(c\) with \(qc\) no longer a root has \(|c|^2\ge q^{n'-2}\), and a root \(c\) with \(|c|^2q^k=q^{n'}\) starts a chain of length \(k\).  For \(\ell\ne2\), the coefficient \(a_2=-2\) of Problem~\ref{gr-pr:coeffs} gives the geometric Frobenius polynomial \(X^2+2X+2\) at \(2\) on \(V_\ell(X_0(11))^\vee\) (Problem~\ref{gr-pr:geometric}).
+
+\begin{problem}\label{pr:rank-two}
+For \(q=2\), the two roots \(c=-1\pm\sqrt{-1}\) of \(X^2+2X+2\) have \(|c|^2=2\ge1\), and \(2c\) is never a root.  For \(n'=2\) on constants, the root \(1\) instead satisfies \(|1|^2q^2=q^2\) and \(q\) is a root.
+\end{problem}
+
+Let \(G_E\) be the absolute Galois group of \(E\).  For a system \(\pi\), write \(r_\pi\) for its attached representation and \(U_\pi=a\,r_\pi\) for the twist by a character \(a:G_E\to\Oc^\times\).  In the clearing application \(t'=n'-r'\), where \(r'\) is the rank of the source of the lift.  The proof chooses \(a\) so that \(b_0=\iota^{-1}(a(\Fr_w))^{-1}\) is the value at the chosen uniformizer of the unitary Hecke character used for that source, times \(q_w^{r'/2}\) \cite{GL}.
+
+Recall that the spherical comparison (Theorem~\ref{gr-thm:spherical}) says that the spherical Hecke polynomial kills \(r_\pi(\Fr_w)\) via \(\iota\) at a split spherical place \(w\nmid\ell\).  At such a place the local translation action on definite forms is smooth and unitary for its invariant Hermitian form.
+
+\begin{problem}\label{pr:weak-chain}
+In the clearing application, suppose \(U_\pi\) is a weak lift, meaning that every \(U_\pi(g)\) has eigenvalue \(1\) (Definition~\ref{n1-def:weak}).  At a place as in the spherical comparison, \(b_0\) is a root of the Hecke polynomial \(P\) and \(|b_0|^2 q_w^{t'}=q_w^{n'}\).  Hence \(P(b_0X)\) is divisible by \(\prod_{0\le i<t'}(X-q_w^i)\).  For any finite family of such systems for which the polynomials \(P(b_0 X)\) have \(\iota\)-integral coefficients, a single nonzero \(H\in\Oc[X]\) can be chosen so that all the cofactors divide \(H\) after transport by \(\iota^{-1}\).
+\end{problem}
+
+\section{The ties and the family of operators}\label{sec:family}
+
+Let \(\mathcal R\) be the ring of integral complex-linear endomorphisms of the raised-level forms, and let \(\Tb\) be the algebra of functions on the raised-level systems with values in \(\overline{\Q}_\ell\) whose scalar actions via \(\iota^{-1}\) belong to \(\mathcal R\).  We use a Hecke element also for its action.  Take \(U_\pi=a\,r_\pi\) as above, with \(a(s_{w_j})=1\) for all \(j\).  In group-ring expressions inside a trace, a group element \(g\) represents the matrix \(U_\pi(g)\) and coefficients in \(\Oc\) act as scalars.  The proof gives that the functions \(\pi\mapsto\tr(P(U_\pi(h))U_\pi(g))\), denoted by \(\tr[P(h)g]\), belong to \(\Tb\) for all \(P\in\Oc[X]\), \(h,g\in G_E\) \cite{GL}.
+
+\begin{definition}\label{def:tied}
+Given \(H_j\in\Oc[X]\) for \(j\in\Kc\), the \emph{tied ideal} is the ideal of \(\Tb[\lambda_j:j\in\Kc]\) generated by
+\[
+ \ell^\nu\tr[g],\qquad
+ \tr[(s_{w_j}-1)g]-\lambda_j\tr[(\Fr_{w_j}-1)H_j(\Fr_{w_j})g].
+\]
+The first set runs over \(g\in G_E\) and the second over \(j\in\Kc\) and \(g\in G_E\).  Write \(\lambda_S=\prod_{j\in S}\lambda_j\), as in Definition~\ref{n2-def:lambda}.
+\end{definition}
+
+\begin{definition}\label{def:depth}
+Let \(\sigma:\mathcal R\to R\) be a ring map such that \(\sigma(T)=0\) whenever \(2(n')!\,T\in\ell^\nu\mathcal R\).  Write \(A\equiv B\) for \(\sigma(A)=\sigma(B)\).
+\end{definition}
+
+In particular, \(\sigma(\ell^\nu)=0\) and \(q_{w_j}\equiv1\).
+
+The one-place construction uses two consequences of the parahoric comparison of Theorem~\ref{bh-thm:tame}.  Fix \(j\) and abbreviate \(w=w_j\) in their statements.  The proof supplies a local uniformizer \(\varpi_w\) and a local unit with residue \(z\) whose geometric Artin classes are \([\Fr_w]\) and \([s_w]\), respectively, and a logarithm \(a_w:k_w^\times\to\Z/\ell^\nu\) with \(a_w(z)=1\) \cite{GL}.  Let \(\langle s_w\rangle=\rho(\operatorname{diag}(z,1,\ldots,1))\) and \(\widetilde{\mathrm U}_w=\iota^{-1}(a(\Fr_w))\Uw\).  For \(p\in\Oc[X]\) interpret its coefficients by \(\iota^{-1}\) on forms.  On a form of system \(\pi\) where \(\Gamma_j\) acts by \(\psi\circ a_w\circ\det\), for an additive character \(\psi\) of \(\Z/\ell^\nu\), the actions satisfy
+\[
+  \tr[(s_w-1)g\,p(\Fr_w)]
+       =(\langle s_w\rangle-1)\tr[g\,p(\Fr_w)] .
+\]
+On a form of system \(\pi\) where the line stabilizer acts by \(\psi\circ a_w\circ\chi\), with \(\psi((n')!)\ne1\), they satisfy
+\[
+  \tr[(s_w-1)g\,p(\Fr_w)]
+       =p(\widetilde{\mathrm U}_w)\tr[(s_w-1)g].
+\]
+Here the trace in the second identity can be written \(\tr[p(\Fr_w)(s_w-1)g]\) by cyclicity.  Both identities are read from the proof \cite{GL}.
+
+To apply the second identity to a weighted norm, the proof first uses weights \(f(\,\cdot-k)-f\), with \(k=(n')!\).  In the expansion into additive characters the shift difference discards the characters with \(\psi(k)=1\).  The two operators therefore agree for these shift differences.  Problem~\ref{pr:shift} allows the logarithm weight after reduction, with the factor \(2(n')!\) of Definition~\ref{def:depth}.
+
+\begin{problem}\label{pr:rank-one}
+In rank one take a character \(\mu\) as in Problem~\ref{gr-pr:U1-forms}, with the principal level at \(w\) and local residue character \(\psi\circ a_w\) for \(\psi:\Z/\ell^\nu\to\C^\times\).  Deduce from the first trace identity with \(p=1\) that \(\Nm_j\tr[(s_w-1)g]=0\) on this line.
+\end{problem}
+
+\begin{theorem}[The family at the auxiliary places]\label{thm:family}
+With the above data, fix \(t'\ge1\) and \(\delta'\in\Tb\), and write \(\delta=n_{\mathrm{st}}^2\delta'\).  For every \(j\) and every base-level system \(\pi\) with \(\delta'(\pi)\ne0\), suppose that its Hecke polynomial at \(w_j\) has a root chain of length \(t'\) from \(\iota^{-1}(a(\Fr_{w_j}))^{-1}\), with cofactor dividing \(\iota^{-1}(H_j)\).
+
+There are integral operators \(\mathbf N_S,Y_S\) for \(S\subseteq\Kc\), with each \(\mathbf N_S\) commuting with \(\Tb\) and \(\mathbf N_\varnothing=\Nm\), such that
+\begin{enumerate}
+\item[(i)] for every \(G\) in the tied ideal,
+  \[
+     \sum_{S\subseteq\Kc}\mathbf N_{\Kc\setminus S}\,[\lambda_S]G\equiv0 ,
+  \]
+  where \([\lambda_S]G\) acts by its Hecke action;
+\item[(ii)] \(\delta^{\#\Kc}\mathbf N_S\equiv Y_S\Nm\) for every \(S\), and \(Y_\varnothing=\delta^{\#\Kc}\).
+\end{enumerate}
+\end{theorem}
+
+To construct the factors in Theorem~\ref{thm:family}, the proof gives, under the same hypotheses, an integral operator \(\partial_j\) made of translates at \(w_j,\bar w_j\) \cite{GL}.  Write \(t_j(g)=\tr[(s_{w_j}-1)g]\) and \(r_j(g)=\tr[(\Fr_{w_j}-1)H_j(\Fr_{w_j})g]\).  The operator satisfies, for all \(g\in G_E\),
+\[
+       \Nm_j t_j(g)=0,\qquad \partial_j t_j(g)\equiv\Nm_j r_j(g).
+\]
+For each \(h\in\Gamma_j\) there is an integral \(Z\) such that
+\[
+       n_{\mathrm{st}}\partial_j(\rho(h)-1)\equiv\Nm_j Z,
+       \qquad \delta'\Nm Z=0.
+\]
+More precisely, in the notation of Problem~\ref{pr:transfer-norm}, the construction is
+\[
+       \partial_j=-C\,p_j(\widetilde{\mathrm U}_{w_j})\,
+            \Nm_P[\langle\,\cdot\,\rangle_{\ell^\nu}]\,C',
+       \qquad p_j(X)=(X-q_{w_j}^{\,t'-1})H_j(X),
+\]
+with \(P\) the stabilizer in \(\Gamma_j\) of the first line, \(a_{w_j}\circ\chi\) its weight homomorphism, and \(C,C'\) acting by \(\rho\).  The weighted norm lands in the \(I_1\)-fixed space, since the first diagonal entry of an upper unitriangular matrix is \(1\).  The reduction sends \(q_{w_j}^{\,t'-1}\) to \(1\), giving the factor \(\Fr_{w_j}-1\) in the tied trace.
+
+\begin{problem}\label{pr:two-places}
+In \(\Z[C_3\times C_3]\) use the generators \(z_1,z_2\) of the two factors, with \(\Nm_j=1+z_j+z_j^2\) and \(\partial_j=-(z_j-z_j^2)\).  Let \(t=z_1-1\) and \(r=1\).  Then \(\Nm_1t=0\), \(\partial_1t=\Nm_1-3z_1^2\), and the coefficient of \(\lambda_1\lambda_2\) in
+\[
+   (\Nm_1+\lambda_1\partial_1)(\Nm_2+\lambda_2\partial_2)(t-\lambda_1r)
+\]
+is \(3z_1^2z_2(1-z_2)\).
+\end{problem}
+
+Operators supported at distinct auxiliary places commute by the \leansrc{New/Congruences/FirstOrder/AuxiliaryPrimeTie.lean}{217}{commutation lemma} in \cite{GL}.  Thus the expansion in Problem~\ref{n2-pr:top-coefficient} applies to \(\mathcal N=\prod_j(\Nm_j+\lambda_j\partial_j)=\sum_S\mathbf N_S\lambda_S\), with \(\mathbf N_S=\partial_S\Nm_{\Kc\setminus S}\), since each term selects one operator per place.  The following problems use this expansion in a ring with central polynomial variables.
+
+\begin{problem}\label{pr:top}
+Suppose operators \(\mathbf N_S\) have the following property for one index \(j\): for every \(S\) not containing \(j\) the two coefficients \(\mathbf N_S,\mathbf N_{S\cup\{j\}}\) can be written \(N'\Nm_j,N'\partial_j\) with the same \(N'\).  If \(t,r\in\Tb\) satisfy \(\Nm_jt=0\) and \(\partial_jt\equiv\Nm_jr\), then
+\[
+         [\lambda_{\Kc}]\bigl(\mathcal N G(t-\lambda_j r)\bigr)\equiv0
+         \qquad (G\in\Tb[\lambda_j:j\in\Kc]).
+\]
+Apply this to deduce Theorem~\ref{thm:family}(i) from the identities for the \(\partial_j\) and \(\sigma(\ell^\nu)=0\).
+\end{problem}
+
+\begin{problem}\label{pr:factor}
+Use \(\mathbf N_S=\partial_S\Nm_{\Kc\setminus S}\), and suppose \(\delta'\) commutes with the \(\mathbf N_S\) and with \(\rho(\Gamma)\).  Use the identities involving \(Z\) above and an integral \(\Psi\) with \(\sum_{h\in\Gamma}\rho(h^{-1})\Psi\rho(h)=n_{\mathrm{st}}\operatorname{id}\).
+\begin{enumerate}
+\item[(i)] If \(A\in\mathcal R\) satisfies \(A\rho(h)\equiv A\) for all \(h\in\Gamma\), then \(n_{\mathrm{st}} A\equiv (A\Psi)\Nm\).
+\item[(ii)] For \(i\ge\#S\), one has \(\delta^i\mathbf N_S\equiv Y\Nm\) for an integral \(Y\), with \(Y=\delta^i\) when \(S=\varnothing\).
+\end{enumerate}
+\end{problem}
+
+In the denominator argument, the proof chooses the auxiliary places together with common polynomials \(H_j\) satisfying \(H_j(1)=1\) by \leansrc{New/Congruences/FirstOrder/DenominatorBound.lean}{297}{\nolinkurl{exists_taylorWilesPlaces_hasRootChain}} in \cite{GL}.  The polynomial supplied by the first-order lemma of Section~\ref{n1-sec:costs} has a Hecke multiple in the tied ideal.  Theorem~\ref{thm:family}(i) applies to that multiple, and (ii) lets the proof use a norm preimage as in Problem~\ref{pr:higman} to evaluate the coefficient of \(\lambda_{\Kc}\) on the projection to the lift space.
+
+\begin{leanremark}
+\raggedright The exercises derive the weighted norm and transfer identities, the weak-lift chains, and the two congruences from the one-place operator identities.  The proof supplies the local comparison identities, the global choices of auxiliary places and polynomials, and the application to the denominator.
+
+In \cite{GL} (namespace \nolinkurl{New} omitted), Theorem~\ref{thm:family} is
+\leansrc{New/Congruences/FirstOrder/AuxiliaryPrimeTie.lean}{248}{\nolinkurl{Patching.BaseLevel.exists_deformed_norm_family}}.
+The one-place input and its construction are in
+\leansrc{New/Congruences/FirstOrder/AuxiliaryPrimeTie.lean}{130}{\nolinkurl{Patching.BaseLevel.exists_mul_traceElement_tameGenerator_eq_frob}}.
+The two trace identities are
+\leansrc{New/Congruences/FirstOrder/TiedTraces.lean}{495}{\nolinkurl{Patching.BaseLevel.tameTrace_smul_eq_diamond_sub_one}}
+and \leansrc{New/Congruences/FirstOrder/TiedTraces.lean}{561}{\nolinkurl{Patching.BaseLevel.tameTrace_smul_eq_aevalHecke}}.
+For the root chain, see
+\leansrc{Lib/LocalGL/SphericalChainLemma.lean}{45}{\nolinkurl{Patching.HasRootChain}}
+and the normalization in
+\leansrc{New/Congruences/FirstOrder/HeckeStrings.lean}{286}{\nolinkurl{Selmer.isRoot_hecke_chain}}.
+The weighted norm identities, transfer and coefficient cancellation are in
+\leansrc{New/Congruences/FirstOrder/OnePrime.lean}{761}{\nolinkurl{Patching.map_sub_one_mul_weightedSum_valMinAbs}},
+\leansrc{New/Congruences/FirstOrder/OnePrime.lean}{815}{\nolinkurl{Patching.map_valMinAbs_eq_zero_of_shift}},
+\leansrc{New/Congruences/FirstOrder/OnePrime.lean}{508}{\nolinkurl{Patching.transfer_firstEntry}},
+and \leansrc{New/Congruences/FirstOrder/OnePrime.lean}{274}{\nolinkurl{Patching.map_top_coeff_mul_C_sub_X_mul_C_eq_zero}}.
+\end{leanremark}
+
+\section*{Hints}
+
+\subsection*{\S\ref{sec:weights}}
+\begin{description}
+\item[\ref{pr:residues}] At which exponent does the representative of \(j-1\) differ from \(\langle j\rangle_m-1\)?
+\item[\ref{pr:shift}] Try the weight \(f(x)=\langle x\rangle_m(\langle x\rangle_m+k)\).
+\end{description}
+
+\subsection*{\S\ref{sec:transfer}}
+\begin{description}
+\item[\ref{pr:transfer}] Use the diagonal matrices and transvections from Gaussian elimination.  For a diagonal with a single entry changed, group the factors over its orbits on lines.  For the machine check, use \((1,x)\) and \((0,1)\) for \(\mathbb P^1(\F_q)\), with \texttt{GF(4)} in Sage when \(q=4\).
+\item[\ref{pr:transfer-norm}] Fix the representative in the right-hand factor first.
+\end{description}
+
+\subsection*{\S\ref{sec:chains}}
+\begin{description}
+\item[\ref{pr:trivial-chain}] Count codimension-\(i\) subspaces according to whether they contain a fixed line, then compare consecutive products \(\prod_{j<d}(X-q^j)\).
+\item[\ref{pr:constant-recurrence}] For the cosets of \(b\), compute \(I_1\cap bI_1b^{-1}\) by looking at the first row.  For the subspaces, project to the quotient by \(\F_q e_1\).
+\item[\ref{pr:recurrence}] Compare \(P_{h+1}\) with \(XP_h\).
+\item[\ref{pr:weak-chain}] Apply spherical comparison to an eigenvector of \(U_\pi(\Fr_w)\) with eigenvalue \(1\).  Divide by a monic polynomial for the last assertion.
+\end{description}
+
+\subsection*{\S\ref{sec:family}}
+\begin{description}
+\item[\ref{pr:two-places}] First take the \(\lambda_1\) coefficient.
+\item[\ref{pr:top}] Pair the terms indexed by \(S\) and \(S\cup\{j\}\), with \(j\notin S\).
+\item[\ref{pr:factor}] In (ii), for \(S\ne\varnothing\), try \(A=n_{\mathrm{st}}\delta'\delta^{i-1}\mathbf N_S\) in (i).
+\end{description}
+
+\begin{thebibliography}{GL}
+\bibitem[GL]{GL} L.~Sernau, \emph{GRH for Dirichlet \(L\)-functions, in Lean~4}, a shorter rewriting of the Lean proof, text by Claude, \url{https://github.com/lsernau/grh-lean}, commit \texttt{72fead1}, readable edition \texttt{grh/}.
+\end{thebibliography}
+
+\end{document}

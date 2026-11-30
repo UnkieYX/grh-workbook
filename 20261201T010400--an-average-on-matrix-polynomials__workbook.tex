@@ -1,0 +1,277 @@
+\documentclass[reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xr-hyper}
+\usepackage[hidelinks]{hyperref}
+\externaldocument[d4-]{20261126T060100--a-hecke-operator-is-nearly-onto__workbook}
+
+% Chapter number; \ref{chap} gives it.
+\newcounter{chap}
+\input{chapters}
+\ifcsname chapters@20261201T010400\endcsname
+  \chapnumber{20261201T010400}
+\else
+  \renewcommand{\thechap}{?}
+\fi
+\renewcommand{\thesection}{\thechap.\arabic{section}}
+\numberwithin{equation}{section}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\theoremstyle{definition}
+\newtheorem{problem}{Problem}[section]
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{leanremark}{In the Lean formalization}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\av}{\mathrm{av}}
+\newcommand{\wt}{\mathrm{wt}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\pol}{\mathsf{f}}
+\newcommand{\degd}{\mathsf{d}}
+\newcommand{\degD}{\mathsf{D}}
+\newcommand{\thr}{\mathsf{t}}
+\newcommand{\ten}{\mathsf{V}}
+\newcommand{\schur}{\mathsf{S}}
+\setlength{\emergencystretch}{3em}
+
+\title{An average on polynomials in a matrix}
+\author{}
+\date{December 1, 2026}
+
+\begin{document}
+\maketitle
+\refstepcounter{chap}\label{chap}
+
+\paragraph{Prerequisites.}
+Tensor powers and traces of endomorphisms of finite free modules.  Section~\ref{d4-sec:middle} of Chapter~\ref{d4-chap} explains the use of averaging for the scaled Hecke operator at an exceptional prime.  The degree, its bound and the weights below are local to this chapter.
+
+\medskip
+How can one discard monomials of large row weight and still recover a scaled evaluation at the identity modulo an ideal?  We construct a linear form on polynomials in one matrix which kills those monomials and is invariant under block diagonal conjugation.  In bounded degree it agrees with the scaled evaluation when the coefficients of those monomials in all conjugates lie in the ideal.  In a Frobenius cycle, the argument uses one such linear form for each set of variables.
+
+\section{Values on block diagonal matrices}\label{sec:span}
+
+Let \(W'\) be a commutative local ring with residue field \(\F_q\), let \(O\) be a valuation domain of characteristic zero, and let \(\iota\colon W'\to O\) be a ring map.  Fix a partition of the indices \(0,\ldots,n-1\) into blocks.  Let \(G\subseteq\GL_n(W')\) be the group of invertible block diagonal matrices.  Write \(X=(x_{ab})\) for a matrix of indeterminates and \(Z=(z_{ab})\) for a generic block diagonal matrix, whose entries are independent indeterminates within the blocks and zero elsewhere.  Write \(\iota(g)\) for the matrix obtained by applying \(\iota\) to each entry of \(g\).  For an array of nonnegative exponents \(\alpha\) write \(|\alpha|=\sum_{a,b}\alpha_{ab}\) and \(x^\alpha=\prod_{a,b}x_{ab}^{\alpha_{ab}}\).
+
+We first bound the degree of a homogeneous polynomial which vanishes on a finite field grid.
+
+\begin{problem}\label{pr:vanish}
+A homogeneous polynomial of degree at most \(q\) over \(\F_q\) that vanishes on \(\F_q^v\) is zero.  For \(v\ge 2\), the polynomial \(x_1^q x_2-x_1x_2^q\) shows that the degree bound is sharp.
+\end{problem}
+
+\begin{problem}\label{pr:block-vanish}
+If \(\degd+n\le q\), a homogeneous polynomial of degree \(\degd\) in the block entries over \(\F_q\) that vanishes at every invertible block diagonal matrix is zero.
+\end{problem}
+
+The following ranks compare the one-block and two-block cases in size two.
+
+\begin{problem}\label{pr:ranks}
+(i) (By machine.)  For one block and \(q=3,4,5,7\), the matrix with rows indexed by \(g\in\GL_2(\F_q)\) and columns by monomials of degree \(\degd\), with entries their values at \(g\), has rank \(\binom{\degd+3}{3}\) for \(0\le\degd\le q\).  At \(\degd=q+1\) its ranks are \(23,50,78,159\), respectively.  For \(q=2\) and \(\degd=2\) its rank is \(6\).
+
+(ii) For two singleton blocks the diagonal monomials give rank \(\min(\degd+1,q-1)\).  Full column rank holds exactly when \(\degd+2\le q\).
+\end{problem}
+
+Let \(\ten_{\degd}=(O^n)^{\otimes\degd}\), with basis \(e_{\mathbf i}=e_{i_1}\otimes\cdots\otimes e_{i_{\degd}}\) indexed by words \(\mathbf i\) of length \(\degd\) in the indices of the standard basis \(e_0,\dots,e_{n-1}\) of \(O^n\).  Two words match blockwise if their indices at each position lie in the same block.  Write
+\[
+  \alpha(\mathbf j,\mathbf i)_{ab}
+  =\#\{\nu:(j_\nu,i_\nu)=(a,b)\}.
+\]
+Let \(\schur_{\degd}\subseteq\operatorname{End}_O(\ten_{\degd})\) consist of matrices whose \((\mathbf i,\mathbf j)\) entry is zero unless the words match blockwise, and otherwise depends only on \(\alpha(\mathbf j,\mathbf i)\).
+
+We use Nakayama's lemma in the form that a family in a finite module over a local ring generates it if the reductions of the family span over the residue field \cite[Lemma~10.20.1(6), Tag~00DV]{Stacks}.
+
+\begin{problem}\label{pr:span}
+Suppose \(\degd+n\le q\).  (i) The vectors of degree \(\degd\) block monomial values at \(g\in G\) span the free \(W'\)-module on these monomials.  (ii) The matrices \(\iota(g)^{\otimes\degd}\), \(g\in G\), span \(\schur_{\degd}\) over \(O\), which is therefore an algebra.
+\end{problem}
+
+Problem~\ref{pr:span} gives the span in the form used below.
+
+\begin{theorem}[Span of tensor powers]\label{thm:span}
+If \(\degd+n\le q\), the vectors \(\bigl(\iota(g)^\alpha\bigr)_\alpha\), for \(g\in G\) and \(\alpha\) running over exponents of degree \(\degd\) in the block entries, span the free \(O\)-module on these monomials.
+\end{theorem}
+
+For one block over a field with more than \(\degd\) elements, Benson and Doty prove that the tensor powers span the Schur algebra \cite[Cor.~4.4]{BeDo}.
+
+\section{Polynomials as operators}\label{sec:trace}
+
+Let \(p\) be a prime that is a nonunit in \(O\).  Fix nonnegative integers \(\degD,e\) with \(\degD<p^e\) and \(\degD+n\le q\), and write \(C=p^{n^2 e}\).  On \(O[x_{ab}]\) use the action
+\[
+  (g\cdot\pol)(X)=\pol(\iota(g)^{-1}X\iota(g)).
+\]
+For \(r\ge 0\) write \(s_p(r)\) for the sum of its base-\(p\) digits.  Legendre's formula is \(v_p(r!)=\sum_{j\ge 1}\lfloor r/p^j\rfloor=(r-s_p(r))/(p-1)\), obtained by counting the multiples of each \(p^j\) among the factors of \(r!\).
+
+We use the formula to clear all multinomial denominators with the same constant.
+
+\begin{problem}\label{pr:multinomial}
+If \(|\alpha|=\degd\le\degD\) and \(\binom{\degd}{\alpha}=\degd!/\prod_{a,b}\alpha_{ab}!\), then
+\[
+  v_p\binom{\degd}{\alpha}
+  =\frac{\sum_{a,b}s_p(\alpha_{ab})-s_p(\degd)}{p-1}\le n^2e .
+\]
+Thus \(\eta_\alpha:=C/\binom{\degd}{\alpha}\) lies in \(O\).
+\end{problem}
+
+The factor \(\eta_\alpha\) compensates for the number of ordered lists of index pairs that give the same monomial.
+
+\begin{definition}\label{def:sharp}
+For a homogeneous polynomial \(\pol\) of degree \(\degd\le\degD\), let \(\pol^\sharp\) be the operator on \(\ten_{\degd}\) with matrix entry
+\[
+  (\pol^\sharp)_{\mathbf i,\mathbf j}
+  =\eta_{\alpha(\mathbf j,\mathbf i)}[x^{\alpha(\mathbf j,\mathbf i)}]\pol
+\]
+when \(\mathbf i,\mathbf j\) match blockwise and zero otherwise.  Here \([x^\alpha]\pol\) denotes the coefficient of \(x^\alpha\).
+\end{definition}
+
+We pair the operator with the tensor power of the generic block diagonal matrix.
+
+\begin{problem}\label{pr:trace}
+For homogeneous \(\pol\) of degree \(\degd\le\degD\),
+\[
+  \tr(\pol^\sharp Z^{\otimes\degd})=C\pol(Z).
+\]
+In particular \(\tr(\pol^\sharp)=C\pol(1)\), where \(1\) is the identity matrix.
+\end{problem}
+
+For \(g\in G\), write \(P_g=\iota(g)^{\otimes\degd}\).  The trace identity also gives the change of basis formula for the operator.
+
+\begin{problem}\label{pr:equivariance}
+(i) The operator \(\pol^\sharp\) lies in \(\schur_{\degd}\), and every \(A\in\schur_{\degd}\) is determined by \(\tr(A Z^{\otimes\degd})\).  (ii) For \(g\in G\), one has \((g\cdot\pol)^\sharp=P_g\pol^\sharp P_g^{-1}\).
+\end{problem}
+
+\section{The average}\label{sec:average}
+
+We specify the part of the tensor space that will account for large row weights.
+
+\begin{definition}\label{def:high}
+Fix integers \(\wt_a\) for the indices and an integer threshold \(\thr\).  The row weight of \(x^\alpha\) is \(\sum_{a,b}\wt_a\alpha_{ab}\), and its column weight is \(\sum_{a,b}\wt_b\alpha_{ab}\).  The weight of a word \(\mathbf j\) is \(\sum_\nu\wt_{j_\nu}\).  A monomial is \emph{high} if its row weight exceeds \(\thr\), and a word is \emph{high} if its weight exceeds \(\thr\).  Let \(\ten_{\degd}^+\) be the \(O\)-span of all \(P_g e_{\mathbf j}\) with \(g\in G\) and \(\mathbf j\) high.
+\end{definition}
+
+A finitely generated torsion-free module over a valuation domain is free \cite[Lemma~3.2]{DS}.
+
+\begin{problem}\label{pr:high-submodule}
+Suppose \(\degd\le\degD\).  The module \(\ten_{\degd}^+\) is generated by the \(A e_{\mathbf j}\) with \(A\in\schur_{\degd}\) and \(\mathbf j\) high.  It is stable under \(\schur_{\degd}\) and is finite free over \(O\).
+\end{problem}
+
+We remove the trace on the submodule generated by the high words.
+
+\begin{definition}\label{def:av}
+For homogeneous \(\pol\) of degree \(\degd\le\degD\) define
+\[
+  \av_{\degd}(\pol)=\tr_{\ten_{\degd}}(\pol^\sharp)
+    -\tr_{\ten_{\degd}^+}(\pol^\sharp|_{\ten_{\degd}^+}).
+\]
+\end{definition}
+
+The change of basis in Problem~\ref{pr:equivariance} acts on both spaces of the trace difference.
+
+\begin{problem}\label{pr:invariance}
+For every homogeneous \(\pol\) of degree \(\degd\le\degD\) and every \(g\in G\), \(\av_{\degd}(g\cdot\pol)=\av_{\degd}(\pol)\).
+\end{problem}
+
+For maps \(A\colon U\to V\) and \(B\colon V\to U\) of finite free modules, summing the products of opposite matrix entries gives \(\tr(AB)=\tr(BA)\), even when their ranks differ.
+
+\begin{problem}\label{pr:high-trace}
+If \(x^\alpha\) is high of degree \(\degd\le\degD\), the operator \((x^\alpha)^\sharp\) kills every basis tensor indexed by a word of weight at most \(\thr\) and has image in \(\ten_{\degd}^+\).  Deduce \(\av_{\degd}(x^\alpha)=0\).
+\end{problem}
+
+The same support calculation gives a congruence when all high coefficients of the translates are in an ideal.
+
+\begin{problem}\label{pr:ideal}
+Let \(J\) be an ideal of \(O\) and \(\pol\) homogeneous of degree \(\degd\le\degD\).  If every high coefficient of every \(g\cdot\pol\) lies in \(J\), then \(\pol^\sharp\ten_{\degd}^+\subseteq J\ten_{\degd}^+\) and \(\av_{\degd}(\pol)\equiv C\pol(1)\pmod J\).
+\end{problem}
+
+Sum over the degrees on which the denominators were cleared.
+
+\begin{problem}\label{pr:sum}
+For \(\pol=\sum_{\degd\ge0}\pol_{\degd}\) with homogeneous parts \(\pol_{\degd}\), set \(\av(\pol)=\sum_{\degd\le\degD}\av_{\degd}(\pol_{\degd})\).  The form \(\av\) is \(O\)-linear and inherits invariance, vanishing on high monomials and the congruence for polynomials of degree at most \(\degD\).
+\end{problem}
+
+This proves the average used in the argument.
+
+\begin{theorem}[Invariant average]\label{thm:average}
+With the above rings, blocks and weights, suppose \(\degD<p^e\) and \(\degD+n\le q\).  There exists an \(O\)-linear form \(\av\) on \(O[x_{ab}]\) with the following properties.
+\begin{enumerate}
+\item[(i)] For all \(g\in G\) and \(\pol\), \(\av(g\cdot\pol)=\av(\pol)\).
+\item[(ii)] For each high monomial \(x^\alpha\), \(\av(x^\alpha)=0\).
+\item[(iii)] For every ideal \(J\) of \(O\) and every \(\pol\) of degree at most \(\degD\), if the high coefficients of every \(g\cdot\pol\) lie in \(J\), then \(\av(\pol)\equiv p^{n^2e}\pol(1)\pmod J\).
+\end{enumerate}
+\end{theorem}
+
+\section{Degree two}\label{sec:examples}
+
+Use \(n=2\), \(\degD=2\), \(\wt_0=0\), \(\wt_1=1\) and \(\thr=1\), under the hypotheses of Theorem~\ref{thm:average}, so \(C=p^{4e}\).  For singleton blocks the conjugation is by diagonal matrices.
+
+\begin{problem}\label{pr:torus}
+For two singleton blocks, \(\ten_2^+=O(e_1\otimes e_1)\) and
+\[
+  \av(x_{00}^2)=\av(x_{00}x_{11})=C,\qquad \av(x_{11}^2)=0.
+\]
+\end{problem}
+
+With one block the orbit of the same high word spans a larger submodule.
+
+\begin{problem}\label{pr:gl2}
+For one block, (i) \(\ten_2^+\) is spanned by the tensors \(v\otimes v\) with \(v\in O^2\) and has rank \(3\).  (ii) One has
+\[
+  \av(x_{00}x_{11})=C/2,\qquad \av(x_{01}x_{10})=-C/2,
+\]
+and \(\av\) is zero on the other eight monomials of degree two.  Thus \(\av(\det X)=C\) and \(\av((\tr X)^2)=C\), while \((\tr 1)^2=4\).  The coefficient of \(x_{11}^2\) in \((\tr X)^2\) is a unit, so the hypothesis of Theorem~\ref{thm:average}(iii) fails for this polynomial and a proper ideal.
+\end{problem}
+
+Diagonal conjugation restricts the monomials that can contribute in any degree.
+
+\begin{problem}\label{pr:weight-balance}
+The form \(\av\) of Theorem~\ref{thm:average} vanishes on each monomial whose row weight differs from its column weight.
+\end{problem}
+
+\begin{leanremark}
+\begin{sloppypar}
+In \cite{GL}, Theorem~\ref{thm:span} follows from \path{New.Average.eq_top_of_schurMap_eq_leviMonomialValues} by passing to block coordinates, and Theorem~\ref{thm:average} is \path{New.Average.exists_isAverage} with the conditions \path{New.Average.IsAverage}.  The operator \(\pol^\sharp\) is \path{New.Average.dualOperator}.  By Theorem~\ref{thm:span}, \(\ten_{\degd}^+\) agrees with \path{New.Average.largeWeightSubmodule} for \(\degd\le\degD\).  The multinomial weights in Problem~\ref{pr:multinomial} are those in \path{New.Average.exists_isAdjointWeight}.  Problem~\ref{pr:weight-balance} specializes \path{New.Average.apply_monomial_eq_zero_of_weight_ne}.
+
+The construction of the map \(\mathrm{Av}\) under the hypotheses of the averaging statement in Section~\ref{d4-sec:middle} is read from the proof.  The proof substitutes one generic matrix per letter and uses Theorem~\ref{thm:average} with \(e=\log_p q\) in each copy.  Each step replaces \(p^{c_0}\) times evaluation at the identity, with \(c_0=n^2\log_p q\), by the average in one copy.  This preserves the pairing with the specified \(h'\) modulo \(\varpi^c\).  This is \path{New.FrobeniusCycle.pow_dvd_pairing_partialAverage_insert_sub}.  The resulting map is supplied by \path{New.FrobeniusCycle.exists_average_mem_defectConditions_and_dvd_sub}.
+\end{sloppypar}
+\end{leanremark}
+
+\clearpage
+\section*{Hints}
+
+\subsection*{\S\ref{sec:span}}
+\begin{description}
+\item[\ref{pr:vanish}] Reduce modulo the polynomials \(x_i^q-x_i\).  For the remainder use the one-variable root bound, one variable at a time.
+\item[\ref{pr:block-vanish}] Multiply by the determinant of \(Z\) and use Problem~\ref{pr:vanish}.
+\item[\ref{pr:ranks}] For (i), row-reduce over \(\F_q\), using field arithmetic in \(\F_4\) when \(q=4\).  For (ii), divide the monomial values by the common power of the second diagonal entry and use the ratio of the two entries.
+\item[\ref{pr:span}] A functional on the reduced module is a polynomial over \(\F_q\).  Every invertible block diagonal matrix over \(\F_q\) lifts to one over \(W'\).
+\end{description}
+
+\subsection*{\S\ref{sec:trace}}
+\begin{description}
+\item[\ref{pr:multinomial}] Integers prime to \(p\) are units in \(O\) by B\'ezout's identity and locality.
+\item[\ref{pr:trace}] Group the summands of the trace by \(\alpha(\mathbf j,\mathbf i)\).
+\item[\ref{pr:equivariance}] For (i) use characteristic zero.  For (ii) move \(P_g\) cyclically through the trace.
+\end{description}
+
+\subsection*{\S\ref{sec:average}}
+\begin{description}
+\item[\ref{pr:high-submodule}] Use Problem~\ref{pr:span} and the finiteness of the set of words.
+\item[\ref{pr:high-trace}] Read the row weight of \(x^{\alpha(\mathbf j,\mathbf i)}\) from the input word \(\mathbf j\), then use the inclusion \(\ten_{\degd}^+\hookrightarrow\ten_{\degd}\).
+\item[\ref{pr:ideal}] Move \(P_g\) to the left of the operator using Problem~\ref{pr:equivariance}.  On a high basis word expand the resulting operator into monomials before taking its image.
+\end{description}
+
+\subsection*{\S\ref{sec:examples}}
+\begin{description}
+\item[\ref{pr:torus}] The tensor power of a diagonal matrix is diagonal in the word basis.
+\item[\ref{pr:gl2}] Use \(v=e_0,e_1,e_0+e_1\) and compute the induced operator on the exterior square.
+\item[\ref{pr:weight-balance}] Use \(\operatorname{diag}((1+p)^{\wt_a})\) in \(G\).  Use locality of \(W'\) and characteristic zero of \(O\).
+\end{description}
+
+\begin{thebibliography}{Stacks}
+\bibitem[BeDo]{BeDo} D.~Benson and S.~Doty, \emph{Schur--Weyl duality over finite fields}, Arch. Math. \textbf{93} (2009), 425--435.
+\bibitem[DS]{DS} R.~Datta and K.~E.~Smith, \emph{Frobenius and valuation rings}, Algebra Number Theory \textbf{10} (2016), 1057--1090.
+\bibitem[GL]{GL} L.~Sernau, \emph{GRH for Dirichlet \(L\)-functions, in Lean~4}, \url{https://github.com/lsernau/grh-lean}, commit \texttt{72fead1}, readable edition \texttt{grh/}.
+\bibitem[Stacks]{Stacks} The Stacks Project Authors, \emph{The Stacks Project}, \url{https://stacks.math.columbia.edu}.
+\end{thebibliography}
+
+\end{document}

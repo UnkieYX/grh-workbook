@@ -1,0 +1,249 @@
+\documentclass[reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xr-hyper}
+\usepackage[hidelinks]{hyperref}
+\externaldocument[ec-]{20261124T223000--elliptic-curves-for-the-proof__workbook}
+\externaldocument[cg-]{20261125T014100--congruence-modules__workbook}
+\externaldocument[sw-]{20261125T015500--siegel-weil-in-the-smallest-case__workbook}
+\externaldocument[da-]{20261126T030300--the-data__workbook}
+\externaldocument[ob-]{20261126T040100--spaces-forms-and-twists__workbook}
+\externaldocument[l2-]{20261126T060300--the-comparison-operator__workbook}
+
+\newcounter{chap}
+\input{chapters}
+\ifcsname chapters@20261201T010100\endcsname
+  \chapnumber{20261201T010100}
+\else
+  \renewcommand{\thechap}{?}
+\fi
+\renewcommand{\thesection}{\thechap.\arabic{section}}
+
+\theoremstyle{definition}
+\newtheorem{problem}{Problem}[section]
+\newtheorem{definition}{Definition}[section]
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\theoremstyle{remark}
+\newtheorem*{leanremark}{In the Lean formalization}
+
+\newcommand{\Z}{{\mathbb{Z}}}
+\newcommand{\C}{{\mathbb{C}}}
+\newcommand{\D}{{\mathbb{D}}}
+\newcommand{\A}{{\mathbb{A}}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\per}{\mathrm{per}}
+\newcommand{\tl}[1]{\texttt{#1}}
+\setlength{\emergencystretch}{3em}
+
+\title[Products span]{Products span: peaks, isolation and the circle~mean}
+\author{}
+\date{December 1, 2026}
+
+\begin{document}
+\maketitle
+\refstepcounter{chap}\label{chap}
+
+\paragraph{Prerequisites.}
+Level-one modular forms \cite[Ch.~VII, \S\S1--4]{SeA}, the even unimodular theta series of Section~\ref{sw-sec:even}, and elementary complex analysis on the disc.  For the last section we use the data of Definition~\ref{da-def:data}, the good forms of Section~\ref{ob-sec:forms} and the period map of Chapter~\ref{l2-chap}.
+
+\medskip
+How do periods detect a good form on \(W_j\)?  Injectivity of the common period map makes its Gram operator positive definite in the construction of the comparison operator (Problem~\ref{l2-pr:clause2}).  We start with detection by theta products in weight~\(12\), then work out on the half-plane, a plane lattice and the disc the estimates used to detect a form near a point of large modulus.
+
+\section{Theta products in weight twelve}\label{sec:products}
+
+Write \(z=x+\ii y\) with \(y>0\) and \(q=e^{2\pi\ii z}\).  The cusp space of weight~\(12\) for \(\mathrm{SL}_2(\Z)\) is the line spanned by \(\Delta=q\prod_{n\ge1}(1-q^n)^{24}\), and the normalized Eisenstein series begin with
+\[
+  E_4=1+240q+O(q^2),\qquad E_6=1-504q+O(q^2),\qquad
+  E_{12}=1+\frac{65520}{691}q+O(q^2)
+\]
+\cite[Ch.~VII, \S\S3.2, 4.2 and 4.4]{SeA}.  Here the Eisenstein series are indexed by weight.
+
+Problem~\ref{cg-pr:691} gives \(E_4^3=E_{12}+\frac{432000}{691}\Delta\).
+
+\begin{problem}\label{pr:eisenstein}
+\(E_6^2=E_{12}-\frac{762048}{691}\Delta\).  In particular, \(E_4^3-E_6^2=1728\Delta\).
+\end{problem}
+
+Write \(L_8\) for the lattice \(E_8\) and \(\Lambda_{24}\) for the Leech lattice.  Problems~\ref{sw-pr:E8} and~\ref{sw-pr:leech} give \(\theta_{L_8}=E_4\) and \(\theta_{\Lambda_{24}}=E_{12}-(65520/691)\Delta\), using the absence of roots in \(\Lambda_{24}\).
+
+\begin{problem}\label{pr:theta-products}
+\(\theta_{L_8}\theta_{L_8\oplus L_8}-\theta_{\Lambda_{24}}=720\Delta\), and the first three coefficients of \(\theta_{\Lambda_{24}}\) are \(1,0,196560\).
+\end{problem}
+
+For weight~\(12\) forms, one of them cuspidal, use the Petersson pairing \(\langle f,g\rangle=\int_{\mathrm{SL}_2(\Z)\backslash\mathbb H}\overline{f(z)}g(z)y^{12}\,d x\,d y/y^2\), where \(\mathbb H\) is the upper half-plane.  A cusp form is orthogonal to the Eisenstein series \cite[\S5.4, pp.~182--183]{DS}.
+
+\begin{problem}\label{pr:detect-delta}
+\(\langle \Delta,\theta_{L_8}\theta_{L_8\oplus L_8}\rangle=\frac{432000}{691}\langle\Delta,\Delta\rangle\ne0\).  Thus a cusp form of weight~\(12\) orthogonal to every weight~\(12\) product of theta series of even unimodular lattices is zero.
+\end{problem}
+
+\section{Peaks away from the cusp}\label{sec:peaks}
+
+We use a supremum to find points at which a form can be tested.
+
+\begin{definition}\label{def:peak}
+A \emph{peak} of a bounded function \(F\) on a set is a point \(g\) with \(|F(g)|>\tfrac12\sup |F|\).
+\end{definition}
+
+\begin{problem}\label{pr:peak}
+A bounded nonzero function has a peak \(g\), and at any peak \(|F|\le 2|F(g)|\) everywhere.
+\end{problem}
+
+For a cusp form \(f\) of weight \(k>0\) on \(\mathrm{SL}_2(\Z)\), let \(S:=\sup_{z\in\mathbb H}y^{k/2}|f(z)|\).  The weighted modulus is invariant under the group, whose fundamental domain is \(\mathcal F=\{z\in\mathbb H: |x|\le 1/2,\ |z|\ge1\}\) \cite[Ch.~VII, \S\S1.2 and 2.1]{SeA}.  Since the Fourier expansion of \(f\) in \(q\) has zero constant term, the weighted modulus tends uniformly to zero as \(y\to\infty\) in \(\mathcal F\), so \(S<\infty\).  Schwarz's lemma gives \(|H(w)|\le |w|\) for holomorphic \(H\) on the unit disc with \(H(0)=0\) and \(|H|\le1\), by applying the maximum modulus principle to \(H(w)/w\) on circles approaching the boundary.
+
+\begin{problem}\label{pr:cusp}
+For \(y_0>1\),
+\[
+  y_0^{k/2}|f(x_0+\ii y_0)|\le e^{-2\pi}(1-1/y_0)^{-k/2}S.
+\]
+\end{problem}
+
+The first minimum of a Euclidean lattice is the length of its shortest nonzero vector.
+
+\begin{problem}\label{pr:first-minimum}
+If \(y_0\ge 1+k/4\), the bound in Problem~\ref{pr:cusp} is at most \(e^{2-2\pi}S<S/2\) for \(f\ne0\).  For \(z\in\mathcal F\) the first minimum of \((\Z+\Z z)/\sqrt y\) is \(y^{-1/2}\).  Hence at a peak of \(y^{k/2}|f(z)|\) in \(\mathcal F\) this minimum is at least \((1+k/4)^{-1/2}\).
+\end{problem}
+
+The product for \(\Delta\) gives particular values of the weighted modulus.
+
+\begin{problem}\label{pr:delta-values}
+By machine, \(y^6|\Delta(z)|\) is approximately \(2.0272\cdot10^{-3}\), \(1.7854\cdot10^{-3}\) and \(2.2317\cdot10^{-4}\) at \(z=e^{2\pi\ii/3},\ii,2\ii\), respectively.  At \(4\ii\) the value divided by the value at \(e^{2\pi\ii/3}\) is about \(2.46\cdot10^{-5}\).  In particular, the value at \(4\ii\) is less than \(0.0105S\), with \(S\) the supremum for \(\Delta\).
+\end{problem}
+
+\section{The zero term of a theta sum}\label{sec:isolation}
+
+A large first minimum bounds the terms other than the zero vector.
+
+\begin{problem}\label{pr:packing}
+For a lattice \(L\subset\C\) of first minimum \(\lambda\), the disc of radius \(R\ge0\) contains at most \((1+2R/\lambda)^2\) points of \(L\).  For \(a>2\) this gives \(\sum_{v\in L\setminus\{0\}}|v|^{-a}\le C_a\lambda^{-a}\), with \(C_a\) independent of \(L\).
+\end{problem}
+
+Write \(\chi_4\) for the character modulo \(4\) that is \(1\) on \(1\) and \(-1\) on \(3\).
+
+\begin{problem}\label{pr:gaussian-values}
+\(\sum_{v\in\Z[\ii]\setminus\{0\}} |v|^{-4}=4\zeta(2)L(2,\chi_4)\approx6.0268\).  By machine, \(\sum_{v\in\lambda\Z[\ii]}e^{-\pi|v|^2}-1\) is about \(0.18034\) for \(\lambda=1\) and \(1.3949\cdot10^{-5}\) for \(\lambda=2\).
+\end{problem}
+
+A polynomial factor still permits arbitrary power decay as the minimum grows.
+
+\begin{problem}\label{pr:isolation}
+For \(d\ge0\), \(a>1\) and \(v\ne0\),
+\[
+  |v|^d e^{-\pi |v|^2}\le
+    \left(\frac{d+2a}{2\pi e}\right)^{(d+2a)/2}|v|^{-2a}.
+\]
+For any polynomial \(P\) of degree \(d\) in the real coordinates on \(\C\), the sum \(\sum_{v\in L}P(v)e^{-\pi|v|^2}\) differs from \(P(0)\) by \(O_{P,a}(\lambda^{-2a})\).
+\end{problem}
+
+\section{The circle mean and evaluation}\label{sec:disc}
+
+Let \(\D=\{w\in\C:|w|<1\}\) and let \(d A\) denote Euclidean area.
+
+\begin{problem}\label{pr:disc-mass}
+For \(k>1\), \(\int_{\D}(1-|w|^2)^{k-2}\,d A=\pi/(k-1)\), which at \(k=5\) is \(\pi/4\).
+\end{problem}
+
+The constant term of a holomorphic function is detected by either a circle or a radial integral.
+
+\begin{problem}\label{pr:circle-mean}
+For \(F\) holomorphic on \(\D\) and \(w\in\D\), the mean of \(F(e^{\ii\theta}w)\) over \(0\le\theta\le2\pi\) is \(F(0)\).  If \(F\) is bounded and \(k>1\), then \(\int_{\D}F(w)(1-|w|^2)^{k-2}\,d A=F(0)\pi/(k-1)\).
+\end{problem}
+
+\section{Detection by the common periods}\label{sec:general}
+
+Fix admissible data and \(1\le j\le m\).  Recall from Section~\ref{l2-sec:general} that \(V^\circ\) is the definite summand of rank \(t-9m-1\) in \(V_j\).  For each of the finitely many kernel choices \(i\) of that section, \(F_i\) is the function on \(G:=\mathrm U(W_j)(\A)\) obtained by integrating a fixed form, the carrier, against a theta kernel.  Let \(\zeta\) assign to each class of \(V^\circ\) at principal level \(\pi_M^2\) a vector of the Weyl module of the minus diagrams of the untwisted \(j\)-th descent pair.  Write \(\Theta^\circ(\zeta)(g)\) for the conjugate-linear pairing with the theta kernel for \((W_j,V^\circ)\).  The common periods of a good form \(y\in H_g(W_j)\) are
+\begin{equation}\label{eq:periods}
+  \int_{[G]} y(g)F_i(g)\Theta^\circ(\zeta)(g)\,d g ,
+\end{equation}
+where \([G]\) is the quotient by the rational points on the left.  Test the integral formula preceding Chapter~\ref{l2-chap}'s \eqref{l2-eq:period-lift} at the trivial twist with a tuple supported in copy \(i\).  Using its quotient measure, the pairing with \(\per_jy\) is \eqref{eq:periods} times \(c_i^\circ\ne0\).
+
+In this section write \(n_*:=2ft^3\), where \(f\) counts the infinite places of \(E\), and \(B:=b^{n_*}>10\).  Let \(G_\infty\) be the real factor of \(G\) and write \(gh\) for \(g(h,1)\).  For \(h\in G_\infty\) write \(\|h\|\) for the largest Euclidean operator norm of its matrices at the infinite places.  For a moved frame with finite component \(x_f\) and real component \(x_\infty\), the lattice consists of rational vectors \(v\) with \(x_f^{-1}v\) integral.  Its first minimum is the smallest \(\|x_\infty^{-1}v\|_2\) over nonzero lattice vectors, capped at \(1\).
+
+\begin{leanremark}
+\raggedright The following inputs are read from the proof \cite{GL}.  The real-group integrals use Haar measure.  Order the positive indices first in decreasing order of their descent-pair numbering, then the negative indices in increasing order.  Holomorphy of weight \(v\) means analytic extension from \(h\) to products \(ha\) with \(a\) invertible upper triangular at each infinite place, multiplying the value at \(h\) by \(\prod_{\tau,i}(a_{\tau,ii})^{v_{\tau,i}}\).  For an adelic function this applies to every real translate \(h\mapsto F(gh)\).
+
+Let \(u\) be the highest weight of the lowest compact type for the negated parameter of \(W_j\), and \(u'\) the weight of the kernel for \((W_j,V^\circ)\) on \(W_j\).  Write \(M_\nu(h_\tau)\) for the product over integers \(s\) of the principal minors on \(\{i:\nu_i\ge s\}\), dividing each factor for \(s\le 0\) by \(\det h_\tau\).  With \(c_i=2\sum_a|v_{\tau,a}|\) for positive signs and \(c_i=0\) for negative signs, set
+\[
+  m_v(h):=\prod_\tau \frac{M_{v_\tau+c}(h_\tau)}{M_c(h_\tau)}.
+\]
+These are the conventions of \tl{Defs.lean} in \tl{Lib/DiscreteSeries/}\allowbreak\tl{FlenstedJensen}, lines 93, 404--423, and \tl{ExchangeData.lean}, lines 403--418.
+\begin{enumerate}
+\item At every peak of \(\bar y\) the first minimum is at least \((5b^{24})^{-1/2}\).  The carrier, the lift of the constant function from the negative definite space of rank \(m\) to the space of signature \((2m,m)\), has a peak of first minimum at least \((5b^{3/2})^{-1/2}\).  These bounds use \tl{New.Rows.IsPeak.le\_firstMinimum} (\tl{PeaksAwayFromCusp.lean}, line 556) with the weight and level of each form, as in \tl{ProductsSpan.lean}, lines 366--385 and 867--885.
+\item There is a bounded function \(F_0\) on \(G_\infty\) with \(F_0(1)\ne0\).  At every \(g\in G\) with first minimum at least \((5b^{24})^{-1/2}\) one can choose coefficients \(a_i(g)\) for which the combination \(K_g(h):=\sum_i a_i(g)F_i(gh)\) satisfies
+\begin{equation}\label{eq:approximation}
+  |K_g(h)-F_0(h)|\le\delta\|h\|^{6n_*},\qquad
+  \delta:=2B^{-19}|F_0(1)|.
+\end{equation}
+This is \tl{New.Data.exists\_choiceFn\_approx} (\tl{ProductsSpan.lean}, line 599).  Evaluating the carrier at a peak makes \(F_0(1)\) nonzero.  Averaging characters chooses a finite datum whose kernel is a mean of products of theta values.  The zero term in its expansion over rational vectors is a Fock matrix coefficient.  The bound on the other terms uses the first minimum as in Problem~\ref{pr:isolation}.
+\item In the stable range \(\operatorname{rk}V^\circ>2\operatorname{rk}W_j\), the real-group integral of a rapidly decreasing automorphic function \(\psi\) of principal level \(\pi_M^2\) is reproduced by theta pairings.  If \(m_{u'}\) is integrable, then for each \(g\) there are scalars \(a_{c,\alpha}(g)\), independent of \(\psi\), such that
+\[
+  \int_{G_\infty}\psi(gh)m_{u'}(h)\,d h
+  =\sum_{c,\alpha}a_{c,\alpha}(g)\int_{[G]}\psi(x)\Theta^\circ(\zeta_{c,\alpha})(x)\,d x .
+\]
+Here \(\zeta_{c,\alpha}\) is supported at the class \(c\) and is chosen so that the polynomial of its conjugate value there is the basis polynomial indexed by \(\alpha\).  These polynomial tests at each class span the translates of the highest vector.  This is the application of \tl{New.Rows.reproducing\_formula\_modKernel} (\tl{Reproduction.lean}, line 401) to the pair \((W_j,V^\circ)\).  Each \(yF_i\) is rapidly decreasing and automorphic of principal level \(\pi_M^2\) (\tl{ThreeExchanges.lean}, line 999), so for fixed \(g\) one may take \(\psi=y\sum_i a_i(g)F_i\) in the reproduction formula.  This gives \tl{New.Data.integral\_mul\_sum\_choiceFn\_eq\_zero} (\tl{ProductsSpan.lean}, line 778).  If \eqref{eq:periods} vanishes for all \(i,\zeta\) and \(m_{u'}\) is integrable, then for every \(g\) and every combination \(K_g(h)=\sum_i a_i(g)F_i(gh)\),
+\begin{equation}\label{eq:real-vanishing}
+  \int_{G_\infty} y(gh) K_g(h)m_{u'}(h)\,d h=0.
+\end{equation}
+\item Under the data of this section, \(m_{u'}\) is integrable, \(\bar y\) is bounded, continuous and holomorphic of weight \(u\) in the real variable, and each \(F_i\) is holomorphic there of weight \(u-u'\).  Suppose \(\bar y\) has a peak and at every peak \(g\) there is a function \(K_g\) holomorphic of weight \(u-u'\) satisfying \eqref{eq:real-vanishing} and \(|K_g(h)-F_0(h)|\le\delta\|h\|^{6n_*}\) for a fixed bounded \(F_0\).
+
+The proof of \tl{New.Data.norm\_apply\_one\_le\_of\_forall\_isPeak} (\tl{ThetaKernelEstimates.lean}, line 981) uses that the two weights are dominant within the sign blocks, with a gap of at least \(300n_*\) from the positive to the negative block, and the entries of \(u\) have modulus at most \(5b\).  If \(o(i)\) is the integer giving the order of the basis index \(i\), the diagonal circle with entries \(e^{\ii\theta o(i)}\) preserves the modulus at a peak \(g\).  After removing its character, averaging the translates of \(\bar y(gh)\) gives \(\bar y(g)m_u(h)\).  In the averaged integral one uses \(K_g\) at every angle, bounding the error by comparing \(K_g\) and the function at the rotated peak to \(F_0\).  As in Problem~\ref{pr:circle-mean}, the integral then evaluates \(K_gm_{u'}\) at the identity and gives \(|K_g(1)|\le4B\delta\).
+\end{enumerate}
+
+In Theorem~\ref{thm:products-span}, detection is \tl{New.Data.}\allowbreak\tl{eq\_zero\_of\_integral\_choiceFn\_thetaKernelPairing} (\tl{ProductsSpan.lean}, line 855).  Injectivity is \tl{New.Rows.periodLift\_injective} (\tl{GluingMaps.lean}, line 1068).
+\end{leanremark}
+
+\begin{problem}\label{pr:contradiction}
+If \(|K(1)-F_0(1)|\le\delta\) and \(|K(1)|\le4B\delta\) with \(\delta=2B^{-19}|F_0(1)|\), then \(|F_0(1)|\le 2(4B+1)B^{-19}|F_0(1)|\).
+\end{problem}
+
+\begin{problem}\label{pr:small-error}
+For \(B>10\) one has \(2(4B+1)<B^2\le B^{19}\).  Thus the bound in Problem~\ref{pr:contradiction} forces \(F_0(1)=0\).  At \(B=2\), the factor \(2(4B+1)B^{-19}\) is about \(3.4\cdot10^{-5}\).
+\end{problem}
+
+The lower bounds for the two first minima control the product of lengths in the theta kernel.
+
+\begin{problem}\label{pr:threshold}
+For \(b>0\), the product of the lower bounds \((5b^{24})^{-1/2}\) and \((5b^{3/2})^{-1/2}\) is at least \(b^{-13}\) exactly when \(b\ge625\).
+\end{problem}
+
+We can now apply the estimates to simultaneous vanishing of the common periods.
+
+\begin{problem}\label{pr:period-injectivity}
+If \eqref{eq:periods} vanishes for every \(i,\zeta\), then \(y=0\).  Consequently \(\per_j\) is injective on \(H_g(W_j)\).
+\end{problem}
+
+This gives the statement used in Chapter~\ref{l2-chap}.
+
+\begin{theorem}[Products span]\label{thm:products-span}
+For admissible data, \(1\le j\le m\) and \(y\in H_g(W_j)\), if \(\int_{[G]}y F_i\Theta^\circ(\zeta)=0\) for every choice \(i\) and every \(\zeta\) on \(V^\circ\) as in \eqref{eq:periods}, then \(y=0\).  In particular, the common period map \(\per_j\) is injective on \(H_g(W_j)\).
+\end{theorem}
+
+\section*{Hints}
+
+\begin{description}
+\item[\ref{pr:eisenstein}] Compare constant and linear terms in the basis \(E_{12},\Delta\).
+\item[\ref{pr:theta-products}] Theta series multiply under orthogonal sum.  Use the \(q^2\) coefficient of the product for \(\Delta\).
+\item[\ref{pr:detect-delta}] Use Problem~\ref{cg-pr:691} in the Petersson pairing.
+\item[\ref{pr:peak}] Use the defining property of the supremum.
+\item[\ref{pr:cusp}] On the half-plane \(\operatorname{Im} z>y_0-1\) use the disc coordinate \(e^{2\pi\ii(z-\ii(y_0-1))}\).
+\item[\ref{pr:first-minimum}] Use \(\log(1+s)\le s\) for \(s\ge0\).  For the shortest vector, consider \(|n|=0,1\) and \(|n|\ge2\) in \(a+n z\), \(a,n\in\Z\).
+\item[\ref{pr:delta-values}] Truncate the product for \(\Delta\) and bound the omitted factors by a geometric series.
+\item[\ref{pr:packing}] Place disjoint open discs of radius \(\lambda/2\) at the lattice points.  For the sum use annuli with successive radii in ratio \(2\).
+\item[\ref{pr:gaussian-values}] Take \(s=2\) in Problem~\ref{ec-pr:epstein}.  The Gaussian separates into two one-dimensional sums.
+\item[\ref{pr:isolation}] Maximize \(s^{d+2a}e^{-\pi s^2}\), and apply the bound to each homogeneous part of \(P\).
+\item[\ref{pr:disc-mass}] Use polar coordinates and then \(s=|w|^2\).
+\item[\ref{pr:circle-mean}] Take the constant coefficient in the Taylor series on each circle.
+\item[\ref{pr:small-error}] Bound \(8B+2\) by \(10B\).
+\item[\ref{pr:threshold}] Divide the product by \(b^{-13}\).
+\item[\ref{pr:period-injectivity}] Apply Problem~\ref{pr:peak} to \(\bar y\) and use \eqref{eq:real-vanishing} for the combinations in the approximation bound.  Apply Problems~\ref{pr:contradiction} and~\ref{pr:small-error} at the identity.  For the kernel of \(\per_j\), test one copy at a time.
+\end{description}
+
+{\small
+\begin{thebibliography}{SeA}
+\bibitem[DS]{DS} F.~Diamond and J.~Shurman, \emph{A First Course in Modular Forms}, Grad.\ Texts in Math.\ 228, Springer, 2005.
+\bibitem[GL]{GL} L.~Sernau, \emph{GRH for Dirichlet \(L\)-functions, in Lean~4}, a shorter rewriting of the Lean proof, text by Claude, \url{https://github.com/lsernau/grh-lean}, commit \texttt{72fead1}, readable edition \texttt{grh/}.
+\bibitem[SeA]{SeA} J.-P.~Serre, \emph{A Course in Arithmetic}, Grad.\ Texts in Math.\ 7, Springer, 1973.
+\end{thebibliography}
+}
+
+\end{document}
