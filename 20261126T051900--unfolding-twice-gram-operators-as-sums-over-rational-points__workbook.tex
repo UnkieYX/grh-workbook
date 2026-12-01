@@ -11,7 +11,6 @@
 \externaldocument[da-]{20261126T030300--the-data__workbook}
 \externaldocument[ob-]{20261126T040100--spaces-forms-and-twists__workbook}
 \externaldocument[bp-]{20261126T020210--bessel-poincare-series-and-their-gram-operators__workbook}
-\externaldocument[m2-]{20261126T052000--which-terms-survive-characters-minors-and-the-gain-at-the-level__workbook}
 
 % Chapter number; \ref{chap} gives it.
 \newcounter{chap}
@@ -102,6 +101,7 @@ Reduction modulo \(2+\ii\) is an injective homomorphism \(\Gamma_{I_2}\to\GL_2(\
 \end{problem}
 
 In this model take \(\Gamma_X:=\{\diag(u,1):u\in\mu_4\}\) (reduced modulo \(2+\ii\)), the stabilizer of \(\mathbf e_2\) as in Section~\ref{bp-sec:smallest}, \(V_X:=\C\mathbf e_1\) with \(\sigma_X(\diag(u,1))=u\), and \(\jmath\) the inclusion, so that \(c_0=1\) and \(D_X=1\).
+The three elements \(\diag(1,u)\) with \(u\ne1\) preserve the line of \(\mathbf e_2\) without fixing \(\mathbf e_2\), and their reductions lie outside \(\Rb\).
 
 \begin{problem}\label{pr:level-toy}
 \(\lVert\Kc_s\rVert^2=1\) for the \(16\) diagonal \(s\in\Gamma\), and \(\Kc_s=0\) for the other \(464\) elements of \(\Gb\).  Hence \(\sum_{s\in\Gb}\lVert\Kc_s\rVert^2=16\): the four elements of \(\Rb\) contribute \(\#\Rb\cdot D_X=4\), with \(\Kc_s=\rB(s)\) there, and the three cosets \(\Rb\diag(1,u)\), \(u\ne1\), contribute \(4\) each.
@@ -110,10 +110,8 @@ In this model take \(\Gamma_X:=\{\diag(u,1):u\in\mu_4\}\) (reduced modulo \(2+\i
 At level one the same elements land on the identity.
 
 \begin{problem}\label{pr:toy-fails}
-In the toy of Section~\ref{bp-sec:smallest}, let \(a\ge4\) be divisible by \(4\), let the source be the orthogonal direct sum of the lines \(\C\xi_j\) for \(4\mid j\) and \(0\le2j<a\), with their form norms, and let \(D_{\mathrm{toy}}\) be its dimension.  Let \(\Kc\) be the operator whose matrix in the unit basis \((\xi_j/\lVert\xi_j\rVert)_j\) has the entries \(\Kc_{jj'}\) of Problem~\ref{bp-pr:gram-toy}.  Then \(\lVert\Kc-1\rVert^2=9D_{\mathrm{toy}}>b^{-12}D_{\mathrm{toy}}\) for every \(b\ge1\): the conclusion of Problem~\ref{pr:near-one} below fails there.
+In the toy of Section~\ref{bp-sec:smallest}, let \(a\ge4\) be divisible by \(4\), let the source be the orthogonal direct sum of the lines \(\C\xi_j\) for \(4\mid j\) and \(0\le2j<a\), with their form norms, and let \(D_{\mathrm{toy}}\) be its dimension.  Let \(\Kc\) be the operator whose matrix in the unit basis \((\xi_j/\lVert\xi_j\rVert)_j\) has the entries \(\Kc_{jj'}\) of Problem~\ref{bp-pr:gram-toy}.  Then \(\lVert\Kc-1\rVert^2=9D_{\mathrm{toy}}>b^{-12}D_{\mathrm{toy}}\) for every \(b\ge1\).
 \end{problem}
-
-In Problem~\ref{pr:level-toy} the three elements \(\diag(1,u)\), \(u\in\mu_4\smallsetminus\{1\}\), preserve the line of \(z=\mathbf e_2\) without fixing \(z\).  Their reductions lie outside \(\Rb\), and they contribute to \(\Kc_s\) for \(s\ne1\).  The level has separated them from the Bessel subgroup.
 
 \section{The least second moment}\label{sec:least}
 
@@ -123,14 +121,12 @@ By Problem~\ref{rl-pr:moment-min}, if \(p\) is the orthogonal projection onto a 
 If \(\pi\) is irreducible, then \(\sum_{s\in\Gb}\lVert\Kc_s\rVert^2=\#\Gamma\,D_X^2/\dim V_\pi\), and equality holds in Problem~\ref{rl-pr:moment-min} with \(\Yc_0=\Yc\).  In Problem~\ref{pr:level-toy}: \(32\cdot1/2=16\) and \(30\cdot16=480=\#\Gb\).
 \end{problem}
 
-Let \(\deg:=\dim V_\pi\) and \(\mathrm{mass}:=1/\#\Gamma\).  When \(\pi\) is irreducible, \(\deg\) is its formal degree for Haar measure of total mass one.  Then Problem~\ref{pr:schur-equality} says that the second moment equals \(D_X^2/(\deg\cdot\mathrm{mass})\), the quantity \(\Dmain\) of Definition~\ref{def:two-sizes} below.  Without irreducibility it is at least as large, by Problem~\ref{rl-pr:moment-min}, and it can be larger.
+Write \(\deg:=\dim V_\pi\) and \(\mathrm{mass}:=1/\#\Gamma\).  When \(\pi\) is irreducible, \(\deg\) is its formal degree for Haar measure of total mass one.  Then Problem~\ref{pr:schur-equality} says that the second moment equals \(D_X^2/(\deg\cdot\mathrm{mass})\).  Without irreducibility it is at least as large, by Problem~\ref{rl-pr:moment-min}, and it can be larger.
 
 \begin{problem}\label{pr:sym}
 (a) Let \(V_\pi=\Sym^a(\C^2)\), \(a\ge1\), with the inner product of Problem~\ref{dt-pr:sym-norm}, the other data as in Problem~\ref{pr:level-toy} but \(V_X=\C\,\mathbf e_1^j\mathbf e_2^{a-j}\), \(0\le j\le a\), with \(\sigma_X(\diag(u,1))=u^j\) and the norm induced from \(V_\pi\).  Then \(\sum_s\lVert\Kc_s\rVert^2=16\), or \(32\) if \(2j=a\), while \(\#\Gamma\,D_X^2/\dim V_\pi=32/(a+1)\); for \(a=8\), \(j=0\) the ratio is \(9/2\).
 (b) Let \(\Gb=\Gamma=S_3\) act on \(V_\pi=\{x\in\C^3:x_1+x_2+x_3=0\}\) by permuting coordinates, \(\Gamma_X=1\), \(V_X=\C\) and \(\jmath(1)=(\mathbf e_1-\mathbf e_2)/\sqrt2\).  In the lexicographic order of the permutations, written as \((s(1),s(2),s(3))\), the scalars \(\Kc_s\) are \(1,\frac12,-1,-\frac12,-\frac12,\frac12\), and \(\sum_s\lvert\Kc_s\rvert^2=3=6/2\).  Here \(\pi\) is irreducible, and this is the equality of Problem~\ref{pr:schur-equality}.
 \end{problem}
-
-In Problem~\ref{pr:sym}(a), the second moment exceeds \(\Dmain\) when \(a\ge2\).  For the data the real group is noncompact, and the rational-point sums in Theorem~\ref{thm:blocks} can have infinitely many terms.
 
 \section{The block identity}\label{sec:blocks}
 
@@ -140,7 +136,7 @@ In Chapter~\ref{ps-chap}, unfolding \(\langle P_n,P_m\rangle\) and expanding \(P
 In this problem and the next paragraph \(k\), \(m\), \(n\), \(c\) and \(P_n\) are the weight, the two indices, the lower left entry and the Poincar\'e series of Chapter~\ref{ps-chap}.  By Problems~\ref{ps-pr:unfold} and~\ref{ps-pr:fourier}, \(\langle P_n,P_m\rangle=\Gamma(k-1)(4\pi m)^{1-k}p_n(m)\).  In the series for \(P_n\), the \(m\)-th Fourier coefficient of the sum of the terms with \(\gamma\in\Gamma_\infty\) is \(\delta(n,m)\), and for each \(c\ge1\) that of the sum of the terms with lower left entry \(\pm c\) is \(2\pi\ii^{-k}(m/n)^{(k-1)/2}c^{-1}S(n,m;c)J_{k-1}(4\pi\sqrt{mn}/c)\).
 \end{problem}
 
-In Theorem~\ref{thm:blocks} below, the rational points of the Bessel subgroup \(R=\Uc\rtimes U(X_0)\) replace \(\Gamma_\infty\), a Bessel function at each infinite place replaces \(e(mz)\), a pair of a class of \(U(X_0)\) and a Bessel coordinate replaces \(m\), and the sum over the rational \(\gamma\) outside the Bessel subgroup with reduction \(s\) replaces the Kloosterman terms \(S(n,m;c)J_{k-1}\); the term \(\delta(n,m)\) becomes \(\rB(s)\).  The reduction \(s\in\Gb\) has no counterpart at level one.  The Bessel functions are the following.
+For the data, the rational points of the Bessel subgroup \(R=\Uc\rtimes U(X_0)\) replace \(\Gamma_\infty\), and a Bessel function at each infinite place replaces \(e(mz)\).  A pair of a class of \(U(X_0)\) and a Bessel coordinate replaces \(m\).  The term \(\delta(n,m)\) becomes \(\rB(s)\), and the Kloosterman terms become a sum over rational points outside \(R(F)\) with reduction \(s\).  This sum can have infinitely many terms.
 
 At each infinite place \(\tau\), use the Haar measure of Theorem~\ref{bd-thm:degree} on the real unitary group of \(Y_0\), and the quotient measure of Section~\ref{b1-sec:period} on \(\Uc_\tau\backslash G_\tau\).
 
@@ -150,9 +146,8 @@ For the data, at each infinite place \(\tau\) there are a finite nonempty set \(
 \item[(a)] \(W_\tau(xy)=\psi_{\Uc}(x)W_\tau(y)\) for \(x\in\Uc_\tau\), and \(W_\tau(hy)\) is the representation applied to \(W_\tau(y)\) for \(h\in U(X_0)_\tau\); the same holds for \(W_\tau^\flat\);
 \item[(b)] \(\int_{\Uc_\tau\backslash G_\tau}W_{\tau,i}\overline{W_{\tau,j}}=\delta_{ij}\) for \(i,j\in I_\tau\);
 \item[(c)] \(\int_{G_\tau}\bigl\lvert\int_{\Uc_\tau\backslash G_\tau}\langle W_\tau(y),W_\tau(yg)\rangle\,dy\bigr\rvert^2dg=(\#I_\tau)^2/d_\tau\);
-\item[(d)] by construction, the \emph{Bessel truncation} \(W_\tau^\flat\) is \(W_\tau\) times a function of the Bessel length of \(y\) (a measure of the size of \(y\) modulo the Bessel subgroup on the left) with values in \([0,1]\), equal to \(1\) up to half the radius \(b^{6n+2}\), \(n=\varrho+1\), and to \(0\) at and beyond the radius; and \(\int_{\Uc_\tau\backslash G_\tau}\lVert W_\tau-W_\tau^\flat\rVert^2\le b^{-2r^3f}\,\#I_\tau\);
+\item[(d)] by construction, the \emph{Bessel truncation} \(W_\tau^\flat\) is \(W_\tau\) times a function of the Bessel length of \(y\) (a measure of the size of \(y\) modulo the Bessel subgroup on the left) with values in \([0,1]\), equal to \(1\) up to half the radius \(b^{6n+2}\), \(n=\varrho+1\), and to \(0\) at and beyond the radius.  Also \(\int_{\Uc_\tau\backslash G_\tau}\lVert W_\tau-W_\tau^\flat\rVert^2\le b^{-2r^3f}\,\#I_\tau\).
 \end{enumerate}
-with further bounds that later sheets use.
 \end{theorem}
 
 \noindent\emph{Status}: Chapter~\ref{b1-chap} uses the period bound of Theorem~\ref{b1-thm:period} to normalize the full Bessel average.  The transformation laws follow from equivariance of the average and invariance of the cutoff.  The orthonormality and squared correlation follow from the norm calculation and Schur orthogonality (Theorem~\ref{bd-thm:schur}).  The common decay majorant is read from the proof, as are the Bessel truncation and its tail bound in (d).  Chapter~\ref{bd-chap} gives references for the uniqueness and existence of Bessel models.
@@ -191,7 +186,7 @@ For the data, \(b^{11kf}\Did\le\Dmain\le(M/b^6)^{kf}\Did\); these two inequaliti
 
 \section{The Bessel subgroup and near isometry}\label{sec:bessel}
 
-The translates by \(\Rb\) keep the special role they have in Problem~\ref{pr:model-bessel}.  In Problems~\ref{pr:intertwine}--\ref{pr:positive-type}, let \(\rho\) be a unitary representation of \(\Gb\) on a finite-dimensional complex inner product space and \(\Po\) a linear map into it from a complex inner product space of finite dimension \(D_X\).  Use \(\Kc_s=\Po^*\rho(s)\Po\), a subgroup \(\Rb\subseteq\Gb\), \(\Did=\#\Rb\cdot D_X\), and \(b>0\).
+The translates by \(\Rb\) keep the special role they have in Problem~\ref{pr:model-bessel}.  Let \(\rho\) be a unitary representation of \(\Gb\) on a finite-dimensional complex inner product space and \(\Po\) a linear map into it from a complex inner product space of finite dimension \(D_X\).  Let \(\Rb\subseteq\Gb\) be a subgroup and \(b>0\).  Write \(\Kc_s=\Po^*\rho(s)\Po\) and \(\Did=\#\Rb\cdot D_X\).
 
 \begin{problem}\label{pr:intertwine}
 For each \(t\in\Rb\), let \(\rB(t)\) be a linear endomorphism of the source of \(\Po\).
@@ -203,7 +198,11 @@ Under the hypotheses of Problem~\ref{pr:intertwine}, assume also that \(\rB\) is
 \end{problem}
 
 \begin{problem}\label{pr:near-one}
-Under the hypotheses of Problem~\ref{pr:bessel-translate}, if \(\sum_{t\in\Rb}\lVert\Kc_t-\rB(t)\rVert^2\le b^{-12}\Did\), then \(\lVert\Po^*\Po-1\rVert^2\le b^{-12}D_X\).
+Under the hypotheses of Problem~\ref{pr:bessel-translate},
+\[
+ \sum_{t\in\Rb}\lVert\Kc_t-\rB(t)\rVert^2=\#\Rb\cdot\lVert\Po^*\Po-1\rVert^2.
+\]
+Hence if the sum is at most \(b^{-12}\Did\), then \(\lVert\Po^*\Po-1\rVert^2\le b^{-12}D_X\).
 \end{problem}
 
 \begin{problem}\label{pr:P-one}
@@ -217,10 +216,6 @@ If \(\lVert\Po^*\Po-1\rVert^2\le b^{-12}D_X\) and \(b\ge1000\), then \(\lVert\Kc
 \begin{problem}\label{pr:sizes-toy}
 In Problem~\ref{pr:level-toy}, \(\Did=4\) and \(\Dmain=16\) (with \(\deg\) and \(\mathrm{mass}\) as in Section~\ref{sec:least}), so \(\Did/\Dmain=1/4\).  For the data \(\Did/\Dmain\le b^{-11kf}\): if \(\lVert\Kc_1\rVert^2\le2D_X\), the elements of \(\Rb\) contribute at most \(2b^{-11kf}\Dmain\) to \(\sum_s\lVert\Kc_s\rVert^2\), so a second moment of size about \(\Dmain\) must come almost entirely from outside \(\Rb\).
 \end{problem}
-
-For the data, the squared-error bound assumed in Problem~\ref{pr:near-one} follows from Theorem~\ref{m2-thm:strip}, since each strip contains \(\Rb\) and the terms with \(s\notin\Rb\) can be dropped.  In Problem~\ref{m2-pr:hs-blocks}, the squared error at each \(s\) is \(\nu^{-2}\) times the sum over class pairs of the squared norms of the amplitude sums restricted to \(U(Y_0)(F)\smallsetminus R(F)\).  Theorem~\ref{m2-thm:strip} bounds the sum of these errors on each strip.
-
-We have proved, in the finite model, the unfolding of the Gram operators, the role of the Bessel subgroup and the least second moment; for the data we have stated the block identity (Theorem~\ref{thm:blocks}) from the proof and the Bessel functions (Theorem~\ref{thm:bessel-system}), with the calculation for the full function in (a)--(c) given in Chapter~\ref{b1-chap}, and derived from the block identity the norm formula of Problem~\ref{pr:hs-moment}, and from \(\Kc_{st}=\Kc_s\rB(t)\) the passage from the Bessel subgroup to near isometry and to \(\lVert\Kc_1\rVert^2\le2D_X\).  Also taken as given: the two properties of \(\rB\) recalled from Definition~\ref{bp-def:bessel-rep}, the identity \(\Kc_{st}=\Kc_s\rB(t)\) for the data, and the two inequalities between \(\Did\) and \(\Dmain\).  Chapter~\ref{m2-chap} bounds the second moment of the off-Bessel amplitude sums on each strip.  The estimate over all of \(\Gb\) compares the full second moment \(\sum_{s\in\Gb}\lVert\Kc_s\rVert^2\) with \(\Dmain\).
 
 \begin{leanremark}
 \raggedright In the Lean proof \cite{GL}, Theorem~\ref{thm:blocks} is \tl{Data.hasAmplitudeBlocks\_scaledPoincare}, which is proved from \tl{Filling.Fits.petersson\_poincare}; the Lean inner product is conjugate-linear in its first variable, so its \(\langle\rho(s)\Po e_{c',j},\Po e_{c,i}\rangle\) is the left side of the display.  The amplitude and the amplitude sum of Definition~\ref{def:amplitude} are \tl{Filling.amplitude} and \tl{Filling.amplitudeSum}, the class cutoff is \tl{Filling.classCutoff}, the sizes of Definition~\ref{def:two-sizes} are \tl{Filling.identitySecondMoment} and \tl{Filling.mainSecondMoment}, and their two inequalities for the data are fields of \tl{Filling.IsAdmissible}.  Theorem~\ref{thm:bessel-system} records properties of the systems constructed in the proof of \tl{Data.exists\_besselSystem}.  The identity \(\Kc_{st}=\Kc_s\rB(t)\) is \tl{Filling.HasAmplitudeBlocks.adjoint\_comp\_rep\_mul\_right}.
@@ -255,7 +250,7 @@ We have proved, in the finite model, the unfolding of the Gram operators, the ro
 \begin{description}
 \item[\ref{pr:intertwine}] Compute \(\Po^*\rho(s^{-1})d\) for \(d:=\rho(t)\Po x-\Po\rB(t)x\).
 \item[\ref{pr:bessel-translate}] Take adjoints in \(\rho(t^{-1})\Po=\Po\rB(t^{-1})\).  Multiplication by a unitary does not change a Hilbert--Schmidt norm, and \(\Kc_t=\Kc_1\rB(t)\).
-\item[\ref{pr:near-one}] Problem~\ref{pr:bessel-translate}: every term of the sum equals \(\lVert\Po^*\Po-1\rVert^2\).
+\item[\ref{pr:near-one}] Use Problem~\ref{pr:bessel-translate}.
 \item[\ref{pr:P-one}] \(\Kc_1=\Po^*\Po\), \(\lVert1\rVert^2=D_X\), and the triangle inequality.
 \item[\ref{pr:positive-type}] Problem~\ref{rl-pr:translate-gram} and the Cauchy--Schwarz inequality; \(\lVert\Po\Po^*\rVert=\lVert\Po^*\Po\rVert\).
 \end{description}
