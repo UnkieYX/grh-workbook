@@ -53,14 +53,15 @@
 \refstepcounter{chap}\label{chap}
 
 \paragraph{Prerequisites.}
-Chapter~\ref{da-chap}: the scales, ranks and weights, in particular \(x_1 \mid a\) and \(a/x_1 \le \kappa(\tau) \le b\) (Problem~\ref{da-pr:weights}), and that \(x\) is very large.  Chapter~\ref{ob-chap}: the gap \(\Delta\), the weights \(\kappa_j\) (Section~\ref{ob-sec:weights}), the integral vacuum (Section~\ref{ob-sec:vacuum}), the diagram of the data (Definition~\ref{ob-def:diagram}), and the valuation \(\val\) and the ring \(\Oc_\eta\) defined just before its first numbered section.  Chapter~\ref{dl-chap}: \(c_p\), \(I_p\), \(\sfp\), \(\gain(p)\) (Section~\ref{dl-sec:gain}), collisions and \(C_p(\Phi')\) (Section~\ref{dl-sec:collisions}), the credit \(\gamma_p\) of a box (Section~\ref{dl-sec:chain}); the gauge \(\nb{\omega}_g\) of a Weyl vector is that of Definition~\ref{ob-def:gauge}.  Chapter~\ref{d1-chap}: diagrams, \(\bo\), \(\bl\), \(\bb\), \(\lvert\beta\rvert\) (Definition~\ref{d1-def:diagram}), the erased diagram \(\beta \smallsetminus \Phi'\) (Definition~\ref{d1-def:erase}) and the predicted divisibility \(\Dc(\beta)\) (Definition~\ref{d1-def:predicted}).  Chapter~\ref{pf-chap}, Section~\ref{pf-sec:count}: the exponent set \(I_p^\circ\), couplings, the normal form, standard fillings, products of minors \(P_\mu\), and Theorem~\ref{pf-thm:count}.  Chapter~\ref{ss-chap}: the definite chain with its data (Section~\ref{ss-sec:theorem}); we write \(\Heis(y)\) for the finite Heisenberg translation by \(y\).  The residue field \(\bar{\mathbb F}_p\) of \(\Oc_{\C_p}\), which is infinite.
+Chapter~\ref{da-chap}: the scales, ranks and weights, in particular \(x_1 \mid a\) and \(a/x_1 \le \kappa(\tau) \le b\) (Problem~\ref{da-pr:weights}).  Chapter~\ref{ob-chap}: the gap \(\Delta\), the weights \(\kappa_j\) (Section~\ref{ob-sec:weights}), the integral vacuum (Section~\ref{ob-sec:vacuum}), the diagram of the data (Definition~\ref{ob-def:diagram}), and the valuation \(\val\) and the ring \(\Oc_\eta\) defined just before its first numbered section.  Chapter~\ref{dl-chap}: \(c_p\), \(I_p\), \(\sfp\), \(\gain(p)\) (Section~\ref{dl-sec:gain}), collisions and \(C_p(\Phi')\) (Section~\ref{dl-sec:collisions}), the credit \(\gamma_p\) of a box (Section~\ref{dl-sec:chain}); the gauge \(\nb{\omega}_g\) of a Weyl vector is that of Definition~\ref{ob-def:gauge}.  Chapter~\ref{d1-chap}: diagrams, \(\bo\), \(\bl\), \(\bb\), \(\lvert\beta\rvert\) (Definition~\ref{d1-def:diagram}), the erased diagram \(\beta \smallsetminus \Phi'\) (Definition~\ref{d1-def:erase}) and the predicted divisibility \(\Dc(\beta)\) (Definition~\ref{d1-def:predicted}).  Chapter~\ref{pf-chap}, Section~\ref{pf-sec:count}: the exponent set \(I_p^\circ\), couplings, the normal form, standard fillings, products of minors \(P_\mu\), and Theorem~\ref{pf-thm:count}.  Chapter~\ref{ss-chap}: the definite chain with its data (Section~\ref{ss-sec:theorem}); we write \(\Heis(y)\) for the finite Heisenberg translation by \(y\).  The residue field \(\bar{\mathbb F}_p\) of \(\Oc_{\C_p}\), which is infinite.
+A quantity is fixed if it depends only on \(q_0\) and \(d\) and on any additional parameters declared fixed in a statement.  We write \(A \ll B\) or \(A = O(B)\) if \(\lvert A\rvert \le c\lvert B\rvert\) for a fixed \(c>0\) (whose value need not be specified), \(A\asymp B\) if \(A\ll B\) and \(B\ll A\), and \(x\ggg 1\) if \(x\) is sufficiently large in terms of the fixed parameters.
 
 \medskip
-How divisible by \(p\) is a single lift of the chain, and where does it fall short of \(\gain(p)/m\)?  Chapter~\ref{dl-chap} composes \(m\) lifts and needs, at each stage, a bound for the kernel of the lift at a prime \(p < x_1\) with \(\chi_K(p) \ne 1\) (its input (iii) in Section~\ref{dl-sec:chain}).  The stage bound takes the predicted divisibility of the diagram after erasure, credits each erased box, and deducts a logarithmic counting term based on the original number of boxes.  We compare it with \(\gain(p)/m\), allowing a uniform error and the collision sum.  We work it out first on a model of the places, then for the data, and finally state how the bound reaches the kernel.
+How divisible by \(p\) is a single lift of the chain, and where does it fall short of \(\gain(p)/m\)?  Chapter~\ref{dl-chap} composes \(m\) lifts and needs, at each stage, a bound for the kernel of the lift at a prime \(p < x_1\) with \(\chi_K(p) \ne 1\) (its input (iii) in Section~\ref{dl-sec:chain}).  The stage bound takes the predicted divisibility of the diagram after erasure, credits each erased box, and deducts a logarithmic counting term based on the original number of boxes.  We compare it with \(\gain(p)/m\), keeping the collision sum explicit.  We work it out first on a model of the places, then for the data, and finally state how the bound reaches the kernel.
 
 \section{The stage bound}\label{sec:stage}
 
-Recall (Definitions~\ref{d1-def:diagram} and~\ref{d1-def:erase}) that a diagram \(\beta\) is read at heights below a fixed bound, the number of rows; \(\bo(\tau)\) is its number of columns of height one at \(\tau\), \(\bl(\tau)\) the number of its other columns, \(\bb(\tau)\) the number of boxes in these, and \(\lvert\beta\rvert\) the number of all its boxes; \(\beta \smallsetminus \Phi'\) deletes the columns of height one at the places of \(\Phi'\).  For \(p \nmid q_1\) and \(e \ge 1\) write \(\tau_e := [-p^e]\tau\).  The predicted divisibility is
+Recall (Definitions~\ref{d1-def:diagram} and~\ref{d1-def:erase}) that a diagram \(\beta\) is read at heights below the number of rows.  We write \(\bo(\tau)\) for its number of columns of height one at \(\tau\), \(\bl(\tau)\) for the number of its other columns, \(\bb(\tau)\) for the number of boxes in these, and \(\lvert\beta\rvert\) for the number of all its boxes.  The diagram \(\beta \smallsetminus \Phi'\) deletes the columns of height one at the places of \(\Phi'\).  For \(p \nmid q_1\) and \(e \ge 0\) write \(\tau_e := [-p^e]\tau\).  The predicted divisibility is
 \[
 \begin{aligned}
   \Dc(\beta) ={}& c_p \sum_{e \in I_p} \sum_{\tau \in \Phi} \Bigl[ \Bigl(\frac{\bo(\tau)}{p^e} - \bo(\tau_e) - \bl(\tau_e)\Bigr)_+ + \Bigl(\frac{\bb(\tau)}{p^e} - \bb(\tau_e)\Bigr)_+ \\
@@ -126,23 +127,31 @@ In the model, at \(p = 3\) and \(\Phi' = \varnothing\) both sides of Problem~\re
 
 \section{The data}\label{sec:data}
 
-Now let \(\beta\) be the diagram of the data read at heights below \(n_{j+1}\), \(0 \le j < m\), and let \(p < x_1\) be a prime with \(\chi_K(p) \ne 1\).  In this section take \(\varepsilon = x^{60}\).
+For admissible data with \(x\ggg 1\), let \(\beta\) be the diagram read at heights below \(n_{j+1}\), \(0 \le j < m\), and let \(p < x_1\) be a prime with \(\chi_K(p) \ne 1\).  In the row comparisons take \(\varepsilon = x^{60}\).
 
 \begin{problem}\label{pr:errors}
-(i) If \(p^e \ge x_1\), then \((a/p^e - \kappa(\tau_e))_+ = 0\) and \((\kappa(\tau)/p^e - \kappa(\tau_e))_+ = 0\); and \(2c_p \lceil \log_p x_1 \rceil x^{60} \le a/(pm)\).  (ii) \(\gamma_p \bl(\tau) \le a/(pm)\) for every \(\tau\).  (iii) \(n_{j+1}^3 (1 + \log_p \max(\lvert\beta\rvert, 1)) \le a/(pm)\).
+If \(p^e \ge x_1\), then both positive parts in the gain vanish.  For every \(\tau\),
+\[
+  \varepsilon \lceil \log_p x_1 \rceil + \gamma_p \bl(\tau)
+  + n_{j+1}^3 \bigl(1 + \log_p \max(\lvert\beta\rvert, 1)\bigr) \ll b/p .
+\]
 \end{problem}
 
 \begin{problem}\label{pr:ramified-correction}
-Let \(p = d\).  For every \(\tau\), the places \(\tau\) and \(\tau_0 = [-1]\tau\) are neither both in \(\Phi_a\) nor both in \(\Phi_b\), and \(\operatorname{rc}(\tau) \le 3a/(dm)\), also for \(\beta \smallsetminus \Phi'\) in place of \(\beta\).  Hence the correction \(\frac12 \sum_\tau \operatorname{rc}(\tau)\) is at most \(2fa/(dm)\).
+Let \(p = d\).  The places \(\tau\) and \(\tau_0 = [-1]\tau\) are neither both in \(\Phi_a\) nor both in \(\Phi_b\).  For every \(\Phi' \subseteq \Phi\), the correction \(\frac12 \sum_\tau \operatorname{rc}(\tau)\) for \(\beta \smallsetminus \Phi'\) is \(\ll fb/d\).
 \end{problem}
 
 \begin{problem}\label{pr:assemble}
-For every \(\Phi' \subseteq \Phi\), \(\Dc_j(\Phi') \ge \gain(p)/m - C_p(\Phi') + c_p\, \#(\Phi_a \cap \Phi')\, a/x_1 - 5fa/(pm)\).  Deduce part~(b) of Theorem~\ref{thm:stage}.
+For every \(\Phi' \subseteq \Phi\),
+\[
+  \Dc_j(\Phi') \ge \frac{\gain(p)}{m} - C_p(\Phi')
+  + c_p\, \#(\Phi_a \cap \Phi')\,\frac{a}{x_1} - O(fb/p) .
+\]
 \end{problem}
 
 \section{One kernel}\label{sec:kernel}
 
-Fix a twist \(\vartheta\) and \(j \ge 0\).  A \emph{datum} of the lift is an element of the finite part of the Schwartz space of \(\mathrm{Hom}(X_j, X_{j+1})\), the complex span of the finite Heisenberg translates of the vacuum.  Take the theta kernel from \(X_j\) to \(X_{j+1}\) with source level \(K^X_j\), the rank twists of \(\mu_{j+1}^0\vartheta^{j+1}\) on the two spaces, and scale \(\pi_M\cjet\) (defined below).  This is the kernel of Definition~\ref{ss-def:definite} for \(j < m\), and we use the same prescription for \(j \ge m\).  For a datum \(\varphi\), let \(\Jc_\varphi\) denote this kernel evaluated at \(\varphi\), a linear map from the Weyl vectors of the weight of \(X_j\) to those of \(X_{j+1}\).  Its diagram is \(\beta\) read at heights below \(n_{j+1}\).  Fix a prime \(p\) and a ring map \(\eta\colon \C \to \C_p\).
+Fix a twist \(\vartheta\) and \(j \ge 0\).  A \emph{datum} of the lift is an element of the finite part of the Schwartz space of \(\mathrm{Hom}(X_j, X_{j+1})\), the complex span of the finite Heisenberg translates of the vacuum.  Take the theta kernel from \(X_j\) to \(X_{j+1}\) with source level \(K^X_j\) and the rank twists of \(\mu_{j+1}^0\vartheta^{j+1}\) on the two spaces.  This is the kernel of Definition~\ref{ss-def:definite} for \(j < m\), and we use the same prescription for \(j \ge m\).  For a datum \(\varphi\), let \(\Jc_\varphi\) denote this kernel evaluated at \(\varphi\), a linear map from the Weyl vectors of the weight of \(X_j\) to those of \(X_{j+1}\).  Its diagram is \(\beta\) read at heights below \(n_{j+1}\).  Fix a prime \(p\) and a ring map \(\eta\colon \C \to \C_p\).
 
 \begin{definition}\label{def:standard}
 Let \(\delta \in \Oc_K\).  A \emph{standard datum of denominator \(\delta\)} on \(\mathrm{Hom}(X_j, X_{j+1})\) is an element of the \(\Oc_\eta\)-span of the translates by \(\Heis(y)\) of the integral vacuum, over the finite adelic \(y\) such that \(\delta y\) is integral at every finite place of \(E\) above \(p\).
@@ -153,7 +162,7 @@ A datum \(\varphi\) \emph{multiplies gauges by at most} \(c \in \mathbb R\) if \
 \end{definition}
 
 \begin{definition}\label{def:jet-series}
-The \emph{jet series} of a datum \(\varphi\) at scale \(c_0 \in \C\) is the Taylor series at \(0\) of \(z \mapsto \mathrm{th}_\varphi(c_0 z)\), where \(\mathrm{th}_\varphi\) is the theta function of \(\varphi\), an entire function of a family \(z = (z_\tau)_{\tau \in \Phi}\) of \(n_{j+1}\times n_j\) matrices in the standard bases of \(X_{j+1}\) and \(X_j\).  Define the \emph{jet scale} by \(\cjet := \cper\sqrt{2\pi/\sqrt d}/\Omega_0\), where \(\cper\) is the period factor fixed in the proof (the quotient by the Chowla--Selberg unit of the principal \(f\)-th root, \(f\) the number of infinite places of \(E\), of the inverse of the value at a finite idele fixed in the proof of the character \(x \mapsto \upsilon(x)\lvert x\rvert^{-1/2}\), \(\upsilon\) the splitting character of the Weil data of \(E\); only statements (I) and (IV) below are used of it) and \(\Omega_0\) (a letter of this chapter) is the complex number fixed in the proof such that \(\Omega_0\Oc_K\) is the period lattice of the CM curve of \(K\).  A \emph{jet} of a series \(F\) is \(Q(\partial)F(0)\) for a polynomial \(Q\).
+The \emph{jet series} of a datum \(\varphi\) at scale \(c_0 \in \C\) is the Taylor series at \(0\) of \(z \mapsto \mathrm{th}_\varphi(c_0 z)\), where \(\mathrm{th}_\varphi\) is the theta function of \(\varphi\), an entire function of a family \(z = (z_\tau)_{\tau \in \Phi}\) of \(n_{j+1}\times n_j\) matrices in the standard bases of \(X_{j+1}\) and \(X_j\).  Define the \emph{jet scale} by \(\cjet := \cper\sqrt{2\pi/\sqrt d}/\Omega_0\), where \(\cper\) is the period factor used in the proof (the quotient by the Chowla--Selberg unit of the principal \(f\)-th root, \(f\) the number of infinite places of \(E\), of the inverse of the value at a finite idele chosen in the proof of the character \(x \mapsto \upsilon(x)\lvert x\rvert^{-1/2}\), \(\upsilon\) the splitting character of the Weil data of \(E\)) and \(\Omega_0\) (a letter of this chapter) is the complex number fixed in the proof such that \(\Omega_0\Oc_K\) is the period lattice of the CM curve of \(K\).  A \emph{jet} of a series \(F\) is \(Q(\partial)F(0)\) for a polynomial \(Q\).
 \end{definition}
 
 The kernel of the lift is the theta kernel at scale \(\pi_M \cjet\), and \(\lvert \eta \pi_M \rvert \le 1\) \cite{GL}.  The next four statements relate the jet series to the gauge bound.
@@ -196,7 +205,7 @@ Let \(\chi_K(p) \ne 1\).  For every standard datum of denominator \(1\), with je
 Hence every standard datum of denominator \(1\) multiplies gauges by at most \(p^{-\Dc_j(\varnothing)}\).
 \end{problem}
 
-This is part~(a) of the following theorem; part~(b) was proved in Section~\ref{sec:data}, and Problem~\ref{pr:model-ineq} is its model.
+For the chain, \(m\le 2\sqrt{x}\) and \(a=xb\) allow the loss \(O(fb/p)\) of Problem~\ref{pr:assemble} to be bounded by \(fa(\log b)^2/(mp)\).
 
 \begin{theorem}\label{thm:stage}
 Let \(p\) be a prime.
@@ -218,8 +227,6 @@ How much can collisions cost?  Problem~\ref{dl-pr:crude} of Chapter~\ref{dl-chap
 \begin{problem}\label{pr:two-places}
 In a second model let \(\Phi = (\Z/4)^\times\), let both places be \(a\)-places, \(a = 24\), and treat \(p = 5\) as inert, so that \(I_5\) is the set of odd \(e \ge 1\) and \([-5^e]\) exchanges the two places for every \(e \in I_5\).  Then \(C_5(\varnothing) = 10\); with \(f = 2\) and \(m = 8\), \(m C_5(\varnothing) = 80 \le j_5 = 154\).
 \end{problem}
-
-\paragraph{What has been established.}  Theorem~\ref{thm:stage}.  Problem~\ref{pr:kernel-bound} deduces part~(a) from (II)--(IV) and Theorem~\ref{pf-thm:count}.  Part~(b), proved by Problems~\ref{pr:diagram}--\ref{pr:assemble}, bounds the shortfall of the stage bound from \(\gain(p)/m\) by \(C_p(\Phi') + fa(\log b)^2/(mp) - c_p\, \#(\Phi_a \cap \Phi')\, a/x_1\); each erased long row receives the credit \(\gamma_p a\) in the definition of the stage bound.  Section~\ref{dl-sec:chain} adds the exponents \(\Dc_j(\varnothing)\) along the chain of \(m\) lifts, and at an exceptional prime a full mark makes the collision sum outside its induced places zero (Problem~\ref{dl-pr:full-mark}).
 
 \begin{leanremark}
 \begin{sloppypar}
@@ -245,9 +252,9 @@ In the Lean proof \cite{GL} (paths relative to \tl{grh/src/}; the namespace \tl{
 
 \subsection*{\S\ref{sec:data}}
 \begin{description}
-\item[\ref{pr:errors}] (i) \(\kappa \ge a/x_1\) and \(\kappa \le b \le a\).  (ii) \(\gamma_p \le 2/p\) and Problem~\ref{pr:diagram}.  (iii) \(\lvert\beta\rvert \le fa + f(kb + x^{60})\), \(n_{j+1} \le n_m\), and \(a/(pm) \ge (x/m)(b/x_1)\); the scale inequalities of Chapter~\ref{da-chap} make \(x/m\) and \(b/x_1\) huge.
-\item[\ref{pr:assemble}] Use the row comparisons only for \(p^e < x_1\); Problem~\ref{pr:erased} is already summed over \(e\).  Count the low columns, the correction at \(d\) and the logarithmic term separately.  For the final deduction use \((\log b)^2 \ge 5\).
-\item[\ref{pr:ramified-correction}] \(\tau_0\) has class \(-c\) modulo \(q_0\) if \(\tau\) has class \(c\).  Bound each of the three terms of \(\operatorname{rc}(\tau)\) by \(a/(dm)\).
+\item[\ref{pr:errors}] Use Problem~\ref{pr:diagram}, \(n_m \ll mr\) and \(p < x_1\).
+\item[\ref{pr:ramified-correction}] Compare the classes modulo \(q_0\) and use Problem~\ref{pr:diagram}.
+\item[\ref{pr:assemble}] Use the row comparisons for \(p^e < x_1\) and the erasure credit from Problem~\ref{pr:erased}.
 \end{description}
 
 \subsection*{\S\ref{sec:kernel}}
