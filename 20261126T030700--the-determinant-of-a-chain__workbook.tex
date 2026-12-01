@@ -202,8 +202,10 @@ For every integer \(e\), the family
 \(\iota\mapsto(\Nm Q_{\theta_\iota})^{-e/2}\) has height at most \(0\).
 \end{problem}
 
-The two clauses of Definition~\ref{l5-def:small-ratios} give the
-hypotheses for these height estimates.
+By Definition~\ref{l5-def:small-ratios}, a family has small ratios if
+\(\ell\nmid\Nm Q_{\theta_\iota}\) for every \(\iota\mid\ell\) and, for
+every ramified critical pair \(P\), \(1\le n\le m\) and \(\epsilon=\pm1\),
+the family \(\iota\mapsto R_P(\theta_\iota^n,\epsilon)^{-1}\) has height at most \(x_1\).
 
 \begin{theorem}[small ratios]\label{thm:small-ratios}
 Let \(\theta\) be a family of \(m\)-fold twists with small ratios (Definition~\ref{l5-def:small-ratios}).  For every integer \(e\), the families
@@ -241,11 +243,7 @@ The height bound \(m^2tx_1\) of Theorem~\ref{thm:small-ratios} is stated in \tex
 \subsection*{\S\ref{sec:factor}}
 \begin{description}
 \item[\ref{pr:abs-ratio}] Evaluate at \(1\) first.
-\item[\ref{pr:normalized-quotient}] Apply Problem~\ref{pr:scalar-gram}
-to the chain and compare with Problem~\ref{pr:one-lift}, using
-multiplicativity of the determinant on \(T\).  Use positivity to
-take moduli after cancellation.  If \(d_T>0\), injectivity forces
-\(c(1)\ne 0\).
+\item[\ref{pr:normalized-quotient}] Treat \(d_T=0\) separately before dividing by \(c(1)\).
 \end{description}
 
 \subsection*{\S\ref{sec:aux}}

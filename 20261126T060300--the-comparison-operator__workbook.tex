@@ -91,8 +91,10 @@ On \(A:=\Ac_{(8)}(1)=\C\) take \(\langle y',y\rangle=\overline{y'}y/4\).  On \(\
 
 \begin{problem}\label{pr:toy-period}
 \(g^*u_\psi(\varphi) = c_4c_4(\psi)\varphi/4\).  Hence, with \(c'_\psi := c_4/c_4(\psi)\) (when \(c_4(\psi)\ne0\)), \(c'_\psi\,g^*u_\psi = \per\) is multiplication by \(c_4^2/4\) for both \(\psi\).
-\label{pr:toy-numbers}
-By machine: \(c_4(\psi) \approx 0.187713 + 0.026069\,\ii\) for \(\psi\ne1\), against \(c_4 \approx 0.143191\); so \(\rho_\psi := \lvert c'_1\rvert^2/\lvert c'_\psi\rvert^2 = \lvert c_4(\psi)\rvert^2/c_4^2 \approx 1.75167\).
+\end{problem}
+
+\begin{problem}\label{pr:toy-numbers}
+For \(c'_\psi\) as in Problem~\ref{pr:toy-period}, check by machine that \(c_4(\psi) \approx 0.187713 + 0.026069\,\ii\) for \(\psi\ne1\), against \(c_4 \approx 0.143191\); so \(\rho_\psi := \lvert c'_1\rvert^2/\lvert c'_\psi\rvert^2 = \lvert c_4(\psi)\rvert^2/c_4^2 \approx 1.75167\).
 \end{problem}
 
 \begin{problem}\label{pr:toy-compression}
@@ -170,8 +172,10 @@ For clause (3) we need \(g_\vt\per_jy\) orthogonal to the false lifts (Problem~\
 
 \begin{problem}\label{pr:small-roots}
 Let \(q\) be a prime power, \(X\in\C\), \(F\) a bounded function on a group \(G\), elements \(g_U\in G\) indexed by the subspaces of \(\F_q^n\), and \(\sum_U a_U F(gg_U) = 0\) for all \(g\), with \(a_{\{0\}} = 1\) and \(\lvert a_U\rvert = q^{\binom{\dim U}2}\lvert X\rvert^{\dim U}\).  If \(q^{n+1}\lvert X\rvert\le1\), then \(\sum_U\lvert a_U\rvert\le e^{1/2}\), so \(\sum_{U\ne\{0\}}\lvert a_U\rvert<1\), and \(F = 0\).
-\label{pr:hecke-toy}
-For \(q = 2\), \(n = 2\), \(\lvert X\rvert = 1/8\): \(\sum_U\lvert a_U\rvert=45/32\), and \(\sup\lvert F\rvert\le\frac{13}{32}\sup\lvert F\rvert\).
+\end{problem}
+
+\begin{problem}\label{pr:hecke-toy}
+In Problem~\ref{pr:small-roots} with \(q=2\), \(n=2\) and \(\lvert X\rvert=1/8\), \(\sum_U\lvert a_U\rvert=45/32\), and \(\sup\lvert F\rvert\le\frac{13}{32}\sup\lvert F\rvert\).
 \end{problem}
 
 Fix a false lift \(\phif\) at a split place \(w\) with \(w,\bar w\notin\Mch\cup Q_\vt\) (Definition~\ref{l1-def:false}).  Its normalized descent to \(W_j\) vanishes, and every product of chosen-place hyperplane sums with a nonzero indexing row kills it.  The proof adds hyperbolic planes using boundedness and a Hecke equation as in Problem~\ref{pr:small-roots}.  If \(2\operatorname{rk}W_j+2n_{\mathbb H}+3<\operatorname{rk}V_j\), the theta descents to \(W_j\oplus\mathbb H^{n_{\mathbb H}}\) of every conjugate matrix coefficient of \(\phif\) vanish for the character \(\chi_W\upsilon^{n_{\mathbb H}}\) and every Schwartz datum vacuum off the level and its conjugate.  Here \(\chi_W=\upsilon^{r_-}\) is the character of the norm-one ideles attached to \(W_j\), where \(r_-\) is the number of negative signs of \(W_j\) \cite[AuxiliaryPair, line 332]{GL}.  Taking \(n_{\mathbb H}=\operatorname{rk}V''\) gives \(\Theta^\circ((g_\vt^*\phif)_i)(g)=0\) for all choices \(i\) and adelic \(g\).  \emph{Status}: read from the code \cite[HyperbolicPlaneStep, lines 64, 437 and GluingMaps, lines 912--958]{GL}.  For theta towers compare \cite[Ch.~I, \S\S1--2]{Ra84}.
@@ -258,7 +262,8 @@ Chapter~\ref{l3-chap} treats the factors of the inverse ratio
 \begin{description}
 \item[\ref{pr:scalar}] \(g_\vt^*u_\vt = c'_\vt{}^{-1}\per\); move \(g_\vt\) across the inner product.
 \item[\ref{pr:toy-lift}] Expand by the binomial theorem and rotate \(\alpha\mapsto\ii\alpha\) in each moment.  For \(g^*\) compute \(\langle g\zeta,v\rangle\).
-\item[\ref{pr:toy-period}] \(\langle e_1^4e_2^4,e_1^4e_2^4\rangle_0 = 1/70\); only the factor on \(\Oc e_2\) carries \(\psi\).  Compare Problem~\ref{tn-pr:seesaw}.  For the moments use Python with \texttt{mpmath.exp} on \(|\Re\alpha|,|\Im\alpha|\le10\).
+\item[\ref{pr:toy-period}] \(\langle e_1^4e_2^4,e_1^4e_2^4\rangle_0 = 1/70\); only the factor on \(\Oc e_2\) carries \(\psi\).  Compare Problem~\ref{tn-pr:seesaw}.
+\item[\ref{pr:toy-numbers}] For the moments use Python with \texttt{mpmath.exp} on \(|\Re\alpha|,|\Im\alpha|\le10\).
 \item[\ref{pr:toy-compression}] Problems~\ref{pr:scalar} and~\ref{l1-pr:comparison}; on a line \(D = \langle v,\Upsilon v\rangle/\langle v,v\rangle\).  For \(D_1\) use \(c_4 = 4\vt_0(\varpi/2\pi)^4\) and Problem~\ref{tn-pr:rallis}.
 \item[\ref{pr:toy-false}] Use the coefficients \(17, 70, 17\) of Problem~\ref{tn-pr:U1U2}.
 \item[\ref{pr:glue-sum}] For the second statement substitute \(x\mapsto xY^{-1}\) in each summand.

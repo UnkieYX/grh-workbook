@@ -105,7 +105,7 @@ and \(\ex_{-h}(S,\nu) := \ex_h(S,\nu)^{-1}\) when \(\ex_h(S,\nu)\) is defined an
 \end{definition}
 
 \begin{problem}\label{pr:ex-step}
-If \(L^S(j,\nu)\) is finite for \(1 \le j \le h+1\), then \(\ex_h(S,\nu) = \prod_{j=1}^h\hat L_S(j,\nu)^2\), with \(\ex_0 = 1\) and \(\ex_1 = \Nm S\,\lvert L^S(1,\nu)\rvert^2\).  If \(\ex_h \ne 0\), then \(\ex_{h+1}/\ex_h = \hat L_S(h+1,\nu)^2\).
+For every \(S,\nu\), \(\ex_0(S,\nu)=1\).  If \(L^S(j,\nu)\) is finite for \(1 \le j \le h+1\), then \(\ex_h(S,\nu) = \prod_{j=1}^h\hat L_S(j,\nu)^2\), with \(\ex_1 = \Nm S\,\lvert L^S(1,\nu)\rvert^2\).  If \(\ex_h \ne 0\), then \(\ex_{h+1}/\ex_h = \hat L_S(h+1,\nu)^2\).
 \end{problem}
 
 \begin{problem}\label{pr:ex-neg}
@@ -180,7 +180,7 @@ Now take \(k_0 = n_0/2 - q_-\), allowed by Problem~\ref{pr:hyp}.  Each time a pl
 Fix this \(C_0\) and the real coefficient \(\lambda\) of the comparison, both independent of \((\mathfrak m, \nu, \chi)\), and suppose \(\lambda\lvert c\rvert^2 = \ex_h(S,\nu)C_0\) for every character.  If a character exists then \(c \ne 0\), \(\lambda \ne 0\), and \(C := C_0/\lambda = \lvert c\rvert^2/\ex_h > 0\) does not depend on \((\mathfrak m, \nu, \chi)\).
 \end{problem}
 
-The proof adapts a criterion of Freitag for singular forms \cite{Fr}.  For singular forms and theta lifts see also \cite{Li97}.  Snitz \cite{Sn} matches lifts of characters in a special case.  For the trivial character see the regularized Siegel--Weil formulas \cite{KR, Ic, GQT}.  The proof combines the one-plane calculation of Problem~\ref{pr:one-plane} with the equal-rank ratio to obtain the exchange identity.
+The proof adapts a criterion of Freitag for singular forms \cite{Fr}.  For singular forms and theta lifts see also \cite{Li97}.  Snitz \cite{Sn} matches lifts of characters in a special case.  For the trivial character see the regularized Siegel--Weil formulas \cite{KR, Ic, GQT}.  We take the exchange identity from the proof.  The one-plane calculation and the equal-rank ratio determine the squared modulus of its scalar.
 
 \begin{theorem}\label{thm:exchange}
 Under the hypotheses of Section~\ref{sec:integrals}, for every Schwartz vector \(v\) of the real Fock model of \((\Vb, V^0)\) there are a real \(C > 0\) and a Schwartz vector \(x\) of the real Fock model of \((V^0, \Vs)\) such that for every modulus \(\mathfrak m\), every character \(\nu\) of the norm-one idele classes and every character \(\chi\) of \((\Oc_E/\mathfrak m)^\times\) for which \(\nu\) is tame for \((\mathfrak m, \mu, \chi)\), there is \(c \in \C\) with

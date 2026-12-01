@@ -49,7 +49,7 @@
 \refstepcounter{chap}\label{chap}
 
 \paragraph{Prerequisites.}
-Local fields: decomposition groups, the degree \([E_v : \Q_\ell] = e_vf_v\) \cite[Ch.~II, \S2, Cor.~1 to Prop.~3]{SLF}, and Frobenius elements \cite[Ch.~IV]{SLF}; Legendre's formula \(\val_\ell(n!) = \sum_{i \ge 1}\lfloor n/\ell^i\rfloor\).  From Chapter~\ref{da-chap}: Definition~\ref{da-def:data} (the sparse set \(\Phi_b\), \(l_0(s)\)), Problems~\ref{da-pr:class}, \ref{da-pr:split}, \ref{da-pr:l0} and~\ref{da-pr:MN}, and the budget \(B\) of Definition~\ref{da-def:budget}; the construction of \(\Phi_b\) in Chapter~\ref{sp-chap}.  Theorem~\ref{pc-thm:graph}.  From Chapter~\ref{dp-chap}: coefficient rings \(\Oc\) and normalized lengths (Section~\ref{dp-sec:statement}), Definitions~\ref{dp-def:jumps}, \ref{dp-def:main-summand-like} and~\ref{dp-def:clearing-bound}.  Chapter~\ref{bk-chap} defines crystalline cocycles and gives their rank (Theorem~\ref{bk-thm:rank}) and finite index bound (Problem~\ref{bk-pr:crystalline-index}).
+Local fields: decomposition groups, the degree \([E_v : \Q_\ell] = e_vf_v\) \cite[Ch.~II, \S2, Cor.~1 to Prop.~3]{SLF}, and Frobenius elements \cite[Ch.~IV]{SLF}; Legendre's formula \(\val_\ell(n!) = \sum_{i \ge 1}\lfloor n/\ell^i\rfloor\).  From Chapter~\ref{da-chap}: Definition~\ref{da-def:data} (the sparse set \(\Phi_b\)), Section~\ref{da-sec:field} (\(l_0(s)\)), Problems~\ref{da-pr:class}, \ref{da-pr:split}, \ref{da-pr:l0} and~\ref{da-pr:MN}, and the budget \(B\) of Definition~\ref{da-def:budget}; the construction of \(\Phi_b\) in Chapter~\ref{sp-chap}.  Theorem~\ref{pc-thm:graph}.  From Chapter~\ref{dp-chap}: coefficient rings \(\Oc\) and normalized lengths (Section~\ref{dp-sec:statement}), Definitions~\ref{dp-def:jumps}, \ref{dp-def:main-summand-like} and~\ref{dp-def:clearing-bound}.  Chapter~\ref{bk-chap} defines crystalline cocycles and gives their rank (Theorem~\ref{bk-thm:rank}) and finite index bound (Problem~\ref{bk-pr:crystalline-index}).
 A quantity is fixed if it depends only on \(q_0\) and \(d\) and on any additional parameters declared fixed in a statement.  We write \(A \ll B\) or \(A = O(B)\) if \(\lvert A\rvert \le c\lvert B\rvert\) for a fixed \(c>0\), \(A\asymp B\) if \(A\ll B\) and \(B\ll A\), and \(x\ggg 1\) if \(x\) is sufficiently large in terms of the fixed parameters.
 
 \medskip
@@ -98,7 +98,7 @@ In the crystalline case take \(F=\top\) and every \(K_s\) empty.  In the tame ca
 Let \(r',t'\) be integers with \(r'\ge1\) and \(0\le t'\le t\).  The bounds~\eqref{eq:dual-defect} for the main row and the \(t'\) character rows, summed over the rows and the places \(v \mid \ell\), total at most \(4fr'\,\defect_\ell = r'\loc_\ell\).
 \end{problem}
 
-For the comparison of crystalline colengths and dual defects, see \cite{GL}.  Problem~\ref{pr:row-total} bounds the sum of the numerical estimates for those defects.  The resulting allowance \(r'\loc_\ell\) is the local term in the inequality \(\mathrm{sel} + 2t'\,\mathrm{ram} + r'\loc_\ell + \varepsilon_\ell + n_\ell \le r'\cl_ell\) of Problem~\ref{dp-pr:budget}.
+For the comparison of crystalline colengths and dual defects, see \cite{GL}.  Problem~\ref{pr:row-total} bounds the sum of the numerical estimates for those defects.  The resulting allowance \(r'\loc_\ell\) is the local term in the inequality \(\mathrm{sel} + 2t'\,\mathrm{ram} + r'\loc_\ell + \varepsilon_\ell + n_\ell \le r'\cl_\ell\) of Problem~\ref{dp-pr:budget}.
 
 \section{The crystalline loss of one prime}\label{sec:one-prime}
 
@@ -160,9 +160,17 @@ If \(\ell \mid q_1\), then \(s_{\sigma_g} = s_{\sigma_{g'}}\) for all \(g, g' \i
 
 How much of the denominator budget \(B\) do the local losses use?  Take data with \(x\ggg 1\) and factor \(D_b\) over the primes to bound the sum.
 
-\begin{problem}\label{pr:log-loss}\label{pr:vs-budget}
-(i) \(\log D_b \le 26\,b\log b\).
-(ii) \(f(m/k)b\log b = (m^2/x)B/(\log b)^2\).
+\begin{problem}\label{pr:log-loss}
+Show that \(\log D_b\le26b\log b\).  Deduce that for every finite
+set \(P_0\) of primes,
+\[
+  \sum_{\ell\in P_0}\loc_\ell\log\ell
+    \le104\cdot10^6 f(m/k)b\log b .
+\]
+\end{problem}
+
+\begin{problem}\label{pr:vs-budget}
+Show that \(f(m/k)b\log b=(m^2/x)B/(\log b)^2\).
 \end{problem}
 
 \begin{theorem}\label{thm:local-loss}
@@ -177,7 +185,7 @@ The first implied constant may be taken to be \(104\cdot10^6\).
 
 \begin{leanremark}
 \raggedright \begin{sloppypar}
-In the Lean proof \cite{GL}, the quantities in Definition~\ref{def:loss} are expressed using \texttt{New.Selmer.crystallineLoss}, \texttt{New.Selmer.defectBound} and \texttt{New.Selmer.localDefectBound}.  Definition~\ref{def:dual-defect} uses \texttt{New.Lift.dualDefect}.  The bound~\eqref{eq:dual-defect} is \texttt{New.Selmer.summand\_defect\_le\_at\_place}.  The estimate before Problem~\ref{pr:far-start} is the completion-group case of \texttt{New.Lift.KummerChart.dualDefect\_eq\_zero\_and\_dualDefect\_le}.  The passage from thick embeddings to chart letters uses \texttt{New.Selmer.eventually\_exists\_lettersReadThick}.  The bound for the sum in Theorem~\ref{thm:local-loss} is stated explicitly in \texttt{New.Selmer.sum\_localDefectBound\_mul\_log\_le}.
+In the Lean proof \cite{GL}, the quantities in Definition~\ref{def:loss} are expressed using \texttt{New.Selmer.crystallineLoss}, \texttt{New.Selmer.defectBound} and \texttt{New.Selmer.localDefectBound}.  Definition~\ref{def:dual-defect} uses \texttt{New.Lift.dualDefect}.  The bound~\eqref{eq:dual-defect} is \texttt{New.Selmer.summand\_defect\_le\_at\_place}.  The estimate before Problem~\ref{pr:far-start} is the completion-group case of \texttt{New.Lift.KummerChart.dualDefect\_eq\_zero\_and\_dualDefect\_le}.  The passage from thick embeddings to chart letters uses \texttt{New.Selmer.eventually\_exists\_lettersReadThick}.  The Lean bound in \texttt{New.Selmer.sum\_localDefectBound\_mul\_log\_le} has constant \(4\cdot10^6e^{180}\).
 \end{sloppypar}
 \end{leanremark}
 
@@ -205,7 +213,8 @@ In the Lean proof \cite{GL}, the quantities in Definition~\ref{def:loss} are exp
 
 \subsection*{\S\ref{sec:sum}}
 \begin{description}
-\item[\ref{pr:log-loss}] For (i), use Problem~\ref{da-pr:MN} for \(M\), and count the factors in \(\Int_b\).  For (ii), expand \(B\) using \(a=xb\).
+\item[\ref{pr:log-loss}] Use Problem~\ref{da-pr:MN} for \(M\), and count the factors in \(\Int_b\).
+\item[\ref{pr:vs-budget}] Expand \(B\) using \(a=xb\).
 \end{description}
 
 {\small

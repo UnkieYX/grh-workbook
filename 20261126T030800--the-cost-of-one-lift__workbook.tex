@@ -117,7 +117,7 @@ has height at most \(-d_Tk\hdir + O(d_TkB)\) and in particular at most \(d_Tk(BL
 \end{problem}
 
 \begin{leanremark}
-\raggedright In the Lean proof \cite{GL}, in the readable edition: Theorem~\ref{thm:main} is \tl{Data.heightLe\_liftDeterminant\_ratio}, in \tl{New/OneLift/LiftVolumeHeight.lean}; comparison operators are \tl{Data.IsComparisonOperator}, and the budget \(B\) is \tl{Data.denominatorBudget}.  The compression bounds, the comparison operator, the Hecke product factorization and the main-pair bound have their declaration names in Chapters~\ref{l1-chap}, \ref{l2-chap}, \ref{l3-chap} and~\ref{l5-chap}, respectively.  In the proof of \tl{Data.heightLe\_liftDeterminant\_ratio}, the steps \tl{h\_eq}, \tl{h\_height} and \tl{h\_bound} give the quotient identity for the chosen operator and twist, the compression height bound and the data instance of the budget inequality.  The Hecke height bound is \tl{Data.heightLe\_inv\_heckeValueProd\_div}.
+\raggedright In the Lean proof \cite{GL}, in the readable edition: the explicit endpoint \(d_Tk(BL-\hdir)\) of Theorem~\ref{thm:main} is \tl{Data.heightLe\_liftDeterminant\_ratio}, in \tl{New/OneLift/LiftVolumeHeight.lean}; comparison operators are \tl{Data.IsComparisonOperator}, and the budget \(B\) is \tl{Data.denominatorBudget}.  The compression bounds, the comparison operator, the Hecke product factorization and the main-pair bound have their declaration names in Chapters~\ref{l1-chap}, \ref{l2-chap}, \ref{l3-chap} and~\ref{l5-chap}, respectively.  In the proof of \tl{Data.heightLe\_liftDeterminant\_ratio}, the steps \tl{h\_eq}, \tl{h\_height} and \tl{h\_bound} give the quotient identity for the chosen operator and twist, the compression height bound and the data instance of the budget inequality.  The Hecke height bound is \tl{Data.heightLe\_inv\_heckeValueProd\_div}.
 \end{leanremark}
 
 \section*{Hints}
@@ -126,7 +126,7 @@ has height at most \(-d_Tk\hdir + O(d_TkB)\) and in particular at most \(d_Tk(BL
 \item[\ref{pr:delta-height}] Apply Problem~\ref{sd-pr:height-easy}(a) to \(D_{\vartheta_\iota}\) with the clearing bounds of clause~(iii) of Definition~\ref{l5-def:regular}, and (b) to the constant \(D_1^{-1}\).
 \item[\ref{pr:hecke-height}] Use Theorem~\ref{l5-thm:main-pair} for the \(k/2\) main pairs and Definition~\ref{l5-def:small-ratios}(ii) for the \(5m\) ramified pairs in Problem~\ref{l3-pr:hecke-product}.  The conductor factor is a unit at \(\iota\) by clause~(i), so it leaves the local absolute values unchanged.
 \item[\ref{pr:budget}] Divide by \(kB\) and use \(m^2\le 4x\), \(r\le 2k\) and \(x_1\le b\).
-\item[\ref{pr:negative}] Multiply by \(mk\) and use \(mk\hdir\ge x^4 fa\) (Problem~\ref{da-pr:main}) and \(L^{100}\le x\).
+\item[\ref{pr:negative}] Since \(B=U/(mk)\), the ratio \(BL/\hdir=UL/(mk\hdir)\) is the reciprocal of the ratio in Problem~\ref{da-pr:main}.
 \end{description}
 
 \begin{thebibliography}{GL}
