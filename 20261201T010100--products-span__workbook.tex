@@ -94,9 +94,7 @@ For \(f\ne0\) and \(y_0\ge1+k/4\), the bound in Problem~\ref{pr:cusp} is at most
 
 How small is the contribution of the nonzero vectors?
 
-\begin{problem}\label{pr:packing}
-Let \(L\subset\R^D\) be a lattice of first minimum \(\lambda>0\), with \(D\ge1\).  A ball of radius \(R\ge0\) contains at most \((1+2R/\lambda)^D\) points of \(L\).  For \(a>D\) this gives \(\sum_{v\in L\setminus\{0\}}|v|^{-a}\le C_{D,a}\lambda^{-a}\), with \(C_{D,a}\) independent of \(L\).
-\end{problem}
+Let \(L\subset\R^D\) be a lattice of first minimum \(\lambda>0\).  Its points are \(\lambda\)-separated, so by Problem~\ref{m9-pr:packing} a ball of radius \(R\) contains at most \((1+2R/\lambda)^D\) of them, and \(\sum_{v\in L\setminus\{0\}}|v|^{-a}\le 5^D\lambda^{-a}/(1-2^{D-a})\) for \(a>D\).
 
 \begin{problem}\label{pr:isolation}
 For \(d\ge0\), \(a>D\) and \(v\ne0\),
@@ -256,8 +254,7 @@ In \cite{GL}, the vanishing criterion is \tl{New.Data.}\allowbreak\tl{eq\_zero\_
 
 \subsection*{\S\ref{sec:isolation}}
 \begin{description}
-\item[\ref{pr:packing}] Rescale the packing argument of Problem~\ref{m9-pr:packing} and extend it to dimension \(D\) and exponents \(a>D\).
-\item[\ref{pr:isolation}] Use the packing estimate.
+\item[\ref{pr:isolation}] Use the bound on \(\sum|v|^{-a}\) above.
 \end{description}
 
 \subsection*{\S\ref{sec:disc}}
