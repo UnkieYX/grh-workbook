@@ -7,8 +7,6 @@
 \externaldocument[tn-]{20261125T002100--definite-theta-lifts-and-norms__workbook}
 \externaldocument[sw-]{20261125T015500--siegel-weil-in-the-smallest-case__workbook}
 \externaldocument[dch-]{20261126T030700--the-determinant-of-a-chain__workbook}
-\externaldocument[c2-]{20261126T050500--equal-multiplicities__workbook}
-\externaldocument[c3-]{20261126T050600--the-exchange-identity__workbook}
 \externaldocument[ob-]{20261126T040100--spaces-forms-and-twists__workbook}
 
 % Chapter number; \ref{chap} gives it.
@@ -86,15 +84,15 @@ For a source \(V^\flat\) of rank \(p\), the doubled space \(V^0=V^\flat\oplus(V^
 
 For source points \(g,g'\), let \(\Phi_{g,g'}\) be the doubled test formed from the Weil translates by \(g,g'\) of two fixed source tests, the second taken in the conjugate model.  Partial Fourier transform and Poisson summation identify its theta series with the product of the two original kernels, with the second conjugated.  Let \(H\ge1\) be a height on reduced source representatives, bounding the norms of the archimedean matrices and their inverses.  At fixed finite levels the finite representatives range over a finite set up to compact factors.
 
+Polynomial bounds for the sum of absolute values also bound the squared target \(L^2\) norms of the two theta kernels, by~\eqref{sw-eq:sw-unitary} for the diagonal tests.  Cauchy--Schwarz in the target and rapid decrease of the source forms then give absolute integrability of the mixed product and the sum of sections.
+
 \begin{problem}\label{pr:translated-majorant}
-For some \(A\ge0\), on reduced representatives
+For the chosen spaces, Weil data, source tests and finite levels, there is a polynomial \(P\) such that on reduced representatives
 \[
   \sum_{\mathcal L}\lvert D_{\mathcal L}(\Phi_{g,g'})\rvert
-  \ll H(g)^A H(g')^A .
+  \le P\bigl(H(g)H(g')\bigr) .
 \]
 \end{problem}
-
-By~\eqref{sw-eq:sw-unitary} the diagonal tests bound the target \(L^2\) norms of the two theta kernels by polynomials in \(H\).  Cauchy--Schwarz in the target and rapid decrease of the source forms give absolute integrability of the mixed product and the sum of sections.
 
 \section{Only graphs survive, and unfolding}\label{sec:unfold}
 
@@ -116,7 +114,7 @@ If \(K_2\) is singular, a nonzero vector in \(\mathcal L\cap(V^\flat\oplus0)\) f
 If the first test is supported at \(w\) on matrices with a left inverse, then \(D_{\mathcal L}(\Phi_{g,g'})=0\) for singular \(K_2\), for all \(g,g'\).
 \end{problem}
 
-For either hypothesis on the datum in Theorem~\ref{thm:rallis}, only graphs of rational isometries contribute.  The term of \(\{(\delta^{-1}z,-z)\}\) for the two translated tests is \(\langle\phi',\omega(g'^{-1}\delta g)\phi\rangle\), with \(\omega\) the source Weil action.  Against \(y(g)\overline{y'(g')}\) this sum unfolds by the quotient Haar formula, as in the finite case.
+The term of the graph \(\{(\delta^{-1}z,-z)\}\) for the two translated tests is \(\langle\phi',\omega(g'^{-1}\delta g)\phi\rangle\), with \(\omega\) the source Weil action.  Against \(y(g)\overline{y'(g')}\) the sum over rational isometries \(\delta\) unfolds by the quotient Haar formula, as in the finite case.
 
 \begin{problem}\label{pr:unfold}
 Let \(\Gamma\) be a subgroup of a finite group \(G\), let \(K\) be a function on \(G\) (in this sheet \(K\) is a function; the field \(\mathbb{Q}(\sqrt{-d})\) does not occur), and let \(y, y'\) be functions on \(G\) invariant on the left under \(\Gamma\), with \(\langle y', y\rangle := \sum_{g \in \Gamma\backslash G} \overline{y'(g)}\, y(g)\).  Then
@@ -135,7 +133,7 @@ For the classical doubling method see \cite[\S\S\,2--3]{Ra87}.  Problem~\ref{pr:
 
 \section{The sharp datum and the twist factor}\label{sec:sharp}
 
-For \(1 \le j \le m\) the single lift \(\uh_{\xi,j}\) goes from \(W_j\), of rank \(r\), to \(V_j\), of rank \(r + t > 2r\); \(H(W_j)\) is finite-dimensional (Definition~\ref{ob-def:petersson}), so \(\uh_{\xi,j}\) has an adjoint.  At the places of \(\Mch \cup Q_\xi\) every residue matrix in the support of its finite datum has a left inverse; this support count and the count of all such matrices (through the target level index) give the finite factor in Theorem~\ref{thm:one-lift}.
+For \(1 \le j \le m\) the single lift \(\uh_{\xi,j}\) goes from \(W_j\), of rank \(r\), to \(V_j\), of rank \(r + t > 2r\).  Since \(H(W_j)\) is finite-dimensional (Definition~\ref{ob-def:petersson}), \(\uh_{\xi,j}\) has an adjoint.  At the places of \(\Mch \cup Q_\xi\) every residue matrix in the support of its finite datum has a left inverse.  The support size and the target level index give the finite factor of the lift norm.
 
 \begin{problem}\label{pr:columns}
 Of the \(5^3\) columns of height \(3\) over \(\F_5\), exactly \(124\) have a left inverse; of the \(5^6\) columns of height \(6\), exactly \(15624\).
@@ -235,7 +233,9 @@ on \(H(W_j)\).
 
 By Problem~\ref{pr:injective} and the injectivity of \(\Rc_j(\xi; W_j)\), the lift \(\uh_{\xi,j}\) is injective.
 
-Taken as given were the Siegel--Weil formula in Weil's range, Theorem~\ref{thm:rallis} in its sharp form, the summability of the coefficients, the archimedean properties of \(\phi_\infty\), the sharpness of \(F_{\mathrm{fin}}\), the class-sum product and the index identity on the target of \(\uh_{\xi,j}\), and the change of matrix coefficients under left multiplication, and the bound on the neighbour weights behind the injectivity of \(\Rc_j(\xi; V)\).  Chapter~\ref{c2-chap} compares \(\det \Rc_j(\xi; W_j)\) and \(\det \Rc_j(\xi; Y_0)\) on good forms.  The rank hypothesis of Theorem~\ref{thm:rallis} holds for \(Y_0 \to Y_1\) but not for \(Y_1 \to Y_2\), as \(2(r + t) > r + 2t\); the chain identity uses the exchange identity of Chapter~\ref{c3-chap} instead.
+The rank hypothesis of Theorem~\ref{thm:rallis} holds for the first lift \(Y_0 \to Y_1\) of the chain (Section~\ref{ob-sec:chain}).  It fails for \(Y_1 \to Y_2\), since \(2(r+t)>r+2t\).
+
+Taken as given were the Siegel--Weil formula in Weil's range, Theorem~\ref{thm:rallis} in its sharp form, the summability of the coefficients, the archimedean properties of \(\phi_\infty\), the sharpness of \(F_{\mathrm{fin}}\), the class-sum product and the index identity on the target of \(\uh_{\xi,j}\), the change of matrix coefficients under left multiplication, and the bound on the neighbour weights behind the injectivity of \(\Rc_j(\xi; V)\).
 
 \begin{leanremark}
 \raggedright \begin{sloppypar}
