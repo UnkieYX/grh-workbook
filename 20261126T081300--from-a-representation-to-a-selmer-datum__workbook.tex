@@ -108,7 +108,7 @@ We now bound the global term, the sum of the local terms over the places dividin
 Let \(L\) be a Galois lattice of positive rank \(r'\) whose action matrices span \(\operatorname{End}_{\Oc}(L)\).  Suppose \(g\) and \((g^c)^{-1}\) act by scalars \(\alpha\) and \(\alpha'\).  For each \(0\ne a\in\Oc\), on the equivariant maps \(L/aL\to (L/aL)^{*c}\) of Definition~\ref{w2-def:selmer-datum}, evaluation at a basis vector is injective, and every map is killed by \(\alpha-\cyc(g^c)\alpha'\).  Deduce that the supremum defining the global term is at most \(r'\ord_{\Oc}(\alpha-\cyc(g^c)\alpha')\).
 \end{problem}
 
-Fix \(\iota\colon\C\simeq\overline{\Q}_\ell\) and a main-summand-like \(R\) of rank \(r'\) for \((t',\mathrm{HT})\).  In the next problems take a lattice \(L\) of \(R\) over a coefficient ring large enough for clause~(e) of Definition~\ref{dp-def:main-summand-like}.  Take \(w_0\in\mathcal M\) with \(w_0\nmid\ell\), and take \(\Sigma_0\) to be the places dividing \(\ell MN\), with \(g_0=s_{w_0}\) the tame generator at the fixed place above \(w_0\).  Use the three terms of Definition~\ref{w2-def:selmer-datum} for \(L\) with \(\Sigma(\TS)\) the places dividing \(\ell M\).  As in Chapter~\ref{dp-chap}, \(n_\ell=\val_\ell(\mathcal N)\).
+Fix \(\iota\colon\C\simeq\overline{\Q}_\ell\) and a main-summand-like \(R\) of rank \(r'\) for \((t',\mathrm{HT})\).  In the next problems take a lattice \(L\) of \(R\) over a coefficient ring large enough for clause~(e) of Definition~\ref{dp-def:main-summand-like}.  Take \(w_0\in\mathcal M\) with \(w_0\nmid\ell\), and take \(\Sigma_0\) to be the places dividing \(\ell MN\), with \(g_0=s_{w_0}\) the tame generator at the fixed place above \(w_0\).  Use the three terms of Definition~\ref{w2-def:selmer-datum} for \(L\) with \(\Sigma(\TS)\) the places dividing \(\ell M\).  Write \(n_\ell=\val_\ell(\mathcal N)\) as in Definition~\ref{dp-def:clearing-bound}.
 
 \begin{problem}\label{pr:global-budget}
 If \(g\) acts by \(\alpha\) on \(L\), show that \((g^c)^{-1}\) acts by \(\cyc(g)^{\max(t'-1,0)}\alpha\).  For such a \(g\) with \(\cyc(g)=p_i^{r'}\) for some \(i\in\{0,1\}\), show that the scalar difference in Problem~\ref{pr:glob} is \(\alpha(1-p_i^{r'(\max(t'-1,0)+1)})\).  Prove that \(\mathrm{glob}/e_{\Oc}\le r'n_\ell\).
@@ -153,7 +153,7 @@ Let \(R\) be main-summand-like of rank \(r'\) and \(w_0\in\mathcal M\) be prime 
 To apply the small-twists theorem at a common torsion level, choose \(w_0\) above one of \(p_0,p_1\) different from \(\ell\).  The set of chosen places above each \(p_i\) is nonempty and their residue-field sizes are \(p_i\) (Section~\ref{ob-sec:chosen}).  Use the same \(\Sigma_0\) and \(g_0=s_{w_0}\), the tame generator at the fixed place above \(w_0\), for the representations and the systems of Theorem~\ref{w4-thm:pair-system}.  There are finitely many critical pairs (see the hint for Problem~\ref{pr:assemble}).
 
 \begin{problem}\label{pr:torsion}
-Given a finite family of main-summand-like representations, show that there is one coefficient ring over which each representation has a lattice with a datum as in Theorem~\ref{thm:datum}, and that \(c_{\mathrm{tor}}=(4f+3)rn_\ell+2\) is a torsion level for the family of data, where \(n_\ell=\val_\ell(\mathcal N)\) (Definition~\ref{dp-def:clearing-bound}).  In the numerical model \(\ell=3\), \(r=e_{\Oc}=1\) and \(c_{\mathrm{tor}}=2\), the residue-field inequality asks for more than \(5\) elements.
+For a finite family of main-summand-like representations, choose one coefficient ring and data as in Theorem~\ref{thm:datum} for which \(c_{\mathrm{tor}}=(4f+3)rn_\ell+2\) is a common torsion level (Definition~\ref{w2-def:torsion-level}).  In the numerical model \(\ell=3\), \(r=e_{\Oc}=1\) and \(c_{\mathrm{tor}}=2\), the residue-field inequality asks for more than \(5\) elements.
 \end{problem}
 
 Two facts connect the character and length bounds of Theorem~\ref{tw-thm:small} to the twists used in Theorem~\ref{tw-thm:twisting}.
@@ -199,7 +199,7 @@ Use the hints for the steps involving the tame relation, the trace pairing and t
 \item[\ref{pr:glob}] Use the matrix units and the additivity of length.
 \item[\ref{pr:global-budget}] Test the scalar identity against \(L(h)\) in the trace pairing.  For the valuation use the order of the general linear group in Section~\ref{ob-sec:chosen}.
 \item[\ref{pr:scalar}] Use clause~(f) and the cyclotomic character on inertia away from \(\ell\).
-\item[\ref{pr:torsion}] Compare the two inequalities in Definition~\ref{w2-def:torsion-level} as the residue degree grows.
+\item[\ref{pr:torsion}] Take unramified extensions of a ring large enough for the finite family.
 \item[\ref{pr:assemble}] For finiteness, fix the weight, tame part and \(z\).  Use \(y\mapsto y/\bar y\) from the ideal class group to \(\mathrm{Cl}_\varnothing\) of Section~\ref{w2-sec:systems}.  For the local conditions use the Artin formula on local units and on ideles supported above \(\ell\).  Use triviality of \(\chi^j\) on \(G_w\) for \(w\mid\ell\) to transport the datum's crystalline relations to \(L_{\mathrm{tw}}\).  Use \(r'\le r\) in Theorem~\ref{thm:datum}.
 \item[\ref{pr:twisting}] Use the implication of Problem~\ref{w2-pr:ratio-from-system}.  For the ramification bound, restrict the sum in the small-twists theorem to \(Q\).
 \end{description}
