@@ -10,6 +10,10 @@ Proved here in general are the deductions: the theorem from A, B and C; Theorem 
 
 ## What changed
 
+### 2 December 2026. Eichler's commutation relation at two
+
+*Hecke operators and theta lifts* counts the \(2\)-neighbours containing a given vector using the reduction of \(x\cdot x/2\).  This proves the degree-one commutation relation at \(2\) and gives the constant eigenvalue in the rank-sixteen example.
+
 ### 1 December 2026. Valuations of the single theta function
 
 *The invariant derivation at a supersingular prime* gives the exact valuation of every derivative of order divisible by four at \(p=3\), and of the derivatives of order divisible by \(p+1\) at each inert prime.  The same congruence covers any residue class whose initial Taylor coefficient is a unit.
