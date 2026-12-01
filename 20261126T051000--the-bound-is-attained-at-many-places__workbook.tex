@@ -4,6 +4,7 @@
 \usepackage{xr-hyper}
 \usepackage[hidelinks]{hyperref}
 \externaldocument[j2-]{20261126T080600--frames-and-couplings-the-normal-form-at-all-places__workbook}
+\externaldocument[el-]{20261124T223000--elliptic-curves-for-the-proof__workbook}
 \externaldocument[st-]{20261124T214500--supersingular-theta-divisibility__workbook}
 \externaldocument[ip-]{20261124T214600--the-isotropic-plane__workbook}
 \externaldocument[ba-]{20261126T030200--the-bound-is-attained__workbook}
@@ -13,8 +14,6 @@
 \externaldocument[d2-]{20261126T050200--one-lift-at-a-small-non-split-prime__workbook}
 \externaldocument[c3-]{20261126T050600--the-exchange-identity__workbook}
 \externaldocument[col-]{20261126T030800--the-cost-of-one-lift__workbook}
-\externaldocument[l3-]{20261126T050900--hecke-values-as-norms-of-lifts__workbook}
-\externaldocument[l5-]{20261126T051100--test-forms-and-the-height-of-a-hecke-ratio__workbook}
 
 \newcounter{chap}
 \input{chapters}
@@ -66,15 +65,16 @@
 
 \paragraph{Prerequisites.}
 Chapter~\ref{ba-chap}: the least valuation \(\mu(n)\) on the lemniscate, Theorems~\ref{ba-thm:rate} and~\ref{ba-thm:katz} with the series \(y(z)\) and the ring \(\oo[[y]]\) of Section~\ref{ba-sec:general}, and Problems~\ref{ba-pr:monomial}, \ref{ba-pr:gamma-cases}, \ref{ba-pr:many-variables}, \ref{ba-pr:prime-sum-rate}, \ref{ba-pr:product} and~\ref{ba-pr:near-pairs}.  The moments \(t(a,w)\) of Section~\ref{st-sec:moments} and Theorem~\ref{ip-thm:main}.  The data (Definition~\ref{da-def:data}), the integral vacuum and its constant \(v_0\) (Section~\ref{ob-sec:vacuum}), the local prime sums \(\sfp\), the numbers \(c_p\) and the sets \(I_p\) (Section~\ref{dl-sec:gain}), and the jet series of a datum with its scale \(\cjet\) (Definition~\ref{d2-def:jet-series}).  Lagrange's four-square theorem; the ultrametric inequality in \(\C_p\), whose valuation \(\val\) has \(\val(p) = 1\).
+A quantity is fixed if it depends only on \(q_0\) and \(d\) and on any additional parameters declared fixed in a statement.  We write \(A \ll B\) or \(A = O(B)\) if \(\lvert A\rvert \le c\lvert B\rvert\) for a fixed \(c>0\), \(A\asymp B\) if \(A\ll B\) and \(B\ll A\), and \(x\ggg 1\) if \(x\) is sufficiently large in terms of the fixed parameters.
 
 \medskip
-Chapter~\ref{col-chap} bounds the cost of one lift using the test forms of Chapter~\ref{l5-chap}.  At a prime \(p\) prime to the norm of the twist, a test form uses a Taylor coefficient on twelve copies of the variables; multiplied by \(\cvac^{12}\prod_\tau\lambda(\tau)!\) and divided by a normalizing scalar \(\catt\) independent of \(p\), it must have valuation at most the divisibility \(\stot\) predicted by the prime sum.  How can one normalization serve all primes, when the partners \([-p^e]\tau\) of a place (Chapter~\ref{da-chap}) lower the prediction?
+The bound for the cost of one lift (Chapter~\ref{col-chap}) uses test forms.  At a prime \(p\) prime to the norm of the twist, a test form uses a Taylor coefficient on twelve copies of the variables.  Multiplied by \(\cvac^{12}\prod_\tau\lambda(\tau)!\) and divided by a normalizing scalar \(\catt\) independent of \(p\), the coefficient must have valuation at most the divisibility predicted by the prime sum.  How can one normalization serve all primes, when the partners \([-p^e]\tau\) of a place (Chapter~\ref{da-chap}) lower the prediction?
 
 \section{One curve, one partner}\label{sec:lemniscate}
 
 Recall \(\mu(n) \le \gamma_p n\), \(\gamma_p = p/(p^2-1)\), for \(p \equiv 3 \pmod 4\) (Theorem~\ref{ba-thm:rate}).
 
-For \(p \equiv 3 \pmod 4\), \(w \ge 0\) and \(G \in \Z_p[\ii][[X_1, X_2]]\) with \(X_1 = \sll s\), \(X_2 = \sll t\), the valuation of \(\partial_s^{pw}\partial_t^w G(0,0)\) is at least \(\mu(pw) + \mu(w)\) (Problem~\ref{ba-pr:product}).  A non-integral series does better.
+The lemniscate lattice has \(g_2=4\) and \(g_3=0\) (Problem~\ref{el-pr:varpi}).  Theorem~\ref{st-thm:single} gives \(\mu(6)\ge E_3(6)=2\) at \(p=3\), where \(E_p(n)\) sums \(\lfloor n/p^i\rfloor\) over positive odd \(i\).  For \(p \equiv 3 \pmod 4\), \(w \ge 0\) and \(G \in \Z_p[\ii][[X_1, X_2]]\) with \(X_1 = \sll s\), \(X_2 = \sll t\), the valuation of \(\partial_s^{pw}\partial_t^w G(0,0)\) is at least \(\mu(pw) + \mu(w)\) (Problem~\ref{ba-pr:product}).  A non-integral series does better.
 
 \begin{problem}\label{pr:coupling-exp}
 \(\partial_s^{pw}\partial_t^{w} e^{s^pt/p}\big|_{(0,0)} = (pw)!/p^w\), of valuation \(v_p(w!)\).  For \(p = 3\), \(w = 2\) this is \(80\), a unit, while for every \(G \in \Z_3[\ii][[X_1, X_2]]\), with \(X_1 = \sll s\), \(X_2 = \sll t\), the valuation of \(\partial_s^6\partial_t^2 G(0,0)\) is at least \(2\).
@@ -100,7 +100,7 @@ So a fixed theta function can miss.  For each \(p\) and \(\eta\) the proof choos
 
 \section{What the partners take away}\label{sec:partners}
 
-From now on we use the data (Definition~\ref{da-def:data}).  Fix a prime \(p\) and a ring homomorphism \(\eta\colon\C\to\C_p\).  Then \(c_p\), \(I_p\) and the local prime sum \(\sfp(y,\sigma) = c_p \sum_{e \in I_p} (y/p^e - \kappa([-p^e]\sigma))_+\) are those of Section~\ref{dl-sec:gain}.  Let \(\gamma_p := c_p\sum_{e \in I_p} p^{-e}\) (values in Problem~\ref{ba-pr:gamma-cases}).  The \emph{total local prime sum} is
+From now on we use admissible data with \(x\ggg 1\) (Definition~\ref{da-def:data}).  Fix a prime \(p\) and a ring homomorphism \(\eta\colon\C\to\C_p\).  Then \(c_p\), \(I_p\) and the local prime sum \(\sfp(y,\sigma) = c_p \sum_{e \in I_p} (y/p^e - \kappa([-p^e]\sigma))_+\) are those of Section~\ref{dl-sec:gain}.  Let \(\gamma_p := c_p\sum_{e \in I_p} p^{-e}\) (values in Problem~\ref{ba-pr:gamma-cases}).  The \emph{total local prime sum} is
 \begin{equation}\label{eq:stot}
   \stot := \sum_{\tau \in \Phi} \sfp(\kappa(\tau), \tau) .
 \end{equation}
@@ -116,12 +116,6 @@ At an inert prime the partners enter the theta function through couplings.  The 
 \]
 We read its Taylor series in \(\C_p\) through \(\eta\).  For linear forms \(\mu_i\) on \(\C_p^{\Phi}\) and integers \(c_i \ge 0\) (\(i\) in a finite set) put \(\thfr(z) := \prod_i \tth(\mu_i z)^{c_i}\), and at an inert prime let \(\Gamma_e := \sum_{\tau} z_\tau^{p^e} z_{[-p^e]\tau}\) be the coupling of each place with its partner for odd \(e\).
 
-\paragraph{Normal form.}  Let \(p\) be inert in \(K\), and let \((w_i,c_i)_i\) be a tight frame of length \(M\) with forms \(\mu_i\) (Definition~\ref{def:twelve} below), so that \(\thfr\) is formed with the frame's own integers \(c_i\).  The proof shows that there are \(\varpi \in \C_p\) with \(\val\varpi = 1/(p^2-1)\), integral \(\mathfrak l_{e,j}\) (\(e\) odd, \(j \ge 0\)) with \(\mathfrak l_{e,0}\) a unit, and an integral series \(W\) in the \(z_\tau\), such that
-\[
-  \thfr(\varpi z) = W(z) \exp\Bigl(\frac{\varpi^{p+1}}{p} \sum_{e\ \mathrm{odd}} \sum_{j \ge 0} \mathfrak l_{e,j}\, \Gamma_e^{\,p^j}\Bigr) .
-\]
-\emph{Status}: read from the proof.
-
 \begin{problem}\label{pr:coupled-pair}
 A two-variable model: \(K = \Q(\sqrt{-7})\), \(p = 13\), variables \(z_1, z_2\), \(\val\varpi = 1/168\) and \(\mathfrak l_{1,0}\) a unit.  Then \(13\) is inert in \(K\), \(\val(\varpi^{14}/13) = -11/12\), and the coefficient of \(z_1^{13}z_2\) in \((\varpi^{14}/13)\mathfrak l_{1,0}(z_1/\varpi)^{13}(z_2/\varpi)\) is \(\mathfrak l_{1,0}/13\), of valuation \(-1\); times \(13!\,1!\) it has valuation \(0\), whereas the rate of one variable in degree \(14\) is \(\gamma_{13}\cdot 14 = 13/12\).
 \end{problem}
@@ -132,7 +126,13 @@ A two-variable model: \(K = \Q(\sqrt{-7})\), \(p = 13\), variables \(z_1, z_2\),
 We define a \emph{tight frame} of length \(M\) to consist of elements \(w_i \in E\) and integers \(c_i \ge 0\), \(i\) in a finite set, with \(\sum_i c_i\,\tau'(w_i)\overline{\tau(w_i)} = M\delta_{\tau'\tau}\) for \(\tau, \tau' \in \Phi\), each \(w_i\) lying in the lattice \(\mathfrak a_0 := E \cap \alpha_0\hat\Oc_E\), \(\alpha_0\) the finite idele of the \emph{Weil data} fixed with \(E\) in the proof.  At \(\eta\) its forms are \(\mu_i(z) := \sum_{\tau\in\Phi}\eta\bigl(\cper\overline{\tau(w_i)}\bigr)z_\tau\), where \(\cper\) is the period factor of Definition~\ref{d2-def:jet-series} (not the \(\Omega\) of Chapter~\ref{da-chap}).  The \emph{twelve copies} are the variables \(z_{\tau,i}\), \(\tau \in \Phi\), \(1 \le i \le 12\), one coordinate of \(\Hom(E, E^{12})\) at each infinite place and each of the twelve basis vectors; a multi-index on them is written \(\hb = (h_{\tau,i})\), and \(n\) copies are the variables \(z_{\tau,i}\) with \(i \le n\).
 \end{definition}
 
-\paragraph{Tight frames.}  There is a tight frame of length \(M\) with \(c_i \ge 6fb\) for every frame index \(i\) such that for every prime \(p\) and every \(\eta\colon\C\to\C_p\) some form \(\mu_{i_0}\) has all its coefficients units.  \emph{Status}: read from the proof.  Fix one; write \(\oo\) for the valuation ring of \(\C_p\), and \(\oo[[y_{\mathrm{fr}}]]\) for the ring of series \(G\bigl((y(\mu_i z))_i\bigr)\), \(G\) a power series over \(\oo\) in one variable for each \(i\).
+\paragraph{Normal form.}  Let \(p\) be inert in \(K\), and let \((w_i,c_i)_i\) be a tight frame of length \(M\) with forms \(\mu_i\).  The proof shows that there are \(\varpi \in \C_p\) with \(\val\varpi = 1/(p^2-1)\), integral \(\mathfrak l_{e,j}\) (\(e\) odd, \(j \ge 0\)) with \(\mathfrak l_{e,0}\) a unit, and an integral series \(W\) in the \(z_\tau\), such that
+\[
+  \thfr(\varpi z) = W(z) \exp\Bigl(\frac{\varpi^{p+1}}{p} \sum_{e\ \mathrm{odd}} \sum_{j \ge 0} \mathfrak l_{e,j}\, \Gamma_e^{\,p^j}\Bigr) .
+\]
+\emph{Status}: read from the proof.
+
+\paragraph{Tight frames.}  The proof gives a tight frame of length \(M=p_0p_1\), the principal level of Definition~\ref{da-def:data}, with \(c_i \ge 6fb\) for every frame index \(i\) such that for every prime \(p\) and every \(\eta\colon\C\to\C_p\) some form \(\mu_{i_0}\) has all its coefficients units.  Fix one; write \(\oo\) for the valuation ring of \(\C_p\), and \(\oo[[y_{\mathrm{fr}}]]\) for the ring of series \(G\bigl((y(\mu_i z))_i\bigr)\), \(G\) a power series over \(\oo\) in one variable for each \(i\).
 
 \begin{problem}\label{pr:root-frame}
 For a primitive \(Q\)-th root of unity \(\zeta\) and embeddings \(\tau, \tau'\) of \(\Q(\zeta)\), \(\sum_{j<Q}\tau'(\zeta^j)\overline{\tau(\zeta^j)} = Q\delta_{\tau'\tau}\), as in Definition~\ref{def:twelve} with \(c_i = 1\).  For \(Q = 3\), \(v_j := (\zeta^j, \zeta^{2j})\): \(\sum_j v_jv_j^* = 3\cdot 1_2\).
@@ -155,7 +155,7 @@ The next problems use six scalings to make the product of the theta factors a un
 If \(\delta \in \Z_p^6\) and \(\sum_i\delta_i^2 = 0\), then \(\prod_{i}\tth(\delta_i z)\) lies in \(\oo[[y]]\) with constant term \(1\), and \(\prod_i \thfr(\delta_i z)\) is a unit of \(\oo[[y_{\mathrm{fr}}]]\).
 \end{problem}
 
-Use the unscaled model of Section~\ref{j2-sec:check}.  Its one-variable series is \(\mathrm{th}_0=\exp(-g_0)\), and \(t_{\mathrm{for}}(u):=\wp_0'(u)/14=u+O(u^3)\) is its formal parameter.  Write \(T(z_1,z_2)\) for the two-place product there.
+Use the unscaled model of Section~\ref{j2-sec:check}.  Here \(\wp_0^{\prime\prime}=6\wp_0^2+21\wp_0+14\) and \(g_0^{\prime\prime}=2+\wp_0\), with zero initial values and first derivatives.  Its one-variable series is \(\mathrm{th}_0=\exp(-g_0)\), and \(t_{\mathrm{for}}(u):=\wp_0'(u)/14=u+O(u^3)\) is its formal parameter.  Write \(T(z_1,z_2)\) for the two-place product there.
 
 \begin{problem}\label{pr:isotropic-three}
 At \(p=3\), let \(\delta_3^2=-2\) with \(\delta_3\equiv4\pmod 9\).  The vector \((1,1,\delta_3,0,0,0)\) is isotropic.  In the coordinate \(u\) its product is
@@ -170,6 +170,8 @@ By machine the coefficients in \(t_{\mathrm{for}}\) are \(3\)-integral through d
 At \(p=5\), the model product \(T\) has \(\partial_1^6 T(0)=0\).  Let \(\delta_2^2=-1\) with \(\delta_2\equiv7\pmod{25}\).  Then \(U(z):=T(z)T(\delta_2 z)\) is \(5\)-integral through degree eight and its terms of degree four are \(-\tfrac7{24}(z_1^4+z_2^4)-\tfrac74 z_1^2z_2^2\).  Set \(H(z):=t_{\mathrm{for}}(\mu_1(z))^2\), where \(\mu_1(z)=(z_1+z_2)/2\).  The prime \(5\) is inert in the CM field of the model, so its rate is \(5/(5^2-1)=5/24\).  Then \(\val(6![z_1^6]H)=1\le 6\cdot(5/24)=5/4\).  In the coefficient expansion of \(H=(H/U)U\), the products contributing to \([z_1^6]H\) from the splittings \(6=2+4\) and \(6=6+0\) both have valuation \(0\le 5/4-\val(6!)=1/4\).
 \end{problem}
 
+For the normalized CM curve with \(d\equiv7\pmod8\) prime, Theorem~\ref{ba-thm:katz} supplies, at every \(p,\eta\) and for each degree \(n\), an integral series \(G\) in \(y\) with \(\val(n![z^n]G)\le\gamma_p n\).
+
 \begin{problem}\label{pr:six-unit}
 If \(\mu_{i_0}\) has unit coefficients, then \(\lv_6(\nu) \le \gamma_p\lvert\nu\rvert - \sum_{\tau}\val(\nu_\tau!)\) for every \(\nu\).
 \end{problem}
@@ -182,7 +184,7 @@ where \([\tau]\) is the multi-index with a single \(1\) at \(\tau\) and \(\nu''!
 
 \section{Near pairs}\label{sec:near}
 
-We now describe the pairs used at non-split primes \(p \le k\).  Let \(l_0(s)\) be as in Definition~\ref{da-def:data}.
+We now describe the pairs used at non-split primes \(p \le k\).  Use the place labels \(\Phi\simeq(\Z/q_1\Z)^\times\) and the cutoff \(l_0(s)\) from Section~\ref{da-sec:field}.
 
 \begin{definition}\label{def:near}
 Let \(p\) be a prime, with \(I_p\) the exponent set of the local prime sum (Section~\ref{dl-sec:gain}) and \(\Phi_b\) the set of places of weight \(b\) (Definition~\ref{da-def:data}).  Call a pair \((\tau, e)\) with \(\tau \in \Phi\) \emph{near} at \(p\) if \(e \in I_p\), \(2e < l_0(s)\), \(\tau \in \Phi_b\) and \([-p^e]\tau \in \Phi_b\); its \emph{start} is \(\tau\) and its \emph{end} is \([-p^e]\tau\).
@@ -212,7 +214,9 @@ a product of \(u\) consecutive integers (in this sheet \(\Pi_\tau\) is this prod
 \[
   \lv_{12}(\lambda) \le \stot + 2\sum_\tau \val(\Pi_\tau) - \sum_\tau \val(\lambda(\tau)!) .
 \]
-\emph{Status}: read from the proof.  The loss added to \(\stot - \sum_\tau\val(\lambda(\tau)!)\) is zero at split primes, \(\sum_\tau\val(\Pi_\tau)\) at non-split \(p \le k\), and \(2\sum_\tau\val(\Pi_\tau)\) at inert \(p > k\).
+This is an input from the proof.  The loss added to \(\stot - \sum_\tau\val(\lambda(\tau)!)\) is zero at split primes, \(\sum_\tau\val(\Pi_\tau)\) at non-split \(p \le k\), and \(2\sum_\tau\val(\Pi_\tau)\) at inert \(p > k\).
+
+For a single near pair \((\tau,e)\), the first six copies use \(p^e J\) degrees at \(\tau\) and \(J\) at its partner, with \(J=\lfloor\lambda(\tau)/p^e\rfloor\).  The last six use the remaining degrees.  In the model of Problem~\ref{pr:model-sum}, for degrees \((27,27)\) at the two heavy places this gives \((27,9)\) and \((0,18)\).  At the partner the factorial replacement costs \(v_3(27!)-v_3(9!)-v_3(18!)=1\).  On these two places the coupled rate plus this cost is \(\gamma_3(27+27)-9+1=49/4\), exceeding the model prime sum \(8\) by \(17/4\).  With a reserve of six at each heavy place, each product \(22\cdots27\) has valuation \(4\), so the two products cover this gap.  In the small non-split case the factorial comparison and the error in replacing the coupled rate by the prime sum are bounded together by \(\sum_\tau\val(\Pi_\tau)\) in the proof.
 
 \begin{problem}\label{pr:loss-product}
 \(12\cdot13\cdot14\cdot15 = 32760\) has \(v_{13} = 1\).  A product of \(u\) consecutive integers has \(v_p \ge \lfloor u/p\rfloor\).
@@ -222,11 +226,17 @@ a product of \(u\) consecutive integers (in this sheet \(\Pi_\tau\) is this prod
 If \(\lv_n(\nu) \le \rho\), then the \(H_j\) in Definition~\ref{def:lv} may be taken to be monomials \(\prod_i y(\mu_i z)^{e_{j,i}}\) with \(\sum_i e_{j,i} \le \lvert\nu\rvert\).
 \end{problem}
 
-Let \(\mathfrak m\) be any modulus of \(E\) (Definition~\ref{c3-def:modulus}) with underlying ideal \((\pi_M)\).  For a theta vector \(F\) on \(\Hom(E,E^{12})\), let \(\Jet(F)\) be its jet series at scale \(\pi_M\cjet\) (Definition~\ref{d2-def:jet-series}).  Write \(\Jet_{y_0}\) for the series of the datum with the Gaussian at infinity, the indicator of \(y_0 \in (\Oc_E/\mathfrak m)^{12}\) at the places of \(\mathfrak m\), and the vacuum at the other finite places.
+Let \(\mathfrak m\) be any modulus of \(E\), an ideal whose prime support is disjoint from its conjugate (Definition~\ref{c3-def:modulus}), with underlying ideal \((\pi_M)\).  For a theta vector \(F\) on \(\Hom(E,E^{12})\), let \(\Jet(F)\) be its jet series at scale \(\pi_M\cjet\), with \(\cjet=\cper\sqrt{2\pi/\sqrt d}/\Omega_0\) (Definition~\ref{d2-def:jet-series}).  Write \(\Jet_{y_0}\) for the series of the datum with the Gaussian at infinity, the indicator of \(y_0 \in (\Oc_E/\mathfrak m)^{12}\) at the places of \(\mathfrak m\), and the vacuum at the other finite places.
 
 If \(3e_{j,i} \le c_i\) for every copy \(j\) and frame index \(i\), the product over twelve copies of the series \(\prod_i y(\mu_i z)^{e_{j,i}}\,\tth(\mu_i z)^{c_i}\) is \(\eta\) applied to \(\Jet(F)\) for a vector \(F\) integral at \(\eta\) on finite arguments, with entire theta function fixed by the signed translations along \(\pi_M\mathfrak a_0^{12}\).  For algebraicity of reduced theta series and their torsion translates see \cite{BK}.
 
-The integral vacuum is \(\cvac^{12}\) times the vacuum (Section~\ref{ob-sec:vacuum}).  Fix a nonzero value \(c_*\) of the integral vacuum on \(\Hom(E,E^{12})\), at real argument zero and a finite argument chosen independently of \(\mathfrak m\), \(p\) and \(\eta\).  Its conjugates have absolute value at most \(\exp(12v_0q_1^2)\).  For \(F\) as above, finite Fourier inversion for the signed translations and expansion in the residue cells give
+The integral vacuum is \(\cvac^{12}\) times the vacuum (Section~\ref{ob-sec:vacuum}).  Fix a nonzero value \(c_*\) of the integral vacuum on \(\Hom(E,E^{12})\), at real argument zero and a finite argument chosen independently of \(\mathfrak m\), \(p\) and \(\eta\).  Its conjugates have absolute value at most \(\exp(12v_0q_1^2)\).  Write \(v_{\mathrm{vac}}\) for the unscaled vacuum and \(x_*\) for the point defining \(c_*\), so \(c_*=\cvac^{12}v_{\mathrm{vac}}(x_*)\).  For a translate indexed by \(a\in\bar\pi_M^{-1}\mathfrak a_0^{12}/\mathfrak a_0^{12}\), the unnormalized Fourier projection is
+\[
+  c_a v_{\mathrm{vac}}
+   = \sum_{\gamma\in\mathfrak a_0^{12}/\pi_M\mathfrak a_0^{12}}
+       T_\gamma\,\rho(-a)F .
+\]
+Here representatives are taken in the rational lattice, \(\rho\) is translation by the finite component, and \(T_\gamma\) is the signed finite Heisenberg translation.  Evaluating at \(x_*\) shows that \(c_a c_*/\cvac^{12}\) is integral at \(\eta\), since the phases are roots of unity and the translated arguments have real part zero.  Fourier inversion and expansion of the vacuum translates in the residue cells give
 \begin{equation}\label{eq:cell-coefficients}
   M^{12f}c_*[z^\hb]\Jet(F)
   = \sum_{y_0} a_{y_0}\,\cvac^{12}[z^\hb]\Jet_{y_0},
@@ -246,11 +256,12 @@ Write \(\catt := M^{12f}\,c_*\prod_\tau \Pi_\tau^2\).  If \(\lambda(\tau) \le \k
 \begin{problem}\label{pr:c-att}
 If \(\lambda(\tau) \le \kappa(\tau) + x^{42}\) for every \(\tau\), then for every \(\sigma \in \Aut(\C)\)
 \[
-  \log\lvert\sigma(\catt)\rvert \le 12f\log M + 2fu\log(2b + u) + 12v_0q_1^2 \le \frac{fmb}{k} .
+  \log\lvert\sigma(\catt)\rvert \le O(fb\log b/k) .
 \]
+Deduce \(\lvert\sigma(\catt)\rvert \le \exp(fmb/k)\).
 \end{problem}
 
-Apply Problem~\ref{pr:one-column} with the bound on twelve copies.  With \(\catt\) as above, Problem~\ref{pr:c-att} gives the size bound in the following theorem.
+Apply Problem~\ref{pr:one-column} with the twelve-copy bound.
 
 \begin{theorem}\label{thm:attained}
 Let \(\lambda\colon\Phi\to\N\) satisfy \(\kappa(\tau) \le \lambda(\tau) \le \kappa(\tau) + x^{42}\) for every \(\tau\).  There is \(\catt \in \C\), \(\catt \ne 0\), with \(\lvert\sigma(\catt)\rvert \le \exp(fmb/k)\) for every \(\sigma \in \Aut(\C)\), such that for every modulus \(\mathfrak m\) of \(E\) (Definition~\ref{c3-def:modulus}) with underlying ideal \((\pi_M)\), every prime \(p\), and every ring homomorphism \(\eta\colon\C\to\C_p\), there are a multi-index \(\hb = (h_{\tau,i})\) on the twelve copies with \(\sum_{i} h_{\tau,i} = \lambda(\tau)\) for every \(\tau\), and a class \(y_0 \in (\Oc_E/\mathfrak m)^{12}\), with
@@ -259,12 +270,12 @@ Let \(\lambda\colon\Phi\to\N\) satisfy \(\kappa(\tau) \le \lambda(\tau) \le \kap
 \]
 \end{theorem}
 
-For fixed \(\lambda\) the same multiplier \(\catt\) works for all the indicated \(\mathfrak m\), \(p\) and \(\eta\).  The witnesses \(\hb\) and \(y_0\) may depend on all three.  Chapter~\ref{l5-chap} applies the theorem with \(\lambda\) the row \(\lambda_P\) of a critical pair main for \(j\) (Definitions~\ref{l3-def:row} and~\ref{l3-def:main}), which satisfies the hypothesis by Problem~\ref{l3-pr:row-range}.
+For a given \(\lambda\) the same multiplier \(\catt\) works for all the indicated \(\mathfrak m\), \(p\) and \(\eta\).  The witnesses \(\hb\) and \(y_0\) may depend on all three.
 
-Taken as given: the normal form, the isotropic scalings, the tight frame, the six-copy span and coupling bounds, the twelve-copy bound, the vacuum bound, the theta realization of the product of series and~\eqref{eq:cell-coefficients}.  The next sheet needs Theorem~\ref{thm:attained} and \eqref{eq:stot}.
+Taken as given: the normal form, the isotropic scalings, the tight frame, the six-copy span and coupling bounds, the twelve-copy bound, the vacuum bound, the theta realization of the product of series and~\eqref{eq:cell-coefficients}.
 
 \begin{leanremark}
-\raggedright In the Lean proof \cite{GL} (\tl{BoundAttained.lean}), Theorem~\ref{thm:attained} is \tl{Data.exists\_rpow\_neg\_localPrimeSumTotal\_le\_norm\_coeff}, stated with norms, \(\Jet_{y_0}\) being \tl{twelveTaylor} of \tl{indicatorDatum} and \(\stot\) \tl{Data.localPrimeSumTotal}.  Definitions~\ref{def:lv}, \ref{def:near}, normal form, isotropic scalings, tight frame, span and coupling bounds, twelve copies, vacuum bound: \tl{CMLattice.LeastValLE}, \tl{Data.IsNearPair}, \tl{Data.exists\_hasNormalForm\_resolutionForms}, \tl{CMLattice.expSubst\_sub\_rescale\_mem}, \tl{Data.exists\_isTightFrame}, \tl{Data.leastValLE\_six\_zero\_of\_inert}, \tl{CMLattice.leastValLE\_partnerDegree\_of\_isCouplingFamily}, \tl{Data.leastValLE\_twelve}, \tl{Parameters.norm\_ringEquiv\_intVacuum\_le}.  The theta realization is \tl{Data.exists\_integral\_isThetaFunction\_twelveTaylor\_eq}.  The Fourier expansion used in~\eqref{eq:cell-coefficients} is \tl{Space.exists\_fourier\_coefficients}, applied in \tl{Data.exists\_norm\_le\_norm\_indicatorDatum}.  The valuation bound of Problem~\ref{pr:one-column} is given by \tl{Data.exists\_le\_norm\_coeff\_indicatorDatum}; it and Theorem~\ref{thm:attained} are stated for every modulus with underlying ideal \((\pi_M)\).  In the theorem this quantifier follows the choice of \(\catt\) and precedes the choice of \(p\) and \(\eta\).
+\raggedright In the Lean proof \cite{GL} (\tl{BoundAttained.lean}), Theorem~\ref{thm:attained} is \tl{Data.exists\_rpow\_neg\_localPrimeSumTotal\_le\_norm\_coeff}, stated with norms, \(\Jet_{y_0}\) being \tl{twelveTaylor} of \tl{indicatorDatum} and \(\stot\) \tl{Data.localPrimeSumTotal}.  Definitions~\ref{def:lv}, \ref{def:near}, normal form, isotropic scalings, tight frame, span and coupling bounds, twelve copies, vacuum bound: \tl{CMLattice.LeastValLE}, \tl{Data.IsNearPair}, \tl{Data.exists\_hasNormalForm\_resolutionForms}, \tl{CMLattice.expSubst\_sub\_rescale\_mem}, \tl{Data.exists\_isTightFrame} (\tl{ShortVectors.lean}, lines 787--816), \tl{Data.leastValLE\_six\_zero\_of\_inert}, \tl{CMLattice.leastValLE\_partnerDegree\_of\_isCouplingFamily}, \tl{Data.leastValLE\_twelve} and \tl{leastValLE\_twelve\_localPrimeSumTotal\_of\_le} (\tl{Cases.lean}), \tl{Parameters.norm\_ringEquiv\_intVacuum\_le}.  The theta realization is \tl{Data.exists\_integral\_isThetaFunction\_twelveTaylor\_eq}.  The Fourier expansion used in~\eqref{eq:cell-coefficients} is \tl{Space.exists\_fourier\_coefficients} (\tl{FourierInversion.lean}), applied in \tl{Data.exists\_norm\_le\_norm\_indicatorDatum}.  The valuation bound of Problem~\ref{pr:one-column} is given by \tl{Data.exists\_le\_norm\_coeff\_indicatorDatum}; it and Theorem~\ref{thm:attained} are stated for every modulus with underlying ideal \((\pi_M)\).  In the theorem this quantifier follows the choice of \(\catt\) and precedes the choice of \(p\) and \(\eta\).
 \end{leanremark}
 
 \section*{Hints}
@@ -292,14 +303,14 @@ Taken as given: the normal form, the isotropic scalings, the tight frame, the si
 
 \subsection*{\S\ref{sec:near}}
 \begin{description}
-\item[\ref{pr:near-unique}] Start with (b): \(\Phi_b\) lies in one class modulo \(q_0\); compute \(d^e\) modulo \(q_0\), using \(d \equiv q_0/2 - 1\) and \(4 \mid q_0\).  For (a) at an inert prime, Problem~\ref{ba-pr:near-pairs} for \(\Phi\), \([-p]\), \(\Phi_b\), \(L = l_0(s)\), the sparsity in Definition~\ref{da-def:data} and Problem~\ref{dl-pr:qone-split}.
+\item[\ref{pr:near-unique}] Start with (b): \(\Phi_b\) lies in one class modulo \(q_0\); compute \(d^e\) modulo \(q_0\), using \(d \equiv q_0/2 - 1\) (Problem~\ref{da-pr:class}) and \(4 \mid q_0\).  For (a) at an inert prime, use Problem~\ref{ba-pr:near-pairs} for \(\Phi\), \([-p]\), \(\Phi_b\), \(L = l_0(s)\), the sparsity in Definition~\ref{da-def:data} and Problem~\ref{dl-pr:qone-split}.
 \end{description}
 
 \subsection*{\S\ref{sec:twelve}}
 \begin{description}
 \item[\ref{pr:monomial-witness}] As in Problem~\ref{ba-pr:monomial}: truncate, and use the ultrametric inequality.
-\item[\ref{pr:one-column}] For the integrality in~\eqref{eq:cell-coefficients}, evaluate the unnormalized Fourier projection onto the vacuum line at the coordinate defining \(c_*\), then expand the vacuum translates into cells.  Both sums have root-of-unity coefficients.  Use Problem~\ref{pr:monomial-witness} to choose the coefficient on the left, and take the minimum valuation on the right.
-\item[\ref{pr:c-att}] Bound each factor of \(\Pi_\tau\) by \(2b + u\), and \(\lvert\sigma(c_*)\rvert\) by the bound stated before Problem~\ref{pr:one-column}; for the last inequality use \(M \le b^{22}\), \(k \le r\) and the size conditions of Definition~\ref{da-def:data}.
+\item[\ref{pr:one-column}] Use Problem~\ref{pr:monomial-witness} to choose the coefficient on the left, and take the minimum valuation on the right.
+\item[\ref{pr:c-att}] Take logarithms in the formula for \(\catt\).  Use \(\log M\le22\log b\) (Problem~\ref{da-pr:M}), \(q_1\asymp f\) (Problem~\ref{da-pr:T}), and the bounds \(k\asymp x^5\), \(\log b\le x^{1/100}\) (Problem~\ref{da-pr:m-big} and Definition~\ref{da-def:data}).
 \end{description}
 
 \begin{thebibliography}{GL}

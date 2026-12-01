@@ -77,7 +77,7 @@ Let \(\Fr\) be an arithmetic Frobenius element at a place \(P\) above \(w\), \(s
 
 The following choice of a prime and a character uses the Kummer
 construction in \cite[\emph{The distinguished auxiliary prime}]{Liu}.
-A local idele at \(u\) means an idele with component \(1\) away from \(u\).
+A local idele at \(u\) means an idele with component \(1\) away from \(u\).  The Artin map sends a uniformizer to geometric Frobenius modulo inertia (Definition~\ref{dp-def:aux-twist}).
 
 \begin{problem}\label{pr:auxiliary-character}
 Let \(R,S\) be disjoint finite sets of finite places of \(E\), stable
@@ -104,9 +104,13 @@ with all slopes zero.
 
 \section{Adding a prime}\label{sec:adding}
 
+At a tied prime \(w\ne w_*\), the old Frobenius logarithms \(\lg_{w'}(\Fr_w)\) equal \(1\) for \(w'=w_*\) and \(0\) otherwise.  The two ties are \(z(s_w^\pm)=\sla_i(w)z(\Fr_w^\pm)\) (Definition~\ref{w2-def:tied}).
+
 \begin{definition}\label{def:candidate}
 Let \(Q\) be tied primes at level \(\ell^{h_1}\), for \(c\) and \(W\), with first prime \(w_*\).  We define a \emph{candidate for row \(i\)} to consist of a place \(v\) and a choice of data at \(v\).  The norm of \(v\) is prime, \(v\ne\bar v\), \(v,\bar v\notin\Sigma_0\cup Q\), \(v\) does not lie above the rational prime \(\#k_{w_*}\), and \(\#k_v\equiv1\pmod{\ell^{h_1}}\).  The data consist of a place above \(v\), its tame generator \(s_v\), an arithmetic Frobenius element \(\Fr_v\) there, and a locally constant homomorphism \(\lg_v\colon G_E\to\Z/\ell^{h_1}\) with \(\lg_v(s_v)=1\) and \(\lg_v(\Fr_v)=0\).  For each \(D\subseteq(Q\smallsetminus\{w_*\})\cup\{u:u\mid\ell\}\), there must be a character \(\theta_D\) of the finite ideles to \(\Z/\ell^{h_1}\), trivial on \(E^\times\) and on the ideles that are units outside \(D\cup\bar D\) and congruent to \(1\) at \(v\), such that \(\lg_v(\mathrm{Art}\,x)=\theta_D(x/\bar x)\) for every finite idele \(x\).  Finally, \(\lg_w(\Fr_v)\) is \(1\) for \(w=w_*\) and \(0\) for the other \(w\in Q\), and \(T_i(\Fr_v^{\pm})\equiv1\pmod{\ell^c}\).  We denote a candidate with its data by \(v\).  For \(0 \ne a \mid \ell^c\), \(Z^v_Q(T_j, a)\) is defined as \(Z_Q(T_j, a)\) but with ramification allowed also at \(v\) and \(\bar v\), and no tie there.
 \end{definition}
+
+Taking \(D=\{w\}\) for each old \(w\ne w_*\) makes \(\theta_D\) kill the local ideles at \(w,\bar w\), so \(\lg_v(\Fr_w)=0\) as required by Definition~\ref{w2-def:tied}(b).
 
 \emph{Tame local cocycles.}  Let \(v \nmid \ell\) be a place at which \(T\) is unramified, \(P\) a place of \(\bar{\Q}\) above \(v\), and \(s \in I_P\) an element whose image topologically generates the tame quotient of the inertia group \(I_P\).  A locally constant cocycle \(z \colon G_E \to \bar T_a\) with \(z(s) = 0\) vanishes on every inertia group above \(v\); if moreover \(z(F) = 0\) for an element \(F\) of the decomposition group \(G_P\) mapping to a topological generator of \(G_P/I_P\), then \(z = 0\) on \(G_P\).  This follows because wild inertia is pro-\(p\) for the residue characteristic \(p\), and the tame quotient is procyclic \cite[Ch.~IV, \S2]{SLF}.  The criterion at \(\bar v\) uses \(s_v^{-}\) and \(\Fr_v^{-}\).
 
@@ -168,8 +172,12 @@ conditions of Definition~\ref{bg-def:local-conditions}.
 The set \(S'\) contains all places above \(\ell\) and all finite
 places of ramification of \(V\) and \(V^*\).  At finite places
 outside \(S'\) the dual condition is unramified by
-Theorem~\ref{bg-thm:unramified}.  Theorem~\ref{bg-thm:gw} applies
-to the finite discrete module \(V\) with these conditions.
+Theorem~\ref{bg-thm:unramified}.  For these conditions, Greenberg--Wiles (Theorem~\ref{bg-thm:gw}) gives
+\[
+  \frac{\#H^1_{\mathcal L}(E,V)}{\#D}
+  =\frac{\#H^0(E,V)}{\#H^0(E,V^*)}
+    \prod_v\frac{\#\mathcal L_v}{\#H^0(E_v,V)}.
+\]
 Each of the \(f_E\) infinite places is complex and contributes
 \(1/\#V\), also for \(\ell=2\).
 
@@ -236,6 +244,8 @@ contains \(\Fr_v\) of a candidate \(v\) for row \(i\), with both
 \(v,\bar v\) outside any prescribed finite set.
 \end{problem}
 
+For an unramified character \(\chi\) and the Kummer class \([b_0]\) of a local element \(b_0\), the cup invariant in that order is \(\operatorname{ord}_v(b_0)\chi(\Fr_v)\) with arithmetic Frobenius (Theorem~\ref{bg-thm:reciprocity}).
+
 \begin{problem}\label{pr:paired-cup}
 Let \(v\) be a candidate for row \(i\) with \(\Fr_v,\Fr_v^c\in G'\).
 For \(z'\in Z^v_Q(T_i,a)\), \([b]\in D\), and \(t\in\Oc\),
@@ -271,17 +281,29 @@ In particular, \(\len D\le\mathrm{glob}(T)\).
 \end{problem}
 
 \begin{theorem}[tied primes]\label{thm:tied}
-Let \(T_{\mathrm{Sel},1}, \dots, T_{\mathrm{Sel},n}\) be Selmer data for \((\Sigma_0, g_0)\) over \(\Oc\), \(c \ge 0\) an integer with \(2\rk T_{\mathrm{Sel},i}\,\ord_{\Oc}(\ell^{c}) + 1 < \#k_{\Oc}\) for all \(i\), and \(W\) a neighbourhood of \(g_0\) in \(G_E\).  There is a nonnegative integer \(n_Q\) such that for every integer \(h_1 > c\) there are tied primes at level \(\ell^{h_1}\), for \(c\) and \(W\), with \(\#Q \le n_Q\), for which the tied module of each \(T_{\mathrm{Sel},i}\) at level \(\ell^{c}\) has \(\Oc\)-length at most \(\mathrm{glob}(T_{\mathrm{Sel},i}) + \mathrm{plc}(T_{\mathrm{Sel},i})\).
+Let \(T_1,\dots,T_n\) be Selmer data for \((\Sigma_0,g_0)\) over \(\Oc\),
+let \(c\ge 0\) be an integer with
+\(2\rk T_i\,\ord_{\Oc}(\ell^c)+1<\#k_{\Oc}\) for all \(i\),
+and let \(W\) be a neighbourhood of \(g_0\) in \(G_E\).
+There is a nonnegative integer \(n_Q\) such that for every integer
+\(h_1>c\) there are tied primes \(Q\) at level \(\ell^{h_1}\), for \(c\)
+and \(W\), satisfying
+\[
+  \#Q\le n_Q,\qquad
+  \len Z_Q(T_i,\ell^c)\le \mathrm{glob}(T_i)+\mathrm{plc}(T_i)
+  \quad (1\le i\le n).
+\]
 \end{theorem}
 
 Problems~\ref{pr:first-prime} and~\ref{pr:minimum} give a minimizing
-\(Q\) at each level.  For a nonzero tied module,
+\(Q\) at each level with \(\#Q\le 1+\tot_\varnothing\).
+This gives a single \(n_Q=1+\tot_\varnothing\) for all \(h_1>c\).
+For a nonzero tied module,
 Problem~\ref{pr:primitive} supplies the depth
 and the cocycle for Problem~\ref{pr:commutator}.  The dual Selmer
 argument of \cite[\emph{Duality for the final local representation}]{Liu}
-gives the bound by Problems~\ref{pr:selmer-bound}
+gives the length bound by Problems~\ref{pr:selmer-bound}
 and~\ref{pr:selmer-diagonal}--\ref{pr:dual-maps}.
-This proves the theorem with \(n_Q=1+\tot_\varnothing\).
 
 \begin{leanremark}
 \raggedright \begin{sloppypar}
@@ -317,7 +339,7 @@ rational primes below \(\Sigma_0\).
 \subsection*{Section~\ref{sec:adding}}
 \begin{description}
 \item[\ref{pr:old}] For (a), the character of \(v\) is trivial on \(E_w^\times\) for \(w \in Q \smallsetminus \{w_*\}\).  Use the tame local criterion at \(v,\bar v\) for (b), (c) and at each tied pair for (d).
-\item[\ref{pr:tilting}] Let \(C'\) be the sum of the kernels, \(\Lambda \subseteq \Oc^{n'}\) the preimage of \(\ev_s C'\); lift maps with source the free \(\Lambda\), and use a characteristic polynomial modulo \(\pi\).
+\item[\ref{pr:tilting}] Let \(C'\) be the sum of the kernels.  The identities on those kernels give \(\ev_{\Fr} C'\subseteq\ev_s C'\).  Let \(\Lambda \subseteq \Oc^{n'}\) the preimage of \(\ev_s C'\); lift maps with source the free \(\Lambda\), and use a characteristic polynomial modulo \(\pi\).
 \item[\ref{pr:decrease}] Problem~\ref{pr:tilting} at every level, \(n' = 2\rk T_i\); Problem~\ref{pr:old}; for \ref{pr:minimum}, \ref{pr:old}\,(d).
 \end{description}
 
@@ -343,10 +365,7 @@ the inertia places of \(\gamma,\gamma^c\).  Check the old character
 values on \(s_{w_*}h\) and triviality of its two actions modulo
 \(\ell^c\).
 \item[\ref{pr:paired-cup}] Apply Theorem~\ref{bg-thm:reciprocity} to
-\([b]\cup[t z']\).  At \(v\) compare the tame part with the Kummer
-class of a uniformizer and use the conjugate uniformizer at
-\(\bar v\).  How do inversion of the tame generator and conjugation
-of \(\zeta\) affect the two normalizations?
+\([b]\cup[t z']\).  Compare the Kummer evaluations of a uniformizer and its conjugate on \(s_v\) and \((s_v^c)^{-1}\).
 \item[\ref{pr:selmer-diagonal}] Use Problem~\ref{pr:near-inertia}
 to match the values of \(y,z\) at \(s_{w_*}h\) and its conjugate.
 Use unramifiedness at the first pair, then apply

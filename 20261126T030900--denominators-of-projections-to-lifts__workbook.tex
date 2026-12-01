@@ -15,9 +15,9 @@
 \externaldocument[ob-]{20261126T040100--spaces-forms-and-twists__workbook}
 \externaldocument[l1-]{20261126T050800--compressions-and-false-lifts__workbook}
 \externaldocument[n3-]{20261126T051800--the-local-loss-and-the-sparse-places__workbook}
-\externaldocument[dl-]{20261126T030500--divisibility-of-the-composite-lift__workbook}
+\externaldocument[c2-]{20261126T050500--equal-multiplicities__workbook}
+\externaldocument[l5-]{20261126T051100--test-forms-and-the-height-of-a-hecke-ratio__workbook}
 \externaldocument[n1-]{20261126T060400--congruences-bounded-by-lengths__workbook}
-\externaldocument[n2-]{20261126T060500--auxiliary-primes-even-classes-at-no-cost__workbook}
 
 % Chapter number; \ref{chap} gives it.
 \newcounter{chap}
@@ -60,20 +60,34 @@
 \refstepcounter{chap}\label{chap}
 
 \paragraph{Prerequisites.}
-The data of Chapter~\ref{da-chap}; the chosen places, labels, weights, twists and single lifts of Chapter~\ref{ob-chap}; Definitions~\ref{l1-def:false} and~\ref{l1-def:clears} and Theorem~\ref{l1-thm:compression}; the gauge of Definition~\ref{dl-def:gauge}; the Hecke operators \(T_{w,i}\), the eigenforms and the attached representations of Section~\ref{gr-sec:spherical}; Theorem~\ref{tt-thm:oddsha}.  Chapter~\ref{bk-chap} defines crystalline representations and their Hodge--Tate jumps.  Chapter~\ref{bh-chap} gives the local comparison for the attached representations above \(\ell\) and at tame level.  The companion sheet \emph{Clearing a projection: two classes} computes a clearing operator on a class set with two elements.  Its preceding two-dimensional example shows why the orthogonality condition on test forms is needed.  Chapter~\ref{n3-chap} bounds the sum of the local losses over the primes, and Chapter~\ref{n1-chap}, \emph{Congruences bounded by lengths}, deduces Theorem~\ref{thm:denominators} from a bound for the eigenvalues of one clearing operator.  Chapter~\ref{n2-chap}, \emph{Auxiliary primes: even classes at no cost}, explains how the proof tests even classes at auxiliary places.
+The data of Chapter~\ref{da-chap}; the chosen places, labels, weights, twists and single lifts of Chapter~\ref{ob-chap}; Definitions~\ref{l1-def:false} and~\ref{l1-def:clears} and Theorem~\ref{l1-thm:compression}; the gauge of Definition~\ref{ob-def:gauge}; the Hecke operators \(T_{w,i}\), the eigenforms and the attached representations of Section~\ref{gr-sec:spherical}; Theorem~\ref{tt-thm:oddsha}.  Crystalline periods and coefficient-labelled Hodge--Tate jumps (Definitions~\ref{bk-def:crystalline} and~\ref{bk-def:jump}), with the local comparison for the attached representations at spherical places above \(\ell\) and at tame level (Sections~\ref{bh-sec:local} and~\ref{bh-sec:tame}).  The companion sheet \emph{Clearing a projection: two classes} computes a clearing operator on a class set with two elements.  Its preceding two-dimensional example shows why the orthogonality condition on test forms is needed.
+A quantity is fixed if it depends only on \(q_0\) and \(d\) and on any additional parameters declared fixed in a statement.  We write \(A \ll B\) or \(A = O(B)\) if \(\lvert A\rvert \le c\lvert B\rvert\) for a fixed \(c>0\), \(A\asymp B\) if \(A\ll B\) and \(B\ll A\), and \(x\ggg 1\) if \(x\) is sufficiently large in terms of the fixed parameters.
 
-To compare lifts at the trivial twist with lifts at a twist chosen for each \(\iota \mid \ell\), one needs to control the denominators of the orthogonal projections of integral test forms onto spaces of lifts.  We measure a denominator by the determinant of an operator that clears it, as in \emph{Clearing a projection: two classes}.  This chapter gives the definitions, a running instance of rank one, the statement, and the arithmetic of its bound.  Theorem~\ref{thm:denominators} is deduced in Chapter~\ref{n1-chap} from Theorem~\ref{n1-thm:eigenvalues}, a bound for the eigenvalues of one clearing operator, which is read from the proof \cite{GL} and not proved here; of the bound, the sum of the local losses over the primes is bounded in Chapter~\ref{n3-chap}.
+The regular-family conditions of Definition~\ref{l5-def:regular}(iii) require both clearing the projection onto the lifts from \(W_j\) and bounding pairings of integral tests projected onto the character-lift lines.  To compare lifts at the trivial twist with lifts at a twist chosen for each \(\iota \mid \ell\), one needs to control the denominators of the orthogonal projections of integral test forms onto spaces of lifts.  We measure a denominator by the determinant of an operator that clears it, as in \emph{Clearing a projection: two classes}.
 
 \section{The statement}\label{sec:statement}
 
-We use the data of Chapter~\ref{da-chap}: the CM field \(E\) with \(f\) infinite places, the rank \(r\), \(t = 5r\), the numbers \(m\) and \(k\), the level primes \(p_0, p_1\) with \(M = p_0p_1\), the level \(N\), the moduli \(q_1\) and \(d\), and the budget \(B\) of Definition~\ref{da-def:budget}.  From Chapter~\ref{ob-chap} we use the chosen places \(\mathcal M\), labels, the good idempotent \(e_0\) and the integer \(\mathcal N\) (Section~\ref{ob-sec:chosen}), the gap \(\Delta = 2r^8\) and the weights \(\kappa_j\) of the lifts (Section~\ref{ob-sec:weights}), tame characters \(\xi\) and twists \(\vartheta\) with their sets \(Q_\xi\), \(Q_\vartheta\) (Section~\ref{ob-sec:twists}), and the single lifts \(u_{\vartheta,j}\) on good forms (Section~\ref{ob-sec:chain}).
+We use the data of Chapter~\ref{da-chap}: the CM field \(E\) with \(f\) infinite places, the rank \(r\), \(t = 5r\), the numbers \(m\) and \(k\), the level primes \(p_0, p_1\) with \(M = p_0p_1\), the level \(N\), the moduli \(q_1\) and \(d\), and the budget \(B\) of Definition~\ref{da-def:budget}.  From Chapter~\ref{ob-chap} we use the chosen places \(\mathcal M\), labels, the good idempotent \(e_0\) and \(\mathcal N=\prod_{w\in\mathcal M}\#\GL_{rt}(k_w)\) (Section~\ref{ob-sec:chosen}), the gap \(\Delta = 2r^8\) and the weights \(\kappa_j\) of the lifts (Section~\ref{ob-sec:weights}), tame characters \(\xi\) and twists \(\vartheta\) with their sets \(Q_\xi\), \(Q_\vartheta\) (Section~\ref{ob-sec:twists}), and the single lifts \(u_{\vartheta,j}\) on good forms (Section~\ref{ob-sec:chain}).
 
-Fix a prime \(\ell\) and a ring isomorphism \(\iota \colon \C \simeq \bar{\Q}_\ell\).  As in Chapter~\ref{ob-chap}, \(\val\) is the valuation of \(\bar{\Q}_\ell\) with \(\val(\ell) = 1\) and \(\val(0) = \infty\), read through \(\iota\) on complex numbers, and \(\val_+ := \max(\val, 0)\).  A form on a definite space is \emph{integral at \(\iota\)} if its gauge (Definition~\ref{dl-def:gauge}), for \(\iota\) followed by \(\bar{\Q}_\ell \subset \C_\ell\), is at most \(1\) at every finite adelic point.  We use the choices of complex conjugation, tame generators and local embeddings fixed in the proof; they are called \emph{of the proof} below.  The field \(E\) is embedded in \(\bar{\Q}\), and \(G_E := \mathrm{Gal}(\bar{\Q}/E)\); with \(c\) the complex conjugation of \(\bar{\Q}\) fixed in the proof, \(g^c := cgc\) for \(g \in G_E\); and \(\cyc\) is the \(\ell\)-adic cyclotomic character.  For a place of \(\bar{\Q}\) above a finite place \(w\) of \(E\) not dividing \(\ell\), \(s_w\) denotes its distinguished generator of tame inertia; it depends on the place of \(\bar{\Q}\).
+Fix a prime \(\ell\) and a ring isomorphism \(\iota \colon \C \simeq \bar{\Q}_\ell\).  As in Chapter~\ref{ob-chap}, \(\val\) is the valuation of \(\bar{\Q}_\ell\) with \(\val(\ell) = 1\) and \(\val(0) = \infty\), read through \(\iota\) on complex numbers, and \(\val_+ := \max(\val, 0)\).  A form on a definite space is \emph{integral at \(\iota\)} if its gauge (Definition~\ref{ob-def:gauge}), for \(\iota\) followed by \(\bar{\Q}_\ell \subset \C_\ell\), is at most \(1\) at every finite adelic point.  We use the choices of complex conjugation, tame generators and local embeddings fixed in the proof; they are called \emph{of the proof} below.  The field \(E\) is embedded in \(\bar{\Q}\), and \(G_E := \mathrm{Gal}(\bar{\Q}/E)\); with \(c\) the complex conjugation of \(\bar{\Q}\) fixed in the proof, \(g^c := cgc\) for \(g \in G_E\); and \(\cyc\) is the \(\ell\)-adic cyclotomic character.  For a place of \(\bar{\Q}\) above a finite place \(w\) of \(E\) not dividing \(\ell\), \(s_w\) denotes its distinguished generator of tame inertia; it depends on the place of \(\bar{\Q}\).
 
 A \emph{coefficient ring} \(\Oc\) is the ring of integers of a finite Galois extension of \(\Q_\ell\) in \(\bar{\Q}_\ell\), and a statement holds \emph{for all large \(\Oc\)} if it holds for all coefficient rings containing a fixed one.  The \emph{normalized length} of an \(\Oc\)-module of finite length is its length divided by the ramification index \(e_{\Oc}\) of \(\Oc\) over \(\Z_\ell\); so \(\Oc/\ell\) has normalized length \(1\), and the normalized length does not change when \(\Oc\) is enlarged and the module extended.  An \(\Oc\)-module of infinite length has normalized length \(+\infty\).
 
+\begin{definition}\label{def:aux-twist}
+The \emph{inverse avatar} of a tame character \(\xi\) is the \(\ell\)-adic avatar \(\hat\xi \colon G_E \to \bar{\Q}_\ell^\times\), through \(\iota\), of the base change of \(\xi^{-1}\) to \(E\): the continuous character with \(\hat\xi(\mathrm{Art}\,x) = \iota\bigl(\xi(x/\bar x)\bigr)^{-1}\) for every finite idele \(x\) of \(E\), where \(\mathrm{Art}\) is the Artin map.  We use the Artin map of the proof, with values in the topological abelianization \(G_E^{\mathrm{ab}}\) and with a local uniformizer mapping to geometric Frobenius modulo inertia.  A character of \(G_E\) is evaluated there through the induced character.  Let \(\mathrm{ram} \in [0, \infty]\).  A twist \(\vartheta\) is \emph{auxiliary with ramification at most \(\mathrm{ram}\)} (at \(\iota\)) if:
+\begin{enumerate}
+\item[(a)] every place of \(Q_\vartheta\) has prime norm, and neither it nor its conjugate divides \(\ell MN\) (its conjugate is not in \(Q_\vartheta\), as for every tame character);
+\item[(b)] \(\hat\vartheta\) is locally constant, and there is a character \(\chi_0\) of the finite ideles of \(E\), with values in \(\bar{\Q}_\ell^\times\), such that \(\hat\vartheta(\mathrm{Art}\,x) = \chi_0(x/\bar x)\) for every finite idele \(x\), and \(\chi_0\) is trivial on \(E^\times\) and on every idele that is a unit at the places not above \(\ell\) and is congruent to \(1\) at the places of \(Q_\vartheta\);
+\item[(c)] for some choice of a place of \(\bar{\Q}\) above each \(w \in Q_\vartheta\), with tame generators \(s_w\), \(\sum_{w \in Q_\vartheta} \val_+\bigl(\hat\vartheta(s_w) - 1\bigr) \le \mathrm{ram}\).
+\end{enumerate}
+\end{definition}
+
+\begin{problem}\label{pr:trivial-aux}
+The trivial twist, with \(Q_\vartheta = \emptyset\), is auxiliary with ramification at most \(0\).
+\end{problem}
+
 \begin{definition}\label{def:clearing-bound}
-Let \(X_{\mathrm{odd}}\) be the positive integer of Theorem~\ref{tt-thm:oddsha} at cyclotomic modulus \(q_1d\), with \(X_{\mathrm{odd}} \le 2^{4(q_1d + t + 3)^{27}} h_E\) and \(h_E\) the class number of \(E\), and put \(n_\ell := \val_\ell(\mathcal N)\).  Use the local allowance \(\loc_\ell\) of Definition~\ref{n3-def:loss}.
+Let \(X_{\mathrm{odd}}\) be the integer bounding the lengths of the odd cocycle modules (including the everywhere-unramified homomorphisms in degree zero) in Theorem~\ref{tt-thm:oddsha} at cyclotomic modulus \(q_1d\), with \(X_{\mathrm{odd}} \le 2^{4(q_1d + t + 3)^{27}} h_E\) and \(h_E\) the class number of \(E\).  Write \(n_\ell := \val_\ell(\mathcal N)\) and use the nonnegative local allowance \(\loc_\ell\) of Definition~\ref{n3-def:loss}.
 \[
   \begin{aligned}
     \mathrm{tw}_\ell &:= (4f + 3)\,r\,n_\ell + 2^{-\ell},\\
@@ -84,7 +98,7 @@ Let \(X_{\mathrm{odd}}\) be the positive integer of Theorem~\ref{tt-thm:oddsha} 
 Define the \emph{clearing bound} by \(\cl_\ell := \loc_\ell + (1 + 2t)\,\mathrm{tw}_\ell + \varepsilon_\ell + n_\ell\).
 \end{definition}
 
-The terms of \(\cl_\ell\) pay for the following.  \(\loc_\ell\): the crystalline condition above \(\ell\) (Chapter~\ref{n3-chap}).  \(\mathrm{tw}_\ell\): the Selmer length of the twisted main summand and, with the factor \(2t\), the ramification of the twist (Problem~\ref{pr:budget}).  The four terms of \(\varepsilon_\ell\), in order: the odd classes and the class group (the section on lifts and the classes they produce in \emph{Clearing a projection: two classes}); the places above \(M\) (Problem~\ref{n1-pr:tame}); the idempotent and the stabilizers; and the congruences between the characters \(\cyc^{-e}\), \(0 \le e < t\) (the exercises on generators and general linear group orders in \emph{Clearing a projection: two classes}; Definition~\ref{n1-def:sep}).  Problem~\ref{n1-pr:arith} adds the four terms up.  The last \(n_\ell\) is the cost of multiplying the clearing operator by \(\mathcal N\) to make its pairings integral.  The character-separation term includes the cost of the tests for even classes at auxiliary places (Chapter~\ref{n2-chap}).
+The local allowance pays for the crystalline condition above \(\ell\).  The term \(\mathrm{tw}_\ell\) bounds the Selmer length of the twisted main summand and, with the factor \(2t\), pays for ramification of the twist.  The four terms of \(\varepsilon_\ell\) pay, in order, for the odd classes and the class group, the places above \(M\), the idempotent and the stabilizers, and the congruences between the characters \(\cyc^{-e}\) for \(0 \le e < t\).  The last of these includes the tests for even classes at auxiliary places.  The final \(n_\ell\) in \(\cl_\ell\) pays for multiplying the clearing operator by \(\mathcal N\) to make its pairings integral.
 
 \begin{definition}\label{def:descent-pair}
 A \emph{descent pair} \(\DP\) has two finitely indexed families of finite places of \(E\), chosen places and twist places; all their entries are distinct, and none is the conjugate of any entry.  It has a hermitian space \(W\) of rank \(r'\) with signs on its basis indices and a specified adelic frame (Section~\ref{ob-sec:spaces}) in which its Gram matrix is the diagonal matrix of the signs at every infinite place and the identity at every finite place, a function from the basis indices of \(W\) to the natural numbers, an injection of those indices into the basis indices of the standard definite space \(V = I_{n'}\) with \(r' < n'\) (its image is the set of \emph{selected} indices), column multiplicities \(\beta^\pm(\tau,i)\) at each infinite place \(\tau\) and height \(i \ge 0\) (the diagrams of the weight, as in Definition~\ref{ob-def:diagram}), and a continuous unitary character \(\mu\) of \(U(1)(\mathbb A)\), trivial on rational points, with specified integral weight at each infinite place and specified tame part, a character \(\psi_w\) of \(k_w^\times\) at each finite place \(w\), trivial off the two families.  Write \(K_0\) for the stabilizer of the standard integral lattice of \(V\) in the finite adelic group.  The \emph{level} of \(\DP\) consists of the elements of \(K_0\) whose reductions fix the selected basis vectors at the chosen places and preserve the span of the other basis vectors at the twist places.  Its \emph{level character} is the product over the twist places \(w\) of \(\psi_w^{-1}\) applied to the determinant of the block on the selected indices.  Its forms \(\mathcal A(\DP)\) are the algebraic forms on \(V\) on which the level acts through the level character, of the weight with column multiplicities \(\beta^+(\tau,i)+\beta^-(\tau,n'-i)\) at \(\tau\) and each height \(0\le i<n'\), and with determinant exponent \(-\sum_{1\le i<n'} \beta^-(\tau,i)\) at \(\tau\).  We write \(t' := n' - r'\) for its rank difference.
@@ -100,20 +114,11 @@ Let \(e_1\) be as in Definition~\ref{def:false-lift}, \(\mathcal F \subseteq \ma
 
 For a twist \(\vartheta\) and \(1 \le j \le m\), take the \(j\)-th descent pair of \(\vartheta\), \(e_1 = e_0\) and \(\mathcal F\) the image of \(u_{\vartheta,j}\).  Then the false lifts are those of Definition~\ref{l1-def:false}, and the condition of Definition~\ref{def:denominator}, without the bound on the pairings \(\langle C_\ell(\pr(y)), y'\rangle\), says that \(\mathrm{den}\) clears the projection at \((\iota, \vartheta, j)\) in the sense of Definition~\ref{l1-def:clears}.
 
-\begin{definition}\label{def:aux-twist}
-The \emph{inverse avatar} of a tame character \(\xi\) is the \(\ell\)-adic avatar \(\hat\xi \colon G_E \to \bar{\Q}_\ell^\times\), through \(\iota\), of the base change of \(\xi^{-1}\) to \(E\): the continuous character with \(\hat\xi(\mathrm{Art}\,x) = \iota\bigl(\xi(x/\bar x)\bigr)^{-1}\) for every finite idele \(x\) of \(E\), where \(\mathrm{Art}\) is the Artin map.  We use the Artin map of the proof, with values in the topological abelianization \(G_E^{\mathrm{ab}}\) and with a local uniformizer mapping to geometric Frobenius modulo inertia.  A character of \(G_E\) is evaluated there through the induced character.  Let \(\mathrm{ram} \in [0, \infty]\).  A twist \(\vartheta\) is \emph{auxiliary with ramification at most \(\mathrm{ram}\)} (at \(\iota\)) if:
-\begin{enumerate}
-\item[(a)] every place of \(Q_\vartheta\) has prime norm, and neither it nor its conjugate divides \(\ell MN\) (its conjugate is not in \(Q_\vartheta\), as for every tame character);
-\item[(b)] \(\hat\vartheta\) is locally constant, and there is a character \(\chi_0\) of the finite ideles of \(E\), with values in \(\bar{\Q}_\ell^\times\), such that \(\hat\vartheta(\mathrm{Art}\,x) = \chi_0(x/\bar x)\) for every finite idele \(x\), and \(\chi_0\) is trivial on \(E^\times\) and on every idele that is a unit at the places not above \(\ell\) and is congruent to \(1\) at the places of \(Q_\vartheta\);
-\item[(c)] for some choice of a place of \(\bar{\Q}\) above each \(w \in Q_\vartheta\), with tame generators \(s_w\), \(\sum_{w \in Q_\vartheta} \val_+\bigl(\hat\vartheta(s_w) - 1\bigr) \le \mathrm{ram}\).
-\end{enumerate}
-\end{definition}
-
-For the rank-one case \(r'=1\), the main summand \(R\) is a character.  This case occurs for the lines of the lifts from \(U(1)\) attached to main pairs in Chapter~\ref{tw-chap}.  The line of constant functions in \emph{Clearing a projection: two classes} models the projection onto such a line.
-
-\begin{problem}\label{pr:trivial-aux}
-The trivial twist, with \(Q_\vartheta = \emptyset\), is auxiliary with ramification at most \(0\).
-\end{problem}
+The denominator theorem uses a clearing operator whose eigenvalues \(\mu\) satisfy
+\[
+  \val_+(\iota\mu)\le \mathrm{sel}+2t'\,\mathrm{ram}+r'\loc_\ell+\varepsilon_\ell
+\]
+for a source of rank \(r'\), rank difference \(t'\), Selmer length allowance \(\mathrm{sel}\) and ramification allowance \(\mathrm{ram}\).  We take existence of that operator as an input from the proof.
 
 \begin{definition}\label{def:jumps}
 Let \(r'\) and \(t'\) be natural numbers.  A family \(\HT = (\HT_\sigma)\) of finite multisets of integers, one for each embedding \(\sigma \colon E \to \C\), is \emph{admissible for \((r', t')\)} if:
@@ -139,6 +144,8 @@ Let \(t' \ge 0\) be an integer, \(\HT\) a family as in Definition~\ref{def:jumps
 \end{enumerate}
 The Hodge--Tate jumps are taken in the convention of the proof, in which the cyclotomic character has jump \(-1\).
 \end{definition}
+
+For the rank-one case \(r'=1\), the main summand \(R\) is a character.  This case occurs for the lines \(\C\phi_{P,\vartheta}\) of the character lifts onto which the tests of Definition~\ref{l5-def:test} are projected.  The line of constant functions in \emph{Clearing a projection: two classes} models the projection onto such a line.
 
 \begin{problem}\label{pr:rank-one}
 Let \(r' = 1\) and let \(R = \rho\) be a continuous character \(G_E \to \bar{\Q}_\ell^\times\).  (i) The trace pairing in (a) is nondegenerate, and the identity in (a) says \(\rho(g^c)\,\rho(g) = \cyc(g)^{-\max(t'-1,0)}\) for every \(g\).  (ii) The first half of (e) holds for every lattice of \(\rho\), and its second half holds if and only if some \(g \in G_E\) has \(\cyc(g) \in \{p_0, p_1\}\).  (iii) In (d), the two determinant inequalities become \(\val_+(\rho(\delta) - 1) \le n_\ell\) and \(\val_+(\rho((\delta^c)^{-1}) - 1) \le n_\ell\).
@@ -173,11 +180,11 @@ Let \(\vartheta\) be a twist, \(\DP\) a descent pair, \(e_1\) as in Definition~\
 \end{enumerate}
 \end{definition}
 
+The deduction from the eigenvalue input is in Problem~\ref{n1-pr:deduce}.
+
 \begin{theorem}\label{thm:denominators}
 Let \(\ell\) and \(\iota\) be as above, and let \(\vartheta\) be a twist that is auxiliary with ramification at most \(\mathrm{tw}_\ell\).  Let \(\DP\) be a descent pair of ranks \(r' < n'\), \(e_1\) an element of the complex group algebra of \(\prod_w \GL_{r'}(k_w)\) over its chosen places, and \(\mathcal F \subseteq \mathcal A(\DP)\) a subspace contained in the span of the lift generators for \((\vartheta, \DP, e_1, \mathcal F)\) with Selmer bound \(\mathrm{tw}_\ell\).  Then the projection onto \(\mathcal F\) has denominator at most \(\cl_\ell \log \ell\) at \(\iota\), in the sense of Definition~\ref{def:denominator}.
 \end{theorem}
-
-\emph{Status}: deduced in Problem~\ref{n1-pr:deduce} from Theorem~\ref{n1-thm:eigenvalues}, which is read from the proof \cite{GL} and not proved here.  The next four problems are arithmetic of the clearing bound and of determinants; Problems~\ref{pr:budget} and~\ref{pr:det-bound} are used in that deduction.
 
 \begin{problem}\label{pr:budget}
 Let \(r', t'\) be integers with \(1 \le r' \le r\) and \(0 \le t' \le t\), and let \(0 \le \mathrm{sel}, \mathrm{ram} \le \mathrm{tw}_\ell\).  Then
@@ -194,37 +201,35 @@ For \(r' = 1\), \(1 \le t' \le t\) and \(\mathrm{sel} = \mathrm{ram} = \mathrm{t
 Let \(\mathcal F\) be a finite-dimensional complex vector space, \(n_0 \ge 0\) an integer, \(u_0\) a nonnegative real number, and \(C_\ell \in \mathrm{End}_{\C}(\mathcal F)\) with \(\val_+(n_0\iota(\mu)) \le u_0\) for every eigenvalue \(\mu\) of \(C_\ell\).  Then, with \(\lvert \ell \rvert_\ell = \ell^{-1}\), \(\lvert \iota(\det(n_0C_\ell)) \rvert_\ell \ge \exp(-\dim \mathcal F \cdot u_0 \log \ell)\).
 \end{problem}
 
+How much of the budget \(B\) do the clearing bounds use when summed over the primes?  For the size comparisons below take \(x\ggg 1\).
+
+Use \(f\asymp x^{11}\log x\), \(r\le3x^5\) and \(\log\mathcal N\le x^{32}\) (Problem~\ref{da-pr:T}, Definition~\ref{da-def:data} and Problem~\ref{ob-pr:group-order}).
+
 \begin{problem}\label{pr:negligible}
-The sum of \(2^{-\ell}\log \ell\) over all primes \(\ell\) is less than \(1\), and for every finite set \(P_0\) of primes, \(\sum_{\ell \in P_0} \mathrm{tw}_\ell \log \ell < (4f + 3)\,r \log \mathcal N + 1\).
+Show that \(\sum_{\ell\ \mathrm{prime}} 2^{-\ell}\log\ell < 1\).  Deduce for every finite set \(P_0\) of primes that
+\[
+  \sum_{\ell\in P_0}\mathrm{tw}_\ell\log\ell
+  < (4f+3)r\log\mathcal N+1 \le x^{999} \le x_1 .
+\]
 \end{problem}
 
-The clearing bounds of all primes together fit the budget \(B\): the proof bounds by \(B\) the sum in Problem~\ref{pr:budget-sum}.  Let \(C_1\), the class number of \(U(1)\), be the number of double cosets of the finite adelic points of \(U(1)\) by the rational points and by the integral ideles congruent to \(1\) at every chosen place.  For a main pair at \(j\) and \(\vartheta=\theta_\iota^j\), the pairing of the projections of two test forms onto the line of the lift from \(U(1)\) has \(\ell\)-adic norm at most \(\exp((\cl_\ell+\val_\ell(C_1))\log\ell)\) (Section~\ref{tw-sec:regular}).  With \(x\) the length of the prime sum and \(b\) the weight scale of Chapter~\ref{da-chap}, consider the following five comparisons.
-\[
-  \log\bigl(2^{4(q_1d + t + 3)^{27}} h_E\bigr) \le x^{2000}, \qquad (4f+3)\,r\log\mathcal N + 2 \le x^{999}, \qquad \log C_1 \le x^{30},
-\]
-\[
-  t\,x^{2000} + \bigl(8ft + 2 + (4t + 1)(\Delta/2)^{22} + \Delta/2\bigr)\log\mathcal N \le x^{4000},
-\]
-\[
-  4\cdot 10^6 e^{180} f\,\frac mk\, b\log b + (1 + 2t)\,x^{999} + x^{4000} + \log\mathcal N + x^{30} \le B .
-\]
+Write \(C_1\) for the class number of \(U(1)\) at the chosen level, the number of double cosets of its finite adelic points by its rational points and by the integral ideles congruent to \(1\) at every chosen place.  The allowance for pairing two test forms projected onto a line lifted from \(U(1)\) is \((\cl_\ell+\val_\ell(C_1))\log\ell\) in logarithmic units.  Use the bounds \(\log X_{\mathrm{odd}}\le x^{2000}\) and \(\log C_1\le x^{30}\) from the proof, and the input \(\sum_{\ell\in P_0}\loc_\ell\log\ell\ll B/(\log b)^2\) for finite sets \(P_0\) of primes (Theorem~\ref{n3-thm:local-loss}).  Here \(B=fxb(\log b)^3/(mk)\), with \(b\ge x_1^{10^6}\) and \(x_1\ge x^{10^6}\) (Definitions~\ref{da-def:budget} and~\ref{da-def:data}).
 
 \begin{problem}\label{pr:budget-sum}
-Granting the five displayed inequalities, for every finite set \(P_0\) of primes
+For every finite set \(P_0\) of primes,
 \[
-  \begin{aligned}
-    \sum_{\ell \in P_0} \bigl(\cl_\ell + \val_\ell(C_1)\bigr)\log\ell
-    &\le 4\cdot 10^6 e^{180} f\,\frac mk\, b\log b + (1 + 2t)\,x^{999}\\
-    &\quad {}+ x^{4000} + \log\mathcal N + x^{30}
-    \le B .
-  \end{aligned}
+  \sum_{\ell\in P_0} \bigl(\cl_\ell + \val_\ell(C_1)\bigr)\log\ell
+  \ll \frac{B}{(\log b)^2}.
 \]
+In particular the sum is at most \(B\).
 \end{problem}
 
-Fix \(1\le j\le m\).  By Theorem~\ref{l1-thm:compression}(b), for a twist \(\vartheta\) of modulus prime to \(\ell\), a real \(\cl(\ell)\) that clears the projection at \((\iota,\vartheta,j)\) bounds the \(\ell\)-adic norm, through \(\iota\), of the determinant of the compression of a comparison operator to the image of \(u_{\vartheta,j}\) by \(\exp(\dim_{\C} H_g(W_j)\cdot r\cdot\cl(\ell))\).  For \(1 \le j \le m\), \(e_1 = e_0\) and \(\mathcal F\) the image of \(u_{\vartheta,j}\), so that \(r' = r\), the proof deduces from Theorem~\ref{thm:denominators} that every real \(\cl(\ell) \ge \cl_\ell\log\ell\) clears the projection at \((\iota, \vartheta, j)\) in the sense of Definition~\ref{l1-def:clears}, provided \(\vartheta\) is auxiliary with ramification at most \(\mathrm{tw}_\ell\) and every eigensystem occurring in a nonzero good form on \(W_m\) has a main summand, for the \(j\)-th descent pair of the trivial twist, whose twist by \(\hat\vartheta\) has Selmer bound \(\mathrm{tw}_\ell\).  Chapter~\ref{tw-chap} chooses an \(m\)-fold twist \(\theta_\iota\) for each \(\iota \mid \ell\), and at index \(j\) one takes \(\vartheta = \theta_\iota^j\).  Chapter~\ref{n3-chap} explains the local loss \(\loc_\ell\) and proves the bound for its sum over the primes (Theorem~\ref{n3-thm:local-loss}); Chapter~\ref{n1-chap} deduces Theorem~\ref{thm:denominators} from Theorem~\ref{n1-thm:eigenvalues}, which is taken from the proof.
+Fix \(1\le j\le m\).  By Theorem~\ref{l1-thm:compression}(b), for a twist \(\vartheta\) of modulus prime to \(\ell\), a real \(\cl(\ell)\) that clears the projection at \((\iota,\vartheta,j)\) bounds the \(\ell\)-adic norm, through \(\iota\), of the determinant of the compression of a comparison operator to the image of \(u_{\vartheta,j}\) by \(\exp(\dim_{\C} H_g(W_j)\cdot r\cdot\cl(\ell))\).  For \(e_1 = e_0\) and \(\mathcal F\) the image of \(u_{\vartheta,j}\), so that \(r' = r\), the proof deduces from Theorem~\ref{thm:denominators} that every real \(\cl(\ell) \ge \cl_\ell\log\ell\) clears the projection at \((\iota, \vartheta, j)\) in the sense of Definition~\ref{l1-def:clears}, provided \(\vartheta\) is auxiliary with ramification at most \(\mathrm{tw}_\ell\) and every eigensystem occurring in a nonzero good form on \(W_m\) has a main summand, for the \(j\)-th descent pair of the trivial twist, whose twist by \(\hat\vartheta\) has Selmer bound \(\mathrm{tw}_\ell\).  By Corollary~\ref{c2-cor:equal}, the good forms on \(W_m\) and \(W_j\) have the same Hecke eigensystems with the same multiplicities.  Chapter~\ref{tw-chap} chooses an \(m\)-fold twist \(\theta_\iota\) for each \(\iota \mid \ell\), and at index \(j\) one takes \(\vartheta = \theta_\iota^j\).
 
 \begin{leanremark}
 \raggedright In the Lean proof \cite{GL} (\nolinkurl{grh/src/}, with the namespace \texttt{New.} omitted), Definition~\ref{def:clearing-bound} is \texttt{Selmer.clearingBound}; Definitions~\ref{def:false-lift} and~\ref{def:denominator} are \texttt{DescentPair.falseLiftsAt} and \texttt{Selmer.DenominatorLe}; Definitions~\ref{def:aux-twist}, \ref{def:main-summand-like}, \ref{def:main-summand}, \ref{def:selmer-bound} and~\ref{def:lift-generator} are \texttt{Selmer.IsAuxTwist}, \texttt{Selmer.IsMainSummandLike}, \texttt{Selmer.IsMainSummand}, the existential closure in \(g_*, \zeta\) of \texttt{Selmer.HasDivisibleSelmerLengthLe}, and \texttt{Selmer.IsLiftGenerator}; Theorem~\ref{thm:denominators} is \texttt{Selmer.denominatorLe\_clearingBound}; and the bound by \(B\) behind Problem~\ref{pr:budget-sum} is \texttt{Selmer.sum\_clearingBound\_add\_padicValNat\_le}.
+
+The eigenvalue input is \texttt{Selmer.exists\_operator\_ellVal\_le\_liftValuationBound} in \nolinkurl{DenominatorBound.lean}.  The bounds on \(X_{\mathrm{odd}}\) and \(C_1\) are in \nolinkurl{FitTwistsExist.lean}, lines 157--171 and 212--223.
 \end{leanremark}
 
 \section*{Hints}
@@ -234,8 +239,8 @@ Fix \(1\le j\le m\).  By Theorem~\ref{l1-thm:compression}(b), for a twist \(\var
 \item[\ref{pr:trivial-aux}] Compute the inverse avatar of the trivial character and try the trivial finite idele character in (b).
 \item[\ref{pr:rank-one}] For (ii), a lattice of a character is the character itself.
 \item[\ref{pr:budget}] Use \(r' \ge 1\) and \(t' \le t\).
-\item[\ref{pr:negligible}] Use \(\log n \le n - 1\) and the geometric series \(\sum_{n \ge 2} (n - 1)2^{-n} = 1\).  For the second bound use the prime factorization of \(\mathcal N\).
-\item[\ref{pr:budget-sum}] Sum the four terms of \(\cl_\ell\) separately.  For \(\loc_\ell\) use Theorem~\ref{n3-thm:local-loss}; for \(\mathrm{tw}_\ell\), Problem~\ref{pr:negligible}; for \(\varepsilon_\ell\), \(n_\ell\) and \(\val_\ell(C_1)\), the inequality \(\sum_{\ell \in P_0} \val_\ell(n)\log\ell \le \log n\) for an integer \(n \ge 1\), with the bound for \(X_{\mathrm{odd}}\) of Definition~\ref{def:clearing-bound}.
+\item[\ref{pr:negligible}] Compare with \(\sum_{n\ge 2}(n-1)2^{-n}\).  Use prime factorization for \(\mathcal N\).
+\item[\ref{pr:budget-sum}] Use Problem~\ref{pr:negligible} for the twist term.  For the other terms use \(\sum_{\ell\in P_0}\val_\ell(n)\log\ell\le\log n\) for integers \(n\ge 1\).
 \end{description}
 
 \begin{thebibliography}{GL}

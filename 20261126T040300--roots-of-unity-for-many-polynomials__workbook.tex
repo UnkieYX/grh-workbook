@@ -4,7 +4,6 @@
 \usepackage{xr-hyper}
 \usepackage[hidelinks]{hyperref}
 \externaldocument[tw-]{20261126T031000--twists-with-few-congruences__workbook}
-\externaldocument[w2-]{20261126T060600--lengths-as-values-of-polynomials__workbook}
 
 % Chapter number; \ref{chap} gives it.
 \newcounter{chap}
@@ -40,9 +39,9 @@
 Valuations on \(\Ql\) \cite[Ch.~II]{Ne}; roots of unity of prime power order \cite[Ch.~1--2]{Wa}.  No earlier chapter.
 
 \medskip
-Chapter~\ref{tw-chap}, \emph{Twists with few congruences}, describes how the proof bounds Selmer lengths and the valuations of ratios of Hecke \(L\)-values at each prime \(\ell\) through values of polynomials at points \((\zeta_w - 1)_w\), with the \(\zeta_w\) of \(\ell\)-power order.  Suppose finitely many integral polynomials have starting points whose coordinates have valuation at least a fixed rational \(\rho > 0\), and the sum of their starting valuations is bounded.  Can one replace all the points by one tuple \((\zeta_w - 1)_w\) while increasing each valuation by at most a prescribed \(\varepsilon > 0\)?  Theorem~\ref{thm:roots} gives a level depending only on the prime, the bound on the number of variables, \(\rho\), the sum bound and \(\varepsilon\).  Corollary~\ref{pr:powers} treats the first \(m\) powers simultaneously.
+In Chapter~\ref{tw-chap}, \emph{Twists with few congruences}, one twist must bound both Selmer lengths and valuations of ratios of Hecke \(L\)-values.  Suppose finitely many integral polynomials have starting points whose coordinates have valuation at least \(\rho > 0\), and the sum of their starting valuations is bounded.  Can one replace all the points by a single tuple \((\zeta_w - 1)_w\), with the \(\zeta_w\) of \(\ell\)-power order, while increasing each valuation by at most a prescribed \(\varepsilon > 0\)?
 
-Throughout, \(\ell\) is a prime, \(\val\) is the valuation of \(\Ql\) with \(\val(\ell) = 1\) and \(\val(0) = \infty\), \(\lVert y\rVert = \ell^{-\val(y)}\), and \(\Zl = \{y : \val(y) \ge 0\}\).  For \(h \ge 0\) put
+Throughout, \(\ell\) is a prime, \(\val\) is the valuation of \(\Ql\) with \(\val(\ell) = 1\) and \(\val(0) = \infty\), \(\lVert y\rVert = \ell^{-\val(y)}\), and \(\Zl = \{y : \val(y) \ge 0\}\).  For \(h \ge 0\) write
 \[
   \rho_h := 1/\varphi(\ell^h),
 \]
@@ -76,11 +75,13 @@ Hence \(v_\rho(g_1g_2) = v_\rho(g_1) + v_\rho(g_2)\), and \(\rho \mapsto v_\rho(
 Let \(\ell = 3\) and \(g = Y^2 + 3Y + 3\).  Then \(v_\rho(g) = \min(1, 2\rho)\), and for \(\zeta\) of order \(3^h\) the valuation \(\val(g(\zeta - 1))\) is \(\infty\) if \(h = 1\) and \(2\rho_h = v_{\rho_h}(g)\) if \(h \ge 2\).
 \end{problem}
 
-We bound the root counts on the radii \(\rho_h \le \rho\), each weighted by \(\rho_h\).  For a rational \(\rho > 0\) and an integer \(h_0 \ge 1\), let \(H(\rho, h_0)\) be the set of \(h\) with \(1 \le h \le h_0\) and \(\rho_h \le \rho\).
+We bound the root counts on the radii \(\rho_h \le \rho\), each weighted by \(\rho_h\).  For a rational \(\rho > 0\) and an integer \(h_0 \ge 1\), denote by \(H(\rho, h_0)\) the set of \(h\) with \(1 \le h \le h_0\) and \(\rho_h \le \rho\).
 
 \begin{problem}\label{pr:few-radii}
 \(\sum_{h \in H(\rho, h_0)} \# R_{\rho_h}(g) \cdot \rho_h \le v_\rho(g)\).
 \end{problem}
+
+The threshold \(\delta/(h+1)\) allows an averaging cost of \(h+1\) times the weighted root count \(\#R_{\rho_h}(g)\rho_h\) at level \(h\).
 
 \begin{problem}\label{pr:pigeon}
 Let \(\delta > 0\) and \(\beta \ge 0\) (in this sheet \(\beta\) is a real bound), with \(\beta < \delta \sum_{h \in H(\rho, h_0)} 1/(h + 1)\).  If \(v_\rho(g) \le \beta\), then some \(h \in H(\rho, h_0)\) has \(\# R_{\rho_h}(g) \cdot \rho_h \le \delta/(h + 1)\).
@@ -120,7 +121,7 @@ For rational \(\rho > 0\), real \(\delta > 0\) and \(\beta \ge 0\), some \(h_0\)
 Let \(\rho > 0\) be rational, and \(\mathcal V\) and \(I\) finite sets.  For \(i \in I\) let \(F_i \in \Zl[X_j : j \in \mathcal V]\), and let \(x_i \in \Zl^\mathcal V\) be a point.  We seek one tuple of roots of unity that works for every \(i\).
 
 \begin{problem}\label{pr:one-coordinate}
-Fix \(j \in \mathcal V\), and assume \(\val(x_{ij}) \ge \rho\) for all \(i\) (the other coordinates are only integral).  With \(H(\rho,h_0) = \{1 \le h \le h_0 : \rho_h \le \rho\}\), let \(0 < \delta < 1\), \(\beta < \delta\sum_{h \in H(\rho, h_0)} 1/(h + 1)\), and \(\sum_i \val(F_i(x_i)) \le \beta\).  There is \(\zeta\) with \(\zeta^{\ell^{h_0}} = 1\) and \(\val(\zeta - 1) \le \rho\) such that, if the coordinate \(x_{ij}\) is replaced by \(\zeta - 1\) for every \(i\), each \(\val(F_i(x_i))\), and also their sum, grows by at most \(\delta\).
+Fix \(j \in \mathcal V\) with \(\val(x_{ij}) \ge \rho\) for all \(i\).  Let \(0 < \delta < 1\), \(\beta < \delta\sum_{h \in H(\rho, h_0)} 1/(h + 1)\), and \(\sum_i \val(F_i(x_i)) \le \beta\).  There is \(\zeta\) with \(\zeta^{\ell^{h_0}} = 1\) and \(\val(\zeta - 1) \le \rho\) such that replacing \(x_{ij}\) by \(\zeta - 1\) for every \(i\) increases each valuation \(\val(F_i(x_i))\) and their sum by at most \(\delta\).
 \end{problem}
 
 \begin{problem}\label{pr:all-coordinates}
@@ -131,20 +132,22 @@ Let \(0 < \delta < 1\), \(\#\mathcal V \cdot \delta \le 1\), \(\beta + 1 < \delt
 Let \(\ell = 3\), \(F_1 = X + Y\), \(F_2 = XY + 3\), \(F_3 = X^2 + 3X + 3\), with starting points \((3, 0)\), \((0, 3)\), \((0, 0)\), at which each \(F_i\) has valuation \(1\).  For \(\zeta = \zeta_{27}\), the common point \((\zeta - 1, \zeta^2 - 1)\) gives \(\val(F_i) = \tfrac19\) for \(i = 1, 2, 3\).
 \end{problem}
 
-The following theorem is proved by the problems of this section.  In Theorem~\ref{thm:roots}, the level \(h_0\) depends only on \(\ell, s_0, \rho, \beta, \varepsilon\).
+Successive coordinate replacements give a level that works for every family with the same bounds on the variable count and the sum of the starting valuations.
 
 \begin{theorem}\label{thm:roots}
-Let \(s_0 \ge 0\) be an integer, \(\rho > 0\) rational, \(\beta \ge 0\) and \(\varepsilon > 0\).  There is \(h_0\) with the following property.  Let \(\mathcal V\), \(I\) be finite sets with \(\#\mathcal V \le s_0\), let \(F_i \in \Zl[X_j : j \in \mathcal V]\) and \(x_i \in \Zl^\mathcal V\) for \(i \in I\), with \(\val(x_{ij}) \ge \rho\) for all \(i, j\) and \(\sum_i \val(F_i(x_i)) \le \beta\).  Then there are \(\zeta_j \in \Zl\), \(j \in \mathcal V\), with
+Let \(s_0 \ge 0\) be an integer, \(\rho > 0\) rational, \(\beta \ge 0\) and \(\varepsilon > 0\).  There is an integer \(h_0 \ge 1\) depending only on \(\ell, s_0, \rho, \beta, \varepsilon\).  Let \(\mathcal V\), \(I\) be finite sets with \(\#\mathcal V \le s_0\), let \(F_i \in \Zl[X_j : j \in \mathcal V]\) and \(x_i \in \Zl^\mathcal V\) for \(i \in I\), with \(\val(x_{ij}) \ge \rho\) for all \(i, j\) and \(\sum_i \val(F_i(x_i)) \le \beta\).  Then there are \(\zeta_j \in \Zl\), \(j \in \mathcal V\), with
 \[
-  \zeta_j^{\ell^{h_0}} = 1,\quad \val(\zeta_j-1)\le\rho
-     \quad(j\in\mathcal V),\qquad
-  \val\bigl(F_i((\zeta_j-1)_j)\bigr)
-     \le \val\bigl(F_i(x_i)\bigr)+\varepsilon \quad(i\in I).
+  \begin{gathered}
+    \zeta_j^{\ell^{h_0}} = 1,\quad \val(\zeta_j-1)\le\rho
+      \quad(j\in\mathcal V),\\
+    \val\bigl(F_i((\zeta_j-1)_j)\bigr)
+      \le \val\bigl(F_i(x_i)\bigr)+\varepsilon \quad(i\in I).
+  \end{gathered}
 \]
 \end{theorem}
 
 \medskip
-A twist will be used through its first \(m\) powers at once, so the roots of unity must also serve for \(\zeta_j^n - 1\), \(1 \le n \le m\).
+Problem~\ref{tw-pr:twist-from-roots} needs one tuple that bounds all the polynomial evaluations for \(1\le n\le m\).  It also uses Problem~\ref{tw-pr:inertia-sum}, where the valuations of \(\zeta_j^n-1\) bound the contributions at the two places of each tame pair and their finiteness ensures ramification.
 
 \begin{problem}\label{pr:root-of-x}
 Let \(n \ge 1\) and \(x \in \Zl\) with \(\val(x) \ge \rho\).  Some \(x' \in \Zl\) has \((1 + x')^n = 1 + x\) and \(\val(x') \ge \rho/n\).
@@ -155,20 +158,17 @@ Let \(0 < \rho < 1\), \(1 \le n \le m\), and let \(\zeta\) have \(\ell\)-power o
 \end{problem}
 
 \begin{problem}\label{pr:powers-table}
-Let \(\ell = 3\) and \(\Phi_3(Y) = Y^2 + Y + 1\).  The values \(\val(\Phi_3(\zeta_n^j))\) for \(j = 1, 2, 3\) are \(\tfrac13, \tfrac13, \infty\) for \(n = 9\); \(\tfrac19, \tfrac19, \tfrac13\) for \(n = 27\); and \(\tfrac1{27}, \tfrac1{27}, \tfrac19\) for \(n = 81\).  For \(m = 3\), \(\rho = 1/2\), one variable, \(F(X) = \Phi_3(1 + X)\), \(x = 0\) and \(\beta = 1\), no root of order \(9\) satisfies the conclusion of Corollary~\ref{pr:powers}, for any \(\varepsilon > 0\).
+Let \(\ell = 3\) and \(\Phi_3(Y) = Y^2 + Y + 1\).  The values \(\val(\Phi_3(\zeta_n^j))\) for \(j = 1, 2, 3\) are \(\tfrac13, \tfrac13, \infty\) for \(n = 9\); \(\tfrac19, \tfrac19, \tfrac13\) for \(n = 27\); and \(\tfrac1{27}, \tfrac1{27}, \tfrac19\) for \(n = 81\).  Write \(F(X) = \Phi_3(1 + X)\), so \(\val(F(0)) = 1\).  For \(m = 3\) and \(\rho = 1/2\), every root \(\zeta\) of order \(9\) has \(\val(\zeta - 1) = \rho/m\) and \(\val(F(\zeta^3 - 1)) = \infty\).
 \end{problem}
 
-Problems~\ref{pr:root-of-x} and~\ref{pr:powers-far} and Theorem~\ref{thm:roots} give the form used in Chapter~\ref{tw-chap}:
+Problem~\ref{pr:root-of-x} and Theorem~\ref{thm:roots} give the simultaneous bound used in Chapter~\ref{tw-chap}.
 
 \begin{corollary}\label{pr:powers}
-Let integers \(s_0 \ge 0\), \(m \ge 1\), a rational \(\rho > 0\), \(\varepsilon > 0\), a finite set \(I\) and numbers \(\beta_i \ge 0\), \(i \in I\), be given.  There is \(h_0\) such that, for every finite set \(\mathcal V\) with \(\#\mathcal V \le s_0\), all \(F_i \in \Zl[X_j : j \in \mathcal V]\) and all \(x_i \in \Zl^\mathcal V\) satisfying \(\val(x_{ij}) \ge \rho\) for every \(i, j\) and \(\val(F_i(x_i)) \le \beta_i\) for every \(i\), some \(\zeta_j\) with \(\zeta_j^{\ell^{h_0}} = 1\) and \(\val(\zeta_j - 1) \le \rho/m\) satisfy
+Let integers \(s_0 \ge 0\), \(m \ge 1\), a rational \(\rho > 0\), \(\varepsilon > 0\) and a finite list \((\beta_i)_{i \in I}\) of nonnegative real numbers be given.  There is an integer \(h_0 \ge 1\) depending only on these parameters and \(\ell\).  Let \(\mathcal V\) be any finite set with \(\#\mathcal V \le s_0\).  For each \(i \in I\), let \(F_i \in \Zl[X_j : j \in \mathcal V]\) and \(x_i \in \Zl^\mathcal V\) satisfy \(\val(F_i(x_i)) \le \beta_i\) and \(\val(x_{ij}) \ge \rho\) for every \(j \in \mathcal V\).  Then some \(\zeta_j\) with \(\zeta_j^{\ell^{h_0}} = 1\) and \(\val(\zeta_j - 1) \le \rho/m\) satisfy
 \[
   \val\bigl(F_i((\zeta_j^n - 1)_j)\bigr) \le \val\bigl(F_i(x_i)\bigr) + \varepsilon \qquad (i \in I,\ 1 \le n \le m).
 \]
 \end{corollary}
-
-\medskip
-The exercises derive Theorem~\ref{thm:roots} and Corollary~\ref{pr:powers} from the stated prerequisites and the divergence of the harmonic series.  Chapter~\ref{w2-chap} states the polynomial input, and Chapter~\ref{tw-chap} uses Corollary~\ref{pr:powers} to construct the twist and bound its powers.
 
 \begin{leanremark}
 \raggedright In the Lean proof \cite{GL}, Theorem~\ref{thm:roots} is \texttt{New.Selmer.exists\_rootsOfUnity\_ellVal\_eval\_le\_add} (\nolinkurl{New/Congruences/Selmer/RootsOfUnity.lean}); two one-variable steps, used in Problems~\ref{pr:pigeon} and~\ref{pr:one-variable}, are \texttt{New.Selmer.exists\_card\_rootsOfValuation\_mul\_le} and \texttt{New.Selmer.exists\_rootOfUnity\_eval\_le\_gaussVal\_add} in the same file; the form for powers, Corollary~\ref{pr:powers}, is \texttt{New.Selmer.exists\_rootsOfUnity\_ellVal\_eval\_le} (\nolinkurl{New/Congruences/Selmer/GeneralTheorem.lean}).  The truncated valuation \(\max(\val, 0)\) is \nolinkurl{New.ellVal}.  The polynomial input and the use of the first \(m\) powers of one twist are \nolinkurl{New.Selmer.exists_twistPolynomials} (\nolinkurl{New/Congruences/Selmer/Line.lean}) and the proof of \nolinkurl{New.Selmer.exists_anticyclotomic_twist} (\nolinkurl{New/Congruences/Selmer/GeneralTheorem.lean}).  The passage from a Stickelberger value to a bound on a Hecke \(L\)-value ratio uses \nolinkurl{New.Selmer.exists_stickelbergerSystem_ellVal_ratio_le} (\nolinkurl{New/Congruences/Selmer/LValueSystems.lean}).
@@ -192,7 +192,7 @@ The exercises derive Theorem~\ref{thm:roots} and Corollary~\ref{pr:powers} from 
 
 \subsection*{Section~\ref{sec:several}}
 \begin{description}
-\item[\ref{pr:one-coordinate}] Apply Problem~\ref{pr:one-variable} to the product of the one-variable polynomials \(g_i(Y)\) obtained by freeing the coordinate \(j\); compare the old and new values of each factor with its Gauss valuation at \(\rho_h\).
+\item[\ref{pr:one-coordinate}] Apply Problem~\ref{pr:one-variable} to the product of the one-variable polynomials \(g_i(Y)\) obtained by freeing the coordinate \(j\); by Problem~\ref{pr:at-point}, both the old and the new valuations of each factor lie above its own Gauss valuation at \(\rho_h\).
 \item[\ref{pr:all-coordinates}] Induction on the number of coordinates moved, with Problem~\ref{pr:one-coordinate}, keeping the running sum at most \(\beta + 1\).  For Theorem~\ref{thm:roots} take \(\delta = \min(\varepsilon, 1)/(s_0 + 2)\) and \(h_0\) from Problem~\ref{pr:harmonic} with \(\beta + 1\) in place of \(\beta\).
 \item[\ref{pr:two-coordinates}] Factor \(F_1\) and \(F_3\) at the point; Problem~\ref{pr:radius}.
 \item[\ref{pr:root-of-x}] The roots of \((1 + Y)^n - 1 - x\) have product \(\pm x\).
