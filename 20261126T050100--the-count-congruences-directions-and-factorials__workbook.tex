@@ -3,12 +3,10 @@
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{xr-hyper}
 \usepackage[hidelinks]{hyperref}
-\externaldocument[ip-]{20261124T214600--the-isotropic-plane__workbook}
 \externaldocument[pf-]{20261125T013700--pairings-on-a-formal-group-of-height-two__workbook}
 \externaldocument[ob-]{20261126T040100--spaces-forms-and-twists__workbook}
 \externaldocument[da-]{20261126T030300--the-data__workbook}
 \externaldocument[dl-]{20261126T030500--divisibility-of-the-composite-lift__workbook}
-\externaldocument[d2-]{20261126T050200--one-lift-at-a-small-non-split-prime__workbook}
 
 % Chapter number; \ref{chap} gives it.
 \newcounter{chap}
@@ -49,9 +47,9 @@
 Chapter~\ref{pf-chap}, \emph{Pairings on a formal group of height two}: Problems~\ref{pf-pr:gamma} and~\ref{pf-pr:exp-integral}, and Section~\ref{pf-sec:count} entire; Problem~\ref{pf-pr:mixed}.  Legendre's formula \(\val(n!) = (n - s_p(n))/(p-1)\), with \(s_p(n)\) the sum of the base-\(p\) digits of \(n\).  Determinants over a commutative ring; the field \(\C_p\), its ring of integers \(\Op\), and the valuation \(\val\) with \(\val(p) = 1\) (Chapter~\ref{ob-chap}).
 
 \medskip
-In Chapter~\ref{dl-chap} the bound for one lift, the first part of input~(iii) of Section~\ref{dl-sec:chain} (Theorem~\ref{d2-thm:stage}(a)), rests on a bound for the jets of a series in the normal form along products of minors, stated in Theorem~\ref{pf-thm:count}.  For the marks at exceptional primes \(p < x_1\) (Section~\ref{dl-sec:exceptional}) the proof \cite{GL} needs it in a stronger form, in which the columns of height one at some places are removed from the prediction and paid for by powers of \(p\) on the rows.  This sheet proves the bound for two places and states the general count with charges.  How much of the credit \(\gamma_p n\) of a jet of order \(n\), from the factorials and the rescaling by \(\varpi\), survives the couplings between a place and its partners?
+The bound for one lift in Section~\ref{dl-sec:chain} uses Theorem~\ref{pf-thm:count}, which bounds jets of a series in the normal form along products of minors.  For marks at exceptional primes \(p < x_1\) (Section~\ref{dl-sec:exceptional}), the count removes the columns of height one at marked places from the prediction and pays for their pairings with powers of \(p\) on the rows.  How much of the factorial credit survives the couplings between a place and its partners?
 
-Throughout, \(d \equiv 7 \pmod 8\) is a prime, \(K = \Q(\sqrt{-d})\), \(p\) is a prime with \(\chi_K(p) = (\frac{p}{d}) \ne 1\), and \(c_p\), \(I_p\), \(I_p^\circ\), \(\rho(d,p)\) are as in Section~\ref{pf-sec:count}: \(c_p = 1/2\) if \(p = d\) and \(1\) otherwise, \(I_p^\circ\) is the set of \(e \ge 0\) with \(p = d\), or \(\chi_K(p) = -1\) and \(e\) odd, \(I_p = I_p^\circ \smallsetminus \{0\}\), and \(\rho(d,p) = c_p/(p^2 - 1)\) for \(p\) inert, \(c_p/(p-1)\) for \(p = d\).  As in Chapter~\ref{dl-chap}, \(\gamma_p = c_p\sum_{e \in I_p} p^{-e}\); Problem~\ref{pr:gamma-sum} shows \(\gamma_p = 1/(p-1) - \rho(d,p)\).  Let \(\pi_p := p\) if \(p \ne d\), and \(\pi_p := \eta(\sqrt{-d})\) if \(p = d\), for a fixed ring map \(\eta\colon \C \to \C_p\); so \(\val \pi_p = c_p\).  Integral series and jets \((Q(\partial)G)(0)\) are as in Section~\ref{pf-sec:count}.
+Throughout, \(d \equiv 7 \pmod 8\) is a prime, \(K = \Q(\sqrt{-d})\), \(p\) is a prime with \(\chi_K(p) = (\frac{p}{d}) \ne 1\), and \(c_p\), \(I_p\), \(I_p^\circ\), \(\rho(d,p)\) are as in Section~\ref{pf-sec:count}: \(c_p = 1/2\) if \(p = d\) and \(1\) otherwise, \(I_p^\circ\) is the set of \(e \ge 0\) with \(p = d\), or \(\chi_K(p) = -1\) and \(e\) odd, \(I_p = I_p^\circ \smallsetminus \{0\}\), and \(\rho(d,p) = c_p/(p^2 - 1)\) for \(p\) inert, \(c_p/(p-1)\) for \(p = d\).  As in Chapter~\ref{dl-chap}, write \(\gamma_p = c_p\sum_{e \in I_p} p^{-e}\).  For a fixed ring map \(\eta\colon \C \to \C_p\), write \(\pi_p = p\) if \(p \ne d\) and \(\pi_p = \eta(\sqrt{-d})\) if \(p = d\), so \(\val \pi_p = c_p\).  Integral series and jets \((Q(\partial)G)(0)\) are as in Section~\ref{pf-sec:count}.
 
 \section{Two places and one row}\label{sec:model}
 
@@ -235,8 +233,6 @@ For \(\Phi' = \varnothing\) and \(\ch = 0\) it gives Theorem~\ref{pf-thm:count} 
 \begin{leanremark}
 \raggedright In the Lean proof \cite{GL}, Theorem~\ref{thm:count-charges} is \tl{New.\allowbreak Parameters.\allowbreak norm\_jet\_minorProd\_le\_of\_charges} in \tl{grh/src/New/Derivatives/Divisibility/Count.lean}, stated as an upper bound for the norm of the jet, for diagrams \(\kappa\) on \(\Phi \times \N\); this sheet takes \(\kappa(\tau, 0) = 0\) (when \(n > 0\), columns of height \(0\) would count among the low columns).  In the same file, erasure, the predicted divisibility and the sum of the charges over the boxes are \tl{eraseHeightOne}, \tl{predictedDivisibility} and \tl{fillingCharge}; the multiplier is \tl{jet\_columnDetProd\_subst}; the divisibility of the substituted couplings, exempt pairs included, is \tl{dvd\_subst\_coupling\_directionSubst\_of\_charges}; and the identity of Problem~\ref{pr:deduction} is \tl{mul\_tsum\_deductionAt}.  In \tl{NullFrames.lean}, \(\mathrm{ded}_{e,\tau}\) is \tl{deductionTerm} with no marked places, and the change of directions with its determinant bound is \tl{exists\_newDirection\_dvd}.  The integrality through degree \(\lvert\beta\rvert\) is \tl{HasNormalForm.\allowbreak norm\_coeff\_subst\_le\_one} in \tl{NormalForm.lean}.
 \end{leanremark}
-
-This sheet has proved the two-place bounds, without marking and with place \(1\) marked (Problems~\ref{pr:model-count} and~\ref{pr:model-charges}); Theorem~\ref{thm:count-charges} is read from the proof.  Chapter~\ref{d2-chap} uses the normal form of the jet series of a standard datum and the uncharged count to bound the kernel of one lift; the charged count enters the estimate at a mark of an exceptional prime \(p < x_1\) \cite{GL}.
 
 \section*{Hints}
 
