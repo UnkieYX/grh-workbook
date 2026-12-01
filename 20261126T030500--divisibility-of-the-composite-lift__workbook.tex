@@ -63,7 +63,7 @@ Chapter~\ref{da-chap}: the parameters, the field \(E\) and its places (Section~\
 We use the asymptotic conventions of Chapter~\ref{da-chap}.
 
 \medskip
-Along an admissible family with \(x\ggg1\), write \(L=\log b\), so \(U=faL^3\) (Section~\ref{da-sec:amounts}).
+For the data, write \(L=\log b\), so \(U=faL^3\) (Section~\ref{da-sec:amounts}).
 For the application to Theorem~A, we show that for every prime \(p\) and every ring map \(\eta\colon\C\to\C_p\) there is a submodule of the integral ramified source forms on which \(B_{\vartheta,\Psi}\) has valuation at least \(\gain(p)-\err(p)\), with the gain of Section~\ref{sec:gain}, for every twist \(\vartheta\) with \(p\nmid\Nm Q_\vartheta\) and every chain datum \(\Psi\) for it.  Its colength divides \(p^l\) for an integer \(0\le l\le\err(p)D_X\), where \(D_X=\dim_\C S\).  For every finite set \(A\) of natural numbers, \(\sum_{p\in A}\err(p)\log p\le U\).  We follow the four cases of the proof.
 \begin{itemize}
 \item Read from the proof: the expansion of a chain datum into a weak one (Definition~\ref{def:weak} and Theorem~\ref{thm:plain}) and inputs~(i) and~(ii) of Section~\ref{sec:chain}.
@@ -73,7 +73,7 @@ For the application to Theorem~A, we show that for every prime \(p\) and every r
 
 \section{The gain at a prime}\label{sec:gain}
 
-We use \(q_0\), \(d\), \(K\), \(\chi_K\), \(q_1\), \(E\), \(\Phi\), \(f\), \([\nu]\) for \(\nu\) prime to \(q_1\), the partner \([-n]\sigma\) for \(n\) prime to \(q_1\), \(\Phi_a\), \(\Phi_b\), the weight \(\kappa\) and \(\sfin\) as in Chapter~\ref{da-chap}; recall that \(a/x_1 \le \kappa(\sigma) \le b\) (Problem~\ref{da-pr:weights}) and \(b\le a=xb\) (Definition~\ref{da-def:data}(1)), that \(\Phi_a=\mathrm{cl}_{q_0}^{-1}(1)\) (Section~\ref{da-sec:field}), and that \(q_1\) is \(q_0\) times a product of powers of \(2\) and \(3\).  The parameters satisfy \(d\equiv q_0/2-1\pmod{q_0}\) (Problem~\ref{da-pr:class}).
+We use \(q_0\), \(d\), \(K\), \(\chi_K\), \(q_1\), \(E\), \(\Phi\), \(f\), \([\nu]\) for \(\nu\) prime to \(q_1\), the partner \([-n]\sigma\) for \(n\) prime to \(q_1\), \(\Phi_a\), \(\Phi_b\), the weight \(\kappa\) and \(\sfin\) as in Chapter~\ref{da-chap}; recall that \(a/x_1 \le \kappa(\sigma) \le b\) (Problems~\ref{da-pr:chain} and~\ref{da-pr:weights}) and \(b\le a=xb\) (Definition~\ref{da-def:data}(1)), that \(\Phi_a=\mathrm{cl}_{q_0}^{-1}(1)\) (Section~\ref{da-sec:field}), and that \(q_1\) is \(q_0\) times a product of powers of \(2\) and \(3\).  The parameters satisfy \(d\equiv q_0/2-1\pmod{q_0}\) (Problem~\ref{da-pr:class}).
 
 \begin{problem}\label{pr:qone-split}
 Every prime dividing \(q_1\) splits in \(K\).  Hence a prime \(p\) with \(\chi_K(p) \ne 1\) is prime to \(q_1\), and \([-p^e]\) is the place of the class of \(-p^e\).
@@ -131,7 +131,7 @@ Let \(q_0 = 18480\) and let \(p\) be a prime not dividing \(q_0\).  If \(o_p\) i
 Let \(o \ge 0\) be an integer.  If every collision \((\tau, e)\) outside \(\Phi'\) has \(e \ge o\), then \(C_p(\Phi') \le 2fa/p^o\).
 \end{problem}
 
-We have \(m\ge2\) and \(m\asymp\sqrt x\) (Definition~\ref{da-def:data}(2) and Problem~\ref{da-pr:m-big}).  Along the family \(L\to\infty\) and \(L^2=o(m)\) by Problem~\ref{da-pr:chain}.
+We have \(m\ge2\) and \(m\asymp\sqrt x\) (Definition~\ref{da-def:data}(2) and Problem~\ref{da-pr:m-big}).  Also \(L\to\infty\) and \(L^2=o(m)\) by Problem~\ref{da-pr:chain}.
 
 \begin{problem}\label{pr:non-exceptional}
 Let \(p < x_1\) be a prime with \(\chi_K(p) \ne 1\) that is not exceptional.  Then \(m\, C_p(\varnothing) \le L_p\).
@@ -252,7 +252,7 @@ For every finite set \(A\) of natural numbers, \(\sum_{p \in A} \loss(p)\log p \
 \end{problem}
 
 \begin{problem}\label{pr:final}
-Along the family, \(faL^2(1+\log x_1)^2=o(U)\).
+\(faL^2(1+\log x_1)^2=o(U)\).
 \end{problem}
 
 \section{The theorem}\label{sec:theorem}
@@ -324,7 +324,7 @@ The chain expansion is in ChainDatumExpansion, line 357, and inputs (i) and (ii)
 \item[\ref{pr:pm-one}] \(mc \le p + 1 \le 2p\).
 \item[\ref{pr:term}] Problem~\ref{pr:pm-one}, or \(c = p\).
 \item[\ref{pr:harmonic}] Sum over the integers \(c\) in Problem~\ref{pr:term}, and add the contribution at \(N\).
-\item[\ref{pr:final}] Use \((\log x_1)^2=o(L)\) from the family conditions.
+\item[\ref{pr:final}] Use \((\log x_1)^2=o(L)\) from Problem~\ref{da-pr:chain}.
 \end{description}
 
 \begin{thebibliography}{GL}

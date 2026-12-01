@@ -52,7 +52,7 @@
 \refstepcounter{chap}\label{chap}
 
 \paragraph{Prerequisites.}
-Chapter~\ref{da-chap}: the scales, ranks and weights, in particular \(x_1 \mid a\) and, for \(x\ggg1\) along an admissible family, \(a/x_1 \le \kappa(\tau) \le b\) (Problem~\ref{da-pr:weights}).  Chapter~\ref{ob-chap}: the gap \(\Delta\), the weights \(\kappa_j\) (Section~\ref{ob-sec:weights}), the integral vacuum (Section~\ref{ob-sec:vacuum}), the diagram of the data (Definition~\ref{ob-def:diagram}), and the valuation \(\val\) and the ring \(\Oc_\eta\) defined just before its first numbered section.  Chapter~\ref{dl-chap}: \(c_p\), \(I_p\), \(\sfp\), \(\gain(p)\) (Section~\ref{dl-sec:gain}), collisions and \(C_p(\Phi')\) (Section~\ref{dl-sec:collisions}), the credit \(\gamma_p\) of a box (Section~\ref{dl-sec:chain}); the gauge \(\nb{\omega}_g\) of a Weyl vector is that of Definition~\ref{ob-def:gauge}.  Chapter~\ref{d1-chap}: diagrams, \(\bo\), \(\bl\), \(\bb\), \(\lvert\beta\rvert\) (Definition~\ref{d1-def:diagram}), the erased diagram \(\beta \smallsetminus \Phi'\) (Definition~\ref{d1-def:erase}) and the predicted divisibility \(\Dc(\beta)\) (Definition~\ref{d1-def:predicted}).  Chapter~\ref{pf-chap}, Section~\ref{pf-sec:count}: the exponent set \(I_p^\circ\), couplings, the normal form, standard fillings, products of minors \(P_\mu\), and Theorem~\ref{pf-thm:count}.  Chapter~\ref{ss-chap}: the definite chain with its data (Section~\ref{ss-sec:theorem}); we write \(\Heis(y)\) for the finite Heisenberg translation by \(y\).  The residue field \(\bar{\mathbb F}_p\) of \(\Oc_{\C_p}\), which is infinite.
+Chapter~\ref{da-chap}: the scales, ranks and weights, in particular \(x_1 \mid a\) and, if \(x\le x_1\), \(a/x_1 \le \kappa(\tau) \le b\) (Problem~\ref{da-pr:weights}).  The data satisfy \(x\le x_1\) for \(x\) large by Problem~\ref{da-pr:chain}.  Chapter~\ref{ob-chap}: the gap \(\Delta\), the weights \(\kappa_j\) (Section~\ref{ob-sec:weights}), the integral vacuum (Section~\ref{ob-sec:vacuum}), the diagram of the data (Definition~\ref{ob-def:diagram}), and the valuation \(\val\) and the ring \(\Oc_\eta\) defined just before its first numbered section.  Chapter~\ref{dl-chap}: \(c_p\), \(I_p\), \(\sfp\), \(\gain(p)\) (Section~\ref{dl-sec:gain}), collisions and \(C_p(\Phi')\) (Section~\ref{dl-sec:collisions}), the credit \(\gamma_p\) of a box (Section~\ref{dl-sec:chain}); the gauge \(\nb{\omega}_g\) of a Weyl vector is that of Definition~\ref{ob-def:gauge}.  Chapter~\ref{d1-chap}: diagrams, \(\bo\), \(\bl\), \(\bb\), \(\lvert\beta\rvert\) (Definition~\ref{d1-def:diagram}), the erased diagram \(\beta \smallsetminus \Phi'\) (Definition~\ref{d1-def:erase}) and the predicted divisibility \(\Dc(\beta)\) (Definition~\ref{d1-def:predicted}).  Chapter~\ref{pf-chap}, Section~\ref{pf-sec:count}: the exponent set \(I_p^\circ\), couplings, the normal form, standard fillings, products of minors \(P_\mu\), and Theorem~\ref{pf-thm:count}.  Chapter~\ref{ss-chap}: the definite chain with its data (Section~\ref{ss-sec:theorem}); we write \(\Heis(y)\) for the finite Heisenberg translation by \(y\).  The residue field \(\bar{\mathbb F}_p\) of \(\Oc_{\C_p}\), which is infinite.
 We use the asymptotic conventions of Chapter~\ref{da-chap}.
 
 \medskip
@@ -135,7 +135,7 @@ In the model, at \(p = 3\) and \(\Phi' = \varnothing\) both sides of Problem~\re
 
 \section{The data}\label{sec:data}
 
-Along an admissible family with \(x\ggg 1\), let \(\beta\) be the diagram read at heights below \(n_{j+1}\), \(0\le j<m\), and let \(p<x_1\) be a prime with \(\chi_K(p)\ne1\).  Use the slack \(\varepsilon\) of Problem~\ref{pr:diagram} in the row comparisons.
+Let \(\beta\) be the diagram read at heights below \(n_{j+1}\), \(0\le j<m\), and let \(p<x_1\) be a prime with \(\chi_K(p)\ne1\).  Use the slack \(\varepsilon\) of Problem~\ref{pr:diagram} in the row comparisons.
 
 \begin{problem}\label{pr:errors}
 If \(p^e \ge x_1\), then both positive parts in the gain vanish.  For every \(\tau\),
@@ -227,7 +227,7 @@ Since \(mb=o(a)\) and \(\log b\to\infty\), the loss \(O(fb/p)\) of Problem~\ref{
 Let \(p\) be a prime.
 \begin{enumerate}
 \item[(a)] If \(\chi_K(p) \ne 1\), then for every ring map \(\eta\colon \C \to \C_p\), every twist \(\vartheta\), every \(j \ge 0\) and every standard datum \(\varphi\) of denominator \(1\) on \(\mathrm{Hom}(X_j, X_{j+1})\), \(\varphi\) multiplies gauges by at most \(p^{-\Dc_j(\varnothing)}\).
-\item[(b)] Along an admissible family with \(x\ggg1\), if \(p<x_1\) and \(\chi_K(p)\ne1\), then for every \(0\le j<m\) and every \(\Phi'\subseteq\Phi\),
+\item[(b)] For the data with \(x\ggg1\), if \(p<x_1\) and \(\chi_K(p)\ne1\), then for every \(0\le j<m\) and every \(\Phi'\subseteq\Phi\),
 \[
   \Dc_j(\Phi') \ \ge\ \frac{\gain(p)}{m} - C_p(\Phi') + c_p\, \#(\Phi_a \cap \Phi')\, \frac{a}{x_1} - \frac{fa(\log b)^2}{mp} .
 \]

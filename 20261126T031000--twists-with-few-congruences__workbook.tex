@@ -111,7 +111,7 @@ Let \(\Sigma_0\), \(g_0\), finitely many Selmer data over one coefficient ring \
 
 Problems~\ref{pr:psi-power}--\ref{pr:twist-from-roots} give Theorem~\ref{thm:small} for \(0 < \varepsilon < 1\).
 
-Fix a datum as in Definition~\ref{da-def:data}.  Let \(\Sigma_0\) be the set of places dividing \(\ell MN\), and let \(g_0\) be the tame generator at the fixed place above a chosen \(w_0 \nmid \ell\).  The proof applies Theorem~\ref{thm:small}, with \(\varepsilon = 2^{-\ell}\), to Selmer data on lattices in the given representations and to one Stickelberger system for each ramified critical pair and sign.  We use the notation of Chapters~\ref{da-chap} and~\ref{ob-chap} (\(f\), \(r\), \(t\), \(m\), \(b\), \(p_0\), \(p_1\), \(M = p_0p_1\), \(N\), the chosen places \(\mathcal M\), the order \(\mathcal N=\prod_{w\in\mathcal M}\#\mathrm{GL}_{rt}(k_w)\) of Section~\ref{ob-sec:chosen}, \(m\)-fold twists \(\vartheta\) whose powers \(\vartheta^j\) for \(1\le j\le m\) all ramify at every place of \(Q_\vartheta\) (Section~\ref{ob-sec:twists})), the critical pairs \(P = (\nu, z)\), their ratios \(R_P(\vartheta, \epsilon)\), \(\epsilon = \pm1\), and ramified pairs of Definition~\ref{ob-def:pair}, and the number of Definition~\ref{dp-def:clearing-bound},
+Fix choices satisfying items (1)--(6) of Definition~\ref{da-def:data} at \(x\).  Let \(\Sigma_0\) be the set of places dividing \(\ell MN\), and let \(g_0\) be the tame generator at the fixed place above a chosen \(w_0 \nmid \ell\).  The proof applies Theorem~\ref{thm:small}, with \(\varepsilon = 2^{-\ell}\), to Selmer data on lattices in the given representations and to one Stickelberger system for each ramified critical pair and sign.  We use the notation of Chapters~\ref{da-chap} and~\ref{ob-chap} (\(f\), \(r\), \(t\), \(m\), \(b\), \(p_0\), \(p_1\), \(M = p_0p_1\), \(N\), the chosen places \(\mathcal M\), the order \(\mathcal N=\prod_{w\in\mathcal M}\#\mathrm{GL}_{rt}(k_w)\) of Section~\ref{ob-sec:chosen}, \(m\)-fold twists \(\vartheta\) whose powers \(\vartheta^j\) for \(1\le j\le m\) all ramify at every place of \(Q_\vartheta\) (Section~\ref{ob-sec:twists})), the critical pairs \(P = (\nu, z)\), their ratios \(R_P(\vartheta, \epsilon)\), \(\epsilon = \pm1\), and ramified pairs of Definition~\ref{ob-def:pair}, and the number of Definition~\ref{dp-def:clearing-bound},
 \[
   \mathrm{tw}_\ell := (4f + 3)\, r\, \val_\ell(\mathcal N) + 2^{-\ell}.
 \]
@@ -136,7 +136,7 @@ The following example models the contribution of one general linear factor to \(
 
 \section{Regular families}\label{sec:regular}
 
-How do the local twists give a family with small ratios and denominators within the budget?  Work along an admissible family with \(x\ggg 1\).  Use Definitions~\ref{l5-def:small-ratios} and~\ref{l5-def:regular}, with \(B = U/(mk)\) and \(U = fa\log^3 b\) as in Definition~\ref{da-def:budget}.  Write \(\pr_{P,\vartheta}\) for the orthogonal projection onto \(\C\phi_{P,\vartheta}\) (Definition~\ref{l3-def:char-lift}).  Besides small inverse ratios, regularity asks for a budget \(\cl(\ell)\) that clears the good-form projection and gives
+How do the local twists give a family with small ratios and denominators within the budget?  Assume \(x\ggg 1\).  Use Definitions~\ref{l5-def:small-ratios} and~\ref{l5-def:regular}, with \(B = U/(mk)\) and \(U = fa\log^3 b\) as in Definition~\ref{da-def:budget}.  Write \(\pr_{P,\vartheta}\) for the orthogonal projection onto \(\C\phi_{P,\vartheta}\) (Definition~\ref{l3-def:char-lift}).  Besides small inverse ratios, regularity asks for a budget \(\cl(\ell)\) that clears the good-form projection and gives
 \[
   \bigl|\iota\langle\pr_{P,\vartheta}\Xi,\pr_{P,\vartheta}\Xi'\rangle\bigr|
     \le e^{\cl(\ell)},\qquad \sum_{\ell\in P_0}\cl(\ell)\le B
@@ -181,7 +181,7 @@ For the second application write \(\pr\) for projection to the line and \(\mu\) 
 Thus \(\cl(\ell)\) bounds the pairing cost as well as the clearing cost; for a zero lift the pairing is zero.  By Problem~\ref{dp-pr:budget-sum}, \(\sum_{\ell\in P_0}\cl(\ell)\le B\) for every finite set \(P_0\) of primes.
 
 \begin{theorem}\label{thm:regular}
-Along an admissible family, for \(x\ggg 1\) there is a regular family \(\theta = (\theta_\iota)\) of \(m\)-fold twists.
+For \(x\ggg 1\), there is a regular family \(\theta = (\theta_\iota)\) of \(m\)-fold twists.
 \end{theorem}
 
 \begin{leanremark}

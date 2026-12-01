@@ -58,10 +58,10 @@ How does a determinant comparison bound the prime-sum remainder?  Theorems~A and
 
 \section{The main inequality}\label{sec:main}
 
-Along an admissible family with \(x\ggg 1\), write \(L=\log b\), \(H=\main\), \(U=faL^3\) and \(F=UL\), where \(\main\) and \(\rem\) are the main amount and total remainder of Section~\ref{da-sec:amounts}.  Write \(D=\dim T\) and \(s_R=\dim S_{\mathrm{ram}}\) for the target and ramified source dimensions.
+Write \(L=\log b\), \(H=\main\), \(U=faL^3\) and \(F=UL\), where \(\main\) and \(\rem\) are the main amount and total remainder of Section~\ref{da-sec:amounts}.  Write \(D=\dim T\) and \(s_R=\dim S_{\mathrm{ram}}\) for the target and ramified source dimensions.
 For \(g\) in the finite group \(\bar G\), write \(A_g\colon S_{\mathrm{ram}}\to T\) for the normalized translate of the Poincar\'e map of Chapter~\ref{ta-chap}.  For \(z\in T\) and \(\sigma\in\operatorname{Aut}(\C)\), write \(\lVert z\rVert_\sigma^2\) for the squared length of its untwisted lift at the conjugate \(\sigma\) (Definition~\ref{ob-def:target-lattice}).
 
-For each such datum, Section~\ref{bp-sec:gram} supplies an admissible filling with a Bessel system at each infinite place, as required by Theorem~B.  We use the following bounds from Theorems~A, B and~C.
+For the choices at each \(x\), Section~\ref{bp-sec:gram} supplies an admissible filling with a Bessel system at each infinite place, as required by Theorem~B.  We use the following bounds from Theorems~A, B and~C.
 \begin{itemize}
 \item[(A1)] The set \(S_{\mathrm{short}}\) of integral forms \(\varphi\in S_{\mathrm{ram}}^{\mathrm{int}}\) with \(\lVert A_g\varphi\rVert_\sigma^2\le \exp(H-m\,\rem+F)\) for every \(g\) and \(\sigma\) spans \(S_{\mathrm{ram}}\) (Theorem~\ref{ta-thm:A}(a)).
 \item[(A2)] For finite \(J\subseteq\bar G\), every finite family drawn from \(\bigcup_{g\in J} A_g(S_{\mathrm{ram}}^{\mathrm{int}})\) has index at most \(2\,\#J\,s_R U\) (Theorem~\ref{ta-thm:A}(b)).
@@ -90,7 +90,7 @@ Problem~\ref{da-pr:main} gives \(H/F\to+\infty\), so \(H>0\) in this setting.  W
 \end{problem}
 
 \begin{theorem}[Main inequality]\label{thm:main}
-Along an admissible family, \((m\,\rem)_+\ll faL^4\).  In particular \(m\,\rem\le faL^5\) for \(x\ggg1\).
+For the data, \((m\,\rem)_+\ll faL^4\).  In particular \(m\,\rem\le faL^5\) for \(x\ggg1\).
 \end{theorem}
 
 \section{From the main inequality to the theorem}\label{sec:end}
@@ -102,7 +102,7 @@ How does the bound for \(\rem\) control the prime sum at the first scale?  Fix p
 \]
 where \(\Lambda\) is the von Mangoldt function, \((n/d)\) is the Legendre symbol, \(\varphi\) is Euler's totient, and \(c_{d,q}\) is the constant for which \(R_q(y)\to0\) (Problem~\ref{zr-pr:R-limit}).
 
-Along an admissible family, write \(u=\#\Phi_a\) and \(v=\#\Phi_b\).  The fibre count of Problem~\ref{gf-pr:fibres} gives \(f=\varphi(q_0)u\).  By Problem~\ref{da-pr:degree} and Definition~\ref{da-def:data}, \(0<u\le vL\).  Theorem~\ref{gf-thm:remainder} gives
+Write \(u=\#\Phi_a\) and \(v=\#\Phi_b\).  The fibre count of Problem~\ref{gf-pr:fibres} gives \(f=\varphi(q_0)u\).  By Problem~\ref{da-pr:degree} and Definition~\ref{da-def:data}, \(0<u\le vL\).  Theorem~\ref{gf-thm:remainder} gives
 \[
   \frac{\rem}{a} = v\bigl(R_{q_0}(x)-R_{q_0}(x_1)\bigr) + u R_1(x_1).
 \]
@@ -118,15 +118,15 @@ The first term may also be taken to be \(\varphi(q_0)L^6/m\) for \(x\ggg1\).
 The construction of the data chooses the level prime \(N\) using a prime window (Chapter~\ref{da-chap}, Problem~\ref{da-pr:window}).
 Fix \(0<\eta<1/100\) for the construction of Theorem~\ref{da-thm:existence}(i).  For \(q\in\{1,q_0\}\) and every fixed \(A>0\), Problem~\ref{zr-pr:R-limit}(ii) gives \(R_q(y)=O((\log y)^{-A})\) as \(y\to\infty\).
 
-A datum furnished by Theorem~\ref{da-thm:existence}(i) has \(\log x_1\ge x^{\eta/14}\) and, by Definition~\ref{da-def:data}(2), \(m\ge\sqrt x\).
+The choices at \(x\) in Theorem~\ref{da-thm:existence}(i) satisfy \(\log x_1\ge x^{\eta/14}\) and, by Definition~\ref{da-def:data}(2), \(m\ge\sqrt x\).
 
 \begin{problem}\label{pr:PNT}
 (i) For fixed \(\eta\) there is a threshold \(x_0'(\eta)\ge x_0(\eta)\) such that, for every integer \(x\ge x_0'(\eta)\) and real \(y\) with \(\log y\ge x^{\eta/14}\), one has \(\lvert R_q(y)\rvert\le x^{-2}\) for \(q\in\{1,q_0\}\).
-(ii) With these thresholds, Theorem~\ref{da-thm:existence}(ii) chooses \(\eta(x)\to0\) with \(x\ge x_0'(\eta(x))\) for all large integers.  This gives an admissible family indexed by those integers with \(\lvert R_q(x_1)\rvert\le x^{-2}\) for both moduli and \(m\ge\sqrt x\).
+(ii) With these thresholds, Theorem~\ref{da-thm:existence}(ii) chooses \(\eta(x)\to0\) with \(x\ge x_0'(\eta(x))\) for all large integers.  This gives data for all large integers \(x\) with \(\lvert R_q(x_1)\rvert\le x^{-2}\) for both moduli and \(m\ge\sqrt x\).
 \end{problem}
 
 \begin{problem}\label{pr:integers}
-For this family, \((R_{q_0}(x))_+\ll L^5/m+(1+L)x^{-2}=x^{-1/2+o(1)}\).
+For these data, \((R_{q_0}(x))_+\ll L^5/m+(1+L)x^{-2}=x^{-1/2+o(1)}\).
 \end{problem}
 
 \begin{problem}\label{pr:floor}
@@ -180,7 +180,7 @@ A form of the fixed-modulus estimate used in Problem~\ref{pr:PNT} is \path{New.e
 \begin{description}
 \item[\ref{pr:Rx}] Use Problem~\ref{gf-pr:dense} and \(f/v\le\varphi(q_0)L\).  Use \((m\,\rem)_+\ll faL^4\) for the \(O(L^5/m)\) term and \(m\,\rem\le faL^5\) for the explicit term.
 \item[\ref{pr:PNT}] Use Problem~\ref{zr-pr:R-limit}(ii) with \(A>28/\eta\).
-\item[\ref{pr:integers}] Apply Problem~\ref{pr:Rx} with the estimates of Problem~\ref{pr:PNT} and use \(L=x^{o(1)}\).
+\item[\ref{pr:integers}] Apply Problem~\ref{pr:Rx} with the estimates of Problem~\ref{pr:PNT} and use \(L=x^{o(1)}\) from Definition~\ref{da-def:data}(7).
 \item[\ref{pr:floor}] Subtract the integrals in Problem~\ref{zr-pr:R-limit}(i), using \(E_{d,q}(t)=O_{q,d}(t)\).
 \item[\ref{pr:reals}] Bound the \(o(1)\) of Problem~\ref{pr:integers} by \(0<\varepsilon'<\min(\varepsilon,1/2)\), then use Problem~\ref{pr:floor} and the bound on \(\lfloor y\rfloor^\alpha\).
 \item[\ref{pr:induced}] Compare Euler products for \(\operatorname{Re} s > 1\), then continue analytically.

@@ -54,7 +54,7 @@ where \(\log_3\) is the logarithm to base \(3\), with \(\lfloor\log_3 0\rfloor\)
 
 \section{Two requirements}\label{sec:two}
 
-The first requirement is size.  Multiplication by \([-1]\) maps \(\Phi_a\) bijectively onto \(\mathrm{cl}^{-1}(-1)\), so by Problem~\ref{gf-pr:fibres} the class of \(-1\) contains \(q_1/q_0\) places.  A datum (Chapter~\ref{c32-chap}) requires
+The first requirement is size.  Multiplication by \([-1]\) maps \(\Phi_a\) bijectively onto \(\mathrm{cl}^{-1}(-1)\), so by Problem~\ref{gf-pr:fibres} the class of \(-1\) contains \(q_1/q_0\) places.  Definition~\ref{c32-def:data}(3) requires
 \begin{equation}\label{eq:density}
   q_1/q_0 \le \#\Phi_b \log b ,
 \end{equation}
@@ -64,7 +64,7 @@ The second requirement concerns ratios of places.  For a natural number \(L\), a
 \[
   \mathrm{cl}_{q_{(\ell)}}(\tau/\sigma) = \varepsilon\,\ell^i \quad\text{and}\quad \mathrm{cl}_{q_{(\ell)}}(\tau'/\sigma) = \varepsilon'\ell^{i'} \quad\text{in } \Z/q_{(\ell)}\Z.
 \]
-A datum requires \(\Phi_b\) to be sparse for the primes up to \(kt\), where \(k = r+1-m\) and \(t = 5r\), with \(m\) the number of lifts and \(r\) the rank of the target (Chapter~\ref{c32-chap}).  In the divisibility argument of Chapter~\ref{c18-chap}, \(a/x_1<b\) for \(x\ggg1\) along every admissible family (Problem~\ref{c32-pr:chain}).  A \(b\)-place can then contribute less divisibility when its partner is also a \(b\)-place.  For \(p\le kt\) with \(p\nmid q_1\), sparsity excludes three \(b\)-places on a short run \(\sigma,[-p]^i\sigma,[-p]^{i'}\sigma\).
+For the choices at each \(x\), \(\Phi_b\) must be sparse for the primes up to \(kt\), where \(k = r+1-m\) and \(t = 5r\), with \(m\) the number of lifts and \(r\) the rank of the target (Chapter~\ref{c32-chap}).  In the divisibility argument of Chapter~\ref{c18-chap}, \(a/x_1<b\) for \(x\ggg1\) (Problem~\ref{c32-pr:chain}).  A \(b\)-place can then contribute less divisibility when its partner is also a \(b\)-place.  For \(p\le kt\) with \(p\nmid q_1\), sparsity excludes three \(b\)-places on a short run \(\sigma,[-p]^i\sigma,[-p]^{i'}\sigma\).
 
 \begin{problem}\label{pr:near-pairs}
 Let \(\Pc\) be sparse for the primes up to \(L\), and let \(\ell \le L\) be prime.  (i) Let \(v \in U_{q_{(\ell)}}\), and choose a sign \(\varepsilon_\mu\) for every integer \(\mu\).  Among any \(l_0\) consecutive integers \(\mu\), at most two have \(\varepsilon_\mu\ell^\mu v \in \mathrm{cl}_{q_{(\ell)}}(\Pc)\).  (ii) Let \(\ell \nmid q_1\) and \(0 < i < i' < l_0\).  For no \(\sigma\) are all three of \(\sigma\), \([-\ell]^i\sigma\), \([-\ell]^{i'}\sigma\) in \(\Pc\).
@@ -82,7 +82,7 @@ Deleting the progressions from a random set does better.
 Let \(o \ge 4\) be even, and let \(R \subseteq \Z/o\Z\) contain each element independently with probability \(\delta\).  (i) The expected number of pairs \((n, \eta)\) with \(\eta \notin \{0, o/2\}\) and \(n, n+\eta, n+2\eta \in R\) is \(o(o-2)\delta^3\).  (ii) Deleting one of \(n, n+\eta, n+2\eta\) for each such pair leaves a set with no three distinct points \(n, n+\eta, n+2\eta\), of expected size at least \(\delta o - \delta^3 o^2\).  For \(\delta \le (2o)^{-1/2}\) this is at least \(\delta o/2\).
 \end{problem}
 
-Along an admissible family, write \(o:=2^s\asymp x^{11}\) (Problem~\ref{c32-pr:T}).  Problem~\ref{pr:random-ap}(ii) guarantees density of order \(o^{-1/2}\asymp x^{-11/2}\).  For places indexed injectively modulo \(o\), \eqref{eq:density} requires density at least \(3l_0/\log b=x^{-o(1)}\) by Problems~\ref{c32-pr:l0} and~\ref{c32-pr:chain}.  The guaranteed density falls short of this requirement by a power of \(x\).  We now choose the exponents using lattice points on a sphere.
+For the data, write \(o:=2^s\asymp x^{11}\) (Problem~\ref{c32-pr:T}).  Problem~\ref{pr:random-ap}(ii) guarantees density of order \(o^{-1/2}\asymp x^{-11/2}\).  For places indexed injectively modulo \(o\), \eqref{eq:density} requires density at least \(3l_0/\log b=x^{-o(1)}\) by Problem~\ref{c32-pr:l0} and Definition~\ref{c32-def:data}(7).  The guaranteed density falls short of this requirement by a power of \(x\).  We now choose the exponents using lattice points on a sphere.
 
 \section{Behrend's construction}\label{sec:behrend}
 

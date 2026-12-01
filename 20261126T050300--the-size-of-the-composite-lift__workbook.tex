@@ -65,7 +65,7 @@ Exterior powers and the singular value decomposition of a complex matrix \cite[\
 We use the asymptotic conventions of Chapter~\ref{da-chap}.
 
 \medskip
-Along an admissible family with \(x\ggg1\), how large can \(B_{1,\Psi}\varphi\) be on every conjugate if \(\varphi\) is small?
+How large can \(B_{1,\Psi}\varphi\) be on every conjugate if \(\varphi\) is small?
 
 \section{The exponent}\label{sec:exponent}
 
@@ -73,7 +73,7 @@ Recall \(\sinf(j) = \log j! + j\log(M/\Omega)\) with \(\Omega = e^{\mathrm{CS}(d
 \[
   \Sigma = \sum_{p \in \Pi}\gain(p)\log p .
 \]
-Along the family we have \(x<x_1\) by Problem~\ref{da-pr:chain} and \(a/x_1\le\kappa(\tau)\le b\) by Problem~\ref{da-pr:weights}.  Since \(a=xb\) and \(x=o(b)\) (Definition~\ref{da-def:data}(1) and Problem~\ref{da-pr:chain}), we have \(\log a\le2\log b\) for \(x\ggg1\).  By Problem~\ref{da-pr:omega}, \(\log(M/\Omega)\asymp\log b\); in particular \(\log(M/\Omega)>0\), and \(\sinf(j)\ge0\) for every integer \(j\ge0\) since \(\log j!\ge0\).  Also \(\log(M\rd/2\pi)=\log(M/\Omega)+\mathrm{CS}(d)\ll\log b\).  By Definition~\ref{da-def:data}(6), \(\log N\ge L_-(\kappa,m,M,\log b)\).
+We have \(x<x_1\) by Problem~\ref{da-pr:chain} and \(a/x_1\le\kappa(\tau)\le b\) by Problem~\ref{da-pr:weights}.  Since \(a=xb\) and \(x=o(b)\) (Definition~\ref{da-def:data}(1) and Problem~\ref{da-pr:chain}), we have \(\log a\le2\log b\) for \(x\ggg1\).  By Problem~\ref{da-pr:omega}, \(\log(M/\Omega)\asymp\log b\); in particular \(\log(M/\Omega)>0\), and \(\sinf(j)\ge0\) for every integer \(j\ge0\) since \(\log j!\ge0\).  Also \(\log(M\rd/2\pi)=\log(M/\Omega)+\mathrm{CS}(d)\ll\log b\).  By Definition~\ref{da-def:data}(6), \(\log N\ge L_-(\kappa,m,M,\log b)\).
 
 Recall that \(\Phi\) is identified with \((\Z/q_1)^\times\), that \(\Phi_a\) consists of the places of class \(1\bmod q_0\), and that \(f=\#\Phi\) (Section~\ref{da-sec:field}).  By Problems~\ref{dl-pr:gain-zero} and~\ref{dl-pr:part-at-p}, and the sum over primes immediately after the latter,
 \[
@@ -164,7 +164,7 @@ Fix \(j < m\).  For \(\tau \in \Phi\) and \(0 \le i < n_j\) let
 the length of row \(i\), counted from \(0\), of the diagram at \(\tau\) formed by the columns of height less than \(n_{j+1}\).  We call these the \emph{row lengths of lift \(j\)}, drop \(j\) from the notation, and put \(\rs_j = \sum_{\tau \in \Phi}\sum_{0 \le i < n_j}\sinf(\row_\tau(i))\).
 \end{definition}
 
-Write \(G_f(V)\) for the group of finite adelic points of the unitary group of a space \(V\).  For \(j < m\), a translation \(\tr\), \(g \in G_f(X_j)\) and \(g' \in G_f(X_{j+1})\), consider the kernel of lift \(j\) of Section~\ref{d2-sec:kernel}, at the trivial twist and at the datum \(v_j(\tr)\) moved by \((g, g')\): a linear map from the Weyl vectors of the weight of \(X_j\) to those of \(X_{j+1}\), in which the values of forms lie.  We use the kernel bound \cite{GL}: \emph{on every conjugate this kernel multiplies Weyl norms by at most \(\exp(\rs_j/2+x^{O(1)})\)}.  Here \(L = a + 1\), \(t_0 = M/\Omega\) and besides \(\rs_j/2\) the exponent contains the logarithm of the vacuum bound, \(n_{\mathrm{c}}\log(2a + 4)\) and \(\sum_{\tau,i}\row_\tau(i)/(2L)\), and their sum is \(x^{O(1)}\) by Problem~\ref{da-pr:chain}.
+Write \(G_f(V)\) for the group of finite adelic points of the unitary group of a space \(V\).  For \(j < m\), a translation \(\tr\), \(g \in G_f(X_j)\) and \(g' \in G_f(X_{j+1})\), consider the kernel of lift \(j\) of Section~\ref{d2-sec:kernel}, at the trivial twist and at the datum \(v_j(\tr)\) moved by \((g, g')\): a linear map from the Weyl vectors of the weight of \(X_j\) to those of \(X_{j+1}\), in which the values of forms lie.  We use the kernel bound \cite{GL}: \emph{on every conjugate this kernel multiplies Weyl norms by at most \(\exp(\rs_j/2+x^{O(1)})\)}.  Here \(L = a + 1\), \(t_0 = M/\Omega\) and besides \(\rs_j/2\) the exponent contains the logarithm of the vacuum bound, \(n_{\mathrm{c}}\log(2a + 4)\) and \(\sum_{\tau,i}\row_\tau(i)/(2L)\), and their sum is \(x^{O(1)}\) by Definition~\ref{da-def:data}(7) and Problem~\ref{da-pr:chain}.
 
 \section{The chain}\label{sec:chain}
 
