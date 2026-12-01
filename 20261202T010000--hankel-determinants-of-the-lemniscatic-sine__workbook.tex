@@ -33,7 +33,7 @@ We use the Jacobi theta function of Section~\ref{ec-sec:theta}, the square-latti
 \section{One denominator for a Hankel determinant}\label{sec:finite}
 
 Which ideal clears all terms of the determinant at once?
-Write \(\sll(z)=\sum_{k\ge0}a_kz^k\) for the lemniscatic sine, \(A_k=k!a_k\), and
+Write \(\sll\) for the lemniscatic sine of Section~\ref{st-sec:lemniscate}, the inverse function of \(x\mapsto\int_0^x(1-t^4)^{-1/2}\,dt\), and write \(\sll(z)=\sum_{k\ge0}a_kz^k\), \(A_k=k!a_k\), and
 \[
  H_n=\det(a_{1+i+j})_{0\le i,j<n},\qquad H_0=1 .
 \]
@@ -41,10 +41,10 @@ Problem~\ref{st-pr:sl-series} gives \(\sll(z)=z-z^5/10+O(z^9)\) and \(a_k=0\) un
 For a Gaussian prime ideal \(\mathfrak p\) of norm \(q\), write
 \(w_q(k)=\sum_{e\ge1}\lfloor k/q^e\rfloor\) and \(\ff(k)=\prod_{\mathfrak p}\mathfrak p^{w_{N\mathfrak p}(k)}\), the factorial ideal of Section~\ref{od-sec:linear}.
 
+The functions \(X=\sll(z)\) and \(Y=\sll'(z)\) satisfy \(X'=Y\) and \(Y'=-2X^3\).  At \(p\equiv3\bmod4\), Theorem~\ref{st-thm:single}, applied to the integral formal parameter \(X\), gives \(v_p(A_k)\ge\sum_{e\ {\rm odd}}\lfloor k/p^e\rfloor\).
+
 \begin{problem}\label{pr:odd}
 For every odd prime \(p\) and \(\mathfrak p\mid p\), \(v_{\mathfrak p}(a_k)\ge-w_{N\mathfrak p}(k)\), with \(v_{\mathfrak p}(\mathfrak p)=1\).
-Use that \(X=\sll(z)\), \(Y=\sll'(z)\) satisfy \(X'=Y,\ Y'=-2X^3\).
-At \(p\equiv3\bmod4\), Theorem~\ref{st-thm:single} gives \(v_p(A_k)\ge\sum_{e\ {\rm odd}}\lfloor k/p^e\rfloor\) by taking the integral formal parameter \(X\).
 \end{problem}
 
 Write \(s_2(m)\) for the binary digit sum and \(B(u)=\sum_{j\ge0}\binom{2j}{j}u^j/(4j+1)\).  The inverse of \(\sll\) is \(\int_0^x(1-t^4)^{-1/2}\,dt=xB(x^4/4)\), by the binomial expansion.
@@ -53,12 +53,14 @@ Write \(s_2(m)\) for the binary digit sum and \(B(u)=\sum_{j\ge0}\binom{2j}{j}u^
 For \(m\ge0\), \(a_{4m+1}=[u^m]B(u)^{-(4m+1)}/(4^m(4m+1))\) and \(v_2(a_{4m+1})\ge-2m+s_2(m)\).  Deduce \(v_{(1+i)}(a_k)\ge-w_2(k)\).
 \end{problem}
 
+Indices in products such as the following start at zero.
+
 \begin{problem}\label{pr:ideal}
 For \(n\ge1\) write \(K_i=n+i\), \(0\le i<n\).  Then the integral ideal
 \[
  \mathfrak I_n=\frac{\prod_{i<n}\ff(K_i)}{\prod_{j<n}\ff(j)}
 \]
-satisfies \(H_n\mathfrak I_n\subseteq\Z[i]\).  Here and below indices in such products start at zero.
+satisfies \(H_n\mathfrak I_n\subseteq\Z[i]\).
 \end{problem}
 
 Write \(\chi=\chi_{-4}\), \(c_\chi=L'(1,\chi)/L(1,\chi)\) and \(\beta(n)=\tfrac12\sum_{j<n}\log N\ff(j)\).  Problem~\ref{od-pr:beta} gives \(\beta(n)=\tfrac14 n^2\log n-\tfrac14(\tfrac32+c_\chi)n^2+o(n^2)\), using the prime number theorem for the fixed modulus \(4\).
@@ -80,7 +82,7 @@ If \(H_m\ne0\), there is a unique monic \(Q\) of degree \(m\) with \(\ell(x^jQ)=
 \end{problem}
 
 \begin{problem}\label{pr:antidiagonal}
-If \(s\) is the first index with \(\ell(x^sQ)\ne0\), then \(s\ge m\) and \(H_{s+1}\ne0\).  Use the monic basis \(1,\ldots,x^{m-1},Q,xQ,\ldots,x^{s-m}Q\) of the polynomials of degree at most \(s\).
+If \(s\) is the first index with \(\ell(x^sQ)\ne0\), then \(s\ge m\) and \(H_{s+1}\ne0\).
 \end{problem}
 
 \begin{problem}\label{pr:recurrence}
@@ -105,7 +107,7 @@ For \(v=z/\varpi\) write
 Problems~\ref{ec-pr:jacobi-qp} and~\ref{ec-pr:jacobi-zero} give the simple zeros \((1+i)/2+\Z[i]\) of \(\vartheta\) and the laws \(\vartheta(v+1)=\vartheta(v)\), \(\vartheta(v+i)=e^{\pi-2\pi iv}\vartheta(v)\).
 
 \begin{problem}\label{pr:gaussian}
-Write \(G=F\sll\).  Then \(F(0)=1\) and \(F,G\) are entire.  Both \(|F(z)|e^{-T|z|^2}\) and \(|G(z)|e^{-T|z|^2}\) extend to continuous \(\Lambda\)-periodic functions.  Thus \(|F(z)|,|G(z)|\le Ce^{T|z|^2}\) for a fixed \(C\ge1\).
+Write \(G=F\sll\); it is the Weierstrass \(\sigma\)-function of \(\Lambda\), and \(F=\sigma/\sll\), so \(F^2=\sigma^2\wp\).  Then \(F(0)=1\) and \(F,G\) are entire.  Both \(|F(z)|e^{-T|z|^2}\) and \(|G(z)|e^{-T|z|^2}\) extend to continuous \(\Lambda\)-periodic functions.  Thus \(|F(z)|,|G(z)|\le Ce^{T|z|^2}\) for a fixed \(C\ge1\).
 \end{problem}
 
 \section{The size of the determinant}\label{sec:size}
@@ -152,7 +154,7 @@ Hence
 \end{problem}
 
 \begin{problem}\label{pr:compare}
-On an unbounded subsequence the \(n^2\log n\) terms and the contributions \(3n^2/4\) cancel between Problems~\ref{pr:finite} and~\ref{pr:sum}.  The remaining inequality gives the upper bound below.
+On an unbounded subsequence the \(n^2\log n\) terms and the contributions \(3n^2/4\) cancel between Problems~\ref{pr:finite} and~\ref{pr:sum}.  Deduce \(c_\chi\le\log(4\pi/\varpi^2)\).
 \end{problem}
 
 \begin{theorem}\label{thm:bound}
@@ -172,7 +174,7 @@ The general comparison combines an archimedean size and a finite prime sum in \t
 \item[\ref{pr:ideal}] For a permutation \(\sigma\), subtract \(n-1-\sigma(i)\) from \(K_i\).  The function \(w_q\) is superadditive.
 \item[\ref{pr:finite}] Take the norm of the nonzero integral ideal \(H_n\mathfrak I_n\).  Express its denominator contribution using \(\beta(2n)-2\beta(n)\).
 \item[\ref{pr:orthogonal}] The Gram matrix in degrees \(<m\) gives the equations for the lower coefficients of \(Q\).
-\item[\ref{pr:antidiagonal}] The mixed block vanishes.  In the \(Q\)-block examine \(\ell(x^{j+k}Q^2)\) up to the first nonzero antidiagonal.
+\item[\ref{pr:antidiagonal}] Use the monic basis \(1,\ldots,x^{m-1},Q,xQ,\ldots,x^{s-m}Q\) of the polynomials of degree at most \(s\).  The mixed block vanishes.  In the \(Q\)-block examine \(\ell(x^{j+k}Q^2)\) up to the first nonzero antidiagonal.
 \item[\ref{pr:recurrence}] Take the reversed polynomial \(z^mQ(1/z)\) times \(\sum_{j\ge0}a_{1+j}z^j\).
 \item[\ref{pr:poles}] \(ic\equiv c\bmod\Lambda\).  Count zeros of \(\wp\) on the torus with multiplicity.
 \item[\ref{pr:gaussian}] Take absolute values under the translations \(v\mapsto v+1,v+i\).  Pair the simple poles with the simple zeros.
