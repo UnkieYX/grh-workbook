@@ -12,6 +12,8 @@
 \externaldocument[da-]{20261126T030300--the-data__workbook}
 
 % Chapter number; \ref{chap} gives it.
+\externaldocument[ob-]{20261126T040100--spaces-forms-and-twists__workbook}
+\externaldocument[sw-]{20261125T015500--siegel-weil-in-the-smallest-case__workbook}
 \newcounter{chap}
 \input{chapters}
 \ifcsname chapters@20261126T052200\endcsname
@@ -84,9 +86,9 @@ Now let \(V=Y_0\), with the Bessel tuple and the leading minors \(\langle\gamma\
 Let \(\gamma\in U(Y_0)(F)\) have \(\langle\gamma\rangle_j\ne0\) for \(1\le j\le\varrho\).  Define the \emph{head} of \(\gamma\) by \(\hd(\gamma):=\bigl(\langle\gamma\rangle_{a+1}/\langle\gamma\rangle_a\bigr)_{0\le a<\varrho}\in(E^\times)^\varrho\).  If also \(\langle\gamma\rangle_{\varrho+1}\ne0\), define the \emph{last entry} of \(\gamma\) by \(\lE(\gamma):=\langle\gamma\rangle_{\varrho+1}/\langle\gamma\rangle_\varrho\).  A \emph{residual isometry of the last floor} is a residual isometry of \(Y_0\).
 \end{definition}
 
-By Definition~\ref{m2-def:disc}, \(\disc(\gamma)=\lvert\langle\gamma\rangle_\varrho\rvert^2\bigl(\lvert\lE(\gamma)\rvert^2-N^2\bigr)\) whenever \(\lE(\gamma)\) is defined.  In the proof, if \(s\) is open, then every term \(\gamma\) over \((c,s,c')\), meaning that \(h_c^{-1}\gamma_fh_{c'}\) is integral with reduction \(s\) (Section~\ref{m8-sec:size}), has \(\langle\gamma\rangle_j\ne0\) for \(j\le\varrho\).  Moreover \(\gamma=n^{-1}\mathfrak w\,\omega\,n'\) with \(n,n'\in\Uc(F)\), \(\omega\) a residual isometry of \(Y_0\), and \(\mathfrak w\) a Weyl element that exchanges each line \(Ev_a\) with \(Ev'_a\), fixes \(X_0\oplus Ez\) and depends only on \(\hd(\gamma)\).  The ratio \(\langle\gamma\rangle_{\varrho+1}/\langle\gamma\rangle_\varrho\) is the \((z,z)\) entry of the pairing matrix of \(\omega\).  By Problem~\ref{pr:last-entry} this is nonzero, so the last entry is defined and equals this ratio.  Thus \(\disc(\gamma)\ne0\) exactly when the \(X_0\)-part \(y\) of \(\omega z\) is nonzero.
+By Definition~\ref{m2-def:disc}, \(\disc(\gamma)=\lvert\langle\gamma\rangle_\varrho\rvert^2\bigl(\lvert\lE(\gamma)\rvert^2-N^2\bigr)\) whenever \(\lE(\gamma)\) is defined.  In the proof, if \(s\) is open, then every term \(\gamma\) over \((c,s,c')\), meaning that \(h_c^{-1}\gamma_fh_{c'}\) is integral with reduction \(s\) (Section~\ref{m8-sec:size}), has \(\langle\gamma\rangle_j\ne0\) for \(j\le\varrho\).  Moreover \(\gamma=n^{-1}\mathfrak w\,\omega\,n'\) with \(n,n'\in\Uc(F)\), \(\omega\) a residual isometry of \(Y_0\), and \(\mathfrak w\) a Weyl element that exchanges each line \(Ev_a\) with \(Ev'_a\), fixes \(X_0\oplus Ez\) and depends only on \(\hd(\gamma)\).  For \(\mathfrak w\omega\), orthogonality to both flags leaves \(X_0\oplus Ez\), and \(\mathfrak w\) fixes this space, so the link is the graph of \(\omega^{-1}\) by Definition~\ref{m2-def:link}.  The two unipotents act trivially on the flag quotient (Section~\ref{bp-sec:subgroup}), so they leave this graph unchanged.  The ratio \(\langle\gamma\rangle_{\varrho+1}/\langle\gamma\rangle_\varrho\) is the \((z,z)\) entry of the pairing matrix of \(\omega\).  By Problem~\ref{pr:last-entry} this is nonzero, so the last entry is defined and equals this ratio.  Thus \(\disc(\gamma)\ne0\) exactly when the \(X_0\)-part \(y\) of \(\omega z\) is nonzero.
 
-Consider a block of the link second moment for \(\disc(\gamma)\ne0\) over an open reduction \(s\), and suppose its sum of \emph{truncated amplitudes} is nonzero.  These amplitudes use \(W^\flat\), the \emph{Bessel truncation} of \(W\) by length (Definition~\ref{m2-def:moments}).  In the proof one residual isometry \(\omega\) names the link, and the heads of the terms with nonzero truncated amplitude lie in a finite set \(\mathcal E^\varrho\), where \(\mathcal E\subset E^\times\) consists of quotients of two nonzero algebraic integers of \(E\), each with squared absolute value at most \(b^{270(\varrho+1)^2}\) at every infinite place.  The block is the sum, over \(\mathfrak h\in\mathcal E^\varrho\), of the sums of the truncated amplitudes of the \(n^{-1}\mathfrak w\,\omega\,n'\) over \((c,s,c')\), for \(n,n'\in\Uc(F)\), where \(\mathfrak w\) is the Weyl element of \(\mathfrak h\).  Different nonzero blocks give different \((c,c',s,\omega)\).  So the heads are summed inside the square, and the residual isometries outside it.  For each contributing last entry, group the blocks by the class \(c\) and the \(X_0\)-part \(y\) of \(\omega z\).  By Problem~\ref{pr:last-entry}, these vectors satisfy \(N h(y,y)=\lvert\lE\rvert^2-N^2\).  A bound for the contribution over each pair \((c,y)\) reduces the estimate to a weighted sum over such pairs.
+In the link second moment, the sum of truncated amplitudes for fixed \(c,s,c'\) and link is squared before summing over links, and the resulting sum carries no factor of \(\nu^{-2}\) (Definition~\ref{m2-def:moments}).  Consider a nonzero such sum for \(\disc(\gamma)\ne0\) over an open reduction \(s\).  These amplitudes use \(W^\flat\), the \emph{Bessel truncation} of \(W\) by length (Definition~\ref{m2-def:moments}).  In the proof the heads and contributing last entries lie in \(\mathcal E^\varrho\) and \(\mathcal E\), respectively, where \(\mathcal E\subset E^\times\) consists of quotients of two nonzero algebraic integers of \(E\), each with squared absolute value at most \(b^{270(\varrho+1)^2}\) at every infinite place.  The block is the sum, over \(\mathfrak h\in\mathcal E^\varrho\), of the sums of the truncated amplitudes of the \(n^{-1}\mathfrak w\,\omega\,n'\) over \((c,s,c')\), for \(n,n'\in\Uc(F)\), where \(\mathfrak w\) is the Weyl element of \(\mathfrak h\).  Different nonzero blocks give different \((c,c',s,\omega)\).  So the heads are summed inside the square, and the residual isometries outside it.  For each contributing last entry, group the blocks by the class \(c\) and the \(X_0\)-part \(y\) of \(\omega z\).  By Problem~\ref{pr:last-entry}, these vectors satisfy \(N h(y,y)=\lvert\lE\rvert^2-N^2\).  A bound for the contribution over each pair \((c,y)\) reduces the estimate to a weighted sum over such pairs.
 
 \section{Siegel's formula for one vector}\label{sec:siegel}
 
@@ -102,6 +104,8 @@ For \(\beta>0\), the volume of \(\{y\in\C^k:|y|^2\le\beta\}\) is \(\pi^k\beta^k/
 
 Let \(F=E^+\) and choose one embedding \(\tau\colon E\to\C\) at each of the \(f\) infinite places.  Write \(\Oh\) for the finite adelic integers of \(E\).  Use additive measures of adelic covolume one on vectors over \(E\) and norm values over \(F\), with ordinary area on each \(\C\) and Lebesgue measure on each \(\R\) at infinity.  Write \(\mathcal D_f(\phi,\beta)\) for the finite integral of \(\phi\) on the norm fiber \(u^*u=\beta\), with the quotient of the vector and norm-value measures.
 
+As in the genus average of \eqref{sw-eq:siegel}, each class is weighted by the reciprocal of its automorphism order.  We use Weil's formula in rank \(k>2\) with the quotient measure and stabilizer normalization \cite[\S44, Theorem~2; \S52, Theorem~5 and (41); \S53, (43)]{We65}.
+
 \begin{theorem}[Siegel's formula for one vector]\label{thm:siegel}
 Let \(E/F\) be a CM extension with a split finite place and \(k>2\).  Let \(K'\) be a compact open subgroup of the finite adelic unitary group of \(y^*y\), and let \(\phi\) be a \(K'\)-invariant, locally constant, compactly supported function on \(\A_{E,f}^k\).  For totally positive \(\beta\in F\),
 \begin{multline*}
@@ -114,15 +118,30 @@ Let \(E/F\) be a CM extension with a split finite place and \(k>2\).  Let \(K'\)
 where \([g]\) runs over the classes at level \(K'\), and \(\mathrm{Aut}(g)\) is the rational stabilizer of \(gK'\).
 \end{theorem}
 
-Definiteness gives convergence of the theta integral.  At a split place the general linear group is transitive on pairs of nonzero vectors and covectors of a prescribed pairing, including zero, by choosing an adapted basis.  Weil's formula applies in rank \(k>2\) with the quotient measure and stabilizer normalization \cite[\S44, Theorem~2; \S52, Theorem~5 and (41); \S53, (43)]{We65}.
+Definiteness gives convergence of the theta integral.  At a split place the general linear group is transitive on pairs of nonzero vectors and covectors of a prescribed pairing, including zero, by choosing an adapted basis.
 
-For the data, \(E/F\) is unramified at finite places, since inertia fixes at least one of the two factors of coprime discriminants in \(E=K(\zeta_{q_1})\) and hence omits complex conjugation.  Write \(d_E,d_F\) for the discriminants of \(E,F\).  The finite vector measure gives \(\Oh\) volume \(2^f|d_E|^{-1/2}\) per coordinate, by the covolume of \(\mathcal O_E\) in \(\C^f\).  For finite Fourier inversion in the norm value, use the phase \(\psi_f(\zeta(u^*u-\beta)/2)\) for \(\zeta\in\A_{F,f}\), where \(\psi_f\) is the standard finite character of \(E\).  The trace \(E/F\) cancels the factor \(1/2\).  The measure dual to the finite norm-value measure gives the finite codifferent of \(F\) volume \(|d_F|^{1/2}=|d_E|^{1/4}\), since the codifferent has real covolume \(|d_F|^{-1/2}\).  With the measure giving the finite codifferent volume one, multiply the Fourier integral by \(|d_E|^{1/4}\).
+For the data, \(E/F\) is unramified at finite places, since inertia fixes at least one of the two factors of coprime discriminants in \(E=K(\zeta_{q_1})\) and hence omits complex conjugation.  Here \(K=\Q(\sqrt{-d})\) and \(q_1=q_0T(s)\) are as in Section~\ref{da-sec:field}.  Write \(d_E,d_F\) for the discriminants of \(E,F\).  The finite vector measure gives \(\Oh\) volume \(2^f|d_E|^{-1/2}\) per coordinate, by the covolume of \(\mathcal O_E\) in \(\C^f\).  For finite Fourier inversion in the norm value, use the phase \(\psi_f(\zeta(u^*u-\beta)/2)\) for \(\zeta\in\A_{F,f}\), where \(\psi_f\) is the standard finite character of \(E\).  The trace \(E/F\) cancels the factor \(1/2\).  The measure dual to the finite norm-value measure gives the finite codifferent of \(F\) volume \(|d_F|^{1/2}=|d_E|^{1/4}\), since the codifferent has real covolume \(|d_F|^{-1/2}\).  With the measure giving the finite codifferent volume one, multiply the Fourier integral by \(|d_E|^{1/4}\).
 
-Apply Theorem~\ref{thm:siegel} at \(\beta=(\lE\,\overline{\lE}-N^2)/N\) for each contributing last entry.  The upper bound from the finite densities contributes a factor \(1+b^{-6}\).
+For the block estimate, take \(K'\) to be the source level, with identity reduction at the chosen places and the last row fixed modulo \(\pi_N\) (Section~\ref{ob-sec:source}).  Its class representatives are \(h_c\) and its class stabilizers are trivial (Definitions~\ref{bp-def:scaled} and~\ref{bp-def:filling}).  Fix a fixer as in Definition~\ref{m2-def:fixer} and a contributing last entry \(t\), and take a conjugation-stable finite set \(T\) of finite places containing those needed for the heads, the lattice coordinates and the levels.  At \(T\), the proof uses an intermediate group \(\mathsf Z\) containing the congruence subgroup \(\mathsf K_0\) and the lifts of the relevant reductions in the fixer.  Write \(m_{\mathsf Z}\) for its mass ratio, the product of the volumes of \(\mathsf Z\) and \(\mathsf K_0\) divided by the square of the unipotent volume.
+
+For a pair of heads \(\mathfrak h,\mathfrak h'\), write \(R_t(\mathfrak h,\mathfrak h')\) for the archimedean Gram kernel of their normalized orbital integrals, and \(F_t(\mathfrak h,\mathfrak h';e)\) for the pairing of the scaled finite orbital integrals at the point \(e\) of the last-vector quadric \(e\in X_0\oplus Ez\), \(h(e,e)=-N\), integrated over \(U(X_0)\) at \(T\).  The input from the local calculation is a compactly supported, locally constant extension \(\Psi_t(e)\) of the positive part of \(\operatorname{Re}\sum_{\mathfrak h,\mathfrak h'}R_t(\mathfrak h,\mathfrak h')F_t(\mathfrak h,\mathfrak h';e)\) on that quadric.  At \(\beta_t=(t\bar t-N^2)/N\), the test function is
+\[
+ \phi_t(u)=\mathbf 1_{\{u\text{ integral off }T\}}\,
+                \Psi_t\bigl(u_T-tz/N\bigr),
+\]
+where the argument is taken in the lattice basis.  This test function is \(K'\)-invariant \cite[\texttt{SiegelTopBound.lean}, ll.~382, 516]{GL}.
+
+Write \(A_t=\prod_\tau(\lvert\tau t\rvert^2-N^2)^{k-1}\), \(D_{\mathrm{fin}}=\#\bar R_0\,M^{f\varrho(2k+2\varrho+1)}\), where \(\bar R_0\) is the reduction of the integral Bessel subgroup (Definition~\ref{bp-def:bessel-rep}), and \(r_{\mathrm{norm}}>0\) for the normalizing constant of the orbital integrals.  For a block \(\mathcal B\) write \(B_{\mathcal B}\) for its sum of truncated amplitudes.  The block comparison, summed over \((c,y)\) at this \(t\), is the input
+\[
+ \frac{A_t m_{\mathsf Z} r_{\mathrm{norm}}^2}{D_{\mathrm{fin}}}
+   \sum_{\mathcal B\text{ at }t}\lVert B_{\mathcal B}\rVert^2
+ \le \sum_c\ \sum_{h(y,y)=\beta_t} \phi_t(h_c^{-1}y).
+\]
+Here the block sum may be over any finite set as in Section~\ref{sec:last}.  We apply Theorem~\ref{thm:siegel} to the right side.  The finite densities off \(T\) contribute the factor \(1+b^{-6}\) in the upper bound \cite[\texttt{SiegelTopBound.lean}, ll.~249, 423, 738, 846]{GL}.
 
 \section{Poisson summation, one entry at a time}\label{sec:poisson}
 
-In the proof, each double-coset sum of Section~\ref{sec:last} is a Kloosterman sum at finitely many finite places times an orbital integral at the infinite places.  Squaring the sum over heads gives a sum over pairs of heads, and the pairs of different heads are kept.  Poisson summation in the common next entry gives a zero-frequency sum over all pairs of shorter heads.  At positive remaining length, pairs whose last entries differ are bounded using the difference of the inverses of those entries.  For a function \(\mathfrak f\) on \(\Z/p\) let \(\hat{\mathfrak f}(l):=p^{-1}\sum_j\mathfrak f(j)\,\mathrm e(-lj/p)\), so that \(\mathfrak f(j)=\sum_l\hat{\mathfrak f}(l)\,\mathrm e(lj/p)\).
+In the proof, each double-coset sum of Section~\ref{sec:last} is a Kloosterman sum at finitely many finite places times an orbital integral at the infinite places.  Squaring the sum over heads gives a sum over pairs of heads, and the pairs of different heads are kept.  For a function \(\mathfrak f\) on \(\Z/p\) let \(\hat{\mathfrak f}(l):=p^{-1}\sum_j\mathfrak f(j)\,\mathrm e(-lj/p)\), so that \(\mathfrak f(j)=\sum_l\hat{\mathfrak f}(l)\,\mathrm e(lj/p)\).
 
 \begin{problem}\label{pr:fourier-five}
 On \(\Z/5\), \(\mathfrak f(j)=2+\cos(2\pi j/5)\) has \(\hat{\mathfrak f}=(2,\tfrac12,0,0,\tfrac12)\).  So \(\mathfrak f(0)=3\), while the zero frequency alone gives \(2\).
@@ -168,6 +187,14 @@ Let \(E\) be a totally complex number field with chosen complex embeddings, \(\p
 
 \noindent\emph{Status}: an inequality form of Poisson summation on \(\A_E/E\) \cite{Ta}, for functions that need not be continuous.  In the proof a bump on the compact quotient is pulled back to the adeles and multiplied by the test function before integration.
 
+Write \(\mathcal J_i\) for the product of the local forms at length \(i\).  For \(\mathfrak h\in\mathcal E^i\), let \(\mathfrak h[i:u]\) have the first \(i\) entries of \(\mathfrak h\) in the local coordinates, the next entry \(u\) in the local coordinates, and the subsequent entries from the padding by rational \(1\).  A zero archimedean component is read as \(1\), and a finite tuple outside the units is read as the identity.  The function used in Poisson summation at entry \(i\) is
+\[
+ u\longmapsto
+ \operatorname{Re}\sum_{\mathfrak h,\mathfrak h'\in\mathcal E^i}
+    \mathcal J_{i+1}\bigl(\mathfrak h[i:u],\mathfrak h'[i:u]\bigr).
+\]
+One error is the sum over nonzero Poisson frequencies.  The other comes from pairs with unequal last entries in the zero-frequency sum at length \(i\), bounded using the difference of the inverses of those entries.  We use the product sieve estimate for the fixer \cite[\texttt{GlobalSieve.lean}, ll.~540, 731]{GL}.
+
 \begin{theorem}[the sieve]\label{thm:sieve}
 For the data, choose \(\Dc\subseteq\cMc_0\) and a nonzero vector in the span of the Bessel tuple modulo \(w\) or \(\bar w\) for each \(w\in\Dc\), as in Definition~\ref{m2-def:fixer}.  Use the product of the local kernels for this fixer, with the weights of the successive prefix products for the finite set \(\mathcal E\) of possible entries from Section~\ref{sec:last}.  Complete each rational tuple with entries \(1\), then read it at the finite places of the sieve and in the scaled Bessel tuple at each infinite place.  There are real numbers \(\Sigma_0,\dots,\Sigma_{\varrho+1}\), the real parts of the sums of the form over all pairs of length-\(i\) heads in \(\mathcal E^i\) whose last entries agree (for \(i=0\), the real part of the form at the empty pair), and \(\lambda_0,\dots,\lambda_\varrho\ge0\), the sums of the weights of the heads of length \(i\) with entries in \(\mathcal E\).  They satisfy, for \(0\le i\le\varrho\),
 \[
@@ -176,16 +203,30 @@ For the data, choose \(\Dc\subseteq\cMc_0\) and a nonzero vector in the span of 
 and for every \(U\subseteq\mathcal E\), \(\Sigma_{\varrho+1}\) bounds the real part of the sum of the top form over all \(t\in U\) and all ordered pairs of heads in \(\mathcal E^\varrho\) completed by \(t\).  Here \(c_i>0\) is the constant of Poisson summation in the entry \(i\): \(\vol(\Oh)\) divided by the Jacobian, at the infinite places, of the rescaling that the proof applies to that entry.  Further \(c_{\mathrm{bot}}=\prod_\tau\bigl((1+b^{-10})/d_\tau\bigr)\cdot(1+b^{-6})\,b^{-6k\#\Dc}\), \(c_{\mathrm{fr}}=b^{2002(\varrho+1)^9f}c_{\mathrm{dec}}\), and \(c_{\mathrm{wt}}=b^{400(\varrho+1)^9f}\).  Here \(c_{\mathrm{dec}}>0\) is the \glsrc{New/Spanning/MainTerm/GlobalSieve.lean}{800}{decay constant} of the proof.
 \end{theorem}
 
-Chapter~\ref{m6-chap} constructs the product sieve system and derives the recurrence and the frequency bound.
+The recurrence and its frequency bound are derived in Chapter~\ref{m6-chap} from the local inputs.
 
-Write \(C_S:=\lvert d_E\rvert^{1/4}\vol(\Oh)^k\bigl(\pi^k/((k-1)!N^k)\bigr)^f\).  Siegel's step multiplies \(C_S\) by the number of classes, the order of the reduction of the integral points of \(\Uc\), and \(\#\bar R_0\) (Definition~\ref{bp-def:bessel-rep}).  Write \(P_i:=\prod_{j<i}c_j\), and write \(C\) for the constant of Siegel's step times \(P_{\varrho+1}\) divided by the square of the proof's normalizing constant.  For any finite set of blocks of the link second moment over open reductions in the fixer and terms with \(\disc\ne0\), the sum of their squared norms is at most \((1+b^{-6})C\,\Sigma_{\varrho+1}/P_{\varrho+1}\).
+Write \(C_S:=\lvert d_E\rvert^{1/4}\vol(\Oh)^k\bigl(\pi^k/((k-1)!N^k)\bigr)^f\).  The constant of Siegel's step is \(C_*=C_S\,n_{\mathrm{cl}}D_{\mathrm{fin}}\), with \(n_{\mathrm{cl}}\) the number of classes.  Put \(n=\varrho+1\) and \(P_i=\prod_{j<i}c_j\).  Let \(R_{\tau a}\) be the factor by which entry \(a\), numbered from \(0\), is rescaled at \(\tau\), \(d_B=\prod_\tau\#I_\tau\) the number of Bessel coordinates and \(c_G=\vol(U(k))^2/(\vol(U(k+2\varrho+1))\vol(U(k-1)))\) the compact-group volume ratio in the open-cell orbital integral.  The normalization and its cancellation are
+\[
+ \begin{aligned}
+ r_{\mathrm{norm}}
+   &=\frac{c_G^{f/2}}{d_B}\prod_{\tau,\ a<n}R_{\tau a}^{\,k-1+2(\varrho-a)},\\
+ C:=\frac{C_* P_n}{r_{\mathrm{norm}}^2}
+   &= C_*\,\frac{\vol(\Oh)^n}{c_G^f}
+          \left(\frac{d_B}{\prod_{\tau,\ a<n}R_{\tau a}^{\,k+2(\varrho-a)}}\right)^2 .
+ \end{aligned}
+\]
+The bound \(C\le(1+b^{-9})\Dm\,\deg\,\nu^2\) is the admissibility comparison of this product with the rank-\(r\) mass in \(\Dm\) (Definition~\ref{m1-def:two-sizes} and \cite[\texttt{Setup.lean}, l.~531 and \texttt{EnergyEstimate.lean}, ll.~140, 150]{GL}).  For any finite set of blocks of the link second moment over open reductions in the fixer and terms with \(\disc\ne0\), the sum of their squared norms is at most \((1+b^{-6})C\,\Sigma_{\varrho+1}/P_{\varrho+1}\).
 
 Write \(Y:=b^{-6k\#\Dc}\Dm\nu^2\).  The matching of the constants in the proof gives
 \[
  Cc_{\mathrm{bot}}\le (1+b^{-9})^2(1+b^{-6})Y,
  \qquad 2(\varrho+1)C c_{\mathrm{wt}}c_{\mathrm{fr}}\le b^{-10}Y .
 \]
-The first bound uses \((1+b^{-10})^f\le 1+b^{-9}\), since \(f\le b/1000\).  The second uses the rank bound and \(b^{11kf}\Di\le\Dm\) (Chapter~\ref{m1-chap}), with \(\#\Dc\le f\).
+The first bound uses \((1+b^{-10})^f\le 1+b^{-9}\), since \(f\le b/1000\).  For the second, the decay input gives \(C c_{\mathrm{dec}}\le b^{n^9f}d_B\Di\,\nu^2\) with \(d_B\le b^{2kf}\).  Since \(2n c_{\mathrm{wt}}c_{\mathrm{fr}}\le b^{2403n^9f}c_{\mathrm{dec}}\), use
+\[
+  2404n^9f+2kf+10+6k\#\Dc\le 11kf
+\]
+from \(512000n^9\le k\) and \(\#\Dc\le f\), then \(b^{11kf}\Di\le\Dm\) following Definition~\ref{m1-def:two-sizes} \cite[\texttt{EnergyEstimate.lean}, ll.~183, 273]{GL}.
 
 \begin{problem}\label{pr:induction}
 Under Theorem~\ref{thm:sieve}, show that \(\Sigma_i/P_i\le c_{\mathrm{bot}}+2i c_{\mathrm{wt}}c_{\mathrm{fr}}\) for \(0\le i\le\varrho+1\).

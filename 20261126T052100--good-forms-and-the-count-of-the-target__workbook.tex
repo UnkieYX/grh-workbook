@@ -80,7 +80,7 @@ For a finite group \(H\), an element of \(\C[H]\) is written \(g = \sum_{t \in H
 We define the \emph{share} of a central idempotent \(g \in \C[H]\) to be its coefficient \(g(1)\) at the identity.
 \end{definition}
 
-In this sheet \(q\) is the number of elements of a residue field.
+In this sheet \(q\) is the number of elements of a residue field.  The idempotent \(e_c\) of a label has share \(\Xi_c(1)^2/\#\GL_r(k_w)\) by the character formula in Section~\ref{ob-sec:chosen}.
 
 \begin{problem}\label{pr:labels}
 The labels of degree \(2\) over \(\F_3\) (monic squarefree polynomials with nonzero constant term, Section~\ref{ob-sec:chosen}) are \(X^2+1\), \(X^2+2\), \(X^2+X+2\) and \(X^2+2X+2\).  The multiplicative orders of their roots in \(\F_9^\times\) are \((4,4)\), \((1,2)\), \((8,8)\) and \((8,8)\).  Three of them have no root \(1\), and two are irreducible with a root of order \(8 = 3^2-1\).
@@ -100,7 +100,7 @@ In \(\GL_2(\F_3)\), of order \(48\), the idempotent \(e_c\) of the label \(X^2+2
 Let \(g\) be a central idempotent of \(\C[H]\), \(H\) finite.  In every unitary representation of \(H\), \(g\) acts as an orthogonal projection, and \(g(1)\) is the share \(\dim(g\C[H])/\#H\) of the regular representation that \(g\) keeps.  Moreover \(\sum_{t \in H}\lvert g(t)\rvert^2 = g(1)\), and \(1 - g\) is a central idempotent.
 \end{problem}
 
-\paragraph{The idempotents of the data.}  For \(i = 0, 1\) let \(g_i \in \C[\Gb_i]\) be the sum, over the families \((c_w)_{w \in \Mcal_i}\) of labels such that no \(c_w\) has a root \(z \in k_w\) with \(z^{q_2} = 1\) and some \(c_w\) is irreducible with a root of order \(p_i^r - 1\), of the tensor products \(\bigotimes_w e_{c_w}\).  These are central idempotents, and \(g_0 \otimes g_1 \in \C[\Gb]\) acts on \(H(Y_0)\) as \(e_0\).  Call a label of degree \(r\) over \(k_w\) \emph{allowed} if it has no root \(z \in k_w\) with \(z^{q_2} = 1\), and \emph{primitive} if it is irreducible with a root of order \(q^r - 1\); at one place \(w \in \Mcal_i\), with \(q = p_i\), let \(A\) be the set of allowed labels, \(B\) the set of monic polynomials of degree \(r\) over \(k_w\) that are not primitive labels, and \(m' := (1 - r/q)/q^r\).  For \(1 < r < q\) the proof shows that each tensor product \(\bigotimes_w e_{c_w}\) has share at least \(m'^f\) (by Green's degrees), that \(\#A\cdot m' \ge 1 - \varepsilon'\) whenever \(\varepsilon' \ge (1 + q_2 + 2r)/q\), and that \(\#B\cdot m' \le \eta := \exp\bigl(-1/(2r(2r\log q + 1))\bigr)\).
+\paragraph{The idempotents of the data.}  For \(i = 0, 1\) let \(g_i \in \C[\Gb_i]\) be the sum, over the families \((c_w)_{w \in \Mcal_i}\) of labels such that no \(c_w\) has a root \(z \in k_w\) with \(z^{q_2} = 1\) and some \(c_w\) is irreducible with a root of order \(p_i^r - 1\), of the tensor products \(\bigotimes_w e_{c_w}\).  These are central idempotents, and \(g_0 \otimes g_1 \in \C[\Gb]\) acts on \(H(Y_0)\) as \(e_0\).  Call a label of degree \(r\) over \(k_w\) \emph{allowed} if it has no root \(z \in k_w\) with \(z^{q_2} = 1\), and \emph{primitive} if it is irreducible with a root of order \(q^r - 1\); at one place \(w \in \Mcal_i\), with \(q = p_i\), let \(A\) be the set of allowed labels, \(B\) the set of monic polynomials of degree \(r\) over \(k_w\) that are not primitive labels, and \(m' := (1 - r/q)/q^r\).  There are \(f=\#\Mcal_i\) places in the product by Problem~\ref{ob-pr:group-order}.  For \(1 < r < q\) the proof shows that each tensor product \(\bigotimes_w e_{c_w}\) has share at least \(m'^f\) (by Green's degrees), that \(\#A\cdot m' \ge 1 - \varepsilon'\) whenever \(\varepsilon' \ge (1 + q_2 + 2r)/q\), and that \(\#B\cdot m' \le \eta := \exp\bigl(-1/(2r(2r\log q + 1))\bigr)\).
 
 \begin{problem}\label{pr:bernoulli}
 Let \(f \ge 1\) be an integer, \(A\), \(B\) finite sets, \(m' > 0\), \(0 \le \varepsilon' \le 1\) and \(\eta \ge 0\), with \(\#A\cdot m' \ge 1 - \varepsilon'\) and \(\#B\cdot m' \le \eta\).  Then \((1 - \varepsilon')^f \ge 1 - f\varepsilon'\) and \(m'^f(\#A^f - \#B^f) \ge 1 - f\varepsilon' - \eta^f\).  Hence, in the paragraph above, the families counted in \(g_i\) include every family of allowed labels not all in \(B\), and \(\operatorname{Re}(1 - g_i)(1) \le f\varepsilon' + \eta^f\).
@@ -112,12 +112,13 @@ Let \(\mathcal X\) and \(\mathcal Y\) be finite-dimensional complex inner produc
 
 \section{The trace on the Bessel subgroup}\label{sec:trace}
 
-For the data, let \(\rho\) act on \(H(Y_0)\) and let \(\Po\) be the scaled Poincar\'e map.  The Gram operators are \(\Kc_s=\mathcal P^{\circ*}\rho(s)\Po\), and \(\Did=\#\Rb\cdot D_X\).  By Problem~\ref{m1-pr:bessel-translate}, \(\rB\) vanishes off \(\Rb\), is unitary on \(\Rb\), and satisfies \(\Kc_{st}=\Kc_s\rB(t)\) and \(\Kc_{ts}=\rB(t)\Kc_s\) for \(t\in\Rb\).  In this sheet \(\iota_i\colon\Gb_i\to\Gb\) is the inclusion with identity component in the other factor, and \(\rho(g) := \sum_t g(t)\rho(\iota_i(t))\) for \(g \in \C[\Gb_i]\).
+For the data, let \(\rho\) act on \(H(Y_0)\) and let \(\Po\) be the scaled Poincar\'e map.  The Gram operators are \(\Kc_s=\mathcal P^{\circ*}\rho(s)\Po\) on the Bessel coordinate space of dimension \(D_X=\dim S\), where \(S\) is the space of source forms (Definition~\ref{bp-def:scaled}), and \(\Did=\#\Rb\cdot D_X\).  By Problem~\ref{m1-pr:bessel-translate}, \(\rB\) vanishes off \(\Rb\), is unitary on \(\Rb\), and satisfies \(\Kc_{st}=\Kc_s\rB(t)\) and \(\Kc_{ts}=\rB(t)\Kc_s\) for \(t\in\Rb\).  In this sheet \(\iota_i\colon\Gb_i\to\Gb\) is the inclusion with identity component in the other factor, and \(\rho(g) := \sum_t g(t)\rho(\iota_i(t))\) for \(g \in \C[\Gb_i]\).
 
 \begin{problem}\label{pr:conv}
 (a) Let \(\varphi\colon H'\to H\) be a homomorphism of finite groups, \(g\) a central idempotent of \(\C[H']\), and \(F\) a function on \(H\) with values in a complex inner product space.  Then \(\sum_{s\in H}\lVert\sum_{t\in H'}g(t)F(s\varphi(t))\rVert^2\le\sum_{s\in H}\lVert F(s)\rVert^2\).
 
-(b) Let \(g \in \C[\Gb_i]\) be a central idempotent, and write \(D_g := \sum_{t \in \Gb_i} g(t)\bigl(\Kc_{\iota_i(t)} - \rB(\iota_i(t))\bigr)\).  Then \(\lVert D_g\rVert \ll b^{-15}\sqrt{D_X}\) and \(\lvert\tr D_g\rvert \le b^{-6}D_X\).
+(b) Right translation by \(\iota_i(\Gb_i)\) preserves the strip \(\mathcal B_{1-i}\) of elements whose \(\Gb_{1-i}\)-component agrees with that of an element of \(\Rb\).  Corollary~\ref{m8-cor:strip-data} bounds \(\sum_{s\in\mathcal B_{1-i}}\lVert\Kc_s-\rB(s)\rVert^2\) by \(O(b^{-30})\Did\) and by \(b^{-12}\Did\).
+Let \(g \in \C[\Gb_i]\) be a central idempotent, and write \(D_g := \sum_{t \in \Gb_i} g(t)\bigl(\Kc_{\iota_i(t)} - \rB(\iota_i(t))\bigr)\).  Then \(\lVert D_g\rVert \ll b^{-15}\sqrt{D_X}\) and \(\lvert\tr D_g\rvert \le b^{-6}D_X\).
 \end{problem}
 
 For a definite unitary group over a CM field \(E\), let \(G_f\) be the finite adelic group and \(\Gamma\) the rational points.  For a compact open subgroup \(K\subseteq G_f\), the stabilizer \(\Gamma\cap hKh^{-1}\) of a coset \(hK\) is finite, since the rational points are discrete in the full adelic group and the archimedean group is compact.
@@ -130,11 +131,19 @@ Suppose the definite space has rank \(n\), and \(K\) has image in \(1+pM_n(\Z_p)
 where on matrices \(v_p\) is the minimum of the entry valuations.
 \end{problem}
 
-There remains the trace of \(\rB\) against \(g\).  Write \(\psi_{\Uc}\) on \(\Gb\) for the reduced character of the filling.  The proof shows that if \(s \in \Gb\) has component \(1\) in \(\Gb_0\) or in \(\Gb_1\), then
+There remains the trace of \(\rB\) against \(g\).  Let \(\bar{\Uc}\subseteq\Gb\) be the reduction of the integral finite adelic points of \(\Uc\), and write \(\psi_f\) for the finite factor of the standard additive character of Section~\ref{bp-sec:poincare}.  With \(M=p_0p_1\) and \(\delta_E\) the generator of the different of Definition~\ref{bp-def:filling}, the reduced Bessel character is
+\[
+ \psi_{\Uc}(s)=
+ \begin{cases}
+  \psi_f\bigl(-\sigma(u)/(M\delta_E)\bigr), & s\in\bar{\Uc},\quad u \text{ an integral unipotent lift of }s,\\
+  0, & s\notin\bar{\Uc},
+ \end{cases}
+\]
+where \(\sigma(u)\) is the sum of the entries just above the diagonal in the block on \((v_1,\dots,v_\varrho,z)\).  The phase only uses \(\sigma(u)\) modulo \(M\), is independent of the lift, and gives \(\psi_{\Uc}(1)=1\) \cite[\texttt{Moments.lean}, lines~728, 791]{GL}.  If \(s \in \Gb\) has component \(1\) in \(\Gb_0\) or in \(\Gb_1\), the trace input from the proof is
 \[
  \tr\rB(s) = D_X\,\psi_{\Uc}(s).
 \]
-(The trace uses the diagonal amplitude blocks over \(s^{-1}\), since inversion of the Bessel terms conjugates the diagonal amplitude entries over \(s\).  The definite part of each Bessel term reduces to \(1\) at a chosen place of the identity component, so it is trivial by Problem~\ref{pr:one-place-free}.  The amplitude block over \(s^{-1}\) is \(\psi_{\Uc}(s)\) times the one over \(1\).)
+(The trace uses the diagonal blocks \(\nu^{-1}\mathrm{Amp}(R(F);c,s^{-1},c)\) in the amplitude convention of Definition~\ref{m1-def:amplitude}, with \(\nu\) the common Bessel covolume.  The definite part of each Bessel term reduces to \(1\) at a chosen place of the identity component, so it is trivial by Problem~\ref{pr:one-place-free}.)
 
 \begin{definition}\label{def:conj-average}
 Define the \emph{conjugacy average} of a function \(\psi\) on a finite group \(H\) by \(\psi^\natural(s) := (\#H)^{-1}\sum_{y \in H}\psi(ysy^{-1})\).
@@ -152,11 +161,11 @@ For a character \(\psi\) of a subgroup \(R \subseteq H\), extended by zero to \(
 Let \(U \subset \GL_2(\F_p)\) be the upper unitriangular group and \(\psi_U(u) := e^{2\pi\mathrm i u_{12}/p}\).  By Problem~\ref{m2-pr:gl2-cells}, \(\sum_s\lvert\psi_U^\natural(s)\rvert^2 = p^2/(p^2-1)\): \(9/8\) for \(p = 3\), \(25/24\) for \(p = 5\).  For the upper unitriangular group of \(\GL_3(\F_2)\) and \(\psi_U(u) = (-1)^{u_{12}+u_{23}}\), Problem~\ref{m2-pr:gl3-cells} gives \(32/21\).
 \end{problem}
 
-\noindent\emph{The conjugacy average of \(\psi_{\Uc}\).}  For the data,
+\noindent\emph{Conjugacy-average estimate (input).}  For the admissible filling of the data with Weil data, the reduced character above satisfies
 \[
  \sum_{s \in \Gb}\lvert\psi_{\Uc}^\natural(s)\rvert^2 \le 2 .
 \]
-\emph{Status}: read from the proof.  There the conjugacy average is the normalized Haar average of the extended character on the conjugates of a lift, over the integral unitary group at the chosen places and their conjugates.  The bound for the sum of squares comes from an integral of the squared modulus of this average, estimated by counting shells.
+This is the shell estimate in \cite[\texttt{Moments.lean}, line~991]{GL}.
 
 \begin{problem}\label{pr:one-prime}
 For a central idempotent \(g \in \C[\Gb_i]\),
@@ -172,14 +181,14 @@ Recall from Chapter~\ref{rl-chap} that \(L\colon\mathcal X\to\mathcal Y\) is a n
 If \(L\) is a near isometry with error \(\varepsilon\), \(p\) is an orthogonal projection and \(\lVert(1-p)L\rVert^2\le\varepsilon'\dim\mathcal X\), then \(pL\) is a near isometry with error \(\varepsilon+\varepsilon'\).
 \end{problem}
 
-\paragraph{The bad shares.}  For the idempotents of Section~\ref{sec:shares}, write \(\varepsilon'=(1+q_2+2r)/p_i\).  The numerator of \(f\varepsilon'\) is polynomially bounded in \(x\), while \(b\) exceeds every fixed power of \(x\).  Since \(p_i\ge b^{10}\), we have \(1<r<p_i\), \(\varepsilon'\le1\) and \(f\varepsilon'\ll b^{-9}\).  Also
+\paragraph{The bad shares.}  For the idempotents of Section~\ref{sec:shares}, write \(\varepsilon'=(1+q_2+2r)/p_i\).  Recall \(q_2\le(q_0d)^{32\log x+6}\), \(r\le3x^5\), and \((10^6\log x)^6\le\log b\le x^{1/100}\) from Section~\ref{da-sec:field} and Definition~\ref{da-def:data}, and \(f\asymp x^{11}\log x\) from Problem~\ref{da-pr:T}.  The numerator of \(f\varepsilon'\) is polynomially bounded in \(x\), while \(b\) exceeds every fixed power of \(x\).  Since \(p_i\ge b^{10}\), we have \(1<r<p_i\), \(\varepsilon'\le1\) and \(f\varepsilon'\ll b^{-9}\).  Also
 \[
  2r(2r\log p_i+1)\cdot9\log b\ll x^{10+1/50},
  \qquad f\gg x^{11},
 \]
 so \(\eta^f\le b^{-9}\).  By Problem~\ref{pr:bernoulli}, \((1-g_i)(1)\ll b^{-9}\) and hence \((1-g_i)(1)\le b^{-8}/2\).
 
-For central idempotents \(g_0 \in \C[\Gb_0]\), \(g_1 \in \C[\Gb_1]\), the element \(g_0 \otimes g_1 \in \C[\Gb]\) has coefficient \(g_0(s_0)g_1(s_1)\) at \((s_0, s_1)\), and \(\rho(g_0 \otimes g_1) = \rho(g_0)\rho(g_1)\), a product of two commuting orthogonal projections.  Problems~\ref{pr:central-proj}, \ref{pr:two-proj} and~\ref{pr:one-prime} bound the norm removed by this product.  Problem~\ref{m2-pr:near-one-data} gives the near-isometry error \(b^{-6}\) before projection.
+For central idempotents \(g_0 \in \C[\Gb_0]\), \(g_1 \in \C[\Gb_1]\), the element \(g_0 \otimes g_1 \in \C[\Gb]\) has coefficient \(g_0(s_0)g_1(s_1)\) at \((s_0, s_1)\), and \(\rho(g_0 \otimes g_1) = \rho(g_0)\rho(g_1)\), a product of two commuting orthogonal projections.  Problems~\ref{pr:central-proj}, \ref{pr:two-proj} and~\ref{pr:one-prime} bound the norm removed by this product.  The bound \(\lVert\Po{}^*\Po-1\rVert^2\le b^{-12}D_X\) of Problem~\ref{m2-pr:near-one-data} gives the near-isometry error \(b^{-6}\) before projection.
 
 \begin{theorem}[good forms]\label{thm:good}
 For the data, let \(g_i \in \C[\Gb_i]\) be central idempotents with \((1 - g_i)(1) \le b^{-8}/2\) for \(i = 0, 1\), and write \(e := \rho(g_0 \otimes g_1)\).
@@ -202,10 +211,10 @@ Let \(E = \Q(\mathrm i)\), and let the unitary group of rank one over \(E\), at 
 Let \(G\) be the unitary group of a definite space.  Let \(G_f\) be its group of finite adelic points and \(\Gamma\subseteq G_f\) the diagonal image of its rational points.  Let \(K'\subseteq K\) be compact subgroups of \(G_f\) that are neighborhoods of \(1\), and let \(\Gamma_h(K) := \Gamma\cap hKh^{-1}\).
 (a) \(\sum_{[h] \in \Gamma\backslash G_f/K'} 1/\#\Gamma_h(K') = [K : K']\sum_{[h] \in \Gamma\backslash G_f/K} 1/\#\Gamma_h(K)\).
 (b) If every \(\Gamma_h(K')\) is trivial and \(\pi\) is a representation of \(\Gamma\) on a finite-dimensional complex vector space \(A\), the functions \(\varphi\colon G_f \to A\) with \(\varphi(\gamma h k) = \pi(\gamma)\varphi(h)\) for \(\gamma \in \Gamma\), \(k \in K'\) form a space of dimension \(\#(\Gamma\backslash G_f/K')\cdot\dim A\).
-(c) For \(W_m\), \(K = K^\circ(W_m)\) and \(K'\) the principal level, \([K : K'] = \#\Gb\), the stabilizers at \(K'\) are trivial, and the number of classes at \(K'\) is \(\#\Gb\cdot\mass\).
+(c) For \(W_m\), let \(K = K^\circ(W_m)\) and let \(K'\) be the principal level, the subgroup of \(K\) reducing to \(1\) at each \(w\in\Mcal\) (Section~\ref{ob-sec:forms}).  Then \([K : K'] = \#\Gb\), the stabilizers at \(K'\) are trivial, and the number of classes at \(K'\) is \(\#\Gb\cdot\mass\).
 \end{problem}
 
-Theorem~\ref{bd-thm:degree} gives the formal degree at a regular parameter in the compact-dual Haar normalization.  On the compact group the degree is the dimension given by Weyl's formula~\eqref{dt-eq:weyl}.
+Theorem~\ref{bd-thm:degree} gives the formal degree at a regular parameter in the compact-dual Haar normalization.  For doubled parameter \(l=2(\lambda_{\mathrm{highest}}+\rho_{\mathrm W})\), with \(\rho_{\mathrm W}\) the half sum of positive roots, this is the compact dimension at highest weight \(\lambda_{\mathrm{highest}}\) given by Weyl's formula~\eqref{dt-eq:weyl}.
 
 \begin{problem}\label{pr:weyl-check}
 For the doubled parameter \((6, 2, -2)\) the formal degree is \(8\), the dimension of \(\mathbb S_{(2,1,0)}(\C^3)\).
@@ -213,8 +222,13 @@ For the doubled parameter \((6, 2, -2)\) the formal degree is \(8\), the dimensi
 
 The degree of the Bessel system at each infinite place \(\tau\) is the degree of Theorem~\ref{bd-thm:degree} for the doubled parameter \(2\varsigma_\tau\) from Section~\ref{ob-sec:weights}, so \(\deg\) is the product over \(\tau\) of the formal degrees.  On the definite space \(W_m\), the space of principal forms is isomorphic over \(\C\) to the space of functions in Problem~\ref{pr:class-count}(b) at the principal level, with values in a representation of dimension \(\deg\).
 
+We take the dimension clause of Corollary~\ref{c2-cor:equal} at \(j=m\) as an input:
+\[
+ d_T=\dim H_g(W_m).
+\]
+
 \begin{problem}\label{pr:count-toy}
-Hence \(\dim H(W_m) = \#\Gb\cdot\mass\cdot\deg\), and with Corollary~\ref{c2-cor:equal} for \(j = m\), \(d_T \le \#\Gb\cdot\deg\cdot\mass\).  In the toy of Chapter~\ref{m1-chap}, the \(32\) elements of \(\Gamma_{I_2}\) have distinct reductions modulo \(2 + \mathrm i\) in \(\GL_2(\F_5)\) (order \(480\)). For weight \(\C^2\), the space of principal forms has dimension \(30 = 480\cdot\tfrac1{32}\cdot2\).
+Hence \(\dim H(W_m) = \#\Gb\cdot\mass\cdot\deg\) and \(d_T \le \#\Gb\cdot\deg\cdot\mass\).  In the toy of Problem~\ref{m1-pr:reduction}, \(\Gamma_{I_2}\) is the group of monomial matrices with entries among the four Gaussian units.  Its \(32\) elements have distinct reductions modulo \(2 + \mathrm i\) in \(\GL_2(\F_5)\) (order \(480\)).  For weight \(\C^2\), the space of principal forms has dimension \(30 = 480\cdot\tfrac1{32}\cdot2\).
 \end{problem}
 
 Problems~\ref{pr:class-count} and~\ref{pr:count-toy}, with Corollary~\ref{c2-cor:equal} and the degree formula, prove the following.
@@ -223,7 +237,7 @@ Problems~\ref{pr:class-count} and~\ref{pr:count-toy}, with Corollary~\ref{c2-cor
 For all data, \(d_T \le \#\Gb\cdot\deg\cdot\mass\).
 \end{theorem}
 
-By Theorem~\ref{m4-thm:second-moment}, the sum of \(\lVert\Kc_s\rVert^2\) over \(\Gb\) is at most \((1+O(b^{-6}))\Dmain\), where \(\Dmain=D_X^2/(\deg\cdot\mass)\).  The relative excess is at most \(9b^{-4}\).
+By Theorem~\ref{m4-thm:second-moment}, the sum of \(\lVert\Kc_s\rVert^2\) over \(\Gb\) is at most \((1+O(b^{-6}))\Dmain\), where \(\Dmain=D_X^2/(\deg\cdot\mass)\) (Definition~\ref{m1-def:two-sizes}).  The relative excess is at most \(9b^{-4}\).  Given the moment bound and near isometry with common error \(\varepsilon\), Theorem~\ref{rl-thm:spread} gives, for each subspace of \(T\) of dimension fraction \(\alpha\), a translate \(e_0\rho(s)\Po\) whose preimage of that subspace has dimension at most \(\bigl((1+\alpha)/2+3\varepsilon/2\bigr)D_X\), with \(\alpha=0\) if \(T=0\).
 
 \begin{problem}\label{pr:spread-hyp}
 Show that
@@ -244,7 +258,7 @@ In the Lean proof \cite{GL} (\tl{grh/src/}, namespace \tl{New} omitted), Theorem
 \subsection*{\S\ref{sec:shares}}
 \begin{description}
 \item[\ref{pr:labels}] \(\F_9 = \F_3[\mathrm i]\).
-\item[\ref{pr:gl2-shares}] The share of \(e_c\) is \(\Xi_c(1)^2/\#\GL_2(\F_3)\).  Which labels are irreducible?
+\item[\ref{pr:gl2-shares}] Which labels are irreducible?
 \item[\ref{pr:central-proj}] Write \(g\) as a sum of the idempotents \(e_\chi\) of the irreducible characters.  For the last identity compare the coefficients at \(1\) of \(g^2\) and \(g\).
 \item[\ref{pr:bernoulli}] Induction on \(f\).  The good tuples are the tuples of allowed labels minus those with no primitive member.
 \item[\ref{pr:two-proj}] Split \(1 - pq'\) into two orthogonal pieces.
@@ -253,7 +267,7 @@ In the Lean proof \cite{GL} (\tl{grh/src/}, namespace \tl{New} omitted), Theorem
 \subsection*{\S\ref{sec:trace}}
 \begin{description}
 \item[Theorem~\ref{thm:good}(a)] Apply Problem~\ref{pr:one-prime} with \(g=1-g_i\).
-\item[\ref{pr:conv}] (a) \(H'\) acts unitarily on functions on \(H\) by right translation through \(\varphi\).  (b) Apply (a), with \(\varphi = \iota_i\) and the Hilbert--Schmidt inner product, to \(\Kc_s - \rB(s)\) on the strip of Corollary~\ref{m8-cor:strip-data} pinned in \(\Gb_{1-i}\), and \(0\) elsewhere.
+\item[\ref{pr:conv}] (a) \(H'\) acts unitarily on functions on \(H\) by right translation through \(\varphi\).  (b) Apply (a), with \(\varphi = \iota_i\), to \(\Kc_s - \rB(s)\) restricted to \(\mathcal B_{1-i}\) and extended by zero.
 \item[\ref{pr:one-place-free}] Write \(A=1+p^aB\) with \(a\ge1\) and \(B\) having a unit entry.  Compare the binomial expansions for an exponent prime to \(p\) and for the exponent \(p\).  For the stabilizer use \(E\hookrightarrow E_w\), then conjugate by the component of \(h^{-1}\).
 \item[\ref{pr:conj-average}] \(\psi^\natural\) is a multiple of the induced character.
 \item[\ref{pr:psi-average}] By Mackey, \(\dim\End_H(\Ind_U^H\psi_U)\) is the number of double cosets supporting the functions of Problem~\ref{m2-pr:agree}.

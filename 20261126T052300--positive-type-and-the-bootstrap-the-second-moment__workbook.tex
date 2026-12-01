@@ -5,6 +5,7 @@
 \usepackage[hidelinks]{hyperref}
 \externaldocument[rl-]{20261125T010000--rank-lemma-and-zero-estimate__workbook}
 \externaldocument[da-]{20261126T030300--the-data__workbook}
+\externaldocument[ob-]{20261126T040100--spaces-forms-and-twists__workbook}
 \externaldocument[bp-]{20261126T020210--bessel-poincare-series-and-their-gram-operators__workbook}
 \externaldocument[m1-]{20261126T051900--unfolding-twice-gram-operators-as-sums-over-rational-points__workbook}
 \externaldocument[m2-]{20261126T052000--which-terms-survive-characters-minors-and-the-gain-at-the-level__workbook}
@@ -105,11 +106,15 @@ In the toy take \(j=1\), \(A_0=e_1\), \(A_1=Je_1=e_3\), so that \(\det(A_1^tsA_0
 
 \section{The open part and the terminal fixer}\label{sec:fixers}
 
-For the data let \(\en(s):=\lVert\Kc_s\rVert^2\).  By Problem~\ref{m1-pr:positive-type}, \(\en\) is of positive type, with \(u_a=\rho(a)\Pco\Pco{}^*\rho(a)^*\), so \(\en(s)\le\en(1)\).  Corollary~\ref{m8-cor:strip-data} and Problems~\ref{m1-pr:near-one} and~\ref{m1-pr:P-one} give \(\en(1)\le2D_X\).  Write \(\Mch_i\) for the \(f\) chosen places above \(p_i\), and \(\Mch=\Mch_0\cup\Mch_1\).  Each place in \(\Mch_i\) has residue size \(p_i\), and no chosen place is conjugate to another.  We use \(b\ge1000\), \(b^{10}\le p_0\le b^{11}\), \(1000(2\varrho+2)\le k\le f\), \(\varrho+1\le b\) and \(b^{11kf}\Did\le\Dmain\).  The matrices \(s_w\) have size \(r=k+2\varrho+1\).
+Write \(D_X=\dim S\) for the source dimension (Section~\ref{ob-sec:source}) and \(\Dmain=D_X^2/(\deg\cdot\mathrm{mass}_r)\) (Definition~\ref{m1-def:two-sizes}).  For the data let \(\en(s):=\lVert\Kc_s\rVert^2\).  By Problem~\ref{m1-pr:positive-type}, \(\en\) is of positive type, with \(u_a=\rho(a)\Pco\Pco{}^*\rho(a)^*\), so \(\en(s)\le\en(1)\).  Corollary~\ref{m8-cor:strip-data} and Problems~\ref{m1-pr:near-one} and~\ref{m1-pr:P-one} give \(\en(1)\le2D_X\).  Write \(\Mch_i\) for the \(f\) chosen places above \(p_i\), and \(\Mch=\Mch_0\cup\Mch_1\).  Each place in \(\Mch_i\) has residue size \(p_i\), and no chosen place is conjugate to another.  As in Section~\ref{ob-sec:chosen},
+\[
+ \Gb=\prod_{w\in\Mch}\GL_r(k_w),\qquad r=k+2\varrho+1 .
+\]
+We use \(b\ge1000\), \(b^{10}\le p_0\le b^{11}\), \(1000(2\varrho+2)\le k\le f\), \(\varrho+1\le b\) and \(b^{11kf}\Did\le\Dmain\).
 
 We recall Definitions~\ref{m2-def:open}, \ref{m2-def:fixer} and~\ref{m2-def:meet} at a chosen place \(w\) above \(p_0\).  For a span vector \(x\), \(s\) fixes it on the side of \(w\) if \(s_wx=x\), and on the side of \(\bar w\) if \(s_w^{-t}\) fixes \(Jx\), where \(J\) is the Gram matrix of the lattice basis modulo \(w\).  The fixer of span vectors given at a set \(\Dc\subseteq\Mch_0\) of such places is the subgroup of the \(s\) fixing each.  An element \(s\) is \emph{open} if at some \(w\in\Mch_0\) the leading minors \(\langle s\rangle_1,\dots,\langle s\rangle_\varrho\) of its pairing matrix are nonzero.  With \(A_0\) the matrix whose columns are the first \(j\) members \(v_1,\dots,v_j\) of the Bessel tuple and \(A_1=JA_0\), the minor \(\langle s\rangle_j\) at \(w\) is \(\det(A_1^ts_wA_0)\).  An element \emph{meets} at \(w\) (or at \(\bar w\)) if modulo that place the span of the Bessel tuple and that of its image share a nonzero vector, and \(\mt(s)\) is the product of \(\#k_w\) over the places \(w\) and \(\bar w\), \(w\in\Mch\), at which \(s\) meets; an element that fixes a span vector on a side meets at that place.  An element of \(\Rb\) fixes \(v_1\) modulo every chosen place: \(\Uc\) and \(U(X_0)\) fix \(v_1\) (Section~\ref{bp-sec:subgroup}), and \(v_1\) is a vector of the lattice basis.  For \(s\notin\Rb\) we have \(\rBes(s)=0\), and \(\en(s)\) is the second moment at \(s\) of the terms outside the Bessel subgroup.
 
-Write \(y_h=b^{-6kh}\Dmain\) for \(0\le h\le f\), so \(b^{5kf}\Did\le y_h\).  For a fixer at \(h\) places, Theorem~\ref{m3-thm:open} gives \(L(\Omega)\le(1+O(b^{-6}))y_h\) on its open subset \(\Omega\), with relative excess at most \(b^{-4}\).
+Write \(y_h=b^{-6kh}\Dmain\) for \(0\le h\le f\), so \(b^{5kf}\Did\le y_h\).  Recall from Section~\ref{m8-sec:back} that \(L(\Omega)\) is the link second moment of terms of nonzero discriminant over \(\Omega\), divided by the square of the common Bessel covolume.  For a fixer at \(h\) places, Theorem~\ref{m3-thm:open} gives \(L(\Omega)\le(1+O(b^{-6}))y_h\) on its open subset \(\Omega\), with relative excess at most \(b^{-4}\).
 
 \begin{problem}\label{pr:exponent}
 \(p_0^j\sqrt{p_0^{\,r}}\le b^{6k}\) for \(0\le j\le\varrho\).
@@ -160,7 +165,7 @@ If \(H\le(1+4\delta)Y+\delta H\) with \(0\le\delta\le1/10\) and \(Y\ge0\), then 
 With \(\Dc\) as in Problem~\ref{pr:bootstrap}, \(H\le(1+O(b^{-6}))y_h\), with relative excess at most \(9b^{-4}\).  Deduce the same bound for \(\sum_{s\in\Gb}\en(s)\) with \(y_0\) in place of \(y_h\).
 \end{problem}
 
-Problem~\ref{pr:whole} gives the following estimate.
+For the good target of dimension \(d_T\) (Section~\ref{ob-sec:forms}), the moment hypothesis of Theorem~\ref{rl-thm:spread} is \(d_T\sum_{s\in\Gb}\en(s)\le\#\Gb\,(1+\varepsilon)D_X^2\).  Problem~\ref{pr:whole} bounds the sum.
 
 \begin{theorem}[the second moment]\label{thm:second-moment}
 For the data with \(x\ggg 1\),
@@ -190,10 +195,13 @@ The relative excess may be bounded by \(9b^{-4}\).
 \begin{description}
 \item[\ref{pr:exponent}] Show \(11(2j+r)\le12k\), using \(p_0\le b^{11}\), \(r=k+2\varrho+1\), \(1000(2\varrho+2)\le k\).
 \item[\ref{pr:non-open}] Apply Problem~\ref{pr:det-lemma} to each minor at \(w\), with \(\pi(s)=s_w\), \(\Theta=\en\) and \(Y=b^{-6k}H\).  Use Problem~\ref{pr:exponent} before summing over the minors.
-\item[\ref{pr:scalar-not-open}] \(v_1\) is isotropic.
-\item[\ref{pr:open-part}] Use Problem~\ref{pr:scalar-not-open} and Theorem~\ref{m8-thm:full-amplitudes}.  Then \(\sqrt{1+\epsilon}\le1+\epsilon/2\), \(b^{-15}\le b^{-4}/2\) and \(\Did\le y_h\).
+\item[\ref{pr:scalar-not-open}] The flag of \(v_1,\dots,v_\varrho\) is isotropic (Section~\ref{bp-sec:subgroup}), so \(h(v_1,v_1)=0\) also after reduction.
+\item[\ref{pr:open-part}] For the open subset \(\Omega\) of the fixer, use Problem~\ref{pr:scalar-not-open} in Theorem~\ref{m8-thm:full-amplitudes} to obtain
+\[
+ \left(\sum_{s\in\Omega}\en(s)\right)^{1/2}\le\sqrt{L(\Omega)}+b^{-15}\sqrt{\Did}.
+\]
 \item[\ref{pr:terminal-sizes}] Use \(p_0\ge b^{10}\).
-\item[\ref{pr:terminal}] Use Problem~\ref{m2-pr:fixer-meets} for the meet norm and the avoidance of scalar cosets.  On \(\Gamma'\cap\Rb\) use \(\en\le2D_X\).  On \(\Gamma'\smallsetminus\Rb\) use Theorem~\ref{m8-thm:full-amplitudes} with \(z_0=p_0^f\).
+\item[\ref{pr:terminal}] By Problem~\ref{m2-pr:fixer-meets}, each \(s\in\Gamma'\) meets on the prescribed side at every chosen place above \(p_0\), and \(\Gamma'\) is disjoint from every scalar coset \(\zeta\Rb\) with \(\zeta\ne1\).  On \(\Gamma'\cap\Rb\) use \(\en\le2D_X\).  On \(\Gamma'\smallsetminus\Rb\) use Theorem~\ref{m8-thm:full-amplitudes} with \(z_0=p_0^f\).
 \end{description}
 
 \subsection*{\S\ref{sec:bootstrap}}

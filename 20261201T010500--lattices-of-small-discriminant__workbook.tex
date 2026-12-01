@@ -50,7 +50,7 @@
 Hermitian forms, Smith normal form and real lattice covolumes. We state the needed bound from Minkowski's second theorem.
 
 \medskip
-How much weight can lattices of small discriminant contribute to the count of pairs in Theorem~\ref{m8-thm:count}? Over the Gaussian integers, we sum first over subspaces and then over their sublattices subject to a row condition.
+How can we bound the sum of \(\dsc(L)^{-k}\) over all pairs of near representatives sharing a block, grouped by their common lattice \(L\), where \(k\) is the source rank (Theorem~\ref{m8-thm:count})?  Over the Gaussian integers, we sum first over subspaces and then over their sublattices subject to a row condition.
 
 \section{Discriminants and orthogonal complements}\label{sec:disc}
 
@@ -180,6 +180,8 @@ For \(s>2\) the vector sum \(\sum_{0\ne x\in\Oc^2}\lvert x\rvert^{-2s}\) is \(8(
 
 How does grouping near pairs by their common lattice bound their weighted count?
 
+A term \(\gamma\) over \((c,s,c')\) has \(h_c^{-1}\gamma_fh_{c'}\) integral of reduction \(s\) (Section~\ref{m8-sec:size}).  Near representatives are chosen from the frame-fixing unipotent double cosets and bring two boxed points into correspondence (Definition~\ref{m8-def:near}).  The common lattice of \(\gamma,\gamma'\) is the intersection of their term lattices on the common link in \(X_0\) (Definition~\ref{m8-def:common}); its inverse discriminant power enters the bound for the product of their sizes (Problem~\ref{m8-pr:pair-size}).
+
 Let \(E\) be a CM field with a CM type. Write \(f\) for the number of complex places, \(D_E\) for the field discriminant and \(\mathrm{rd}_E=|D_E|^{1/(2f)}\). Use Euclidean lengths over the \(f\) chosen embeddings. The real covolume of \(\Oc_E\) in these embeddings is \(2^{-f}|D_E|^{1/2}\), by the determinant of an integral basis under all embeddings. Write \(\mathbb A_{E,f}\) for the finite adeles and \(\hat{\Oc}_E\) for the integral ones.
 For an \(E\)-space \(V\), write \(V(\mathbb A_{E,f})=V\otimes_E\mathbb A_{E,f}\). A rank-\(a\) lattice in \(\mathbb A_{E,f}^k\) is the \(\hat{\Oc}_E\)-span of the columns of \(B=XA\), where \(X\) has \(a\) independent columns over \(E\) and \(A\in\mathrm{GL}_a(\mathbb A_{E,f})\). Recall from Definition~\ref{m8-def:common} that \(\dsc(L)\) is the square root of the inverse Haar scaling factor of \(\det(B^*B)\) on \(\mathbb A_{E,f}\).
 
@@ -217,7 +219,7 @@ For any such \(u\) and integer \(t\ge0\), the sum over \(E\)-subspaces of codime
 
 For the class and term estimates use an admissible filling (Definition~\ref{bp-def:filling}), as supplied by the data of Definition~\ref{da-def:data}. Write \(k=\dim X_0\), \(n=\varrho+1\), \(H=b^{n^3f}\) and \(\ts=b^{kf/4}\) as in Definition~\ref{m8-def:size}. Let \(G_f\) be the finite adelic unitary group of \(X_0\), \(\Gamma\) its group of rational points and \(K\) the source level. The classes \(c\) are the double cosets \(\Gamma\backslash G_f/K\) of Definition~\ref{bp-def:scaled}; write \([u]\) for the class of \(u\) and \(n_{\mathrm{cl}}\) for their number.
 
-Let \(\Lambda_c=\mathrm{Lat}_c\cap X_0(\mathbb A_{E,f})\) as in Definition~\ref{m8-def:common}. In the coordinates of the chosen class representative this is the standard lattice with one distinguished coordinate divisible by the principal idele of \(\pi_N\) from Definition~\ref{da-def:data}. Write \(N\) for the prime of the filling and \(\pi_N\) also for that idele. The class stabilizers \(\Gamma\cap uKu^{-1}\) are trivial. Thus the right-invariant probability measure on \(\Gamma\backslash G_f\) gives equal mass to all the classes, since each has the measure of one copy of \(K\) before normalization.
+Let \(\Lambda_c=\mathrm{Lat}_c\cap X_0(\mathbb A_{E,f})\) as in Definition~\ref{m8-def:common}. In the coordinates of the chosen class representative this is the standard lattice with one distinguished coordinate divisible by the principal idele of \(\pi_N\) from Definition~\ref{da-def:data}. Recall that \(M=p_0p_1\) is the principal level and \(N=\pi_N\overline{\pi_N}\) is the distinct prime of the row condition (Definition~\ref{da-def:data} and the notation following it).  Write \(\pi_N\) also for the idele. The class stabilizers \(\Gamma\cap uKu^{-1}\) are trivial. Thus the right-invariant probability measure on \(\Gamma\backslash G_f\) gives equal mass to all the classes, since each has the measure of one copy of \(K\) before normalization.
 
 \begin{leanremark}
 \raggedright In \cite{GL}, the adelic minima bound is
@@ -235,17 +237,13 @@ For counts of terms over a lattice and of pairs, see
 \remterms{Count}{187}{sum\_pairDiscriminant\_inv\_le}, using
 \remterms{Count}{84}{exists\_isLabelledPair\_of\_isNearPairOverAgreeingBlock}.
 
-In \remterms{LatticesOfCorank}{774}{sum\_discriminant\_inv\_le}, take one \(y\) from each coset \(yJ\) in the integral unitary group, where \(J\) fixes the distinguished row of the identity modulo \(\pi_N\). The embedding of the source level \(K\) preserves the full filling lattice, so \(K\subseteq J\) by \glsrc{New/Spanning/Unfolding/Climbing}{453}{inclHFin\_mem\_latticeStabilizer\_iff}. Thus the chosen representative of \([uy]\) has the form \(\eta u y'\) with \(\eta\in\Gamma\) and \(y'\in yJ\), as in \remterms{LatticesOfCorank}{251}{exists\_mk\_out\_eq\_embFin\_mul}. By the coordinate test \glsrc{New/Spanning/Unfolding/Climbing}{317}{isIntMatrix\_middleInclusionMatrix\_mul\_iff}, transport by \(\eta^{-1}\) puts the lattices in \(u\hat{\Oc}_E^k\) and imposes vanishing of the distinguished row of \((y')^{-1}u^{-1}\) modulo \(\pi_N\).
-
-The bound \remterms{LatticesOfCorank}{417}{exists\_saturatedLattice\_encard\_rowVanishesModPiN\_le} gives at most \(IN^{f\ell}\) cosets for a lattice of corank \(\ell\) and index \(I\) in its saturation. Grouping by saturation as in Theorem~\ref{thm:row-average} uses the height sum of Theorem~\ref{thm:adelic-height} and \remterms{LatticesOfCorank}{570}{tsum\_index\_saturatedLattice\_le}, which bounds the index sum at \(\mu=2\varrho+4\) by \(2^k\). The cutoff contributes \(H^{\mu+2}\) in \remterms{LatticesOfCorank}{597}{sum\_tsum\_discWeightIfRowVanishes\_le}. Admissibility bounds the coset sum by \(\ts^{\ell+1}/b^f\), and there are at least \((N^k/b)^f\) cosets. Dividing gives the uniform bound \(\ts^{\ell+1}/N^{kf}\) for the translate average of the lattice weights. The passage to the class sum uses \remterms{LatticesOfCorank}{40}{sum\_classes\_le\_of\_sum\_translates\_le} and
-\glsrc{New/Spanning/Unfolding/Climbing}{503}{classSum\_sourceLevel\_eq\_sum}.
 \end{leanremark}
 
 \begin{problem}\label{pr:class-average}
 Let \(F_0\) be a nonnegative function on the classes and let \(y_1,\dots,y_m\in G_f\) with \(m\ge1\). If \(m^{-1}\sum_{j=1}^m F_0([u y_j])\le B_0\) for every \(u\in G_f\) and some constant \(B_0\ge0\), then \(\sum_c F_0(c)\le n_{\mathrm{cl}}B_0\).
 \end{problem}
 
-The class estimate bounds the total weight of possible common lattices. \emph{Status}: read from the code.
+The class estimate bounds the total weight of possible common lattices.
 
 \begin{theorem}[sum over lattices in a class]\label{thm:lattice-sum}
 For \(0\le\ell\le k\),
@@ -257,7 +255,26 @@ For \(0\le\ell\le k\),
 \]
 \end{theorem}
 
-Use the reduction group \(\Gb\) and subgroup \(\Rb\) of Definition~\ref{bp-def:bessel-rep}. Choose one representative \(s_0\) of each coset \(s\Rb\) and call \(s_0^{-1}s\in\Rb\) the \emph{label} of \(s\). A term \((c',\gamma)\) at \(c\) is counted at a given label if \(\gamma\) is near, is the chosen representative of its double coset, has a cell rank and lies over a block \((c,s,c')\) of that label. Its lattice \(L_\gamma\) is the term lattice of Definition~\ref{m8-def:common}. The count over a fixed lattice uses the possible pairing matrices and their lifts. \emph{Status}: read from the code.
+\begin{proof}
+For the row test in \remterms{LatticesOfCorank}{774}{sum\_discriminant\_inv\_le}, let \(J\) be the subgroup of the integral unitary group whose distinguished row is that of the identity modulo \(\pi_N\).  The source level satisfies \(K\subseteq J\) by \glsrc{New/Spanning/Unfolding/Climbing}{453}{inclHFin\_mem\_latticeStabilizer\_iff}.  For each coset \(yJ\) choose a representative \(y\).  The chosen representative of \([uy]\) has the form \(\eta u y'\) with \(\eta\in\Gamma\), \(y'\in yJ\), by \remterms{LatticesOfCorank}{251}{exists\_mk\_out\_eq\_embFin\_mul}.  Transport by \(\eta^{-1}\) takes its lattices into \(u\hat{\Oc}_E^k\) with the row test
+\[
+ e_{k_0}^{\mathsf T} y^{-1}u^{-1}L \subseteq \pi_N\hat{\Oc}_E ,
+\]
+where \(k_0\) is the distinguished coordinate.  This uses the coordinate test \glsrc{New/Spanning/Unfolding/Climbing}{317}{isIntMatrix\_middleInclusionMatrix\_mul\_iff}; \(y'\) and \(y\) give the same row modulo \(\pi_N\) on \(u\hat{\Oc}_E^k\).
+
+We use two bounds.  For a lattice of index \(I\) in its saturation, the row test holds on at most \(IN^{f\ell}\) cosets by \remterms{LatticesOfCorank}{417}{exists\_saturatedLattice\_\allowbreak encard\_rowVanishesModPiN\_le}.  The index sum at \(\mu=2\varrho+4\) is at most \(2^k\) by \remterms{LatticesOfCorank}{570}{tsum\_index\_saturatedLattice\_le}.  With Theorem~\ref{thm:adelic-height}, the resulting sum over translates is bounded by the left side of the admissibility estimate
+\[
+  N^{f\ell}H^{2\varrho+6}(200fk\,\mathrm{rd}_E)^{f(k+1)\ell}\,2^k
+     \le \ts^{\ell+1}/b^f .
+\]
+For these two bounds see \remterms{LatticesOfCorank}{597}{sum\_tsum\_discWeightIfRowVanishes\_le} and \cite[\texttt{LatticesOfCorank.lean}, l.~742]{GL}.  Admissibility also gives at least \((N^k/b)^f\) cosets \cite[\texttt{Setup.lean}, l.~525]{GL}.  The mean over translates is therefore at most \(\ts^{\ell+1}/N^{kf}\).  Apply Problem~\ref{pr:class-average}; see \remterms{LatticesOfCorank}{40}{sum\_classes\_le\_of\_sum\_translates\_le} and \glsrc{New/Spanning/Unfolding/Climbing}{503}{classSum\_sourceLevel\_eq\_sum}.
+\end{proof}
+
+In the reduction group \(\Gb\), the subgroup \(\Rb\) is the image of the integral finite adelic points of the Bessel subgroup (Definition~\ref{bp-def:bessel-rep}). Choose one representative \(s_0\) of each coset \(s\Rb\) and call \(s_0^{-1}s\in\Rb\) the \emph{label} of \(s\). A term \((c',\gamma)\) at \(c\) is counted at a given label if \(\gamma\) is near, is the chosen representative of its double coset, has a cell rank and lies over a block \((c,s,c')\) of that label. Its lattice \(L_\gamma\) is the term lattice of Definition~\ref{m8-def:common}. At a fixed label, the term is determined by the image of the Bessel tuple up to left multiplication by the frame-fixing unipotents of level \(M\) at \(c\) (Definition~\ref{m8-def:near} and \cite[\texttt{FrameCount.lean}, l.~121]{GL}).  The matrix of a term is \((h(\gamma v_b,v_a))_{a,b}\) (Definition~\ref{m2-def:frame}).  We use the bound \(b^{270n^3f}\) for the number of these matrices and, at fixed cell rank and matrix, the bound
+\[
+ b^{(366n^4+2n^3(\varrho+\ell n+n\varrho))f}
+\]
+for the number of lifts over \(L\).  The latter counts the lift of the pairings on \(L\) modulo the Gram lattice, the remaining \(X_0\) coordinates, the shared flag vectors and the isotropic coordinates modulo the frame modulus \cite[\texttt{FramesOverLattice.lean}, ll.~138, 435, 485]{GL}.  There are at most \(b^{2f}\) cell ranks, giving the following bound \cite[\texttt{FramesOverLattice.lean}, ll.~528, 585]{GL}.
 
 \begin{theorem}[count of terms over a lattice]\label{thm:frames}
 For any class \(c\), any label, and any \(L\subseteq\Lambda_c\) of rank \(k-\ell\), \(0\le\ell\le k\), with \(\dsc(L)\le H\), at most \(b^{2000n^6(\ell+1)f}\) terms \((c',\gamma)\) at that label have \(L\subseteq L_\gamma\).
