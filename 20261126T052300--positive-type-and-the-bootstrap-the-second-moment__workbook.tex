@@ -59,7 +59,7 @@
 We use the data of Definition~\ref{da-def:data}.
 Hermitian forms and inner products are linear in the first variable; norms of operators are Hilbert--Schmidt norms.  Additive characters of a finite field and their orthogonality \cite[Ch.~5, \S1]{LN}.  From Chapter~\ref{rl-chap}: Problem~\ref{rl-pr:translate-gram}.  From Chapter~\ref{bp-chap}: the Bessel subgroup and the vectors \(v_1,\dots,v_\varrho\), \(z\) (Section~\ref{bp-sec:subgroup}; they belong to the lattice basis of Definition~\ref{bp-def:scaled}), the scaled Poincar\'e map \(\Pco\), the Gram operators \(\Kc_s\) (Definition~\ref{bp-def:scaled}), the group \(\Rb\) and \(\rBes\) (Definition~\ref{bp-def:bessel-rep}).  From Chapter~\ref{m1-chap}: Theorem~\ref{m1-thm:blocks}, the sizes \(\Did=\#\Rb\cdot D_X\) and \(\Dmain\) (Definition~\ref{m1-def:two-sizes}), Problems~\ref{m1-pr:near-one}, \ref{m1-pr:P-one} and~\ref{m1-pr:positive-type}.  From Chapter~\ref{m2-chap}: the \emph{Bessel tuple} \((v_1,\dots,v_\varrho,z)\), the \emph{Bessel pairings} of the image of the reduced tuple under \(s\) with the reduced tuple itself, the leading minors \(\langle s\rangle_j\) of their \emph{pairing matrix} (Definition~\ref{m2-def:frame}), meeting and the meet norm \(\mt\) (Definition~\ref{m2-def:meet}), open reductions (Definition~\ref{m2-def:open}), fixers (Definition~\ref{m2-def:fixer}), scalar cosets (Definition~\ref{m2-def:scalar-coset}), and Problem~\ref{m2-pr:fixer-meets}.  From Chapter~\ref{m8-chap}: the normalized link moment \(L(\Omega)\), Theorem~\ref{m8-thm:full-amplitudes} and Corollary~\ref{m8-cor:strip-data}.  From Chapter~\ref{m3-chap}: Theorem~\ref{m3-thm:open}.  At a chosen place \(w\) above \(p_0\), the \emph{reduced Bessel span} is the span of the Bessel tuple modulo \(w\).  A \emph{span vector} is a nonzero vector in this span with a choice of side \(w\) or \(\bar w\) as in Definition~\ref{m2-def:fixer}.
 
-A quantity is fixed if it depends only on \(q_0\) and \(d\) and on any additional parameters declared fixed in a statement.  We write \(A\ll B\) or \(A=O(B)\) if \(\lvert A\rvert\le c\lvert B\rvert\) for a fixed \(c>0\), \(A\asymp B\) if \(A\ll B\) and \(B\ll A\), and \(x\ggg 1\) if \(x\) is sufficiently large in terms of the fixed parameters.
+We use the asymptotic conventions of Chapter~\ref{da-chap}.  For estimates with the data, assume admissible fillings (Section~\ref{bp-sec:gram}).
 
 \medskip
 Chapter~\ref{bp-chap} deduces Theorem~B using the second moment of the Gram operators \(\Kc_s=\Pco{}^*\rho(s)\Pco\), \(s\in\Gb\).  Chapter~\ref{m3-chap} bounds the contribution from open reductions fixing given span vectors.  How can we bound the contribution from the other reductions, where leading minors of the pairing matrix vanish?
@@ -101,7 +101,7 @@ Let \(\pi\) be as in Problem~\ref{pr:character-sum}, \(\Theta\ge0\) of positive 
 \end{problem}
 
 \begin{problem}\label{pr:det-toy}
-In the toy take \(j=1\), \(A_0=e_1\), \(A_1=Je_1=e_3\), so that \(\det(A_1^tsA_0)=s_{31}\).  (a) For \(\Theta\equiv1\) and \(Y\) the order of a fixer in Problem~\ref{pr:gl3-counts}, Problem~\ref{pr:det-lemma} reads \(144\le471.764\ldots\) for \(p=2\) and \(10368\le29198.213\ldots\) for \(p=3\).  (b) For \(p=2\) the indicator \(\Theta\) of the fixer of \(e_1\) is of positive type; all of its mass \(24\) lies in \(\{s_{31}=0\}\), the least admissible \(Y\) is \(24\), and Problem~\ref{pr:det-lemma} reads \(48\le183.764\ldots\).
+In the toy take \(j=1\), \(A_0=e_1\), \(A_1=Je_1=e_3\), so that \(\det(A_1^tsA_0)=s_{31}\).  (a) For \(\Theta\equiv1\) and \(Y\) the order of a fixer in Problem~\ref{pr:gl3-counts}, Problem~\ref{pr:det-lemma} reads \(144\le471.764\ldots\) for \(p=2\) and \(10368\le29198.213\ldots\) for \(p=3\).  The bounds from the total mass alone are \(336\) at \(p=2\) and \(33696\) at \(p=3\).  (b) For \(p=2\) the indicator \(\Theta\) of the fixer of \(e_1\) is of positive type; all of its mass \(24\) lies in \(\{s_{31}=0\}\), the least admissible \(Y\) is \(24\), and Problem~\ref{pr:det-lemma} reads \(48\le183.764\ldots\).
 \end{problem}
 
 \section{The open part and the terminal fixer}\label{sec:fixers}
@@ -110,7 +110,7 @@ Write \(D_X=\dim S\) for the source dimension (Section~\ref{ob-sec:source}) and 
 \[
  \Gb=\prod_{w\in\Mch}\GL_r(k_w),\qquad r=k+2\varrho+1 .
 \]
-We use \(b\ge1000\), \(b^{10}\le p_0\le b^{11}\), \(1000(2\varrho+2)\le k\le f\), \(\varrho+1\le b\) and \(b^{11kf}\Did\le\Dmain\).
+We use \(b\ge1000\), \(b^{10}\le p_0\le b^{11}\), \(1000(2\varrho+2)\le k\le f\) and \(b^{11kf}\Did\le\Dmain\).  By Problems~\ref{da-pr:chain} and~\ref{da-pr:m-big}, \(\varrho+1=o(b)\).
 
 We recall Definitions~\ref{m2-def:open}, \ref{m2-def:fixer} and~\ref{m2-def:meet} at a chosen place \(w\) above \(p_0\).  For a span vector \(x\), \(s\) fixes it on the side of \(w\) if \(s_wx=x\), and on the side of \(\bar w\) if \(s_w^{-t}\) fixes \(Jx\), where \(J\) is the Gram matrix of the lattice basis modulo \(w\).  The fixer of span vectors given at a set \(\Dc\subseteq\Mch_0\) of such places is the subgroup of the \(s\) fixing each.  An element \(s\) is \emph{open} if at some \(w\in\Mch_0\) the leading minors \(\langle s\rangle_1,\dots,\langle s\rangle_\varrho\) of its pairing matrix are nonzero.  With \(A_0\) the matrix whose columns are the first \(j\) members \(v_1,\dots,v_j\) of the Bessel tuple and \(A_1=JA_0\), the minor \(\langle s\rangle_j\) at \(w\) is \(\det(A_1^ts_wA_0)\).  An element \emph{meets} at \(w\) (or at \(\bar w\)) if modulo that place the span of the Bessel tuple and that of its image share a nonzero vector, and \(\mt(s)\) is the product of \(\#k_w\) over the places \(w\) and \(\bar w\), \(w\in\Mch\), at which \(s\) meets; an element that fixes a span vector on a side meets at that place.  An element of \(\Rb\) fixes \(v_1\) modulo every chosen place: \(\Uc\) and \(U(X_0)\) fix \(v_1\) (Section~\ref{bp-sec:subgroup}), and \(v_1\) is a vector of the lattice basis.  For \(s\notin\Rb\) we have \(\rBes(s)=0\), and \(\en(s)\) is the second moment at \(s\) of the terms outside the Bessel subgroup.
 
@@ -121,7 +121,7 @@ Write \(y_h=b^{-6kh}\Dmain\) for \(0\le h\le f\), so \(b^{5kf}\Did\le y_h\).  Re
 \end{problem}
 
 \begin{problem}\label{pr:non-open}
-Let \(\Gamma'\subseteq\Gb\) be a subgroup and \(w\) a chosen place above \(p_0\).  Write \(H=\sum_{s\in\Gamma'}\en(s)\).  If each span vector at \(w\) has fixer in \(\Gamma'\) carrying at most \(b^{-6k}H\), then the non-open elements carry at most \(3\varrho H/p_0\ll b^{-9}H\).
+Let \(\Gamma'\subseteq\Gb\) be a subgroup and \(w\) a chosen place above \(p_0\).  Write \(H=\sum_{s\in\Gamma'}\en(s)\).  If each span vector at \(w\) has fixer in \(\Gamma'\) carrying at most \(b^{-6k}H\), then the non-open elements carry at most \((3\varrho/p_0)H\), where \(3\varrho/p_0=o(b^{-9})\).
 \end{problem}
 
 \begin{problem}\label{pr:scalar-not-open}
@@ -144,7 +144,7 @@ Let \(\Gamma'\) be the fixer of span vectors at all \(f\) chosen places above \(
 
 \section{The bootstrap}\label{sec:bootstrap}
 
-How can we choose a fixer so that Problem~\ref{pr:non-open} applies?  For a set \(\Dc\) of chosen places above \(p_0\) and span vectors at its places, write \(\Gamma_{\Dc}\) for their fixer, with \(\Gamma_\varnothing=\Gb\).  The objective to maximize over these choices is \(b^{6k\#\Dc}\sum_{s\in\Gamma_{\Dc}}\en(s)\).
+How can we choose a fixer so that Problem~\ref{pr:non-open} applies?  For a set \(\Dc\) of chosen places above \(p_0\) and span vectors at its places, write \(\Gamma_{\Dc}\) for their fixer, with \(\Gamma_\varnothing=\Gb\).  The objective to maximize over these choices is \(b^{6k\#\Dc}\sum_{s\in\Gamma_{\Dc}}\en(s)\).  The factor \(b^{6k\#\Dc}\) compensates for the factor \(b^{-6k}\) per fixed place in \(y_h\).
 
 \begin{problem}\label{pr:bootstrap-toy}
 In the toy with \(p=2\), \(\Theta\equiv1\), one place, and the factor \(b^{6k}\) replaced by \(c\): every span vector, on either side, has a fixer of \(24\) elements, and the objective at (no place, the place) is \((168,24c)\); it is \((168,96)\) for \(c=4\) and \((168,192)\) for \(c=8\).  Either choice can be the maximum.
@@ -166,7 +166,7 @@ With \(\Dc\) as in Problem~\ref{pr:bootstrap}, \(H\le(1+O(b^{-6}))y_h\), with re
 \end{problem}
 
 \begin{theorem}[the second moment]\label{thm:second-moment}
-For the data with \(x\ggg 1\),
+For the data,
 \[
  \sum_{s\in\Gb}\lVert\Kc_s\rVert^2\le(1+O(b^{-6}))\Dmain .
 \]

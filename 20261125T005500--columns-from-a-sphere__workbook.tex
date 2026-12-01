@@ -41,7 +41,7 @@
 \refstepcounter{chap}\label{chap}
 
 \paragraph{Prerequisites.}
-The structure of \((\Z/p^c\Z)^\times\) for a prime \(p\) \cite[Ch.~4, \S1]{IR}.  Linearity of expectation.  From Chapter~\ref{gf-chap} we use the places \(\Phi\) of \(E\) and their labels, the reduction \(\mathrm{cl}\) of the label modulo \(q_0\), the place \([k]\) of an integer \(k\) prime to \(q_1\), the \(a\)-places \(\Phi_a\) and the \(b\)-places \(\Phi_b\) (Section~\ref{gf-sec:places}), and Problems~\ref{gf-pr:fibres} and~\ref{gf-pr:dense}.  From Chapter~\ref{c32-chap}, the admissible data.  We write \(U_m := (\Z/m\Z)^\times\) for \(m \ge 1\).
+The structure of \((\Z/p^c\Z)^\times\) for a prime \(p\) \cite[Ch.~4, \S1]{IR}.  Linearity of expectation.  From Chapter~\ref{gf-chap} we use the places \(\Phi\) of \(E\) and their labels, the reduction \(\mathrm{cl}\) of the label modulo \(q_0\), the place \([k]\) of an integer \(k\) prime to \(q_1\), the \(a\)-places \(\Phi_a\) and the \(b\)-places \(\Phi_b\) (Section~\ref{gf-sec:places}), and Problems~\ref{gf-pr:fibres} and~\ref{gf-pr:dense}.  We use the asymptotic conventions of Chapter~\ref{c32-chap}.  We write \(U_m := (\Z/m\Z)^\times\) for \(m \ge 1\).
 
 \medskip
 In Chapter~\ref{gf-chap} a set \(\Phi_b\) of places of class \(-1\) modulo \(q_0\) was given the weight \(b\), and Problem~\ref{gf-pr:dense} requires \(\#\Phi_a \le \#\Phi_b\log b\).  How can \(\Phi_b\) be chosen?  The argument asks for a second property, which pulls against density: for every small prime \(\ell\), it restricts which signed powers of \(\ell\) can occur as ratios of labels of \(b\)-places after reduction modulo the prime-to-\(\ell\) part of \(q_1\).  Behrend's construction \cite{Beh} meets both: lattice points on a sphere, written as digits in a large base, become exponents of one element of \(U_{q_1}\).
@@ -54,7 +54,7 @@ where \(\log_3\) is the logarithm to base \(3\), with \(\lfloor\log_3 0\rfloor\)
 
 \section{Two requirements}\label{sec:two}
 
-The first requirement is size.  Multiplication by \([-1]\) maps \(\Phi_a\) bijectively onto \(\mathrm{cl}^{-1}(-1)\), so by Problem~\ref{gf-pr:fibres} the class of \(-1\) contains \(q_1/q_0\) places.  An admissible datum (Chapter~\ref{c32-chap}) requires
+The first requirement is size.  Multiplication by \([-1]\) maps \(\Phi_a\) bijectively onto \(\mathrm{cl}^{-1}(-1)\), so by Problem~\ref{gf-pr:fibres} the class of \(-1\) contains \(q_1/q_0\) places.  Definition~\ref{c32-def:data}(3) requires
 \begin{equation}\label{eq:density}
   q_1/q_0 \le \#\Phi_b \log b ,
 \end{equation}
@@ -64,7 +64,7 @@ The second requirement concerns ratios of places.  For a natural number \(L\), a
 \[
   \mathrm{cl}_{q_{(\ell)}}(\tau/\sigma) = \varepsilon\,\ell^i \quad\text{and}\quad \mathrm{cl}_{q_{(\ell)}}(\tau'/\sigma) = \varepsilon'\ell^{i'} \quad\text{in } \Z/q_{(\ell)}\Z.
 \]
-An admissible datum requires \(\Phi_b\) to be sparse for the primes up to \(kt\), where \(k = r+1-m\) and \(t = 5r\), with \(m\) the number of lifts and \(r\) the rank of the target (Chapter~\ref{c32-chap}).  This is what the divisibility argument of Chapter~\ref{c18-chap} needs: at a prime \(p \nmid q_1\), a place of weight \(b\) whose partner \([-p^e]\tau\) also has weight \(b\) lowers the divisibility predicted at \(\tau\), and sparsity keeps such pairs apart, since no three \(b\)-places lie on a short run \(\sigma, [-p]^i\sigma, [-p]^{i'}\sigma\).
+For the choices at each \(x\), \(\Phi_b\) must be sparse for the primes up to \(kt\), where \(k = r+1-m\) and \(t = 5r\), with \(m\) the number of lifts and \(r\) the rank of the target (Chapter~\ref{c32-chap}).  In the divisibility argument of Chapter~\ref{c18-chap}, \(a/x_1<b\) for \(x\ggg1\) (Problem~\ref{c32-pr:chain}).  A \(b\)-place can then contribute less divisibility when its partner is also a \(b\)-place.  For \(p\le kt\) with \(p\nmid q_1\), sparsity excludes three \(b\)-places on a short run \(\sigma,[-p]^i\sigma,[-p]^{i'}\sigma\).
 
 \begin{problem}\label{pr:near-pairs}
 Let \(\Pc\) be sparse for the primes up to \(L\), and let \(\ell \le L\) be prime.  (i) Let \(v \in U_{q_{(\ell)}}\), and choose a sign \(\varepsilon_\mu\) for every integer \(\mu\).  Among any \(l_0\) consecutive integers \(\mu\), at most two have \(\varepsilon_\mu\ell^\mu v \in \mathrm{cl}_{q_{(\ell)}}(\Pc)\).  (ii) Let \(\ell \nmid q_1\) and \(0 < i < i' < l_0\).  For no \(\sigma\) are all three of \(\sigma\), \([-\ell]^i\sigma\), \([-\ell]^{i'}\sigma\) in \(\Pc\).
@@ -82,7 +82,7 @@ Deleting the progressions from a random set does better.
 Let \(o \ge 4\) be even, and let \(R \subseteq \Z/o\Z\) contain each element independently with probability \(\delta\).  (i) The expected number of pairs \((n, \eta)\) with \(\eta \notin \{0, o/2\}\) and \(n, n+\eta, n+2\eta \in R\) is \(o(o-2)\delta^3\).  (ii) Deleting one of \(n, n+\eta, n+2\eta\) for each such pair leaves a set with no three distinct points \(n, n+\eta, n+2\eta\), of expected size at least \(\delta o - \delta^3 o^2\).  For \(\delta \le (2o)^{-1/2}\) this is at least \(\delta o/2\).
 \end{problem}
 
-For an admissible datum let \(o = 2^s\).  Then \(o = m^{22}\), \(\sqrt{x} \le m \le 2\sqrt{x}\) and \((\log b)^{100} \le x\) (Chapter~\ref{c32-chap}).  The density guaranteed by Problem~\ref{pr:random-ap}(ii) is of order \(o^{-1/2}\) at best, and \((2o)^{-1/2} < x^{-5}\).  For places indexed injectively by exponents modulo \(o\), \eqref{eq:density} asks for an exponent density at least \(3l_0/\log b > x^{-1/100}\).  The deletion estimate falls short of the required density by a power of \(x\).  We now choose the exponents using lattice points on a sphere.
+For the data, write \(o:=2^s\asymp x^{11}\) (Problem~\ref{c32-pr:T}).  Problem~\ref{pr:random-ap}(ii) guarantees density of order \(o^{-1/2}\asymp x^{-11/2}\).  For places indexed injectively modulo \(o\), \eqref{eq:density} requires density at least \(3l_0/\log b=x^{-o(1)}\) by Problem~\ref{c32-pr:l0} and Definition~\ref{c32-def:data}(7).  The guaranteed density falls short of this requirement by a power of \(x\).  We now choose the exponents using lattice points on a sphere.
 
 \section{Behrend's construction}\label{sec:behrend}
 

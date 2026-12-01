@@ -61,6 +61,7 @@
 
 \paragraph{Prerequisites.}
 Discrete valuation rings, lengths, elementary divisors; Fitting ideals \cite[\S20.2]{Ei}.  Representations of \(S_3\).  From Chapter~\ref{pc-chap}: Section~\ref{pc-sec:relations}, Problem~\ref{pc-pr:graph-map} and Theorem~\ref{pc-thm:graph}; Problem~\ref{pc-pr:sha-lower}.  Problem~\ref{cg-pr:toy}.  From Chapter~\ref{dp-chap}: Section~\ref{dp-sec:statement} with all its definitions, Theorem~\ref{dp-thm:denominators}, Problems~\ref{dp-pr:budget} and~\ref{dp-pr:det-bound}.  From Chapter~\ref{cp-chap}: Problems~\ref{cp-pr:generator}, \ref{cp-pr:gl-order} and~\ref{cp-pr:pairing}.  The local loss \(\loc_\ell\) of Definition~\ref{n3-def:loss}; Theorem~\ref{tt-thm:oddsha} for \(X_{\mathrm{odd}}\).
+In the clearing application, use the asymptotic conventions of the Prerequisites of Chapter~\ref{da-chap}.
 
 \medskip
 Theorem~\ref{dp-thm:denominators} bounds the denominator of the projection onto a space of lifts at \(\iota\) by \(\cl_\ell\log\ell\).  This sheet serves that step: it states the bound for the eigenvalues of one clearing operator, Theorem~\ref{thm:eigenvalues}, and deduces the bound for the projection from it (Problem~\ref{pr:deduce}).  In Problem~\ref{pc-pr:sha-lower} a congruence of exponent \(e\) gave a cyclic module of classes of length \(e\).  Here bounds for the lengths of modules of cocycles enter, through a Fitting ideal, an upper bound for the order at the lift of a coefficient of a Hecke element.  The element multiplies certain determinant families, which vanish on the lifts, into a module of traces; in the two-system model it can be chosen to vanish at the other system.  How small can its order at the lift be?  We work this out on \(S_3\) at \(3\), where the congruence exponent and the length of the normalized cocycles both equal \(1\), and then count the costs of separating characters and of tame ramification in the setting of Chapter~\ref{dp-chap}.
@@ -85,7 +86,7 @@ Let \(\Oc\) be a commutative ring, \(G\) a group, and \(U_1, \dots, U_n \colon G
 Let \(\rho \colon G \to \GL_s(\Oc)\) be a homomorphism (a \emph{block}) and \(\mathsf B\) an \(\Oc\)-module.  A \emph{Ribet cocycle} for \(\rho\) with values in \(\mathsf B^s\) is a map \(z \colon G \to \mathsf B^s\) with \(z(gh) = z(g) + \rho(g)z(h)\) for all \(g, h\), that obeys the relations among the \(U(g) - 1\): for every finitely supported \(\theta \colon G \to \Oc\) with \(\sum_g \theta(g)(U(g) - 1) = 0\), also \(\sum_g \theta(g) z(g) = 0\).  Call \(z\) \emph{normalized at} \(g_* \in G\) if \(z(g_*) = 0\).
 \end{definition}
 
-As in Problem~\ref{pc-pr:graph-map}, a Ribet cocycle is an equivariant \(\Oc\)-linear map \(\Lc\to\mathsf B^s\), sending \(U(g)-1\) to \(z(g)\).
+As in Problem~\ref{pc-pr:graph-map}, a Ribet cocycle is an equivariant \(\Oc\)-linear map \(\Lc\to\mathsf B^s\), sending \(U(g)-1\) to \(z(g)\).  Here \(G\) acts on \(\Lc\) by left multiplication by \(U(g)\) and on \(\mathsf B^s\) by \(\rho(g)\).
 
 \begin{problem}\label{pr:normalize}
 Suppose \(\rho(g_*) = y \cdot 1\) with \(y - 1 \in \Oc^\times\).  Then a coboundary \(g \mapsto \rho(g)m - m\) that vanishes at \(g_*\) is \(0\), and every Ribet cocycle for \(\rho\) differs by exactly one coboundary from a Ribet cocycle normalized at \(g_*\).
@@ -112,24 +113,24 @@ Let \(\mathsf M = \Oc^n/\mathsf N\) have finite length.  Then \(\Fitt(\mathsf M)
 \end{problem}
 
 \begin{problem}\label{pr:adjoin-row}
-Let \(\mathsf F\) be finite free over a commutative ring \(\mathsf R\), let \(\mathsf L\subseteq\mathsf F\) be a submodule, and take \(w\in\mathsf F\) and \(a\in\mathsf R\) with \(aw\in\mathsf L\). Then
+Let \(\mathsf F\) be finite free over a commutative ring \(\mathsf R\), let \(\mathsf L\subseteq\mathsf F\) be a submodule, and take \(w\in\mathsf F\) and \(a\in\mathsf R\) with \(aw\in\mathsf L\).  Then
 \[
   a\,\Fitt\bigl(\mathsf F/(\mathsf L+\mathsf Rw)\bigr)
   \subseteq \Fitt(\mathsf F/\mathsf L).
 \]
 \end{problem}
 
-Let \(\mathsf R\) be a commutative \(\Oc\)-algebra, \(\Phi\colon\Oc^n\to\mathsf R^s\) an \(\Oc\)-linear map, and \(\mathsf N\subseteq\mathsf R^s\) an \(\mathsf R\)-submodule with \(\Phi(p\Oc^n)\subseteq\mathsf N\) for some \(0\ne p\in\Oc\). Write \(A=\Oc^n/\Phi^{-1}\mathsf N\) and \(A^\vee=\operatorname{Hom}_\Oc(A,\Oc/p)\). These modules are in exact duality by elementary divisors and the identification of \(\Oc/p\) with the \(p\)-torsion of \(\mathrm{Frac}(\Oc)/\Oc\).
+Let \(\mathsf R\) be a commutative \(\Oc\)-algebra, \(\Phi\colon\Oc^n\to\mathsf R^s\) an \(\Oc\)-linear map, and \(\mathsf N\subseteq\mathsf R^s\) an \(\mathsf R\)-submodule with \(\Phi(p\Oc^n)\subseteq\mathsf N\) for some \(0\ne p\in\Oc\).  Write \(A=\Oc^n/\Phi^{-1}\mathsf N\) and \(A^\vee=\operatorname{Hom}_\Oc(A,\Oc/p)\).  These modules are in exact duality by elementary divisors and the identification of \(\Oc/p\) with the \(p\)-torsion of \(\mathrm{Frac}(\Oc)/\Oc\).
 
 \begin{problem}\label{pr:fitt-colength}
-Let \(V\) be an \(\Oc\)-submodule of \(A^\vee\), and let \(\mathsf K\) be generated by \(\mathsf N\) and the images under \(\Phi\) of lifts of the annihilator of \(V\) in \(A\). Then
+Let \(V\) be an \(\Oc\)-submodule of \(A^\vee\), and let \(\mathsf K\) be generated by \(\mathsf N\) and the images under \(\Phi\) of lifts of the annihilator of \(V\) in \(A\).  Then
 \[
   \varpi^{\len(A^\vee/V)}\,\Fitt(\mathsf R^s/\mathsf K)
   \subseteq \Fitt(\mathsf R^s/\mathsf N).
 \]
 \end{problem}
 
-Taking \(V=0\) adjoins all of \(\Phi(\Oc^n)\). For a family \(z\colon G\to\Oc^n\) and permitted functions \(G\to\Oc/p\) forming an \(\Oc\)-submodule, take \(V\) to consist of the forms whose composite with \(z\) is permitted. Then \(\len(A^\vee/V)\) is the colength of the permitted composites in the image of \(A^\vee\) under composition with \(z\).
+Taking \(V=0\) adjoins all of \(\Phi(\Oc^n)\).  For a family \(z\colon G\to\Oc^n\) and permitted functions \(G\to\Oc/p\) forming an \(\Oc\)-submodule, take \(V\) to consist of the forms whose composite with \(z\) is permitted.  Then \(\len(A^\vee/V)\) is the colength of the permitted composites in the image of \(A^\vee\) under composition with \(z\).
 
 Here is the block bound of the proof with no auxiliary indices.  Choose \(g_1', \dots, g_m' \in G\) and coordinates \(z(g) \in \Oc^m\) with \(U(g) - 1 = \sum_i z(g)_i(U(g_i') - 1)\), and write \([g]\) for \(g\) in \(\Oc[G]\).  Let \(\mathsf N_0 \subseteq \Oc[G]^m\) be a left submodule containing the rows \(z(gh) - z(g) - [g]z(h)\), \(z(g_i') - e_i\), and \(\sum_g \theta(g)z(g)\) for every finitely supported relation \(\sum_g\theta(g)(U(g) - 1) = 0\), and a row whose image under \([g] \mapsto \rho(g)\) agrees with that of \(z(g_*)\).  If \(\rho(G)\) spans \(M_s(\Oc)\) and the Ribet cocycles for \(\rho\) with values in \((\mathrm{Frac}(\Oc)/\Oc)^s\) normalized at \(g_*\) have length at most \(b_{\mathrm{main}} \in \mathbb{N}\), some \(m \times m\) matrix with rows in \(\mathsf N_0\) has, after applying \(\rho\) entrywise and flattening, determinant of order at most \(b_{\mathrm{main}}\).  Indeed, after applying \(\rho\) to each block, tuples \((v_i)_i\) in the dual of the flattened row quotient map to \(g\mapsto\sum_i z(g)_i v_i\).  The listed rows impose the cocycle, linear relation and normalization conditions, and the rows \(z(g_i')-e_i\) identify \(v_i\) with the value at \(g_i'\).  With auxiliary indices the proof takes tied rows over the polynomial group algebra, uses a scalar normalizer as in Problem~\ref{pr:normalize}, imposes vanishing also at the first element of each tie (the elements \(s_{jb}\) of the general lemma in Section~\ref{sec:costs}), and sets all variables to zero before taking this determinant.  The following adjugate identity gives a clearing scalar.
 
@@ -161,7 +162,7 @@ So the bound is attained by \(\mathfrak f = (3, 0)\), which vanishes at \(U_2\) 
 
 \section{The costs and the bound for one operator}\label{sec:costs}
 
-We now use the data of Chapter~\ref{da-chap}, the order \(\mathcal N=\prod_{w\in\mathcal M}\#\GL_{rt}(k_w)\) of Section~\ref{ob-sec:chosen}, and the setting and definitions of Section~\ref{dp-sec:statement}: \(\ell\), \(\iota\), \(\val\), \(\val_+\), coefficient rings \(\Oc\), \(G_E\), \(\cyc\), and \(n_\ell = \val_\ell(\mathcal N)\) and \(\varepsilon_\ell\) of Definition~\ref{dp-def:clearing-bound}; in this sheet \(o_\ell := \val_\ell(X_{\mathrm{odd}})\), so that the first term of \(\varepsilon_\ell\) is \(t\,o_\ell\).  For an isotypic system containing a nonzero lift generator, the trace identity of Definition~\ref{dp-def:main-summand} gives the trace of the normalized representation as the trace of the main summand twisted by \(\hat\vartheta\), plus \(\sum_{0 \le e < t'}\cyc^{-e}\).  Separating these \(t'\) characters costs a power of \(\ell\).
+For the clearing application, we use the order \(\mathcal N=\prod_{w\in\mathcal M}\#\GL_{rt}(k_w)\) of Section~\ref{ob-sec:chosen}, and the setting and definitions of Section~\ref{dp-sec:statement}: \(\ell\), \(\iota\), \(\val\), \(\val_+\), coefficient rings \(\Oc\), \(G_E\), \(\cyc\), and \(n_\ell = \val_\ell(\mathcal N)\) and \(\varepsilon_\ell\) of Definition~\ref{dp-def:clearing-bound}; in this sheet \(o_\ell := \val_\ell(X_{\mathrm{odd}})\), so that the first term of \(\varepsilon_\ell\) is \(t\,o_\ell\).  For an isotypic system containing a nonzero lift generator, the trace identity of Definition~\ref{dp-def:main-summand} gives the trace of the normalized representation as the trace of the main summand twisted by \(\hat\vartheta\), plus \(\sum_{0 \le e < t'}\cyc^{-e}\).  Separating these \(t'\) characters costs a power of \(\ell\).
 
 \begin{definition}\label{def:sep}
 With \(\Delta = 2r^8\) (Section~\ref{ob-sec:weights}), let \(h_\ell := 0\) if \(\ell > \half^2\) and \(h_\ell := n_\ell\) otherwise, and \(\sep := \ell^{\half h_\ell}\).  (The proof of the generator lemma supplies \(h_\ell\) as a witness; with this witness the separation scalar is \(\sep\).)
@@ -229,7 +230,7 @@ The pairing is a class sum weighted by the reciprocals of the stabilizer orders,
 Let the hypotheses of Theorem~\ref{dp-thm:denominators} hold.  Use three facts of the proof: if some lift generator is nonzero, then \(1 \le r' \le r\), \(t' \le t\) and \(n' \le 2n_m\) (Definition~\ref{dp-def:lift-setting}); for forms of rank \(n' \le 2n_m\) at a level inside the standard one, the orders of the stabilizers in the class sum divide \(\mathcal N\); and for \(y_1\) integral at \(\iota\) and \(y'\) integral at \(z \mapsto \iota(\bar z)\), each term of the class sum \(\langle y_1, y' \rangle\), without its weight, is integral at \(\iota\).  Deduce that the projection onto \(\mathcal F\) has denominator at most \(\cl_\ell\log\ell\) at \(\iota\) in the sense of Definition~\ref{dp-def:denominator}.
 \end{problem}
 
-What remains is the first-order element itself.  The construction ties the rows of the auxiliary places and uses an adjugate identity to turn the relations into a multiplier.  Amitsur's formula puts the coefficients of its scalar polynomial in \(\mathcal S\), which contains the characteristic coefficients and the auxiliary variables \cite{Am} (see \cite[formula (1.5)]{Ch}).  In Liu's ordered character calculation \cite[\emph{The Fitting element for the ordered characters}]{Liu}, the current row module contains \(X_jw-u\), where \(w\) is the Frobenius difference and \(u\) the tame difference. Apply the triangle input above and Problem~\ref{pr:adjoin-row} with \(a=\mathsf C X_j\).  The passage from equal traces to block lattices uses the Brauer--Nesbitt theorem for trace-nondegenerate representations \cite[(30.16)]{CR}.  These steps are taken from the proof here.
+What remains is the first-order element itself.  The construction ties the rows of the auxiliary places and uses an adjugate identity to turn the relations into a multiplier.  Amitsur's formula puts the coefficients of its scalar polynomial in \(\mathcal S\), which contains the characteristic coefficients and the auxiliary variables \cite{Am} (see \cite[formula (1.5)]{Ch}).  In Liu's ordered character calculation \cite[\emph{The Fitting element for the ordered characters}]{Liu}, the current row module contains \(X_jw-u\), where \(w\) is the Frobenius difference and \(u\) the tame difference.  Apply the triangle input above and Problem~\ref{pr:adjoin-row} with \(a=\mathsf C X_j\).  The passage from equal traces to block lattices uses the Brauer--Nesbitt theorem for trace-nondegenerate representations \cite[(30.16)]{CR}.  These steps are taken from the proof here.
 
 \paragraph{What this sheet establishes.}  On \(S_3\) at \(3\) the congruence exponent equals the length of the normalized Ribet cocycles, and the specialization of the first-order bound to this model is attained.  In general the sheet proves the Fitting bounds, the separation and tame costs, the arithmetic that turns the count into the bound of Theorem~\ref{thm:eigenvalues}, and the deduction of Theorem~\ref{dp-thm:denominators}.  We take Theorem~\ref{thm:eigenvalues}, the first-order lemma and its inputs \(b_{\mathrm{main}}\), \(b_e\) as given, with Chapter~\ref{n3-chap} for the local loss and Theorem~\ref{tt-thm:oddsha} for the odd modules.  The choice of the auxiliary places, and why no length of even classes enters the costs \(b_e\), are the subject of Chapter~\ref{n2-chap}.
 
@@ -250,13 +251,13 @@ In the Lean proof \cite{GL} (names relative to \texttt{New.Selmer}), Theorem~\re
 \begin{description}
 \item[\ref{pr:normalize}] Evaluate the coboundary at \(g_*\).  For existence, check that the coboundary of \((y - 1)^{-1}z(g_*)\) obeys the relations: multiply a relation on the right by \(U(g_*)\).
 \item[\ref{pr:model-lattice}] Hermite normal form over \(\Z\) of the \(8\)-component vectors.
-\item[\ref{pr:model-cocycles}] For \(U_1\) alone, \(U_1\) is trivial on the \(3\)-cycles.
+\item[\ref{pr:model-cocycles}] Use equivariance to identify which linear forms on the quotients of Problem~\ref{pr:model-lattice} give cocycles.  For \(U_1\) alone, \(U_1\) is trivial on the \(3\)-cycles.
 \end{description}
 
 \subsection*{\S\ref{sec:fitting}}
 \begin{description}
 \item[\ref{pr:fitt-length}] Elementary divisors.
-\item[\ref{pr:adjoin-row}] Expand in the rows. How many rows proportional to \(w\) can contribute to a nonzero term?
+\item[\ref{pr:adjoin-row}] Expand in the rows.  How many rows proportional to \(w\) can contribute to a nonzero term?
 \item[\ref{pr:fitt-colength}] Choose generators of cyclic summands of the annihilator and apply Problem~\ref{pr:adjoin-row} with the annihilating power of \(\varpi\) for each summand.
 \item[\ref{pr:det-kills}] The adjugate.
 \item[\ref{pr:model-element}] \(\mathrm{Hom}(S_3, \Z/3^\nu) = 0\).  If \(\mathfrak f\,(0, 3) \in 3^\nu\Tb\) then \(3^\nu \mid \mathfrak f_2\).

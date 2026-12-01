@@ -63,6 +63,8 @@ Recall from Section~\ref{tt-sec:odd} the CM field \(E\subset\overline\Q\), \(G_E
 \end{enumerate}
 Write \(\So_{e,n}\) when \(\ell\), \(E\) and \(\Oc\) are fixed, and let \(h_E\) be the class number of \(E\).  For \(E\subseteq\Q(\mu_N)\), Theorem~\ref{tt-thm:oddsha} bounds the \(\Oc\)-length by \(\len_\Oc\So_{e,n}\le v_\Oc(X_{\mathrm{odd}})\) for all \(\ell,\Oc,n\) and \(0\le e<t\), with one integer \(1\le X_{\mathrm{odd}}\le 2^{4(N+t+3)^{27}}h_E\).  For \(e=0\), Theorem~\ref{tt-thm:e0} gives \(\len_\Oc\So_{0,n}\le v_\Oc(h_E)\).
 
+By Problem~\ref{tt-pr:c-action}, \(z\mapsto(g\mapsto z(cgc))\) is an \(\Oc\)-linear involution on the module of maps satisfying (a)--(c).
+
 \begin{problem}\label{pr:split}
 Let \(R\) be a commutative ring with \(2\in R^\times\), \(M\) an \(R\)-module, and \(\sigma\) an \(R\)-linear involution of \(M\).  Then \(M=M^{\sigma=1}\oplus M^{\sigma=-1}\), and if \(M\) has finite length, \(\len M=\len M^{\sigma=1}+\len M^{\sigma=-1}\).  For odd \(\ell\) and \(e>0\), the maps satisfying (a)--(c) split as the direct sum of \(\So_{e,n}\) and the maps satisfying \(z(cgc)=z(g)\).
 \end{problem}
@@ -85,7 +87,7 @@ For a primitive character \(\chi\) of conductor \(f\) and an integer \(k \ge 2\)
 Let \(\chi\) be a primitive Dirichlet character and \(k\ge2\).  Then \(B_{k,\chi}=0\) if \(\chi(-1)\ne(-1)^k\), and \(B_{k,\chi}\ne0\) if \(\chi(-1)=(-1)^k\).  So \(L(-e,\chi)\ne0\), for \(e\ge1\), exactly when \(\chi\) is critical for \(e\).
 \end{problem}
 
-For the prime \(d\equiv3\pmod4\) in the admissible data, the proof uses \(E=\Q(\sqrt{-d},\mu_{q_1})\) with cyclotomic modulus \(N=q_1d\).  The data also include a separate level prime, denoted \(N\) in Chapter~\ref{da-chap}.  Here \(q_1\) is the modulus of the place labels and \(t=5r\) is the cutoff for target rank \(r\) (Section~\ref{sp-sec:two}).
+For fixed parameters \((q_0,d)\), recall that \(d\equiv3\pmod4\) by Problem~\ref{da-pr:class}.  The proof uses \(E=\Q(\sqrt{-d},\mu_{q_1})\) with cyclotomic modulus \(N=q_1d\).  The data also include a separate level prime, denoted \(N\) in Chapter~\ref{da-chap}.  Here \(q_1\) is the modulus of the place labels and \(t=5r\) is the cutoff for target rank \(r\) (Section~\ref{sp-sec:two}).
 
 \begin{problem}\label{pr:degree}
 Let \(d\equiv3\pmod4\) be prime and \(q\ge1\).  Then \(\Q(\sqrt{-d})\subseteq\Q(\mu_d)\), and \(\Q(\sqrt{-d},\mu_q)\) is a CM field contained in \(\Q(\mu_{qd})\).
@@ -264,7 +266,7 @@ For odd \(e\ge1\) with \((\ell-1)\nmid(e+1)\), the number \(B_{e+1}/(e+1)\) is \
 If \(\ell\) is odd, \(e\) is odd and \((\ell-1)\nmid(e+1)\) (so \(\ell\ge5\)), the value of Problem~\ref{pr:psi-one} exceeds the value \(h_{\ell,e}(\Q)\) given by Theorem~\ref{tt-thm:MW} by exactly \(1+v_\ell\bigl((e+2)!\bigr)+v_\ell(e+1)\).
 \end{problem}
 
-For the data of Chapter~\ref{da-chap}, the bound on \(X_{\mathrm{odd}}\) gives \(\log X_{\mathrm{odd}}\le x^{2000}\), using \(\log h_E\le x^{30}\) \cite{GL}.  The denominator error of Chapter~\ref{dp-chap} includes \(t\,v_\ell(X_{\mathrm{odd}})\).  Its sum with weights \(\log\ell\) is at most \(t\log X_{\mathrm{odd}}\le t\,x^{2000}\) by prime factorization.
+For the data of Chapter~\ref{da-chap}, \(N=q_1d=x^{O(1)}\) by Problem~\ref{da-pr:chain}.  The class number bound \(h_E\le(2^{[E:\Q]}|\operatorname{disc}E|)^{[E:\Q]+1}\) \cite{GL}, with \([E:\Q]=2f\) and \(\mathrm{rd}_E\le q_1d\) (Problems~\ref{da-pr:degree} and~\ref{da-pr:rd}), gives \(\log h_E=x^{O(1)}\).  Since \(t=5r=x^{O(1)}\), we have \(\log X_{\mathrm{odd}}=x^{O(1)}\).  The denominator error \(t\,v_\ell(X_{\mathrm{odd}})\) of Chapter~\ref{dp-chap} has sum with weights \(\log\ell\) equal to \(t\log X_{\mathrm{odd}}=x^{O(1)}\).
 
 \begin{leanremark}
 \raggedright Paths are relative to \tl{grh/src/} in \cite{GL}.  In \tl{Lib/Cyclotomic/Kolyvagin/\allowbreak{}ReciprocityComponentBounds.lean}, the declarations in \tl{New.OddPart} are \tl{artin\_reciprocity\_of\_mem\_component}, \tl{sum\_floorDiff\_dvd}, \tl{nsmul\_component\_eq\_zero} and \tl{exists\_detecting\_points\_component}.  In \tl{Lib/Cyclotomic/OddSha.lean} they are \tl{New.OddPart.}\allowbreak\tl{exists\_detecting\_points\_cocycles}, \tl{New.exists\_character\_components} and \tl{New.exists\_length\_shaOdd\_le}.  The declaration \tl{New.OddPart.}\allowbreak\tl{exists\_isStickelbergerBound} is in \tl{Lib/Cyclotomic/Voronoi.lean}.
@@ -275,7 +277,7 @@ For the data of Chapter~\ref{da-chap}, the bound on \(X_{\mathrm{odd}}\) gives \
 
 \noindent\S\ref{sec:signs}.
 \begin{description}\setlength{\itemsep}{0pt}
-\item[\ref{pr:split}] The projections \((1\pm\sigma)/2\), and Problem~\ref{tt-pr:c-action}.
+\item[\ref{pr:split}] Use the projections \((1\pm\sigma)/2\).
 \item[\ref{pr:parts}] \(c\) acts on roots of unity by inversion.
 \item[\ref{pr:parity}] \(B_k(1-s)=(-1)^kB_k(s)\).  For nonvanishing, use the functional equation and \(L(k,\bar\chi)\ne0\).
 \item[\ref{pr:degree}] The quadratic Gauss sum.

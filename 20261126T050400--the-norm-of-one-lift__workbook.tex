@@ -7,6 +7,7 @@
 \externaldocument[tn-]{20261125T002100--definite-theta-lifts-and-norms__workbook}
 \externaldocument[sw-]{20261125T015500--siegel-weil-in-the-smallest-case__workbook}
 \externaldocument[dch-]{20261126T030700--the-determinant-of-a-chain__workbook}
+\externaldocument[c3-]{20261126T050600--the-exchange-identity__workbook}
 \externaldocument[ob-]{20261126T040100--spaces-forms-and-twists__workbook}
 
 % Chapter number; \ref{chap} gives it.
@@ -53,7 +54,7 @@
 Adjoints (inner products are conjugate-linear in the first argument).  From Chapter~\ref{dt-chap}: the class sets \(\Cl_n\), the groups \(\Gamma_L\) and Problems~\ref{dt-pr:aut} and~\ref{dt-pr:class-one}.  From Chapter~\ref{tn-chap}: the theta function \(\Theta_{L,L'}\), the lift~\eqref{tn-eq:lift} and Problems~\ref{tn-pr:adjoint}, \ref{tn-pr:compose} and~\ref{tn-pr:rallis}; the Gaussian constant \(\vartheta_0 := \sum_{\alpha \in \Z[\ii]} e^{-\pi\lvert\alpha\rvert^2}\) of that chapter.  From Chapter~\ref{sw-chap}: Section~\ref{sw-sec:gram}.  From Chapter~\ref{ob-chap}: \(\Mch\), \(\bar G\) (Section~\ref{ob-sec:chosen}), \(W_j\), \(V_j\) (Section~\ref{ob-sec:spaces}), \(H(V)\) (Section~\ref{ob-sec:forms}), with the Petersson product (Definition~\ref{ob-def:petersson}), tame characters \(\xi\), \(Q_\xi\), \((\psi_w)\) (Section~\ref{ob-sec:twists}), \(\mu_j^0\) (Section~\ref{ob-sec:characters}) and \(\uh_{\xi,j}\) on \(H(W_j)\) (Section~\ref{ob-sec:chain}).
 
 \medskip
-The chain determinant quotient cancels the determinant of the product of the Rallis operators on the target \(T\) against the product of the single-lift Rallis determinants (Problem~\ref{dch-pr:normalized-quotient}).  For each single lift the proof needs \(\uh^*\uh = (\text{scalar}) \cdot (\text{Hecke series})\).  How is the norm of a theta lift computed, and where does the twist enter?
+The chain determinant quotient cancels the determinant of the product of the Rallis operators on the target \(T\) against the product of the single-lift Rallis determinants (Problem~\ref{dch-pr:normalized-quotient}).  After cancellation, the chain-volume ratio relative to the trivial twist is the product of the corresponding single-lift volume ratios on good forms, corrected by a power of the norm of the twist and by ratios of Hecke \(L\)-values.  For each single lift the proof needs \(\uh^*\uh = (\text{scalar}) \cdot (\text{Hecke series})\).  How is the norm of a theta lift computed, and where does the twist enter?
 
 \section{The squared norm of a lift is a theta sum on the doubled space}\label{sec:doubled}
 
@@ -247,7 +248,7 @@ on \(H(W_j)\).
 
 By Problem~\ref{pr:injective} and the injectivity of \(\Rc_j(\xi; W_j)\), the lift \(\uh_{\xi,j}\) is injective.
 
-The rank hypothesis of Theorem~\ref{thm:rallis} holds for the first lift \(Y_0 \to Y_1\) of the chain (Section~\ref{ob-sec:chain}).  It fails for \(Y_1 \to Y_2\), since \(2(r+t)>r+2t\).
+The rank hypothesis of Theorem~\ref{thm:rallis} holds for the first lift \(Y_0 \to Y_1\) of the chain (Section~\ref{ob-sec:chain}).  It fails for \(Y_1 \to Y_2\), since \(2(r+t)>r+2t\).  The chain identity for the later steps uses the exchange identity of Chapter~\ref{c3-chap}.
 
 Taken as given were the Siegel--Weil formula in Weil's range, Theorem~\ref{thm:rallis} in its sharp form, the summability of the coefficients, the archimedean properties of \(\phi_\infty\), the sharpness of \(F_{\mathrm{fin}}\), the class-sum product and the index identity on the target of \(\uh_{\xi,j}\), the change of matrix coefficients under left multiplication, and the bound on the neighbour weights behind the injectivity of \(\Rc_j(\xi; V)\).
 
