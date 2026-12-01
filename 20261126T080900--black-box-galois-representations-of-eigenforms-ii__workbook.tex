@@ -7,7 +7,6 @@
 \externaldocument[gr-]{20261125T011000--galois-representations-black-box__workbook}
 \externaldocument[bk-]{20261126T080800--black-box-crystalline-lattices-and-the-condition-above-l__workbook}
 \externaldocument[dp-]{20261126T030900--denominators-of-projections-to-lifts__workbook}
-\externaldocument[n2-]{20261126T060500--auxiliary-primes-even-classes-at-no-cost__workbook}
 
 \newcounter{chap}
 \input{chapters}\chapnumber{20261126T080900}
@@ -185,14 +184,14 @@ In rank \(n\), use the finite adelic group \(G_f\), rational group \(\Gamma=U(F^
 
 The forms at the raised level have principal level at the pairs \(\{w_j,\bar w_j\}\), satisfy the old and twist character conditions at the chosen compact subgroups, and have full compact level elsewhere.  A residue element acts by a lift supported on the raised pairs, with right translation denoted by \(\rho\).  Integrality means integral coordinates under \(\iota\) at all \(g\) whose components above \(\ell\) are in the standard compact.
 
+For the relative trace at this level, see \cite[\S32.3]{Liu}.
+
 \begin{problem}\label{pr:raised-level-trace}
 For a subgroup \(D\) of \(\prod_j\GL_n(k_{w_j})\), the stabilizer of \(x=\Gamma gK^1\) in \(D\) is \(D_x=D\cap\pi(K\cap g^{-1}\Gamma g)\).  Give one point of each \(D\)-orbit weight \(n_{\mathrm{st}}/|D_x|\), and the other points weight zero.  Multiplication by the pullback of these weights defines an integral endomorphism \(\Psi\) of the raised-level forms, with
 \[
   \sum_{d\in D}\rho(d^{-1})\Psi\rho(d)=n_{\mathrm{st}}\operatorname{id}.
 \]
 \end{problem}
-
-For the relative trace at this level, see \cite[\S32.3]{Liu}.
 
 \begin{theorem}[Chains of Hecke roots]\label{thm:chain}
 Let \(n\ge1\) and let \(x\ne0\) be fixed by \(\GL_n(\mathcal O_w)\)
@@ -263,7 +262,7 @@ For the construction of the comparison see the
 \item[\ref{pr:square-frob}] Use the residue degree.
 \item[\ref{pr:inert-base}] Count points over the quadratic residue fields.
 \item[\ref{pr:tate}] Use the Tate parameter of \(E_{11}\).
-\item[\ref{pr:raised-level-trace}] If \(k\in K\) lifts \(d\), write the condition \(\Gamma gkK^1=\Gamma gK^1\) in \(K/K^1\).  Use Problem~\ref{n2-pr:transversal} and the fact that the old and twist compact subgroups lie in \(K^1\).
+\item[\ref{pr:raised-level-trace}] Apply orbit--stabilizer.
 \item[\ref{pr:chain}] Count right cosets of the middle Hecke operator.
 \end{description}
 
