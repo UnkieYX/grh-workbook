@@ -8,8 +8,6 @@
 \externaldocument[sp-]{20261125T005500--columns-from-a-sphere__workbook}
 \externaldocument[cs-]{20261125T003000--the-chain-and-the-square-root__workbook}
 \externaldocument[ob-]{20261126T040100--spaces-forms-and-twists__workbook}
-\externaldocument[sz-]{20261126T050300--the-size-of-the-composite-lift__workbook}
-\externaldocument[mo-]{20261126T051900--unfolding-twice-gram-operators-as-sums-over-rational-points__workbook}
 \externaldocument[bp-]{20261126T020210--bessel-poincare-series-and-their-gram-operators__workbook}
 
 % Chapter number; \ref{chap} gives it.
@@ -49,6 +47,7 @@
 
 \paragraph{Prerequisites.}
 Cyclotomic fields: the degree of \(\Q(\zeta_n)\), the splitting of primes in it, and the conductor--discriminant formula \cite[Ch.~2--3]{Wa}.  The discriminant in a tower \cite[Ch.~III, \S2]{Ne}; finiteness of the class group \cite[Ch.~I, \S6]{Ne}.  Quadratic reciprocity \cite[Ch.~5]{IR}.  Chebyshev's function satisfies \(\psi(u) \le 2u\) for \(u \ge 1\) \cite[Thm.~12]{RS}.  From the earlier chapters: the character \(\chi_K\) and the weight \(1 - \chi_K\) (Chapter~\ref{c2-chap}), the infinite places of the CM field of Chapter~\ref{gf-chap} and the prime sums over them, sparse sets of places (Chapter~\ref{sp-chap}), and the chain of \(m \approx \sqrt x\) steps (Chapter~\ref{cs-chap}).
+A quantity is fixed if it depends only on \(q_0\) and \(d\) and on any additional parameters declared fixed in a statement.  We write \(A \ll B\) or \(A = O(B)\) if \(\lvert A\rvert \le c\lvert B\rvert\) for a fixed \(c>0\) (whose value need not be specified), \(A\asymp B\) if \(A\ll B\) and \(B\ll A\), and \(x\ggg 1\) if \(x\) is sufficiently large in terms of the fixed parameters to exceed any fixed quantity in the argument.
 
 \medskip
 Every chapter of Parts VI--IX works with one collection of objects: two integers \(q_0\) and \(d\), a CM field \(E\) obtained by adjoining a root of unity to \(\Q(\sqrt{-d})\), three scales \(x < x_1 < b\), the number \(m\) of lifts, the ranks \(r\) and \(k\) and the step size \(t\), a set of places of \(E\) with weights, and three large primes.  This chapter lists them, defines their Hermitian spaces, the direction amount, the main amount and the total remainder, and shows that such data exist for every large integer \(x\).  We write \(\log\) for the natural logarithm.
@@ -67,12 +66,11 @@ Let \(K := \Q(\sqrt{-d}) \subset \C\), and let \(\chi_K(n) := \bigl(\frac nd\big
 \(18480 = 2^4 \cdot 3 \cdot 5 \cdot 7 \cdot 11\).  Parameters satisfy \(q_0 \ne 0\), \(d \equiv q_0/2 - 1 \pmod{q_0}\) and \(d \equiv 7 \pmod 8\).  For \(q_0 = 18480\) the least admissible \(d\) is \(9239\), and \(\varphi(18480) = 3840\).
 \end{problem}
 
-\begin{problem}\label{pr:split}
-Let \(c, s\) be nonnegative integers.  (i) Every prime \(p \mid 3^c 2^s q_0\) divides \((d+1)/4\), and \(\chi_K(p) = 1\).  (ii) A prime \(p\) with \(\chi_K(p) \ne 1\) satisfies \(p \ge 13\).
-\end{problem}
+Since \(d \equiv 3 \pmod 4\), \(\chi_K\) is the character of \(K\) (Section~\ref{c2-sec:inert}), and a prime \(p\) splits in \(K\) exactly when \(\chi_K(p) = 1\).
 
-Since \(d \equiv 3 \pmod 4\), \(\chi_K\) is the character of \(K\) (Section~\ref{c2-sec:inert}), so the primes of Problem~\ref{pr:split}(i) split in \(K\).  For \(d = 9239\) the least prime \(p\) with \(\chi_K(p) = -1\) is \(19\).
-The bound \(p \ge 13\) for non-split primes follows from (i) since \(2, 3, 5, 7, 11\) divide \(q_0\), and is used in the proof at marked primes.
+\begin{problem}\label{pr:split}
+Let \(c, s\) be nonnegative integers.  (i) Every prime \(p \mid 3^c 2^s q_0\) divides \((d+1)/4\), and \(\chi_K(p) = 1\).  (ii) A prime \(p\) with \(\chi_K(p) \ne 1\) satisfies \(p \ge 13\).  (iii) For \(d = 9239\) the least inert prime is \(19\).
+\end{problem}
 
 \section{The field and its places}\label{sec:field}
 
@@ -110,11 +108,7 @@ For \(s \ge 1\), \(\rd_E \ge \rd_{\Q(\zeta_{2^s})} = 2^{s-1}\).
 
 \section{Scales, ranks and signs}\label{sec:data}
 
-Let \(\gamma\) be Euler's constant, \(\CS(d) := \gamma - L'(1, \chi_K)/L(1, \chi_K)\), and
-\[
-  C := v_0 + (2d + 6) + q_0 + \lvert \CS(d) \rvert + \sum_{w} \bigl\lvert \log \lvert \Phi_{q_0}'(w) \rvert \bigr\rvert ,
-\]
-the sum over the primitive \(q_0\)-th roots of unity \(w \in \C\), with \(\Phi_{q_0}\) the cyclotomic polynomial, and \(v_0 \ge 0\) the integer, depending only on \(q_0\) and \(d\), that the proof fixes for the integral vacuum (Chapter~\ref{ob-chap}, Section~\ref{ob-sec:vacuum}).
+The parameters fix \(K\) and its class number.  The choice of \(x\) determines the range for \(s\), and \(T(s)\), \(q_1\), \(q_2\), \(E_s\), \(f\) and \(\rd_E\) vary with \(s\).
 
 Recall the sparsity condition from Section~\ref{sp-sec:two}.  For a prime \(\ell\), let \(q_{(\ell)}\) be the largest divisor of \(q_1\) prime to \(\ell\).  For a nonnegative integer \(L\), a finite set \(\mathcal{P} \subseteq \Phi\) is \emph{sparse for the primes up to \(L\)} if for every prime \(\ell \le L\) and all integers \(0 < i < i' < l_0(s)\) there are no \(\sigma, \tau, \tau' \in \mathcal{P}\), distinct or not, and no signs \(\varepsilon, \varepsilon' \in \{\pm1\}\) with
 \[
@@ -133,7 +127,7 @@ with \(\log 0 := 0\).  It depends on \(s\) through \(\Phi\), \(f\) and \(\rd_E\)
 \begin{definition}\label{def:data}
 An \emph{admissible datum} for \((q_0, d)\) consists of the following \emph{data}.
 \begin{enumerate}
-\item Integers \(x, x_1, b \ge 1\) with \(10^{12} C \le \log\log b\), \((\log b)^{100} \le x\), \(x^{10^6} \le x_1\), \(x_1^{10^6} \le b\), and \((\log x_1)^6 \le \log b\).
+\item Integers \(x, x_1, b \ge 1\) with \(x \ggg 1\), \((\log b)^{100} \le x\), \(x^{10^6} \le x_1\), \(x_1^{10^6} \le b\), and \((\log x_1)^6 \le \log b\).
 \item Integers \(m, r, s \ge 0\) with \(\sqrt x \le m \le 2\sqrt x\), \(x^5 \le r \le 3x^5\), \(m = 2^{e}\) and \(s = 22e\) for some integer \(e \ge 1\), \(r = 3^{e'}\) for some integer \(e' \ge 1\), \(s \le 32 \log x\), and \(q_1 x_1 \mid b\), where \(q_1 = q_0 T(s)\).  The field is \(E = E_s\).
 \item A set \(\Phi_b \subseteq \mathrm{cl}_{q_0}^{-1}(-1)\), with \(T(s) \le \#\Phi_b \log b\), sparse for the primes up to \((r + 1 - m) \cdot 5r\).
 \item The weight \(\kappa \colon \Phi \to \Z_{\ge 0}\) is given by \(\kappa(\tau) = b\) for \(\tau \in \Phi_b\), and \(\kappa(\tau) = \lfloor xb/x_1 \rfloor = a/x_1\) otherwise, where \(a := xb\) and \(x_1 \mid b\).
@@ -145,16 +139,15 @@ An \emph{admissible datum} for \((q_0, d)\) consists of the following \emph{data
 Write \(M := p_0 p_1\), \(k := r + 1 - m\), \(t := 5r\), and \(n_j := k + j(t + 1)\) for nonnegative integers \(j\).  We call \(m\) the number of lifts, \(k\) the rank of the source and \(r\) the rank of the target, \(M\) the \emph{principal level} and \(N\) the \emph{level} (\S\S\ref{ob-sec:forms}, \ref{ob-sec:source}).
 
 \begin{problem}\label{pr:chain}
-\(\log b < x < x_1 < b\) and \(\log x \ge 100\log\log b \ge 3.6964 \times 10^{18}\).
-Hence \(x\) has more than \(1.6 \times 10^{18}\) decimal digits.
+\(\log b < x < x_1 < b\), \(\log x \ge 100\log\log b\), and \(q_1 d \le b\).
 \end{problem}
 
 \begin{problem}\label{pr:m-big}
-\(m \ge 10000\), \(2m \le r\), and \(r/2 \le k \le r\).  Hence \(k \ge 1\) in the decomposition \(r + 1 = k + m\), which holds by the definition of \(k\).
+\(m \ge 10000\), \(2m \le r\), and \(1 \le r/2 \le k \le r\).
 \end{problem}
 
 \begin{problem}\label{pr:T}
-\(x^{11} \le T(s) \le x^{11} (\log b)^{1/5}\), and \(x^{11} \varphi(q_0) \le f\).
+\(T(s) \asymp x^{11} \log x\).  The explicit bounds are \(x^{11} \le T(s) \le x^{11} (\log b)^{1/5}\) and \(x^{11} \varphi(q_0) \le f\).
 \end{problem}
 
 The chain of Chapter~\ref{cs-chap} becomes a composite of \(m\) theta lifts \(Y_{j-1}\to Y_j\), \(1\le j\le m\), between the following Hermitian spaces over \(E\).  For \(0 \le j < m\), let \(s_j := m - 1 - j\) and \(Y_j := X_j \perp S_j\) over \(E\), where \(X_j\) is the standard positive definite space \(E^{n_j}\) with Gram matrix \(I_{n_j}\).  The coordinate basis \(f_0,\dots,f_{s_j-1}\) of \(S_j=E^{s_j}\) is its \emph{string}.  Its hermitian form \(h\) has \(h(f_i,f_{s_j-1-i})=1\) for \(i\ne s_j-1-i\) and \(h(f_i,f_i)=-N\) for \(2i=s_j-1\), with all other basis pairings zero.  The pairs of distinct partners span \(\lfloor s_j/2 \rfloor\) orthogonal hyperbolic planes, with the additional orthogonal line \(\langle -N\rangle\) when \(s_j\) is odd.  The space \(Y_m\) is the standard positive definite space of rank \(n_m - 1\).
@@ -167,7 +160,7 @@ Write \(\varrho := m/2 - 1\) for the number of hyperbolic planes in \(S_0\).
 
 \section{The weights and the two amounts}\label{sec:amounts}
 
-Let \(\Lambda\) be the von Mangoldt function, and write \(\lambda_1(n) := \Lambda(n)(1 - \chi_K(n))\) as in Chapter~\ref{gf-chap}.  For real \(u\) write \(u_+ := \max(u, 0)\).  For real \(y\), \(\sigma \in \Phi\) and integers \(j \ge 0\) let
+Let \(\gamma\) be Euler's constant and \(\CS(d) := \gamma - L'(1, \chi_K)/L(1, \chi_K)\).  Let \(\Lambda\) be the von Mangoldt function, and write \(\lambda_1(n) := \Lambda(n)(1 - \chi_K(n))\) as in Chapter~\ref{gf-chap}.  For real \(u\) write \(u_+ := \max(u, 0)\).  For real \(y\), \(\sigma \in \Phi\) and integers \(j \ge 0\) let
 \[
   \sfin(y, \sigma) := \sum_{n \le a,\ (n,q_1)=1} \lambda_1(n) \Bigl( \frac yn - \kappa\bigl([-n]\sigma\bigr) \Bigr)_+ ,
   \qquad
@@ -202,11 +195,11 @@ Here \(\Phi_a = \mathrm{cl}_{q_0}^{-1}(1)\).  Chapter~\ref{gf-chap} expresses \(
 \end{problem}
 
 \begin{problem}\label{pr:sfin}
-Let \(0 \le y \le a\).  For \(1 \le n \le a\) prime to \(q_1\), the term of \(\sfin(y, \sigma)\) at \(n\) vanishes unless \(n < x_1\).  Moreover, \(0 \le \sfin(y, \sigma) \le 2y\sum_{n \le x_1} \Lambda(n)/n \le 2y(\log x_1 + 2) \le y \log b\).
+Let \(0 \le y \le a\).  The terms of \(\sfin(y, \sigma)\) with \(n \ge x_1\) vanish, and \(\sfin(y, \sigma) \ll y\log x_1\).  In particular \(0 \le \sfin(y, \sigma) \le y \log b\).
 \end{problem}
 
 \begin{problem}\label{pr:omega}
-\(\Omega \le 1\), and \(20 \log b \le \log(M/\Omega) \le 23 \log b\).
+\(\log(1/\Omega) \asymp \log x\).  Moreover, \(\Omega \le 1\) and \(20 \log b \le \log(M/\Omega) \le 23 \log b\).
 \end{problem}
 
 For each integer \(n \ge 1\), write \(\log(n!) = (n+\tfrac12)\log n - n + \tfrac12\log(2\pi) + r_n\).  Robbins gives \(1/(12n+1) < r_n < 1/(12n)\) \cite[(1)--(2)]{Rob}.
@@ -236,8 +229,10 @@ With \(\delta_b := \#\Phi_b/f\), \(\smain = a\bigl(\log x_1 - \delta_b \log(x_1/
 Let \(h\) be the class number of \(K\), and let \(p'_0, \dots, p'_h\) be distinct primes that split in \(K\).  Then there are \(i \ne j\) and \(\alpha \in \Oc_K\) with \(\alpha\bar\alpha = p'_i p'_j\).
 \end{problem}
 
+By Fermat's two-squares theorem \cite[Prop.~8.3.1]{IR}, for every prime \(p \equiv 1 \pmod 4\) there exist \(u, v \in \Z\) with \(u^2 + v^2 = p\).
+
 \begin{problem}\label{pr:piN}
-\(\sqrt{-1} \in E\).  For every prime \(p \equiv 1 \pmod 4\) there exist \(u, v \in \Z\) with \(u^2 + v^2 = p\).  The element \(\pi := u + \sqrt{-1}\, v \in \Oc_E\) satisfies \(\pi\bar\pi = p\).
+\(\sqrt{-1} \in E\), and for \(u, v\) as above the element \(\pi := u + \sqrt{-1}\, v\) of \(\Oc_E\) satisfies \(\pi\bar\pi = p\).
 \end{problem}
 
 \begin{problem}\label{pr:Lminus}
@@ -248,48 +243,57 @@ Let \(m \ge 2\), \(L \ge 7\), \(1 \le \kappa(\tau) \le e^L\) for all \(\tau \in 
 For data, \(b^{20} \le M \le b^{22}\), \(m\log b \le \log N \le 30 m \log b\), and \(b < M < N\).
 \end{problem}
 
-Theorem~A uses the lower end of the window for \(\log N\) in Definition~\ref{def:data} to bound the saving \(a\log N\) from below (Problem~\ref{sz-pr:level-pays} in \emph{The size of the composite lift}).  Theorem~B uses both ends to bound the ratio of the main second moment to the identity second moment between \(b^{11kf}\) and \((M/b^6)^{kf}\) (Definition~\ref{mo-def:two-sizes}).
-
 \section{Existence}\label{sec:existence}
 
-How should the scales be chosen, as functions of \(x\), so that Definition~\ref{def:data}(1)--(2) hold?
+How can we choose the scales and still have room to find the required primes?  Fix parameters \((q_0, d)\) and \(0 < \varepsilon < 1/100\).  In this section the threshold in \(x \ggg 1\) may depend on \(\varepsilon\) as well as on \(q_0\) and \(d\).
 
 \begin{problem}\label{pr:least}
 Let \(x > 1\), let \(m\) be the least power of \(2\) with \(m \ge \sqrt x\), and \(r\) the least power of \(3\) with \(r \ge x^5\).  Then \(2 \le m < 2\sqrt x\) and \(3 \le r < 3x^5\).  If \(c \ge 0\) and \(b\) is the least multiple of an integer \(n \ge 1\) with \(b > c\), then \(b \le c + n\).
 \end{problem}
 
 \begin{problem}\label{pr:eps}
-Fix parameters and \(0 < \varepsilon < 1/100\), and for each \(x\) let \(x_1 = \lfloor \exp(x^{\varepsilon/6}) \rfloor\) and let \(b\) be an integer with \(x^\varepsilon \le \log b \le x^\varepsilon + 1\).  Then the five inequalities of Definition~\ref{def:data}(1) hold for all large \(x\).  If instead \(x_1 = \lfloor \exp(x^{\varepsilon'}) \rfloor\) with \(\varepsilon' > \varepsilon/6\), then \((\log x_1)^6 > \log b\) for all large \(x\).  If instead \(\varepsilon > 1/100\) and \(x^\varepsilon \le \log b \le x^\varepsilon + 1\), then \((\log b)^{100} > x\) for all large \(x\).
+Let \(x_1 = \lfloor \exp(x^{\varepsilon/6}) \rfloor\) and let \(b\) be an integer with \(x^\varepsilon \le \log b \le x^\varepsilon + 1\).  For \(x\ggg 1\) the four scale inequalities of Definition~\ref{def:data}(1) hold.  If \(x_1\) is formed instead with a fixed exponent \(\varepsilon' > \varepsilon/6\), then for \(x\ggg 1\) (with the threshold also depending on \(\varepsilon'\)) we have \((\log x_1)^6 > \log b\).  If instead \(\log b \ge x^\eta\) for a fixed \(\eta > 1/100\), then \((\log b)^{100} > x\) for \(x > 1\).
 \end{problem}
 
-For fixed parameters and \(0 < \varepsilon < 1/100\), the construction takes \(m\) and \(r\) as in Problem~\ref{pr:least}, sets \(s = 22e\) for \(m = 2^e\) and \(x_1 = \lfloor \exp(x^{\varepsilon/6}) \rfloor\), and takes \(b\) to be the least multiple of \(q_1 x_1\) exceeding \(\exp(x^\varepsilon)\).  For large \(x\), \(q_1 x_1 \le \exp(x^\varepsilon)\), so Problem~\ref{pr:least} gives \(x^\varepsilon \le \log b \le x^\varepsilon + 1\).
+Take \(m\) and \(r\) as in Problem~\ref{pr:least} and set \(s = 22e\) for \(m = 2^e\).  The bound \(m < 2\sqrt{x}\) gives \(s < 11\log x/\log 2 + 22 \le 32\log x\) for \(x\ggg 1\).  Take \(x_1 = \lfloor \exp(x^{\varepsilon/6}) \rfloor\) and let \(b\) be the least multiple of \(q_1 x_1\) exceeding \(\exp(x^\varepsilon)\).  By Problem~\ref{pr:l0} and \(2^s = m^{22}\), we have \(q_1 \ll x^{11}\log x\), so
+\[
+  \log(q_1 x_1) \le x^{\varepsilon/6} + O(\log x) \le x^\varepsilon
+\]
+for \(x\ggg 1\).  Problem~\ref{pr:least} gives \(x^\varepsilon \le \log b \le x^\varepsilon + 1\).
 
-Set \(W := x^{\varepsilon/6}\) and \(Q := q_2^2\).  For \(Q \ge 1\) let \(\vartheta_1(z; Q)\) be the sum of \(\log p\) over the primes \(p \le z\) with \(p \equiv 1 \pmod Q\).  By the Siegel--Walfisz theorem \cite[Cor.~11.21]{MV}, there is an absolute \(c > 0\) such that for every \(A > 0\), \(\vartheta_1(z; Q) = z/\varphi(Q) + O_A(z e^{-c\sqrt{\log z}})\) uniformly for \(Q \le (\log z)^A\).
+Set \(W := x^{\varepsilon/6}\) and \(Q := q_2^2\).  For \(Q \ge 1\) let \(\vartheta_1(z; Q)\) be the sum of \(\log p\) over the primes \(p \le z\) with \(p \equiv 1 \pmod Q\).  By the Siegel--Walfisz theorem \cite[Cor.~11.21]{MV}, for every fixed \(A > 0\) there is a \(c > 0\) such that \(\vartheta_1(z; Q) = z/\varphi(Q) + O(z e^{-c\sqrt{\log z}})\) uniformly for \(Q \le (\log z)^A\).
 
 \begin{problem}\label{pr:window}
-(i) There is \(A = A(q_0, d, \varepsilon) > 0\) such that \(Q \le W^A\) for all large \(x\).
-(ii) For all large \(x\) and every real \(u \ge W\), there is a prime \(p \equiv 1 \pmod Q\) with \(u < \log p \le u + \log 2\).
+For \(x\ggg 1\), (i) \(Q \le W^A\) for some fixed \(A > 0\), and (ii) for every real \(u \ge W\) there is a prime \(p \equiv 1 \pmod Q\) with \(u < \log p \le u + \log 2\).
 \end{problem}
 
-Take a fixed integer \(D>66/\varepsilon\) and choose \(H\) as in Problem~\ref{sp-pr:count}.  The bounds \(2^s\asymp x^{11}\), \(l_0(s)=O(\log x)\) and \(L:=(r+1-m)5r=O(x^{10})\) give the hypotheses of that problem and Theorem~\ref{sp-thm:progressions} for large \(x\).  They give a set \(\Phi_b\) of class \(-1\) modulo \(q_0\), sparse for the primes up to \(L\), with \(T(s)\le\#\Phi_b\log b\) since \(W^6\le\log b\).  Use it to define \(\kappa\) by Definition~\ref{def:data}(4).
+Take a fixed integer \(D>66/\varepsilon\) and choose \(H\) as in Problem~\ref{sp-pr:count}.  The bounds \(2^s\asymp x^{11}\), \(l_0(s)=O(\log x)\) and \(L:=(r+1-m)5r=O(x^{10})\) give the hypotheses of that problem and Theorem~\ref{sp-thm:progressions} for \(x\ggg 1\).  These give a set \(\Phi_b\) of class \(-1\) modulo \(q_0\), sparse for the primes up to \(L\), with \(T(s)\le\#\Phi_b\log b\) since \(W^6\le\log b\).  Use it to define \(\kappa\) by Definition~\ref{def:data}(4).
 
-Let \(h\) be the class number of \(K\).  Apply Problem~\ref{pr:window}(ii) at \(u = 10\log b + 2iW\) for \(0 \le i \le h\).  Since \(W/\log b \to 0\) and \(2W > \log 2\) for large \(x\), these intervals for \(\log p\) are disjoint and contained in \([10\log b, 11\log b]\).  The resulting primes split in \(K\) by Problem~\ref{pr:rd}, since \(q_1 d \mid q_2\).  Problem~\ref{pr:alpha} gives two of them, \(p_0,p_1\), and \(\alpha\) with \(\alpha\bar\alpha = p_0p_1\).  Take \(M := p_0p_1\) and \(\pi_M = \bar\alpha\) in \(\Oc_E\).  By Problem~\ref{pr:Lminus}, \(L_- = L_-(\kappa,m,M,\log b) \ge m\log b \ge W\), so Problem~\ref{pr:window}(ii) at \(u = L_-\) gives \(N \equiv 1 \pmod Q\) with \(L_- < \log N \le L_- + \log 2 \le L_- + \sqrt{\log b}\), since \(\log 2 \le W \le \sqrt{\log b}\) for large \(x\).  As \(4 \mid Q\), Problem~\ref{pr:piN} gives \(\pi_N\) with \(\pi_N\bar\pi_N = N\).
+Let \(h_K\) be the class number of \(K\), and apply Problem~\ref{pr:window}(ii) at \(u = 10\log b + 2iW\) for \(0 \le i \le h_K\).  Since \(h_K\) is fixed and \(W^6 \le \log b\), we have \(2h_K W + \log 2 \le \log b\) for \(x \ggg 1\).  The intervals for \(\log p\) are disjoint since \(2W > \log 2\), and are contained in \([10\log b, 11\log b]\).  The resulting primes split in \(K\) by Problem~\ref{pr:rd}, since \(q_1 d \mid q_2\).  Problem~\ref{pr:alpha} gives two of them, \(p_0,p_1\), and \(\alpha\) with \(\alpha\bar\alpha = p_0p_1\).  Take \(M := p_0p_1\) and \(\pi_M = \bar\alpha\) in \(\Oc_E\).
+
+Since \(d\le x_1\) and \(q_1 x_1\mid b\), we have \(q_1 d\le b\).  Problem~\ref{pr:Lminus} gives \(L_- = L_-(\kappa,m,M,\log b) \ge m\log b \ge W\).  With \(u = L_-\), Problem~\ref{pr:window}(ii) gives \(N \equiv 1 \pmod Q\) with \(L_- < \log N \le L_- + \log 2 \le L_- + \sqrt{\log b}\).  As \(4 \mid Q\), Problem~\ref{pr:piN} gives \(\pi_N\) with \(\pi_N\bar\pi_N = N\).
 
 \begin{problem}\label{pr:eps-bounds}
-For all sufficiently large integers \(x\), the choices in the construction satisfy \(\log b \le 2x^\varepsilon\), \(m \ge \sqrt x\) and \(\log x_1 \ge x^{\varepsilon/12}\).
+For integers \(x\ggg 1\), the choices in the construction satisfy \(\log b \le 2x^\varepsilon\), \(m \ge \sqrt x\) and \(\log x_1 \ge x^{\varepsilon/12}\).
 \end{problem}
 
 \begin{theorem}\label{thm:existence}
-Let \((q_0, d)\) be parameters and \(0 < \varepsilon < 1/100\).  For every sufficiently large integer \(x\) there are data for \((q_0, d)\) with first scale \(x\), with \(\log b \le 2x^\varepsilon\), \(m \ge \sqrt x\) and \(\log x_1 \ge x^{\varepsilon/12}\).
+Fix parameters \((q_0, d)\) and \(0 < \varepsilon < 1/100\).  For every integer \(x\ggg 1\) there are data for \((q_0, d)\) with first scale \(x\), with \(\log b \le 2x^\varepsilon\), \(m \ge \sqrt x\) and \(\log x_1 \ge x^{\varepsilon/12}\).
 \end{theorem}
 
 \begin{leanremark}
 \raggedright In the Lean proof \cite{GL} (\texttt{grh/src/}, with the namespace \texttt{New.} omitted below), Definition~\ref{def:parameters} is \texttt{Parameters} and Definition~\ref{def:data} is \texttt{Data}, with fields including \texttt{natX}, \texttt{natX\(_1\)}, \texttt{natB}, \texttt{m}, \texttt{r}, \texttt{towerExp}, \texttt{bPlaces}, \texttt{weight}, \texttt{levelPrime}, \texttt{piMBar}, \texttt{N}, \texttt{piN} (\texttt{New/Reduction/Data/FieldsAndPlaces.lean}, \texttt{New/Reduction/Data/AdmissibleData.lean}); \(\hdir\), \(\hmain\), \(\rem\) are \texttt{Data.directionAmount}, \texttt{Data.mainAmount}, \texttt{Data.totalRemainder}; \(U\) and \(B\) are \texttt{Data.errorUnit} and \texttt{Data.denominatorBudget}; the spaces \(Y_j\) are \texttt{Data.spaceY}, with Gram matrices for \(j<m\) given by \texttt{Data.spaceY\_gram\_eq} and standard endpoint \(Y_m\) by \texttt{Data.isStd\_spaceY\_last}; \(\varrho\) is \texttt{Data.\(\varrho\)}, the number of hyperbolic planes of the shape \texttt{Data.shape} of \(Y_0\); and Theorem~\ref{thm:existence} is \texttt{eventually\_exists\_data\_scales}
 (\texttt{New/Reduction/OneSidedBound.lean}).  The construction uses
-\texttt{eventually\_exists\_data} (\texttt{New/Reduction/Data/Existence.lean}).  The prime window is \texttt{exists\_prime\_modEq\_one\_log\_mem} (\texttt{Lib/Analytic/Primes.lean}); the proof of existence uses \texttt{exists\_three\_term\_free}, \texttt{Parameters.exists\_prime\_pair\_norm} and \texttt{Parameters.exists\_mul\_star\_eq\_prime}.  The constant \(v_0\) is \texttt{Parameters.vacuumBoundConst}.
-Problem~\ref{pr:chain} uses \texttt{Parameters.constantBound}
-(\texttt{New/Reduction/Data/AdmissibleData.lean}) and \texttt{Data.scale\_inequalities}
-(\texttt{New/Reduction/Data/Magnitudes.lean}).  The bound at Problem~\ref{pr:split}(ii) is \texttt{Parameters.thirteen\_le\_of\_chiK\_ne\_one} (\texttt{New/Reduction/Data/FieldsAndPlaces.lean}).  The bounds using the window for \(\log N\) are \texttt{Data.mul\_jetSize\_sub\_mainPrimeSum\_sub\_le} (\texttt{New/UpperBound/Size/ArchimedeanSize.lean}) and \texttt{Data.mainSecondMoment\_div\_identitySecondMoment\_mem\_Icc} (\texttt{New/Spanning/Unfolding/FillingAdmissible.lean}).  Problems~\ref{pr:class}, \ref{pr:rd}, \ref{pr:rd-lower}, \ref{pr:smain}, \ref{pr:alpha}, \ref{pr:least}, \ref{pr:eps}, \ref{pr:window} and~\ref{pr:eps-bounds} are derived here.
+\texttt{eventually\_exists\_data} (\texttt{New/Reduction/Data/Existence.lean}).  Its prime window lemma is \texttt{exists\_prime\_modEq\_one\_log\_mem} (\texttt{Lib/Analytic/Primes.lean}).  For large width \(W\) and fixed \(A\), it requires \(W \le U \le W^A\) for the start \(U\) and gives a prime \(p\) with \(\log p \in [U, U+W]\).  The proof of existence also uses \texttt{exists\_three\_term\_free}, \texttt{Parameters.exists\_prime\_pair\_norm} and \texttt{Parameters.exists\_mul\_star\_eq\_prime}.
+
+The formalization makes \(x \ggg 1\) explicit with the hypothesis \(10^{12} C \le \log\log b\) in \texttt{Data.constantBound\_le}.  It defines \(C\) in \texttt{Parameters.constantBound} (\texttt{New/Reduction/Data/AdmissibleData.lean}) by
+\[
+  C := v_0 + (2d + 6) + q_0 + \lvert \CS(d) \rvert
+       + \sum_w \bigl\lvert \log \lvert \Phi_{q_0}'(w) \rvert \bigr\rvert ,
+\]
+where \(w\) runs over the primitive \(q_0\)-th roots of unity, \(\Phi_{q_0}\) is the cyclotomic polynomial, and \(v_0\) is \texttt{Parameters.vacuumBoundConst}, the fixed bound used for the integral vacuum.
+
+The scale comparisons are in \texttt{Data.scale\_inequalities} (\texttt{New/Reduction/Data/Magnitudes.lean}).  The bound at Problem~\ref{pr:split}(ii) is \texttt{Parameters.thirteen\_le\_of\_chiK\_ne\_one} (\texttt{New/Reduction/Data/FieldsAndPlaces.lean}).  The bounds using the window for \(\log N\) are \texttt{Data.mul\_jetSize\_sub\_mainPrimeSum\_sub\_le} (\texttt{New/UpperBound/Size/ArchimedeanSize.lean}) and \texttt{Data.mainSecondMoment\_div\_identitySecondMoment\_mem\_Icc} (\texttt{New/Spanning/Unfolding/FillingAdmissible.lean}).  Problems~\ref{pr:class}, \ref{pr:rd}, \ref{pr:rd-lower}, \ref{pr:smain}, \ref{pr:alpha}, \ref{pr:least}, \ref{pr:eps}, \ref{pr:window} and~\ref{pr:eps-bounds} are derived here.
 The formalization extends \([k]\) to all integers \(k\), taking the identity place when \(k\) is not prime to \(q_1\), so that the definitions are total.
 The primitive \(5040\)-th root of unity is supplied by the \path{HasPrimitiveRoot5040} instance for \path{Parameters.E} in \path{New/Derivatives/Field/PrimeDecomposition.lean}.
 \end{leanremark}
@@ -299,7 +303,7 @@ The primitive \(5040\)-th root of unity is supplied by the \path{HasPrimitiveRoo
 \subsection*{\S\ref{sec:parameters}}
 \begin{description}
 \item[\ref{pr:class}] \(d + 1 > 0\); \(q_0/2\) divides \(d + 1\) with odd quotient, and \(8 \mid q_0/2\).
-\item[\ref{pr:split}] (i) Show \(d \equiv -1 \pmod{4p}\) and apply quadratic reciprocity; for \(p = 2\) use \(d \equiv 7 \pmod 8\).  (ii) Use (i) with \(18480 \mid q_0\).
+\item[\ref{pr:split}] (i) For odd \(p\), apply quadratic reciprocity to \(d \equiv -1 \pmod{4p}\).  For \(p = 2\), use \(d \equiv 7 \pmod 8\).  (ii) Use (i) with \(18480 \mid q_0\).  (iii) Use (ii) and reduce \(-9239\) modulo \(13\), \(17\) and \(19\).
 \end{description}
 
 \subsection*{\S\ref{sec:field}}
@@ -312,33 +316,33 @@ The primitive \(5040\)-th root of unity is supplied by the \path{HasPrimitiveRoo
 
 \subsection*{\S\ref{sec:data}}
 \begin{description}
-\item[\ref{pr:chain}] Use Problem~\ref{pr:class} in the formula for \(C\), and \(\log 10 < 2.31\).
-\item[\ref{pr:m-big}] \(\sqrt x \ge (\log b)^{50}\).
-\item[\ref{pr:T}] Problem~\ref{pr:l0} and \(s \le 32\log x\) bound the power of \(3\); \(\log b \ge (\log x_1)^6 \ge (10^6 \log x)^6\), and \(\log x \ge 100\log\log b\) is large.
+\item[\ref{pr:chain}] Use the scale inequalities.  For \(q_1d\), compare the fixed \(d\) with \(x_1\) and use \(q_1x_1 \mid b\).
+\item[\ref{pr:m-big}] Compare \(2\sqrt{x}\) with \(x^5\).
+\item[\ref{pr:T}] Use Problem~\ref{pr:l0} and \(s = 22\log_2 m\).  Compare \(\log x\) with \((\log b)^{1/5}\) using the lower bound for \(\log b\).
 \end{description}
 
 \subsection*{\S\ref{sec:amounts}}
 \begin{description}
 \item[\ref{pr:weights}] \(q_1 x_1 \mid b\), and \(x \le x_1\).
-\item[\ref{pr:sfin}] \(0 \le \lambda_1 \le 2\Lambda\) and Problem~\ref{pr:weights}.  For an integer \(u \ge 1\), \(\log u! = \sum_{n \le u} \Lambda(n)\lfloor u/n \rfloor\), and Chebyshev's bound \(\psi(u) \le 2u\).
-\item[\ref{pr:omega}] Problems~\ref{pr:rd} and~\ref{pr:rd-lower}, \(\lvert\CS(d)\rvert \le C\), \(2^{s} = m^{22}\), and \(q_1 x_1 \mid b\).
+\item[\ref{pr:sfin}] Use Problem~\ref{pr:weights} and \(0 \le \lambda_1 \le 2\Lambda\).  Apply partial summation to Chebyshev's bound and compare \(\log x_1\) with \(\log b\).
+\item[\ref{pr:omega}] Write \(\log(1/\Omega) = \log\rd_E + O(1)\).  Use Problems~\ref{pr:rd}, \ref{pr:rd-lower} and~\ref{pr:T}, then compare \(\log x\) with \(\log b\).
 \item[\ref{pr:jet}] \(y! \le y^y\) and \(a \le b^2\).
 \item[\ref{pr:hdir}] Problems~\ref{pr:sfin} and~\ref{pr:jet}; on \(\Phi_b\) the weight is \(b\); Definition~\ref{def:data}(3) and Problem~\ref{pr:degree}.
-\item[\ref{pr:main}] Problems~\ref{pr:m-big}, \ref{pr:degree} and~\ref{pr:hdir}, and \(\varphi(q_0) \le C\).
+\item[\ref{pr:main}] Use Problems~\ref{pr:degree} and~\ref{pr:hdir} to compare \(mk/x^5\) with the fixed \(\varphi(q_0)\).
 \item[\ref{pr:smain}] Write \(\log \kappa\) through \(\log a\), \(\log x\) and \(\log x_1\); Problem~\ref{pr:degree}.
 \end{description}
 
 \subsection*{\S\ref{sec:level}}
 \begin{description}
 \item[\ref{pr:alpha}] Pigeonhole on the classes of primes \(\mathfrak p_i \mid p'_i\).
-\item[\ref{pr:piN}] \(4 \mid q_1\).  Fermat's two-squares theorem.
-\item[\ref{pr:Lminus}] The mean of \(\log\kappa\) lies in \([0, L]\), and \(19L \le \log(M\rd_E/2\pi) \le 23L\) by Problem~\ref{pr:rd} and \(L \ge 7 > \log 2\pi\).
-\item[\ref{pr:MN}] Problem~\ref{pr:Lminus} with \(L = \log b\), using Problems~\ref{pr:weights} and~\ref{pr:m-big}, and \(q_1 d \le b\) from \(q_1 x_1 \mid b\) and \(d \le C < x_1\).
+\item[\ref{pr:piN}] \(4 \mid q_1\).
+\item[\ref{pr:Lminus}] Use Problem~\ref{pr:rd} to bound the logarithm in the term multiplied by \(m-1\).
+\item[\ref{pr:MN}] Apply Problem~\ref{pr:Lminus} with \(L = \log b\), using Problems~\ref{pr:chain} and~\ref{pr:weights}.  Compare \(m\) with \(22\).
 \end{description}
 
 \subsection*{\S\ref{sec:existence}}
 \begin{description}
-\item[\ref{pr:eps}] Take logarithms to compare the five conditions; keep track of the floor in \(x_1\).
+\item[\ref{pr:eps}] Take logarithms of the inequalities involving powers of \(x\) and \(x_1\).  Compare \(\log\lfloor e^u\rfloor\) with \(u\).
 \item[\ref{pr:window}] (i) \(\log Q = O(\log x)\).  (ii) With \(z = e^u\), use \(Q \le u^A = (\log z)^A\) and \(\varphi(Q) \le Q\) to compare \(\vartheta_1(2z; Q)\) and \(\vartheta_1(z; Q)\).
 \item[\ref{pr:eps-bounds}] Problem~\ref{pr:least}, and \(\lfloor e^u \rfloor \ge e^{u/2}\) for \(u \ge 2\).
 \end{description}
