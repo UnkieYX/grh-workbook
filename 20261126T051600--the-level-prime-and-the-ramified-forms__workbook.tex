@@ -58,8 +58,10 @@
 \paragraph{Prerequisites.}
 Chapter~\ref{da-chap}: the scales and ranks (Definition~\ref{da-def:data}) and \(m\log b \le \log N \le 30m\log b\) (Problem~\ref{da-pr:MN}).  Chapter~\ref{ob-chap}: the CM type \(\Phi\), the source forms \(S\), their level, the operators \(T_w\), the ramified forms \(S_\ram\) and \(D_X = \dim_\C S\) (Section~\ref{ob-sec:source}), and the diagram (Definition~\ref{ob-def:diagram}).  The gauge \(\nb{\omega}_g\) of a Weyl vector and ``valuation at least'' (Definition~\ref{ob-def:gauge}).  Chapter~\ref{dl-chap}, Section~\ref{dl-sec:chain}: \(\Oc_\eta\) and \(S_\eta\), and Problem~\ref{dl-pr:gauge-chain}.  Chapter~\ref{ss-chap}: translations \(\mathfrak t \in \Tc\), the translated vacua \(v_j(\mathfrak t)\) and the definite lifts (Definition~\ref{ss-def:definite}); the pair gluing \(\mathrm{Gl}_i\), the glued tensor \(\mathrm{gl}(\mathfrak t)\), the restriction \(\mathrm{res}\) to \(Y_m\) and the composite lift \(B_{\vartheta,\Psi}\) (Definition~\ref{ss-def:composite}); chain data (Definition~\ref{ss-def:chain-datum}).  Chapter~\ref{d2-chap}, Section~\ref{d2-sec:kernel}: standard data of denominator \(\delta\) (Definition~\ref{d2-def:standard}), ``multiplies gauges by at most'' (Definition~\ref{d2-def:raises}), the jet scale \(\cjet\), statements (I), (II) and Problem~\ref{d2-pr:scaling}.  The colength of Chapter~\ref{sd-chap} (before Theorem~\ref{sd-thm:colength}), with the same definition over \(\Oc_\eta\).  Standard fillings and the Weyl modules of \(\mathrm{GL}_k\) \cite[\S8]{Fu}.
 
+A quantity is fixed if it depends only on \(q_0\) and \(d\) and on any additional parameters declared fixed in a statement.  We write \(A \ll B\) or \(A = O(B)\) if \(\lvert A\rvert \le c\lvert B\rvert\) for a fixed \(c>0\), \(A\asymp B\) if \(A\ll B\) and \(B\ll A\), and \(x\ggg 1\) if \(x\) is sufficiently large in terms of the fixed parameters.
+
 \medskip
-At the level prime the gain is \(0\), but the glued pairs of the composite lift carry poles at \(N\): their data translate the vacuum by \(-y/N\).  How much \(N\)-adic valuation does the composite lift lose there, and on how large a module of forms?  This is the case \(p = N\) of Theorem~\ref{dl-thm:one-prime}; Section~\ref{dl-sec:sum} uses it in the form of Theorem~\ref{thm:level} below.  On ramified forms every glued pair becomes two direct lifts (Definition~\ref{def:direct}) after a weighted sum \(\Up\) of right translations, and \(\Up^{m/2}\) is integral, after a change of base point, on a submodule of small colength.
+We work with admissible data with \(x\ggg 1\).  At the level prime the gain is \(0\), and the data of the glued pairs translate the vacuum by \(-y/N\).  How much \(N\)-adic valuation does the composite lift lose there, and on how large a module of forms?  On ramified forms each glued pair becomes two direct lifts after a weighted sum \(\Up\) of right translations.  After a change of base point, \(\Up^{m/2}\) is integral on a submodule of small colength.
 
 \section{The places above \texorpdfstring{\(N\)}{N} and the direct lifts}\label{sec:places}
 
@@ -154,8 +156,6 @@ Read from the proof: every double coset has a representative \(r_c\) such that \
 \((m/2 + 1)\,a \le m b k\), and so \((m/2 + 1)\Dl \le mfb\,D_X\).
 \end{problem}
 
-Problems~\ref{pr:degree}, \ref{pr:up-integral} with \(i = m/2\), and~\ref{pr:exponent} prove part~(a) of Theorem~\ref{thm:level} below, with \(e = (m/2+1)\Dl\).
-
 \section{Direct lifts lose little}\label{sec:direct}
 
 The Fourier expansion of the direct datum has poles at \(N\), which an element of \(K\) must clear.
@@ -177,20 +177,18 @@ Let \(0 \ne \delta_K \in \Oc_K\) with \(\lvert\eta\pi_M\rvert \le \lvert\eta(\ba
 Three more statements are read from the proof.  For \(\mathfrak t\) in the support of a chain datum, \(v_j(\mathfrak t)\) is fixed by the projection on the vacuum above \(N\).  The direct datum commutes with the action of the levels of \(X_j\) and \(X_{j+1}\); so for a chain datum \(\Psi\) for \(\vartheta\), if every \(\Sch(\dir)v_j(\mathfrak t)\), translated by \((\delta_j, \delta_{j+1})\), multiplies gauges from \(\delta_j\) to \(\delta_{j+1}\) by at most \(N^{r_j}\), then \(\sum_{\mathfrak t}\Psi(\mathfrak t)\) times the chain of the \(m\) direct lifts with data \(v_j(\mathfrak t)\) maps source forms integral at \(\delta_0\) to forms with \(\nb{\cdot(g)}_{g\delta_m} \le N^{r_0 + \dots + r_{m-1}}\) for every \(g\), as in Problem~\ref{dl-pr:gauge-chain}.  And if a form on \(X_m\) satisfies \(\nb{\varphi(g)}_{g\delta_m} \le C\) for every \(g\), then its restriction \(\mathrm{res}\,\varphi\) to \(Y_m\) has valuation at least \(-\log_N C\): the branching map is integral, and its scalar has the absolute value of the determinant factor of \(\delta_m\).  The branching rule is classical \cite[Thm.~8.1.1]{GW}; the integrality of the branching map and the rest are read from the proof.
 
 \begin{problem}\label{pr:two-costs}
-Let \(\Psi\) be a chain datum for a twist \(\vartheta\) and \(\varphi \in S_\ram \cap S_N\).  With \(\cdir\) the scalar relating the glued and direct chains, \(B_{\vartheta,\Psi}\varphi = \cdir\,\mathrm{res}\bigl(\sum_{\mathfrak t}\Psi(\mathfrak t)\,(\text{chain of direct lifts with } v_j(\mathfrak t))(\Up^{m/2}\varphi)\bigr)\), and it has valuation at least \(-2mfb\).  Moreover \(2mfb\log N \le 4fa(\log b)^2\log x_1\).
+Let \(\Psi\) be a chain datum for a twist \(\vartheta\) and \(\varphi \in S_\ram \cap S_N\).  With \(\cdir\) the scalar relating the glued and direct chains, \(B_{\vartheta,\Psi}\varphi = \cdir\,\mathrm{res}\bigl(\sum_{\mathfrak t}\Psi(\mathfrak t)\,(\text{chain of direct lifts with } v_j(\mathfrak t))(\Up^{m/2}\varphi)\bigr)\), and it has valuation at least \(-2mfb\).  The logarithmic loss satisfies \(2mfb\log N \ll fa\log b\).
 \end{problem}
 
-Problems~\ref{pr:scalar}, \ref{pr:direct-step} and~\ref{pr:two-costs} prove part~(b).
+The bounds for colength and valuation give the case \(p=N\) of Theorem~\ref{dl-thm:one-prime}.
 
 \begin{theorem}\label{thm:level}
 Let \(\eta\colon\C\to\C_N\) be a ring map.
 \begin{enumerate}
-\item[(a)] There is an integer \(0 \le e \le mfb\,D_X\) such that the colength of \(S_N\) in \(S_\eta\) divides \(N^e\).
+\item[(a)] There is an integer \(0 \le e \le mfb\,D_X\) such that the colength of \(S_N\) in \(S_\eta\) divides \(N^e\).  One can take \(e = (m/2+1)\Dl\).
 \item[(b)] For every twist \(\vartheta\), every chain datum \(\Psi\) for \(\vartheta\) and every \(\varphi \in S_\ram \cap S_N\), the form \(B_{\vartheta,\Psi}\varphi\) has valuation at least \(-2mfb\).
 \end{enumerate}
 \end{theorem}
-
-\paragraph{What has been established.}  Theorem~\ref{thm:level}, the case \(p = N\) of Theorem~\ref{dl-thm:one-prime}, with \(S' = S_N \cap S_\eta\) (the combinations in (a) of elements of \(S_\eta\) stay in \(S_\eta\)), \(l = e\) and \(\mathrm{loss}(N) = 2mfb\); Problem~\ref{pr:two-costs} bounds its term in the sum of the errors.  Taken as given: the statements read from the proof, listed in the remark, and the branching rule.
 
 \begin{leanremark}
 \begin{sloppypar}
@@ -223,7 +221,7 @@ In the Lean proof \cite{GL} (namespace \tl{New.} omitted), Theorem~\ref{thm:leve
 \item[\ref{pr:sqrt-7}] \(\theta_K^2 - \theta_K + 2 = 0\); \(\bar{\delta}_K = 1 - \theta_K - c_0\).
 \item[\ref{pr:delta}] \(\Phi_\tau\) restricts to one embedding of \(K\); \((1 - 2\theta_K)^2 = -d\), and \(N \nmid d\).
 \item[\ref{pr:direct-step}] Statements (I), (II) of Section~\ref{d2-sec:kernel} and Problem~\ref{d2-pr:scaling}, with Problem~\ref{pr:delta}; the entries of \(\mathrm{schur}_\beta(z)\) are homogeneous.  Then \(\lvert\eta(N)\rvert = N^{-1}\), \(n_j \le n_m\), and the scale inequalities give \(2n_m^2 \le b\).
-\item[\ref{pr:two-costs}] The chain of double lifts is linear in the glued tensor; Problems~\ref{pr:scalar} and~\ref{pr:direct-step}; the values \(\Psi(\mathfrak t)\) are integral at \(N\).  For the last claim use Problem~\ref{da-pr:MN}, \(m \le 2\sqrt x\) and \((\log b)\log x_1 \ge 60\).
+\item[\ref{pr:two-costs}] Use linearity in the glued tensor and Problems~\ref{pr:scalar} and~\ref{pr:direct-step}.  For the logarithmic loss use Problem~\ref{da-pr:MN} and \(m^2 \le 4x\).
 \end{description}
 
 \begin{thebibliography}{GW}
