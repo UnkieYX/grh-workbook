@@ -10,6 +10,10 @@ Proved here in general are the deductions: the theorem from A, B and C; Theorem 
 
 ## What changed
 
+### 1 December 2026. The main inequality and the Overview
+
+*The main inequality* is now asymptotic, in the conventions of *The data*: \((m\,\mathrm{rem})_+\ll fa(\log b)^4\), with the main terms exact and the errors absorbed, and then \(R_{q_0}(y)\le y^{-1/2+\varepsilon}\) for real \(y\ggg1\). It states the determinant and index bounds for the same family, recalls the positivity of the main amount, and gives the explicit bounds for the total remainder and the prime sum at the first scale.  The Overview gives the fraction supplied by the greedy step, counts the Hecke ratios in the period and determinant comparisons, and uses the existence theorem for the data to obtain the bound at integers.
+
 ### 1 December 2026. Odd Tate twists and congruence modules
 
 *Odd classes by Gauss sums* gives the reciprocity calculation, the Chebotarev step for the annihilator, and the detecting-set counts in the text. *Odd Tate twists* states Weibel's étale order formula and leaves the residual local calculation to the exercise. *Congruence modules* gives the weight-24 period norm ratio in the interior-coefficient normalization and places the class-group connection beside the Eisenstein congruence. *Denominators and the Stickelberger element* gives the Euclidean covolume calculation.
