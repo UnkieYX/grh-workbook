@@ -81,6 +81,8 @@ In Problem~\ref{pr:trace-charpoly}, suppose moreover that the monoid is commutat
 
 Where do two spaces with the same Hecke traces come from?  The classical case compares a definite quaternion algebra with \(\mathrm{GL}_2\).  Let \(B\), \(\Oc_1\), \(\Oc_2\), the Brandt matrices \(B(\ell)\) for primes \(\ell \ne 11\), and the cusp form \(f\) be as in Section~\ref{ho-sec:brandt} and Problem~\ref{ho-pr:basis}; \(B(\ell)\) acts on functions \(y\) on the two classes by \((B(\ell) y)(i) = \sum_j B_{ij}(\ell)\, y(j)\).  The space of cusp forms of weight \(2\) on \(\Gamma_0(11)\) is \(\C f\) \cite[\S3.9]{DS}, and \(T_\ell f = a_\ell(f) f\).
 
+Recall from Section~\ref{ho-sec:brandt} that \(B_{ii}(\ell)=r_{\Oc_i}(\ell)/(2w_i)\), with \(r_{\Oc_i}(\ell)\) the number of norm-\(\ell\) elements and \(w_i=\lvert\Oc_i^\times\rvert/2\), that \(w_jB_{ij}(\ell)=w_iB_{ji}(\ell)\), and that the row sums are \(\ell+1\).
+
 \begin{problem}\label{pr:level11}
 (By machine.)  For \(\ell = 2, 3, 5, 7, 13\): \(\tr B(\ell) = 1, 3, 7, 6, 18\), and \(\tr B(\ell) - (\ell + 1) = a_\ell(f) = -2, -1, 1, -2, 4\).
 \end{problem}
@@ -107,6 +109,8 @@ With \(\varsigma_\tau\) the initial segment of the target parameter at \(\tau\) 
 
 Under the gap hypothesis the proof shows that \(H(V)\) is finite-dimensional.
 
+In the parameter \(\varsigma_\tau\) of Section~\ref{ob-sec:weights}, the first \(k-1\) entries end at \(1-k/2\) and the last \(m\) are \(-\kappa(\tau)-\Delta,\ldots,-\kappa(\tau)-m\Delta\).  The first block has positive signs for both spaces.  In the second block they alternate starting with \(+1\) for \(Y_0\) (Section~\ref{ob-sec:spaces}) and are \(j\) positive signs followed by \(m-j\) negative signs for \(W_j\) (Problem~\ref{ob-pr:signs-W}).
+
 \begin{problem}\label{pr:gap-Y-W}
 The gap hypothesis holds for \(Y_0\) and for \(W_j\), \(1 \le j \le m\).
 \end{problem}
@@ -118,20 +122,23 @@ In this sheet \(G_f^{\Mcal}\) is the subgroup of the \(g \in G_f\) whose compone
 In this sheet we call a family \(\lambda = (\lambda_{w,i})\) of complex numbers indexed by the finite places \(w\) and \(i \in \mathbb N\) an \emph{eigensystem}, and write \(H(V)_\lambda := \{y \in H(V) : h_{w,i} y = \lambda_{w,i} y \text{ for all } w, i\}\).  The proof lets \(\bar G\) act on \(H(V)\) through integral lifts whose components outside \(\Mcal \cup \overline{\Mcal}\) are \(1\).
 
 \begin{problem}\label{pr:commute}
-An element of \(G_f^{\Mcal}\) commutes with every element of \(G_f\) whose components outside \(\Mcal \cup \overline{\Mcal}\) are \(1\).  Hence every \(h \in \TM\) commutes with the action of \(\bar G\)on \(H(V)\) and hence preserves \(H_g(V) = e_0 H(V)\) (Section~\ref{ob-sec:forms}), where \(e_0\) is the good-form idempotent of Section~\ref{ob-sec:chosen}.
+An element of \(G_f^{\Mcal}\) commutes with every element of \(G_f\) whose components outside \(\Mcal \cup \overline{\Mcal}\) are \(1\).  Hence every \(h \in \TM\) commutes with the action of \(\bar G\) on \(H(V)\) and hence preserves \(H_g(V) = e_0 H(V)\) (Section~\ref{ob-sec:forms}), where \(e_0\) is the good-form idempotent of Section~\ref{ob-sec:chosen}.
 \end{problem}
 
-For \(V\) satisfying the gap hypothesis and \(h \in \TM\), write \(\tr(h \mid H_g(V))\) for the trace of the restriction of \(h\) to \(H_g(V)\).  The proof establishes the following.
+For \(V\) satisfying the gap hypothesis and \(h \in \TM\), write \(\tr(h \mid H_g(V))\) for the trace of the restriction of \(h\) to \(H_g(V)\).
+
+The comparison uses Theorem~\ref{bd-thm:traces} with the common finite group and principal level and the doubled parameter \(l_\tau=2\varsigma_\tau\) for the two sign patterns.  The field has the \(5040\)th roots of unity and an even number of infinite places (Section~\ref{da-sec:field}, since \(5040\mid q_1\) and the places are paired by negation).  The ranks satisfy \(r\ge2\) and \(2\Delta\ge500r^3+10r^5\) since \(r\ge x^5\ge 9\) and \(\Delta=2r^8\).  Problem~\ref{bd-pr:sign} checks the character identity at infinity in rank two.
+
+For the remaining hypothesis, \(H_g(V)=e_0H(V)\), and \(e_0\) is the sum of \(e_c:=\bigotimes_w e_{c_w}\) over good families (Section~\ref{ob-sec:chosen}).  Each good family has at least one primitive label over each chosen rational prime, so has an irreducible label \(c_w\) at a split place.  Green's finite-group input is that the representation \(\pi_{c_w}\) of character \(\Xi_{c_w}\) attached to an irreducible label has \(\pi_{c_w}^U=0\) for the unipotent radical \(U\) of every proper parabolic in \(\mathrm{GL}_r(k_w)\) \cite{Green}.  Thus for any \(g\in\mathrm{GL}_r(k_w)\),
+\[
+  \frac1{\#U}\sum_{u\in U}\Xi_{c_w}(gu)
+  =\tr\bigl(\pi_{c_w}(g)\operatorname{pr}_{\pi_{c_w}^U}\bigr)=0 .
+\]
+The coefficients of \(e_{c_w}\) are proportional to \(\overline{\Xi_{c_w}}\), so the vanishing holds for the inflated test of \(e_c\) and its left translates.  The proof uses the comparison for each \(h e_c\), which preserves principal-level vectors.  For a classical comparison with a cuspidal component see \cite[Props.~1.10.5--1.10.6]{HL}.  Summing the traces by Problem~\ref{pr:remove-constants}(a) gives the following.
 
 \begin{theorem}\label{thm:equal-traces}
 Let \(V\) and \(V'\) be framed spaces of rank \(r\) over \(E\) whose numbered signs satisfy the gap hypothesis.  Then every \(h \in \TM\) has \(\tr(h \mid H_g(V)) = \tr(h \mid H_g(V'))\).
 \end{theorem}
-
-The proof deduces Theorem~\ref{thm:equal-traces} from Theorem~\ref{bd-thm:traces}, which compares the traces on two unitary groups that differ only at the real places.  Problem~\ref{bd-pr:sign} checks the local character identity in rank two.  For a classical comparison with a cuspidal component, see \cite[Props.~1.10.5--1.10.6]{HL}.
-
-By Section~\ref{da-sec:field}, \(E\) contains the \(5040\)th roots of unity, and its infinite places are labelled by \((\mathbb{Z}/q_1)^{\times}\) with \(5040 \mid q_1\).  Pairing each label with its negative gives an even number of infinite places.  For admissible data \(r \ge x^5 \ge 9\), so \(r \ge 2\) and \(\Delta = 2r^8 \ge 500 r^3 + 10 r^5\).
-
-The idempotent \(e_0\) is the sum of the orthogonal idempotents \(e_c := \bigotimes_w e_{c_w}\) over the good families \(c\), so by Problem~\ref{pr:remove-constants}(a) the trace of \(h \in \TM\) on \(H_g(V)\) is \(\sum_c \tr_{H(V)}(h e_c)\).  The proof shows that \(h e_c\) acts on \(H(V)\) for every \(V\) through one element of \(\C[G_f]\) that keeps the principal-level vectors, and that its test function is cuspidal at a chosen place \(w\) where \(c_w\) is primitive (irreducible with a root of order \((\#k_w)^r - 1\)); every good family has such a place (Section~\ref{ob-sec:chosen}), and chosen places are split.  The comparison applies to each term, with \(K_f\) the principal level and \(l_\tau = 2\varsigma_\tau\).
 
 \section{Dimensions, eigenspaces and determinants}\label{sec:corollary}
 
@@ -149,7 +156,7 @@ Let \(\lambda\) be an eigensystem and fix finitely many eigensystems \(\lambda' 
 For every eigensystem \(\lambda\) and \(1 \le j \le m\), the spaces \(T \cap H(Y_0)_\lambda\) and \(H_g(W_j) \cap H(W_j)_\lambda\) have the same dimension.
 \end{problem}
 
-Fix a tame character \(\xi\) and \(j \in \mathbb N\).  In the Rallis series of Definition~\ref{c1-def:rallis-operator}, let \(G_A\) be the subgroup of \(G_f\) supported on the places \(A\) of the series and \(K\) its integral subgroup.  The principal level is the product of \(K\) and its subgroup supported outside \(A\).  The coefficient \(\mathrm{mc}(\gamma)\) is constant on \(K\gamma K\) because the determinant character is trivial on \(K\) by sharpness and the finite Weil multiplier depends only on the determinant ideal of the lattice intersection.  Thus the sum of the terms over \(K\gamma K/K\) is \(\mathrm{mc}(\gamma)[K : K \cap \gamma K\gamma^{-1}]\) times the spherical average of Problem~\ref{pr:compress}.  Each such sum is the action of one element of \(\TM\) on all \(H(V)\).  The series converges absolutely in matrix coefficients (Chapter~\ref{c1-chap}).
+Fix a tame character \(\xi\) and \(j \in \mathbb N\).  In the Rallis series of Definition~\ref{c1-def:rallis-operator}, write \(A\) for the finite places outside \(\Mcal\cup Q_\xi\) and their conjugates.  Let \(G_A\) be the subgroup of \(G_f\) supported on \(A\) and \(K\) its integral subgroup.  The principal level is the product of \(K\) and its subgroup supported outside \(A\).  The coefficient \(\mathrm{mc}(\gamma)\) is constant on \(K\gamma K\) because \(b_j\circ\det|_K=1\) (Section~\ref{c1-sec:theorem}) and the finite Weil multiplier depends only on the determinant ideal of the lattice intersection.  Thus the sum of the terms over \(K\gamma K/K\) is \(\mathrm{mc}(\gamma)[K : K \cap \gamma K\gamma^{-1}]\) times the spherical average of Problem~\ref{pr:compress}.  Each such sum is the action of one element of \(\TM\) on all \(H(V)\).  The series converges absolutely in matrix coefficients (Chapter~\ref{c1-chap}).
 
 \begin{problem}\label{pr:rallis-approx}
 Let \(V\) and \(V'\) satisfy the gap hypothesis.  As finite unions of complete double cosets exhaust the series, the corresponding sums converge in operator norm to \(\Rc_j(\xi; V)\) and \(\Rc_j(\xi; V')\) on \(H(V)\) and \(H(V')\), respectively.  The limits preserve the good spaces and have equal characteristic polynomials there.
@@ -161,12 +168,16 @@ Problems~\ref{pr:dim}, \ref{pr:eigen} and~\ref{pr:rallis-approx} give the follow
 Let \(1 \le j \le m\).  Then \(\dim H_g(W_j) = d_T\); for every eigensystem \(\lambda\) the \(\lambda\)-eigenspaces of the \(h_{w,i}\) in \(T\) and in \(H_g(W_j)\) have the same dimension; and for every tame character \(\xi\), \(\Rc_j(\xi; Y_0)\) maps \(T\) to itself, \(\Rc_j(\xi; W_j)\) maps \(H_g(W_j)\) to itself, and \(\det\bigl(\Rc_j(\xi; W_j) \mid H_g(W_j)\bigr) = \det\bigl(\Rc_j(\xi; Y_0) \mid T\bigr)\).
 \end{corollary}
 
-The problems deduce Corollary~\ref{cor:equal} from Theorem~\ref{thm:equal-traces}, which rests on the comparison of trace formulas taken as given, and from facts read from the proof: finite-dimensionality under the gap hypothesis, the decomposition into joint eigenspaces and the series for the matrix coefficients of \(\Rc_j(\xi; V)\).  Chapter~\ref{dch-chap} combines the corollary with Theorem~\ref{c1-thm:one-lift}, which writes \(\hat u_{\xi,j}^*\hat u_{\xi,j}\) as a multiple of \(\Rc_j(\xi; W_j)\), to express the volume of a single lift by a determinant on \(T\) (Problem~\ref{dch-pr:one-lift}).
+The problems deduce Corollary~\ref{cor:equal} from Theorem~\ref{thm:equal-traces}, which rests on the comparison of trace formulas taken as given, and from facts read from the proof: finite-dimensionality under the gap hypothesis, the decomposition into joint eigenspaces and the series for the matrix coefficients of \(\Rc_j(\xi; V)\).  For the Gram determinant of the restricted lift \(u_{\xi,j}\) (Problem~\ref{dch-pr:one-lift}), Theorem~\ref{c1-thm:one-lift} and the corollary give
+\[
+  \det(u_{\xi,j}^*u_{\xi,j})
+  = (a_j c_{Q_\xi})^{d_T}\,\det(\Rc_j(\xi;Y_0)\mid T).
+\]
 
 \begin{leanremark}
 \raggedright \begin{sloppypar}
 In the Lean proof \cite{GL}, in \tl{New/Spanning/Multiplicities/EqualMultiplicities.lean} under \tl{New.Data}, Theorem~\ref{thm:equal-traces} is \tl{trace\_heckeOnGood\_eq}; the characteristic-polynomial equality is \tl{charpoly\_heckeOnGood\_eq}.  The dimension statement of Corollary~\ref{cor:equal} is \tl{targetDim\_eq\_finrank\_goodForms\_spaceW}, and the multiplicity statement specializes \tl{finrank\_goodForms\_inf\_eigenPart\_eq}.  For any tame character and \(j \in \mathbb N\), \tl{rallisOnGood} restricts the Rallis operator to good forms on a space satisfying the gap hypothesis, and \tl{det\_rallisOnGood\_eq} equates the determinants for two such spaces.
-The comparison of traces is \tl{New.trace\_eq\_of\_isCuspidalAt} in \tl{Lib/Adelic/TraceFormula/CuspidalComparison.lean}.  At split places away from the level, \tl{New.heckeSplit\_adjoint} identifies the adjoint on principal forms with the operator at the conjugate place, and \tl{New.heckeSplit\_comm} gives their commutation and hence normality.  Countability of the index set of the Rallis series is \tl{New.SiegelWeil.countable\_quotient\_localLevel}.
+The primitive-label test is \path{isCuspidalAt_convIndicator_tupleIdem} in \path{Lib/Adelic/TraceFormula/CuspidalType.lean}.  The comparison of traces is \tl{New.trace\_eq\_of\_isCuspidalAt} in \tl{Lib/Adelic/TraceFormula/CuspidalComparison.lean}.  At split places away from the level, \tl{New.heckeSplit\_adjoint} identifies the adjoint on principal forms with the operator at the conjugate place, and \tl{New.heckeSplit\_comm} gives their commutation and hence normality.  Countability of the index set of the Rallis series is \tl{New.SiegelWeil.countable\_quotient\_localLevel}.
 \end{sloppypar}
 \end{leanremark}
 
@@ -190,7 +201,10 @@ The comparison of traces is \tl{New.trace\_eq\_of\_isCuspidalAt} in \tl{Lib/Adel
 
 \subsection*{\S\ref{sec:traces}}
 \begin{description}
-\item[\ref{pr:gap-Y-W}] Problem~\ref{ob-pr:parameter} and its hint.  For \(Y_0\) the signs alternate along the entries after the semicolon.  For \(W_j\) they change from \(+1\) to \(-1\) at index \(k + j - 1\) if \(j < m\), and all are \(+1\) if \(j = m\).
+\item[\ref{pr:gap-Y-W}] Use \(\kappa(\tau)\ge a/x_1\ge k/2\) from Definition~\ref{da-def:data} at the block boundary.
+\[
+  \kappa(\tau)+\Delta+1-k/2\ge\Delta .
+\]
 \item[\ref{pr:commute}] Compare components place by place; \(e_0 \in \C[\bar G]\).
 \end{description}
 
@@ -206,6 +220,7 @@ The comparison of traces is \tl{New.trace\_eq\_of\_isCuspidalAt} in \tl{Lib/Adel
 \bibitem[AC]{AC} J.~Arthur and L.~Clozel, \emph{Simple Algebras, Base Change, and the Advanced Theory of the Trace Formula}, Ann.\ of Math.\ Stud.\ 120, Princeton Univ.\ Press, 1989.
 \bibitem[DS]{DS} F.~Diamond and J.~Shurman, \emph{A First Course in Modular Forms}, Grad.\ Texts in Math.\ 228, Springer, 2005.
 \bibitem[Ei73]{Ei73} M.~Eichler, \emph{The basis problem for modular forms and the traces of the Hecke operators}, in \emph{Modular Functions of One Variable I}, Lecture Notes in Math.\ 320, Springer, 1973, 75--151.
+\bibitem[Green]{Green} J.~A. Green, \emph{The characters of the finite general linear groups}, Trans. Amer. Math. Soc. \textbf{80} (1955), 402--447.
 \bibitem[GL]{GL} L.~Sernau, \emph{GRH for Dirichlet \(L\)-functions, in Lean~4}, a shorter rewriting of the Lean proof, text by Claude, \url{https://github.com/lsernau/grh-lean}, commit \texttt{72fead1}, readable edition \texttt{grh/}.
 \bibitem[HL]{HL} M.~Harris and J.-P.~Labesse, \emph{Conditional base change for unitary groups}, Asian J.\ Math.\ \textbf{8} (2004), 653--684.
 \bibitem[JL]{JL} H.~Jacquet and R.~P.~Langlands, \emph{Automorphic Forms on \(\mathrm{GL}(2)\)}, Lecture Notes in Math.\ 114, Springer, 1970.

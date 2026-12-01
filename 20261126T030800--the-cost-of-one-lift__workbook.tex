@@ -3,6 +3,8 @@
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{xr-hyper}
 \usepackage[hidelinks]{hyperref}
+\externaldocument[mi-]{20261126T031100--theorem-c-and-the-main-inequality__workbook}
+\externaldocument[tc-]{20261126T040200--theorem-c__workbook}
 \externaldocument[sd-]{20261125T000000--slope-method__workbook}
 \externaldocument[at-]{20261126T030100--a-twist-for-each-prime__workbook}
 \externaldocument[da-]{20261126T030300--the-data__workbook}
@@ -56,13 +58,18 @@ From Chapter~\ref{sd-chap} we use heights of families (Section~\ref{sd-sec:heigh
 A quantity is fixed if it depends only on \(q_0\) and \(d\) and on any additional parameters declared fixed in a statement.  We write \(A \ll B\) or \(A = O(B)\) if \(\lvert A\rvert \le c\lvert B\rvert\) for a fixed \(c>0\), \(A\asymp B\) if \(A\ll B\) and \(B\ll A\), and \(x\ggg 1\) if \(x\) is sufficiently large in terms of the fixed parameters.  We write \(A=o(B)\) if \(\lvert A\rvert\le \varepsilon\lvert B\rvert\) for every fixed \(\varepsilon>0\) once \(x\) is sufficiently large in terms of \(\varepsilon\) as well.
 
 \medskip
-Chapter~\ref{dch-chap} factors the ratio of chain Gram determinants into single-lift ratios and a correction factor.  How large is the height of one inverse ratio when the twist varies with the prime \(\ell\) and the field isomorphism \(\iota\colon\C\to\bar{\Q}_\ell\) (Section~\ref{sd-sec:heights})?  The height bound combines the cost of the compression determinant with a saving from the Hecke values.
+Chapter~\ref{dch-chap} factors the ratio of chain Gram determinants into single-lift ratios and a correction factor.  How large is the height of one inverse ratio when the twist varies with the prime \(\ell\) and the field isomorphism \(\iota\colon\C\to\bar{\Q}_\ell\) (Section~\ref{sd-sec:heights})?  The height bound supplies the single-lift term in the volume estimate of Problem~\ref{tc-pr:volume}.
 
 \section{The inputs}\label{sec:general}
 
-We use admissible data with \(x\ggg 1\) from Chapter~\ref{da-chap}.  Write \(L=\log b\) and \(B=faL^3/(mk)\) for the denominator budget (Definition~\ref{da-def:budget}).  Thus \(f\) is the number of infinite places, \(a=xb\), \(m\) is the number of lifts, \(r\) and \(k\) are the ranks, and \(\hdir\) is the direction amount.  From Chapter~\ref{ob-chap} we use twists and \(m\)-fold twists with modulus \(Q_\vartheta\) of norm \(\Nm Q_\vartheta\), the target dimension \(d_T\), the single lifts \(u_{\vartheta,j}\), and \(Z_j(\vartheta) = \det(u_{\vartheta^j,j}^*u_{\vartheta^j,j})\) for an \(m\)-fold twist \(\vartheta\).
+We use admissible data with \(x\ggg 1\) from Chapter~\ref{da-chap}.  Write \(L=\log b\) and \(B=faL^3/(mk)\) for the denominator budget (Definition~\ref{da-def:budget}).  Thus \(f\) is the number of infinite places, \(a=xb\), \(m\) is the number of lifts, \(r\) and \(k\) are the ranks, and \(\hdir\) is the direction amount.  From Chapter~\ref{ob-chap} we use twists and \(m\)-fold twists with modulus \(Q_\vartheta\) of norm \(\Nm Q_\vartheta\), the target dimension \(d_T\), the single lifts \(u_{\vartheta,j}\), and \(Z_j(\vartheta) = \det(u_{\vartheta^j,j}^*u_{\vartheta^j,j})\) for an \(m\)-fold twist \(\vartheta\) (Section~\ref{ob-sec:chain}).  Each \(\vartheta^j\), \(1\le j\le m\), has the same modulus as \(\vartheta\) and is a twist because all its residue characters at the modulus are nontrivial (Section~\ref{ob-sec:twists}).
 
-For \(1 \le j \le m\), the Hecke value product \(\Hc_j(\vartheta)\) of lift \(j\) at a twist \(\vartheta\) is that of Definition~\ref{l1-def:hecke-product}.  Comparison operators \((\Upsilon_\vartheta)\), one operator on the target space of \(u_{\vartheta,j}\) for every twist \(\vartheta\), are defined in Definition~\ref{l1-def:comparison}, their compression determinants \(D_\vartheta\) in~\eqref{l1-eq:D}, and the statement that a real \(\mathrm{cl}(\ell)\) clears the projection at \((\iota, \vartheta, j)\) in Definition~\ref{l1-def:clears}.  A family \(\theta = (\theta_\iota)\) of \(m\)-fold twists, one for each prime \(\ell\) and each \(\iota \mid \ell\), is \emph{regular} (Definitions~\ref{l5-def:small-ratios} and~\ref{l5-def:regular}) if: (i) \(\ell\) is prime to \(\Nm Q_{\theta_\iota}\); (ii) for every \(j\), every ramified critical pair \(P\) and \(\epsilon = \pm 1\), the family \(\iota \mapsto R_P(\theta_\iota^j, \epsilon)^{-1}\) has height at most \(x_1\); (iii) for every \(j\) there are reals \(\mathrm{cl}(\ell)\), one for each prime \(\ell\), with \(\sum_{\ell \in P_0}\mathrm{cl}(\ell) \le B\) for every finite set \(P_0\) of primes, such that for every \(\iota\mid\ell\), with \(\vartheta:=\theta_\iota^j\), \(\mathrm{cl}(\ell)\) clears the projection at \((\iota,\vartheta,j)\) and, for every critical pair \(P\) main for \(j\) and any two test forms for \(\ell\) at \((P,\vartheta)\), the pairing of their projections to the line of the lift of \(P\) at \(\vartheta\) has \(\iota\)-absolute value at most \(e^{\mathrm{cl}(\ell)}\) (Definition~\ref{l5-def:regular}).  With (i) and (ii) alone the family has \emph{small ratios}.  Chapter~\ref{dp-chap} treats the denominators of the projection onto the image of a single lift and the sum of the clearing bounds in clause (iii).  Chapter~\ref{tw-chap} states the existence of regular families.
+For \(1 \le j \le m\), the Hecke value product \(\Hc_j(\vartheta)\) of lift \(j\) at a twist \(\vartheta\) is that of Definition~\ref{l1-def:hecke-product}.  Comparison operators \((\Upsilon_\vartheta)\), one operator on the target space of \(u_{\vartheta,j}\) for every twist \(\vartheta\), are defined in Definition~\ref{l1-def:comparison}, their compression determinants \(D_\vartheta\) in~\eqref{l1-eq:D}, and the statement that a real \(\mathrm{cl}(\ell)\) clears the projection at \((\iota, \vartheta, j)\) in Definition~\ref{l1-def:clears}.  By Problem~\ref{l1-pr:quotient}, for every \(m\)-fold twist \(\vartheta\),
+\[
+  \frac{Z_j(1)}{Z_j(\vartheta)} = \frac{D_{\vartheta^j}}{D_1}\Bigl(\frac{\Hc_j(\vartheta^j)}{\Hc_j(1)}\Bigr)^{-d_T} .
+\]
+
+For the height of this quotient we use bounds for the compression at the chosen twist and at \(1\), and separate height bounds for the main and ramified Hecke ratios.  Recall that a ramified critical pair has \(1\le z\le t\), negative weight between \(z\) and \(4b\), and nontrivial residue character exactly at the chosen places (Definition~\ref{ob-def:pair}).  A family \(\theta = (\theta_\iota)\) of \(m\)-fold twists, one for each prime \(\ell\) and each \(\iota \mid \ell\), is \emph{regular} (Definitions~\ref{l5-def:small-ratios} and~\ref{l5-def:regular}) if: (i) \(\ell\) is prime to \(\Nm Q_{\theta_\iota}\); (ii) for every \(j\), every ramified critical pair \(P\) and \(\epsilon = \pm 1\), the family \(\iota \mapsto R_P(\theta_\iota^j, \epsilon)^{-1}\) has height at most \(x_1\); (iii) for every \(j\) there are reals \(\mathrm{cl}(\ell)\), one for each prime \(\ell\), with \(\sum_{\ell \in P_0}\mathrm{cl}(\ell) \le B\) for every finite set \(P_0\) of primes, such that for every \(\iota\mid\ell\), with \(\vartheta:=\theta_\iota^j\), \(\mathrm{cl}(\ell)\) clears the projection at \((\iota,\vartheta,j)\) and, for every critical pair \(P\) main for \(j\) and any two test forms for \(\ell\) at \((P,\vartheta)\), the pairing of their projections to the line of the lift of \(P\) at \(\vartheta\) has \(\iota\)-absolute value at most \(e^{\mathrm{cl}(\ell)}\) (Definition~\ref{l5-def:regular}).  With (i) and (ii) alone the family has \emph{small ratios}.  Chapter~\ref{dp-chap} treats the denominators of the projection onto the image of a single lift and the sum of the clearing bounds in clause (iii).  Chapter~\ref{tw-chap} states the existence of regular families.
 
 By Theorem~\ref{l2-thm:operator}, for every \(1 \le j \le m\) the operators \(\Upsilon_\vartheta := \mathcal N h^2\, g_\vartheta g_\vartheta^*\), one for each twist \(\vartheta\), form a comparison operator; here \(g_\vartheta\) is the gluing map of Definition~\ref{l2-def:glue}, \(h\) is the hook number of the weight of the tuples on which \(g_\vartheta\) is defined, and \(\mathcal N\) is the order of Section~\ref{ob-sec:chosen}.
 
@@ -72,15 +79,13 @@ By Theorem~\ref{l1-thm:compression}, for every comparison operator every \(D_\va
   \qquad\text{and}\qquad
   \lvert\sigma(D_1)\rvert \le e^{3d_T fmbL^2} ,
 \]
-the first for every twist \(\vartheta\), every \(\iota \mid \ell\) with \(\ell\) prime to \(\Nm Q_\vartheta\) and every real \(\mathrm{cl}(\ell)\) that clears the projection at \((\iota,\vartheta,j)\), the second for every \(\sigma \in \Aut(\C)\); and by Problem~\ref{l1-pr:quotient}, for every \(m\)-fold twist \(\vartheta\),
-\[
-  \frac{Z_j(1)}{Z_j(\vartheta)} = \frac{D_{\vartheta^j}}{D_1}\Bigl(\frac{\Hc_j(\vartheta^j)}{\Hc_j(1)}\Bigr)^{-d_T} .
-\]
+the first for every twist \(\vartheta\), every \(\iota \mid \ell\) with \(\ell\) prime to \(\Nm Q_\vartheta\) and every real \(\mathrm{cl}(\ell)\) that clears the projection at \((\iota,\vartheta,j)\), the second for every \(\sigma \in \Aut(\C)\).
+
 By Problem~\ref{l3-pr:hecke-product}, for each \(j\) there are a nonnegative integer \(e\), a list of \(k/2\) critical pairs (Definition~\ref{ob-def:pair}) main for \(j\) (Definition~\ref{l3-def:main}), and a list of \(5m\) ramified critical pairs with a sign \(\epsilon = \pm 1\) for each entry.  For every twist \(\vartheta\), the quotient \(\Hc_j(\vartheta)/\Hc_j(1)\) is \((\Nm Q_\vartheta)^e\) times the square of the product of the ratios \(R_P(\vartheta,1)\) from the first list and \(R_P(\vartheta,\epsilon)\) from the second.  By Theorem~\ref{l5-thm:main-pair}, for a regular family \(\theta\) and a critical pair \(P\) main for \(j\), the family \(\iota \mapsto R_P(\theta_\iota^j)^{-1}\) has height at most \(6B - \hdir\).
 
 \section{The deduction}\label{sec:deduction}
 
-A height bound \(\mathrm{ht}(y) \le c\) for a family \(y = (y_\iota)\) is as in Section~\ref{sd-sec:heights}; products and powers are treated in Problem~\ref{sd-pr:height-mul}.
+A height bound for \(y=(y_\iota)\) combines a bound for all conjugates of one multiplier \(H\ne0\) with local bounds for \(Hy_\iota\) (Section~\ref{sd-sec:heights}).  Such bounds add under products (Problem~\ref{sd-pr:height-mul}).
 
 Let \(\theta\) be regular and \(1 \le j \le m\), let \((\Upsilon_\vartheta)\) be the comparison operator of Theorem~\ref{l2-thm:operator}, and write \(\vartheta_\iota := \theta_\iota^j\).
 
@@ -88,11 +93,13 @@ Let \(\theta\) be regular and \(1 \le j \le m\), let \((\Upsilon_\vartheta)\) be
 The compression ratio \(\iota \mapsto D_{\vartheta_\iota}/D_1\) has height at most \(d_T(3fmbL^2 + rB)\).
 \end{problem}
 
+The modulus power contributes height at most zero by Problem~\ref{dch-pr:norm-height}, since regularity gives \(\ell\nmid\Nm Q_{\theta_\iota}\).
+
 \begin{problem}\label{pr:hecke-height}
 The inverse Hecke product ratio \(\iota \mapsto \bigl(\Hc_j(\vartheta_\iota)/\Hc_j(1)\bigr)^{-1}\) has height at most \(10mx_1 + k(6B - \hdir)\).
 \end{problem}
 
-The upper bound on \(m\) controls the sum of the two height bounds.  In the one-sided bound for the prime remainder, \(m^2 \ge x\) gives the factor \(1/m \le x^{-1/2}\).
+The data give \(m^2\le4x\), \(r\le2k\) and \(x_1\le b\) (Definition~\ref{da-def:data} and Problem~\ref{da-pr:m-big}).  The lower bound \(m^2\ge x\) controls \(1/m\) in the prime remainder (Problem~\ref{mi-pr:Rx}).
 
 \begin{problem}\label{pr:budget}
 Show that the positive costs satisfy
@@ -112,6 +119,8 @@ For a regular family \(\theta\) of \(m\)-fold twists of the data and \(1 \le j \
 has height at most \(-d_Tk\hdir + O(d_TkB)\) and in particular at most \(d_Tk(BL-\hdir)\).
 \end{theorem}
 
+The direction bound \(\hdir\ge b\,\#\Phi_a\) (Problem~\ref{da-pr:hdir}) and \(mk\asymp x^{11/2}\) (Problem~\ref{da-pr:m-big}) give \(mk\hdir\ge x^4fa\) since \(\#\Phi_a=f/\varphi(q_0)\) and \(a=xb\).  Recall \(L^{100}\le x\) from Definition~\ref{da-def:data}.
+
 \begin{problem}\label{pr:negative}
 \(BL=o(\hdir)\).  In particular, \(BL<\hdir\).
 \end{problem}
@@ -124,9 +133,9 @@ has height at most \(-d_Tk\hdir + O(d_TkB)\) and in particular at most \(d_Tk(BL
 
 \begin{description}
 \item[\ref{pr:delta-height}] Apply Problem~\ref{sd-pr:height-easy}(a) to \(D_{\vartheta_\iota}\) with the clearing bounds of clause~(iii) of Definition~\ref{l5-def:regular}, and (b) to the constant \(D_1^{-1}\).
-\item[\ref{pr:hecke-height}] Use Theorem~\ref{l5-thm:main-pair} for the \(k/2\) main pairs and Definition~\ref{l5-def:small-ratios}(ii) for the \(5m\) ramified pairs in Problem~\ref{l3-pr:hecke-product}.  The conductor factor is a unit at \(\iota\) by clause~(i), so it leaves the local absolute values unchanged.
-\item[\ref{pr:budget}] Divide by \(kB\) and use \(m^2\le 4x\), \(r\le 2k\) and \(x_1\le b\).
-\item[\ref{pr:negative}] Since \(B=U/(mk)\), the ratio \(BL/\hdir=UL/(mk\hdir)\) is the reciprocal of the ratio in Problem~\ref{da-pr:main}.
+\item[\ref{pr:hecke-height}] Use Theorem~\ref{l5-thm:main-pair} for the \(k/2\) main pairs and Definition~\ref{l5-def:small-ratios}(ii) for the \(5m\) ramified pairs in Problem~\ref{l3-pr:hecke-product}.
+\item[\ref{pr:budget}] Divide by \(kB\) and use \(a=xb\).
+\item[\ref{pr:negative}] Substitute \(B=faL^3/(mk)\).
 \end{description}
 
 \begin{thebibliography}{GL}

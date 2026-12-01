@@ -81,6 +81,8 @@ We bound the root counts on the radii \(\rho_h \le \rho\), each weighted by \(\r
 \(\sum_{h \in H(\rho, h_0)} \# R_{\rho_h}(g) \cdot \rho_h \le v_\rho(g)\).
 \end{problem}
 
+The threshold \(\delta/(h+1)\) allows an averaging cost of \(h+1\) times the weighted root count \(\#R_{\rho_h}(g)\rho_h\) at level \(h\).
+
 \begin{problem}\label{pr:pigeon}
 Let \(\delta > 0\) and \(\beta \ge 0\) (in this sheet \(\beta\) is a real bound), with \(\beta < \delta \sum_{h \in H(\rho, h_0)} 1/(h + 1)\).  If \(v_\rho(g) \le \beta\), then some \(h \in H(\rho, h_0)\) has \(\# R_{\rho_h}(g) \cdot \rho_h \le \delta/(h + 1)\).
 \end{problem}
@@ -145,7 +147,7 @@ Let \(s_0 \ge 0\) be an integer, \(\rho > 0\) rational, \(\beta \ge 0\) and \(\v
 \end{theorem}
 
 \medskip
-A twist will be used through its first \(m\) powers at once, so the roots of unity must also serve for \(\zeta_j^n - 1\), \(1 \le n \le m\).
+Problem~\ref{tw-pr:twist-from-roots} needs one tuple that bounds all the polynomial evaluations for \(1\le n\le m\).  It also uses Problem~\ref{tw-pr:inertia-sum}, where the valuations of \(\zeta_j^n-1\) bound the contributions at the two places of each tame pair and their finiteness ensures ramification.
 
 \begin{problem}\label{pr:root-of-x}
 Let \(n \ge 1\) and \(x \in \Zl\) with \(\val(x) \ge \rho\).  Some \(x' \in \Zl\) has \((1 + x')^n = 1 + x\) and \(\val(x') \ge \rho/n\).
@@ -190,7 +192,7 @@ Let integers \(s_0 \ge 0\), \(m \ge 1\), a rational \(\rho > 0\), \(\varepsilon 
 
 \subsection*{Section~\ref{sec:several}}
 \begin{description}
-\item[\ref{pr:one-coordinate}] Apply Problem~\ref{pr:one-variable} to the product of the one-variable polynomials \(g_i(Y)\) obtained by freeing the coordinate \(j\); compare the old and new values of each factor with its Gauss valuation at \(\rho_h\).
+\item[\ref{pr:one-coordinate}] Apply Problem~\ref{pr:one-variable} to the product of the one-variable polynomials \(g_i(Y)\) obtained by freeing the coordinate \(j\); by Problem~\ref{pr:at-point}, both the old and the new valuations of each factor lie above its own Gauss valuation at \(\rho_h\).
 \item[\ref{pr:all-coordinates}] Induction on the number of coordinates moved, with Problem~\ref{pr:one-coordinate}, keeping the running sum at most \(\beta + 1\).  For Theorem~\ref{thm:roots} take \(\delta = \min(\varepsilon, 1)/(s_0 + 2)\) and \(h_0\) from Problem~\ref{pr:harmonic} with \(\beta + 1\) in place of \(\beta\).
 \item[\ref{pr:two-coordinates}] Factor \(F_1\) and \(F_3\) at the point; Problem~\ref{pr:radius}.
 \item[\ref{pr:root-of-x}] The roots of \((1 + Y)^n - 1 - x\) have product \(\pm x\).

@@ -43,6 +43,7 @@
 \newcommand{\ctor}{c_{\mathrm{tor}}}
 \newcommand{\cl}{\mathrm{cl}}
 \newcommand{\loc}{\mathrm{loc}}
+\newcommand{\pr}{\mathrm{pr}}
 
 \setlength{\emergencystretch}{3em}
 
@@ -84,6 +85,13 @@ For \(\chi_\zeta = \prod_{w} \zeta_w^{\lg_w}\) and \(n \ge 1\), \(\chi_\zeta^n =
 Let \(0 < \rho < 1\) and \(m \ge 1\), and let the \(\zeta_w\), \(w \in Q\), be \(\ell^{h_1}\)-th roots of unity with \(\val(\zeta_w - 1) \le \rho/m\).  Then \(\val\bigl(\chi_\zeta^n(s_{w'}) - 1\bigr) \le \rho\) for every \(1 \le n \le m\), every \(w' \in Q \cup \bar Q\) and every generator \(s_{w'}\) of tame inertia at a place of \(\bar{\Q}\) above \(w'\).  Hence \(\sum_{w' \in Q \cup \bar Q}\val\bigl(\chi_\zeta^n(s_{w'}) - 1\bigr) \le 2\,\#Q\,\rho\).
 \end{problem}
 
+The polynomial input bounds \(2\#Q\le s_0\) independently of \(h_1\), and supplies each \(F\) with a point \(x_F\) of coordinate valuations at least \(\rho\) and \(\val(F(x_F))\le\bd+s_0\rho\).  For a family of such points with \(\val(F(x_F))\le\bd+1\), Corollary~\ref{w1-pr:powers} gives a level \(h_0\) depending only on \(\ell,s_0,\rho,m\), those budgets and the desired loss \(\delta>0\).  If \(h_1\ge h_0\), one tuple of \(\ell^{h_1}\)-th roots satisfies
+\[
+  \val(\zeta_w-1)\le\rho/m,\qquad
+  \val\bigl(F((\zeta_w^j-1)_w)\bigr)\le\val(F(x_F))+\delta
+      \quad (1\le j\le m,\ \text{every }F).
+\]
+
 \begin{problem}\label{pr:twist-from-roots}
 Let \(0 < \varepsilon < 1\) and \(m \ge 1\).  There are an admissible set \(Q\) and homomorphisms \(\lg_w\) as in Theorem~\ref{w2-thm:polynomials}, and a character \(\chi_\zeta = \prod_{w} \zeta_w^{\lg_w}\) such that, for all \(1 \le n \le m\), \(\mathrm{len}\,\Sel_Q(\TS\chi_\zeta^n) \le \bd(\TS) + \varepsilon\) for every datum, \(\val(\chi_\zeta^n(\St_Q)) \le \bd(\St) + \varepsilon\) for every system, \(\chi_\zeta^n\) is ramified at every place of \(Q\), and \(\sum_{w' \in Q \cup \bar Q}\val\bigl(\chi_\zeta^n(s_{w'}) - 1\bigr) \le \varepsilon\) for any generators \(s_{w'}\) of tame inertia.
 \end{problem}
@@ -99,11 +107,13 @@ Let \(\Sigma_0\), \(g_0\), finitely many Selmer data over one coefficient ring \
 
 Problems~\ref{pr:psi-power}--\ref{pr:twist-from-roots} give Theorem~\ref{thm:small} for \(0 < \varepsilon < 1\).
 
-For the data of Chapter~\ref{da-chap}, let \(\Sigma_0\) be the set of places dividing \(\ell MN\), and let \(g_0\) be the tame generator at the fixed place above a chosen \(w_0 \nmid \ell\).  The proof applies Theorem~\ref{thm:small}, with \(\varepsilon = 2^{-\ell}\), to Selmer data on lattices in the given representations and to one Stickelberger system for each ramified critical pair and sign.  We use the notation of Chapters~\ref{da-chap} and~\ref{ob-chap} (\(f\), \(r\), \(t\), \(m\), \(b\), \(p_0\), \(p_1\), \(M = p_0p_1\), \(N\), the chosen places \(\mathcal M\), the integer \(\mathcal N\), \(m\)-fold twists \(\vartheta\) with their sets \(Q_\vartheta\)), the critical pairs \(P = (\nu, z)\), their ratios \(R_P(\vartheta, \epsilon)\), \(\epsilon = \pm1\), and ramified pairs of Definition~\ref{ob-def:pair}, and the number of Definition~\ref{dp-def:clearing-bound},
+For the data of Chapter~\ref{da-chap}, let \(\Sigma_0\) be the set of places dividing \(\ell MN\), and let \(g_0\) be the tame generator at the fixed place above a chosen \(w_0 \nmid \ell\).  The proof applies Theorem~\ref{thm:small}, with \(\varepsilon = 2^{-\ell}\), to Selmer data on lattices in the given representations and to one Stickelberger system for each ramified critical pair and sign.  We use the notation of Chapters~\ref{da-chap} and~\ref{ob-chap} (\(f\), \(r\), \(t\), \(m\), \(b\), \(p_0\), \(p_1\), \(M = p_0p_1\), \(N\), the chosen places \(\mathcal M\), the order \(\mathcal N=\prod_{w\in\mathcal M}\#\mathrm{GL}_{rt}(k_w)\) of Section~\ref{ob-sec:chosen}, \(m\)-fold twists \(\vartheta\) whose powers \(\vartheta^j\) for \(1\le j\le m\) all ramify at every place of \(Q_\vartheta\) (Section~\ref{ob-sec:twists})), the critical pairs \(P = (\nu, z)\), their ratios \(R_P(\vartheta, \epsilon)\), \(\epsilon = \pm1\), and ramified pairs of Definition~\ref{ob-def:pair}, and the number of Definition~\ref{dp-def:clearing-bound},
 \[
   \mathrm{tw}_\ell := (4f + 3)\, r\, \val_\ell(\mathcal N) + 2^{-\ell}.
 \]
-For a twist \(\vartheta\) and \(\iota\colon \C \simeq \Ql\), \(\hat\vartheta\) is the inverse avatar of Definition~\ref{dp-def:aux-twist}.
+The quotient \(R_P(\vartheta,\epsilon)\) is \(\lvert L^{\mathcal M\cup Q_\vartheta}(z,(\nu\vartheta^\epsilon)^{-1})\rvert/\lvert L^{\mathcal M}(z,\nu^{-1})\rvert\) (Definition~\ref{ob-def:pair}).  For a twist \(\vartheta\) and \(\iota\colon \C \simeq \Ql\), \(\hat\vartheta\) is the inverse avatar of Definition~\ref{dp-def:aux-twist}.
+
+Chapter~\ref{w5-chap} gives the deduction.  Theorem~\ref{thm:small} with \(\varepsilon=2^{-\ell}\) supplies the ramification bound.  Its length bounds transfer to the lattices of Theorem~\ref{w5-thm:datum}, and its system bounds transfer to the ratios by the norm and budget formulas of Theorem~\ref{w4-thm:pair-system}.
 
 \begin{theorem}[twisting theorem]\label{thm:twisting}
 Let \(\iota\colon \C \simeq \Ql\), and let \(R_1, \dots, R_n\) (\(n \ge 0\); not to be confused with the ratios \(R_P\) of clause~3) be \(\ell\)-adic representations of \(G_E\) such that each \(R_i\) is main-summand-like for \((t'_i, \mathrm{HT}_i)\), for some integer \(t'_i \ge 0\) and some family \(\mathrm{HT}_i\) (Definition~\ref{dp-def:main-summand-like}).  There is an \(m\)-fold twist \(\vartheta\) such that for every \(1 \le j \le m\):
@@ -114,9 +124,7 @@ Let \(\iota\colon \C \simeq \Ql\), and let \(R_1, \dots, R_n\) (\(n \ge 0\); not
 \end{enumerate}
 \end{theorem}
 
-\emph{Status}: deduced in Chapter~\ref{w5-chap}, Problems~\ref{w5-pr:assemble} and~\ref{w5-pr:twisting}.  It uses Theorem~\ref{thm:small} at \(\varepsilon = 2^{-\ell}\), Selmer data supplied by Theorem~\ref{w5-thm:datum}, and the systems supplied by Theorem~\ref{w4-thm:pair-system}.
-
-The integer \(\mathcal N\) of Chapter~\ref{ob-chap} is the order of a product of finite general linear groups; the next problem is a numerical example of such an order and its valuation.
+The next problem computes one such group order and its valuation.
 
 \begin{problem}\label{pr:group-order}
 \(\#\mathrm{GL}_3(\mathbb F_7) = 33784128 = 2^6\cdot 3^4\cdot 7^3\cdot 19\), and \(\val_3(7^e - 1) = 1, 1, 2\) for \(e = 1, 2, 3\), with sum \(4 = \val_3(\#\mathrm{GL}_3(\mathbb F_7))\).
@@ -124,7 +132,12 @@ The integer \(\mathcal N\) of Chapter~\ref{ob-chap} is the order of a product of
 
 \section{Regular families}\label{sec:regular}
 
-How do the local twists give a family with small ratios and denominators within the budget?  Use Definitions~\ref{l5-def:small-ratios} and~\ref{l5-def:regular}, with \(B = U/(mk)\) and \(U = fa\log^3 b\) as in Definition~\ref{da-def:budget}.
+How do the local twists give a family with small ratios and denominators within the budget?  Theorem~\ref{at-thm:twist} uses one allowed twist per prime and isomorphism to control divisibility before comparison with the archimedean size.  Use Definitions~\ref{l5-def:small-ratios} and~\ref{l5-def:regular}, with \(B = U/(mk)\) and \(U = fa\log^3 b\) as in Definition~\ref{da-def:budget}.  Besides small inverse ratios, regularity asks for a budget \(\cl(\ell)\) that clears the good-form projection and gives
+\[
+  \bigl|\iota\langle\pr_{P,\vartheta}\Xi,\pr_{P,\vartheta}\Xi'\rangle\bigr|
+    \le e^{\cl(\ell)},\qquad \sum_{\ell\in P_0}\cl(\ell)\le B
+\]
+for main pairs \(P\), test forms \(\Xi,\Xi'\) of Definition~\ref{l5-def:test} (integral above \(\ell\) and orthogonal to the false lifts), and finite prime sets \(P_0\).
 
 \begin{problem}\label{pr:height}
 Let \(e_\ell \ge 0\) be reals with \(\sum_{\ell \in P_0} e_\ell\log \ell \le c\) for every finite set \(P_0\) of primes.  If \(\lVert \iota(y_\iota)\rVert \le \ell^{e_\ell}\) for every prime \(\ell\) and every \(\iota \mid \ell\), then \(y\) has height at most \(c\).
@@ -155,14 +168,20 @@ At \(\vartheta = \theta_\iota^j\), the ramification and Selmer bounds of Theorem
 \[
   \cl(\ell) := (\cl_\ell + \val_\ell(C_1))\log\ell.
 \]
-For the second application, the proof \cite{GL} uses the triviality of the \(U(1)\) stabilizers at the chosen level and bounds the \(\iota\)-absolute value of the pairing of any two projected test forms by \(e^{\cl(\ell)}\).  Thus the same \(\cl(\ell)\) suffices for both bounds, for every \(\iota\mid\ell\) and every \(1\le j\le m\).  By Problem~\ref{dp-pr:budget-sum}, \(\sum_{\ell\in P_0}\cl(\ell)\le B\) for every finite set \(P_0\) of primes.
+For the second application write \(\pr\) for projection to the line and \(\mu\) for its clearing scalar, with \(|\iota(\mu)|\ge e^{-\cl_\ell\log\ell}\) by Definition~\ref{dp-def:denominator}.  Take the Hermitian pairing linear in the first variable.  With the \(U(1)\) stabilizers trivial, the central-translation input of \cite{GL} gives an integral sum \(\Xi''\) of the inverse normalized translates of a test form \(\Xi'\), one per class, orthogonal to the false lifts, with \(\pr\Xi''=C_1\pr\Xi'\).  Pairing with another test form \(\Xi\) gives
+\[
+  1\ge\bigl|\iota\langle\mu\pr\Xi'',\Xi\rangle\bigr|
+     = |\iota(\mu)|\,|\iota(C_1)|\,
+       \bigl|\iota\langle\pr\Xi',\pr\Xi\rangle\bigr|.
+\]
+Thus \(\cl(\ell)\) bounds the pairing cost as well as the clearing cost; for a zero lift the pairing is zero.  By Problem~\ref{dp-pr:budget-sum}, \(\sum_{\ell\in P_0}\cl(\ell)\le B\) for every finite set \(P_0\) of primes.
 
 \begin{theorem}\label{thm:regular}
 For every admissible datum \(D\) there is a regular family \(\theta = (\theta_\iota)\) of \(m\)-fold twists.
 \end{theorem}
 
 \begin{leanremark}
-\raggedright In the Lean proof \cite{GL} (\nolinkurl{grh/src/}, namespace \texttt{New.Selmer} unless stated), Theorem~\ref{thm:small} is \texttt{exists\_anticyclotomic\_twist}, with conclusions \texttt{IsSmallTwist}.  Theorem~\ref{thm:twisting} is \texttt{exists\_mFoldTwist\_hasDivisibleSelmerLengthLe}; it uses \texttt{exists\_selmerData\_isTorsionLevel} for the common choice of coefficient ring, data and torsion level.  Theorem~\ref{thm:regular} is \texttt{New.exists\_isRegularFamily}; its denominator clause is \texttt{New.Data.IsRegularFamily.exists\_denominator\_bound}.  The proof uses \texttt{exists\_mFoldTwist\_hasDenominatorsLe} at each \(\iota\) and the finite-prime budget bound recalled before Theorem~\ref{thm:regular}.  The two families of main summands come from \texttt{exists\_isMainSummand\_descentPair} and \texttt{exists\_isMainSummand\_mainPair}.  The lemma \texttt{exists\_stickelbergerSystem\_ellVal\_ratio\_le} supplies a system for each ramified critical pair and sign and gives the ratio bound for every eligible twist and every allowance in \([0,+\infty]\).  Problem~\ref{w2-pr:ratio-from-system} deduces the implication for finite allowances from the bound and norm identity of Theorem~\ref{w4-thm:pair-system}.
+\raggedright In the Lean proof \cite{GL} (\nolinkurl{grh/src/}, namespace \texttt{New.Selmer} unless stated), Theorem~\ref{thm:small} is \texttt{exists\_anticyclotomic\_twist}, with conclusions \texttt{IsSmallTwist}.  Theorem~\ref{thm:twisting} is \texttt{exists\_mFoldTwist\_hasDivisibleSelmerLengthLe}; it uses \texttt{exists\_selmerData\_isTorsionLevel} for the common choice of coefficient ring, data and torsion level.  Theorem~\ref{thm:regular} is \texttt{New.exists\_isRegularFamily}; its denominator clause is \texttt{New.Data.IsRegularFamily.exists\_denominator\_bound}.  The central-translation input and pairing bound are in \nolinkurl{Selmer.DenominatorLe.norm_card_mul_inner_starProjection_le} (\nolinkurl{New/OneLift/HeckeValues/CentralAction.lean}).  The proof uses \texttt{exists\_mFoldTwist\_hasDenominatorsLe} at each \(\iota\) and the finite-prime budget bound recalled before Theorem~\ref{thm:regular}.  The two families of main summands come from \texttt{exists\_isMainSummand\_descentPair} and \texttt{exists\_isMainSummand\_mainPair}.  The lemma \texttt{exists\_stickelbergerSystem\_ellVal\_ratio\_le} supplies a system for each ramified critical pair and sign and gives the ratio bound for every eligible twist and every allowance in \([0,+\infty]\).  Problem~\ref{w2-pr:ratio-from-system} deduces the implication for finite allowances from the bound and norm identity of Theorem~\ref{w4-thm:pair-system}.
 \end{leanremark}
 
 \section*{Hints}
@@ -178,7 +197,7 @@ For every admissible datum \(D\) there is a regular family \(\theta = (\theta_\i
 
 \subsection*{Section~\ref{sec:regular}}
 \begin{description}
-\item[\ref{pr:height}] Which multiplier leaves the local inequalities unchanged?
+\item[\ref{pr:height}] Use the height witness \(H=1\) of Section~\ref{sd-sec:heights}.
 \item[\ref{pr:coprime}] A place of \(Q\) has prime norm and does not lie above \(\ell\).
 \item[\ref{pr:assembly}] For coprimality, apply Problem~\ref{pr:coprime} to the first power using clause~1 of Theorem~\ref{thm:twisting} and Definition~\ref{dp-def:aux-twist}(a).  For the inverse ratios, use Problems~\ref{pr:inverse} and~\ref{pr:height}.
 \item[\ref{pr:class-number}] \(\lVert\iota(C_1)\rVert = \ell^{-\val_\ell(C_1)}\).

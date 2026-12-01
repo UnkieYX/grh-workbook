@@ -49,13 +49,12 @@
 \refstepcounter{chap}\label{chap}
 
 \paragraph{Prerequisites.}
-Inner products are conjugate-linear in the first argument.  From Chapter~\ref{c1-chap}: Theorem~\ref{c1-thm:one-lift}, the twist factor \(c_Q\) (Definition~\ref{c1-def:twist-factor}), the Rallis operators \(\Rc_j(\xi; V)\) (Definition~\ref{c1-def:rallis-operator}).  From Chapter~\ref{c3-chap}: moduli \(\mathfrak m\) and \(S_{\mathfrak m}\) (Definition~\ref{c3-def:modulus}), the exchange factor \(\ex_h(S, \nu)\) (Definition~\ref{c3-def:exchange-factor}), Theorem~\ref{c3-thm:exchange} and Problem~\ref{c3-pr:ex-ratio}.  From Chapter~\ref{ob-chap}: \(\cM\), \(k_w\), \(q_w\), the spaces \(Y_j\) (rank \(r + jt\)), \(H(V) \supseteq H_g(V)\), \(T\), \(m\)-fold twists \(\vartheta\) with tame part \((\psi_w)\) and set \(Q_\vartheta\), the tame part \((\omega_w)\) of \(\chi_M\), of order \(q_2\), the characters \(\mu_j^0\), the lower chain \(\Theta_\vartheta\) (Section~\ref{ob-sec:chain}), and \(L^S(z, \nu)\) and critical pairs (Definition~\ref{ob-def:pair}).  Chapter~\ref{da-chap} supplies \(t = 5r\) and \(b\), and Section~\ref{ob-sec:weights} defines \(\Delta = 2r^8\).  Chapter~\ref{cs-chap} is motivation.
+Inner products are conjugate-linear in the first argument.  From Chapter~\ref{c1-chap}: Theorem~\ref{c1-thm:one-lift}, the twist factor \(c_Q\) (Definition~\ref{c1-def:twist-factor}), the Rallis operators \(\Rc_j(\xi; V)\) (Definition~\ref{c1-def:rallis-operator}).  From Chapter~\ref{c3-chap}: moduli \(\mathfrak m\) and \(S_{\mathfrak m}\) (Definition~\ref{c3-def:modulus}), the exchange factor \(\ex_h(S, \nu)\) (Definition~\ref{c3-def:exchange-factor}), Theorem~\ref{c3-thm:exchange} and Problem~\ref{c3-pr:ex-ratio}.  From Chapter~\ref{ob-chap}: \(\cM\), \(k_w\), \(q_w\), the spaces \(Y_j\) (rank \(r + jt\)), \(H(V) \supseteq H_g(V)\), \(T\), \(m\)-fold twists \(\vartheta\) with tame part \((\psi_w)\) and set \(Q_\vartheta\), the tame part \((\omega_w)\) of \(\chi_M\), of order \(q_2\), the characters \(\mu_j^0\), the lower chain \(\Theta_\vartheta\) (Section~\ref{ob-sec:chain}), and \(L^S(z, \nu)\) and critical pairs (Definition~\ref{ob-def:pair}).  Chapter~\ref{da-chap} supplies \(t = 5r\) and \(b\), and Section~\ref{ob-sec:weights} defines \(\Delta = 2r^8\).  We use the asymptotic conventions of Chapter~\ref{da-chap}.  Chapter~\ref{cs-chap} is motivation.
 
 \medskip
 Write \(Z(\vartheta)\) for the Gram determinant of the lower chain on
 \(T\) at twist \(\vartheta\) (Section~\ref{ob-sec:chain}).
-The factorization of \(Z(\vartheta)/Z(1)\) in Chapter~\ref{dch-chap}
-uses the Gram form of this chain.
+The chain determinant quotient cancels \(c_{Q_\vartheta}^{m d_T}\det(\Rc_\vartheta\mid T)\) between the chain determinant and the product of the single-lift determinants (Problem~\ref{dch-pr:normalized-quotient}).
 Why is its Gram operator a scalar multiple of the product of the \(m\)
 Rallis operators, and how do ratios of \(L\)-values enter that scalar?
 
@@ -138,11 +137,15 @@ For \(1 \le i < j \le m\), \(\nu := \mu_j^0/\mu_i^0\) and an \(m\)-fold twist \(
 a quotient by \(0\) being \(0\).
 \end{definition}
 
+In the exchange identity the partner ranks satisfy \(2h=n^\sharp-n^\flat\) (Section~\ref{c3-sec:integrals}).
+
 \begin{problem}\label{pr:square-ranks}
 In the square \((i,n)\) the Hermitian spaces underlying the middle corners \(H_{i,n+1}\), \(H_{i+1,n+1}\) have rank \(r + (n+1)t\) each, and those underlying the partners \(H_{i,n+2}\), \(H_{i+1,n}\) have ranks \(r + (n+2)t\) and \(r + nt\).  So in Theorem~\ref{c3-thm:exchange}, with \(V^0\) the orthogonal sum of the two middle Hermitian spaces, \(n_0 = 2(r + (n+1)t)\) and \(h = t\).  In the reversed square the partners are the spaces underlying \(H_{i,n+1}\), \(H_{i+1,n+1}\), of equal rank, so \(h = 0\) and \(\ex_0 = 1\).
 \end{problem}
 
 For the data, \(8m<T(s)\) since \(m\asymp\sqrt x\) and \(T(s)\asymp x^{11}\log x\) (Problems~\ref{da-pr:m-big} and~\ref{da-pr:T}).  Also \(T(s)\le q_1d\le q_2\) by \(q_1=q_0T(s)\) and Problem~\ref{da-pr:rd}.
+
+The lift characters satisfy \(\mu_j^0/\mu_i^0=(\upsilon^{-\Delta}\chi_M)^{j-i}\) (Section~\ref{ob-sec:characters}), and \(t\le l\Delta\le4b\) for \(1\le l\le m\) by the scales of Definition~\ref{da-def:data}.
 
 \begin{problem}\label{pr:square-char}
 Write \(\nu_{i,n}(\vartheta) := \bigl((\mu^0_{i+n+2}/\mu^0_{i+1})\vartheta^{n+1}\bigr)^{-1}\).
@@ -153,9 +156,13 @@ and nontrivial at every \(w \in \cM \cup Q_\vartheta\).
 \end{problem}
 
 \emph{Realization of the triangle.}  The proof supplies (F), (D) and
-(A).  Theorem~\ref{c3-thm:exchange}, on the sum of the two middle
-Hermitian spaces, gives the square law for point data.  Summing it for
-a datum and its next datum gives (D) with
+(A).  To see the point data for (D), write \(N=r+nt\).  The common space is the sum of the two middle spaces of rank \(N+t\), and the large and small partners are the spaces at \(H_{i,n+2}\) and \(H_{i+1,n}\), respectively (Problem~\ref{pr:square-ranks}).  Test the composites by a linear functional on \(H_{i+1,n+1}\).  Stack the descent and lift matrices in the composite through the small partner, and concatenate the lift and descent matrices in the composite through the large partner.  The two arguments of the tested square law, for an \(N\times N\) matrix \(\eta\) and an \(N\times t\) block \(S\) over \(\mathfrak R\), can be taken as
+\[
+  \begin{pmatrix}-\eta\\ I_N\\ 0\end{pmatrix},
+  \qquad
+  \left[\binom{I_N}{0}\ \begin{pmatrix}\eta&S\\0&I_t\end{pmatrix}\right].
+\]
+For the matched data (Definition~\ref{c3-def:matched}), use the common coordinates in small-then-large order.  Write \(Y=\binom{Y_1}{Y_2}\) and \(X=(X_1,X_2)\) in this order and let \(\chi\) be the residue character of \(\nu_{i,n}(\vartheta)\).  With \(w_0=\binom{\eta}{0}\), the column datum is \(\chi(\det Y_1)^{-1}\) on \(Y_1\) invertible and \(-Y_2Y_1^{-1}=w_0\), and the row datum is \(\chi(\det X_2)^{-1}\) on \(X_2\) invertible and \(X_2^{-1}X_1=w_0\).  Both are zero off those sets.  The second displayed argument includes the determinant-one shear with block \(S\).  The law for these evaluations carries the weights \(g_n\) and \(g_{n+2}\).  The proof sums over the data of the descent, using the next datum to average the free block, and obtains (D) with
 \(\lvert c_{i,n}(\vartheta)\rvert^2 =
 C_{i,n}\,\ex_t(\cM \cup Q_\vartheta, \nu_{i,n}(\vartheta))\),
 where \(C_{i,n}\) is independent of \(\vartheta\) and
@@ -163,8 +170,7 @@ where \(C_{i,n}\) is independent of \(\vartheta\) and
 For joint harmonics see \cite{Li90, Ho89}, and for the seesaw principle
 see \cite{Ku84}.
 
-For (A) we use the three Fourier factors in Liu's calculation
-\cite[(GC3)]{Liu}.  Write \(N := r+nt\).  The two kernel reversals
+For (A) the two middle nodes are the equal-rank partners of the reversed exchange.  Reversing the descents replaces the datum and its next datum by the Fourier transforms of their conjugates.  The adjoint of the upper lift is tested by integrating its conjugate kernel over the target quotient of the lift.  We use the three Fourier factors in Liu's calculation \cite[(GC3)]{Liu}.  The two kernel reversals
 give squared-modulus factors \((\#\mathfrak R)^{-N(N+t)}\) and
 \((\#\mathfrak R)^{(N+t)(N+2t)}\), by the unitary normalization of
 Fourier transforms on the two rectangular matrix spaces.
@@ -182,7 +188,7 @@ squared modulus \cite{Ko63}.
 Between the two reversals the square has \(\ex_0=1\)
 (Problem~\ref{pr:square-ranks}) and contributes
 \(\lvert G(\#\mathfrak R)^{Nt}\rvert^{-2}\), with
-\((\#\mathfrak R)^{Nt}\) from the free \(N\times t\) block.
+\((\#\mathfrak R)^{Nt}\) from summing over the free \(N\times t\) block of the enlarged datum.
 All other factors in the squared modulus are independent of the twist.
 
 The characters in the exchange factors and in \(\rho_{ij}\) have
@@ -213,11 +219,10 @@ For an \(m\)-fold twist \(\vartheta\), let \(\Rc_\vartheta\) be the endomorphism
 \]
 \end{definition}
 
-Each factor preserves \(T\) (Corollary~\ref{c2-cor:equal}).  In this sheet \(\cmat(\vartheta) := \#\mathfrak R^{r(r+t)}\), the number of \((r+t) \times r\) matrices over \(\mathfrak R\).  The inner product formula on the first lift of each row (Problem~\ref{pr:range}), with the point datum and first-edge weight \(g_0 = \#\GL_r(\mathfrak R)\), gives: for \(i < m\) there is \(C_i \in \C\), independent of \(\vartheta\), with
+Each factor preserves \(T\) (Corollary~\ref{c2-cor:equal}).  In this sheet \(\cmat(\vartheta) := \#\mathfrak R^{r(r+t)}\), the number of \((r+t) \times r\) matrices over \(\mathfrak R\).  For the first lift of each row (Problem~\ref{pr:range}), the point datum has squared norm \(1/\cmat\), the mean square of one indicator.  Its Rallis mass divides this by the source principal-level index \(g_0=\#\GL_r(\mathfrak R)\), as in Section~\ref{c1-sec:sharp}, so \(g_0\cdot(1/\cmat)/g_0=1/\cmat\).  The first-edge formula from the proof gives for \(i<m\) a scalar \(C_i\) independent of \(\vartheta\) with
 \[
   g_0\,\langle \lambda_{i,0}x, \lambda_{i,0}y\rangle = \frac{C_i}{\cmat(\vartheta)}\,\langle x, \Rc_{i+1}(\vartheta^{i+1}; Y_0)\,y\rangle \qquad (x \in H(Y_0),\ y \in T).
 \]
-\emph{Status}: read from the proof.
 
 \begin{problem}\label{pr:full-row}
 In a triangle of size \(m\) with (F), (D), (A), let \(T' \subseteq \Hc\) be a subspace, \(\mathcal E_i\) endomorphisms of \(T'\) and \(C_i\) scalars with \(g_0\langle \lambda_{i,0}x, \lambda_{i,0}y\rangle = C_i\langle x, \mathcal E_i y\rangle\) for \(i < m\), \(x \in \Hc\), \(y \in T'\).  Then for \(i + n = m\), \(x \in \Hc\) and \(y \in T'\)
@@ -241,17 +246,17 @@ On \(H(Y_0)\) we write \(\Theta_\vartheta\) for the lower chain with values in a
 \(
   [K^\circ(Y_m) : \Klast(\vartheta)] = \prod_{w \in \cM}\#\GL_{r+mt}(k_w)\,\prod_{w \in Q_\vartheta}[\GL_{r+mt}(k_w) : \mathrm{Par}_w]
 \),
-with \(\mathrm{Par}_w\) the group of Problem~\ref{pr:flag} over \(k_w\), and that for \(x, y \in H(Y_0)\)
+with \(\mathrm{Par}_w\) the group of Problem~\ref{pr:flag} over \(k_w\).  With \(K^\circ(Y_m)\) of volume \(1\), the finite measure of a class with representative \(g\) is \([K^\circ(Y_m):\Klast(\vartheta)]^{-1}/\#\operatorname{Stab}(g)\).  At infinity Schur orthogonality contributes \(1/\cwt\), with \(\cwt\) the dimension of the Weyl module of the prescribed weight on \(Y_m\) (Section~\ref{ob-sec:chain}).  The comparison from the proof is therefore, for \(x,y\in H(Y_0)\),
 \[
   \langle \Theta_\vartheta x, \Theta_\vartheta y\rangle = \cwt\,[K^\circ(Y_m) : \Klast(\vartheta)]\,\langle \lambda_0^{(m)}x, \lambda_0^{(m)}y\rangle ,
 \]
-with \(\cwt\) a positive integer independent of \(\vartheta\).  \emph{Status}: read from the proof.
+where \(\cwt\) is independent of \(\vartheta\).
 
 \begin{problem}\label{pr:theta-injective}
 \(\Theta_\vartheta\) is injective on \(H(Y_0)\), in particular on \(T\).
 \end{problem}
 
-Write \(g_{n,w}:=\#\GL_{r+nt}(k_w)\), the factor at \(w\) in \(g_n\).
+Write \(g_{n,w}:=\#\GL_{r+nt}(k_w)\), the factor at \(w\) in \(g_n\).  The local factor of \(c_Q\) at \(w\) is \(q_w^{rt}\prod_{v=t+1}^{t+r}(1-q_w^{-v})\) (Definition~\ref{c1-def:twist-factor}).
 
 \begin{problem}\label{pr:level-cancellation}
 At every \(w\in Q_\vartheta\), the index, the row weights, the matrix
@@ -289,7 +294,7 @@ with \(C\ge 0\) independent of \(\vartheta\).
 
 \begin{leanremark}
 \raggedright \begin{sloppypar}
-In the Lean formalization \cite{GL} (\tl{grh/\allowbreak src/\allowbreak New/\allowbreak Determinant/\allowbreak Chain/}), the Gram identity in Theorem~\ref{thm:chain-gram} is \tl{New.\allowbreak Data.\allowbreak exists\_\allowbreak inner\_\allowbreak chain\_\allowbreak eq}.  Its modulus clause is stated as \(c \doteq \prod_{i<j}\rho_{ij}\), which Theorem~\ref{thm:chain-gram} gives with \(e'=-2mrt\) in Definition~\ref{def:doteq}.  The symbols \(\rho_{ij}\), \(\Rc_\vartheta\), \(\doteq\) are \tl{quotientRatio}, \tl{rallisProduct}, \tl{HasAbsUpToNormPower} (for the indices used here).  The realization is \tl{exists\_\allowbreak isTriangle} (flag \tl{false}), using \tl{exists\_\allowbreak triangleLift\_\allowbreak triangleTransposedLift\_\allowbreak comm} for (D) and \tl{exists\_\allowbreak triangleTransposedLift\_\allowbreak adjoint\_\allowbreak comm} for the identity in (A).  The first-edge identity is a step in the proof of \tl{exists\_\allowbreak inner\_\allowbreak weightedChain\_\allowbreak eq}.  The comparison at the last level is \tl{inner\_\allowbreak lowerChainAtLevel}, and the product formula for the index of \(\Klast(\vartheta)\) is \tl{stdLevelIndex\_\allowbreak lastLevel\_\allowbreak eq\_\allowbreak prod}, both in \tl{ChainNorms.lean}.
+In the Lean formalization \cite{GL} (\tl{grh/\allowbreak src/\allowbreak New/\allowbreak Determinant/\allowbreak Chain/}), the Gram identity in Theorem~\ref{thm:chain-gram} is \tl{New.\allowbreak Data.\allowbreak exists\_\allowbreak inner\_\allowbreak chain\_\allowbreak eq}.  Its modulus clause is stated as \(c \doteq \prod_{i<j}\rho_{ij}\), which Theorem~\ref{thm:chain-gram} gives with \(e'=-2mrt\) in Definition~\ref{def:doteq}.  The symbols \(\rho_{ij}\), \(\Rc_\vartheta\), \(\doteq\) are \tl{quotientRatio}, \tl{rallisProduct}, \tl{HasAbsUpToNormPower} (for the indices used here).  The realization is \tl{exists\_\allowbreak isTriangle} (flag \tl{false}), using \tl{exists\_\allowbreak triangleLift\_\allowbreak triangleTransposedLift\_\allowbreak comm} for (D) and \tl{exists\_\allowbreak triangleTransposedLift\_\allowbreak adjoint\_\allowbreak comm} for the identity in (A).  The point-data averaging for (D) is \path{SquareLaw.sum_eq_nextDatum} in \path{SquareLaw.lean}, and the first-edge mass is in \path{exists_hasSum_triangleRallisTerm} in \path{TriangleLifts.lean}.  The comparison at the last level is \tl{inner\_\allowbreak lowerChainAtLevel}, and the product formula for the index of \(\Klast(\vartheta)\) is \tl{stdLevelIndex\_\allowbreak lastLevel\_\allowbreak eq\_\allowbreak prod}, both in \tl{ChainNorms.lean}.
 \end{sloppypar}
 \end{leanremark}
 

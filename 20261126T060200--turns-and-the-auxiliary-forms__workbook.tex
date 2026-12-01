@@ -108,6 +108,8 @@ a quotient by \(0\) being \(0\).
 
 Here \(\vartheta^{j+1}\) uses the second index.  We use the ratios for \(0 \le i, j < m\).
 
+Here \(t=5r\), \(3\Delta\ge t\), \((2m+1)\Delta=o(b)\), and \(n_m\le\Delta/2\) by the scales in Definition~\ref{da-def:data} and \(\Delta=2r^8\) in Section~\ref{ob-sec:weights}.  Also \(2m<q_2\) by Problems~\ref{da-pr:T} and~\ref{da-pr:rd}.  Recall that \(\mu_l^0\) has weight \(-\kappa_l\) and residue characters \(\omega_w^l\) of order dividing \(q_2\), with each \(\omega_w\) of order \(q_2\) at the chosen places (Section~\ref{ob-sec:characters}).
+
 \begin{problem}\label{pr:turn-pair}
 Let \(0 \le i, j < m\).  The character \(\mu^0_{i+1}\mu^0_{j+1}\) has weight \(-(\kappa_{i+1} + \kappa_{j+1})\), with \(t \le \kappa_{i+1}(\tau) + \kappa_{j+1}(\tau) \le 4b\) for every \(\tau\), and tame part \((\omega_w^{i+j+2})\), nontrivial exactly at the \(w \in \cM\).  So each \(P_z := (\mu^0_{i+1}\mu^0_{j+1}, z)\), \(1 \le z \le t\), is a ramified critical pair, \(\rho'_{ij}(\vartheta) = \prod_{z=1}^t R_{P_z}(\vartheta^{j+1}, 1)\), and \(\rho'_{ij}(1) = 1\).
 \end{problem}
@@ -118,11 +120,11 @@ For \(0 \le i, j < m\), consider the square at \((i, j)\) in either grid, with i
 
 Let \(\nu = \mu^0_{i+1}\mu^0_{j+1}\).  The characters of the two edges at the lost node, taken at any two end ranks with sum \(n_0\), multiply to \(\nu\vartheta^{j+1}\upsilon^{n_0/2}\).  Let \(\chi\) be the inverse of the product of the two characters modulo \(\mathfrak m_\vartheta\) given by their tame parts.  The exchange character \((\nu\vartheta^{j+1})^{-1}\) has weight \(\kappa_{i+1} + \kappa_{j+1}\) and induces \(\chi\).
 
-\emph{The square law of a turn} (read from the proof).  Fix \(0 \le i, j < m\) and one of the two grids.  Take the \emph{source} kept node to be \((i, j+1)\) in the first grid and \((i+1, j)\) in the second, and the other kept node as \emph{target}.  There are \(C_\square \in \C\) (possibly \(0\)), a bijection \(\sigma\) from the coordinates of the lost and gained nodes to those of the source and target, and \(c\colon\Tw\to\C^\times\) with \(c \doteq \rho'_{ij}\), with the following property.  For every \(\vartheta\), every form \(f\) at the source and every linear functional \(f^\vee\) on the forms at the target, let \(L'(\mathbf y)\) be \(f^\vee\) of the transposed lift and then the lift of \(f\) through the lost node, using the two row blocks of \(\mathbf y\), and \(L(\mathbf x)\) be \(f^\vee\) of the lift and then the transposed lift of \(f\) through the gained node, using the two column blocks of \(\mathbf x\); the matrices have entries in \(\Rm_\vartheta\), \(\mathbf y\) with rows at the kept nodes and columns at the lost node, \(\mathbf x\) with rows at the gained node and columns at the kept nodes.  Then \(L'(\mathbf y k) = \chi(\det k)L'(\mathbf y)\) and \(L(h\mathbf x) = \chi(\det h)L(\mathbf x)\) for invertible \(k\), \(h\), and
+\emph{The square law of a turn} (read from the proof).  Fix \(0 \le i, j < m\) and one of the two grids.  Take the \emph{source} kept node to be \((i, j+1)\) in the first grid and \((i+1, j)\) in the second, and the other kept node as \emph{target}.  There are \(C_\square \in \C\) (possibly \(0\)), a bijection \(\sigma\) from the coordinates of the lost and gained nodes to those of the source and target, and \(c\colon\Tw\to\C^\times\) with \(c\doteq\rho'_{ij}\), meaning \(\lvert c(\vartheta)\rvert^2=C(\Nm Q_\vartheta)^e\rho'_{ij}(\vartheta)^2\) for a real \(C\) and an integer \(e\) independent of \(\vartheta\) (Definition~\ref{c4-def:doteq}).  The data satisfy the following property.  For every \(\vartheta\), every form \(f\) at the source and every linear functional \(f^\vee\) on the forms at the target, let \(L'(\mathbf y)\) be \(f^\vee\) of the transposed lift and then the lift of \(f\) through the lost node, using the two row blocks of \(\mathbf y\), and \(L(\mathbf x)\) be \(f^\vee\) of the lift and then the transposed lift of \(f\) through the gained node, using the two column blocks of \(\mathbf x\); the matrices have entries in \(\Rm_\vartheta\), \(\mathbf y\) with rows at the kept nodes and columns at the lost node, \(\mathbf x\) with rows at the gained node and columns at the kept nodes.  Then \(L'(\mathbf y k) = \chi(\det k)L'(\mathbf y)\) and \(L(h\mathbf x) = \chi(\det h)L(\mathbf x)\) for invertible \(k\), \(h\), and
 \[
   \sum_{\mathbf y} \Psi(\mathbf y)L'(\mathbf y) = \frac{C_\square}{c(\vartheta)}\sum_{\mathbf x} \Phi(\mathbf x)L(\mathbf x)
 \]
-for every pair \((\Phi, \Psi)\) matched for \((\sigma, \chi)\).  The square law uses Theorem~\ref{c3-thm:exchange}, with the conditions of Problem~\ref{pr:turn-ranks}, the critical pair of Problem~\ref{pr:turn-pair}, and the four edges of the square.
+for every pair \((\Phi,\Psi)\) supported on the inverse last rows and first columns of invertible \(k\), respectively, with \(\Phi((k^{-1})_{\mathcal A})=\chi(\det k)\Psi(k_{\mathcal B})\) (Definition~\ref{c3-def:matched}).  The square law uses Theorem~\ref{c3-thm:exchange}, with the conditions of Problem~\ref{pr:turn-ranks}, the critical pair of Problem~\ref{pr:turn-pair}, and the four edges of the square.
 
 \begin{problem}\label{pr:completion}
 Let \(A\) be a finite commutative ring, \(\chi\) a character of \(A^\times\), \(n = \nb + \ns\), and \(\Psi\) a complex-valued function on \(n \times \nb\) matrices over \(A\) that vanishes off the first \(\nb\) columns \(k_{\mathcal B}\) of the \(k \in \GL_n(A)\) and satisfies \(\chi(\det h)\Psi(\mathbf y h) = \Psi(\mathbf y)\) for \(h \in \GL_{\nb}(A)\).  Then \(\chi(\det k)\Psi(k_{\mathcal B})\) depends only on the last \(\ns\) rows of \(k^{-1}\), and the function \(\Phi\) equal to it there and to \(0\) elsewhere is matched with \(\Psi\) for \((\sigma, \chi)\) (Definition~\ref{c3-def:matched}), where \(\sigma\) identifies the blocks of sizes \(\nb\), \(\ns\) with the first and the last coordinates of \(A^n\).
@@ -162,11 +164,15 @@ and
     (\#\Rm_\vartheta)^{r+(2j+1)t} & i=j.
   \end{cases}
 \]
-For the coefficient count, see \cite[Composition and terminal measure]{Liu}.  With the preserved matrices fixed, the matching of
-Problem~\ref{pr:completion} assigns one entry multiplied by a
-character value.  On the diagonal it acts on the Fourier transform
-in the column of the added line, with the bound of
-Problem~\ref{pr:roots}.  The old period is compared with the new
+For the coefficient count, see \cite[Composition and terminal measure]{Liu}.  Hold the preserved matrices fixed and write \(S_{\mathrm{old}}(Y,v)\) for the old tuple with its two square blocks stacked in \(Y\) and, on the diagonal, its line column \(v\).  For \(X=(k^{-1})_{\mathcal A}\) and \(Y=k_{\mathcal B}\), the new coefficient at \(X\) (with row \(v'\) on the diagonal) is
+\[
+  \chi(\det k)
+  \begin{cases}
+    \dd'(S_{\mathrm{old}}(Y)) & i\ne j,\\
+    \displaystyle\sum_{v\in\Rm_\vartheta^u}\mathbf e_\vartheta(v'v)\,\dd'(S_{\mathrm{old}}(Y,v)) & i=j.
+  \end{cases}
+\]
+It is zero off these \(X\).  At the lost node, old covariance gives the factor \(\chi(\det h)^{-1}\) under \(Y\mapsto Yh\), as required by Problem~\ref{pr:completion}.  The matching rule gives the same inverse-character factor under \(X\mapsto hX\) at the gained node.  Covariance at the kept nodes follows from their inverse changes of basis on the two matrix arguments, with the same characters on opposite edges.  On the diagonal the change of line variables preserves \(v'v\).  If a row block of \(Y\) has a left inverse, subtracting its lift through \(Y\) makes that block of each column of \(k_{\mathcal A}\) zero.  The remaining block gives a left inverse for the opposite column block of \(X\).  This applies to the opposite up edge, and the extra row \(v'\) on the diagonal preserves that left inverse by extending it by zero.  The coefficient bounds follow from Problem~\ref{pr:roots}.  The old period is compared with the new
 one by the square law off the diagonal and the line identity followed
 by the square law on the diagonal, where \(c_{jj}=c/c_{\mathrm{line}}\)
 (Problem~\ref{pr:line-scalar}).
@@ -183,7 +189,12 @@ Hence the first path transfers to the last with factors
 with \(\prod_{i,j<m}c_{ij}\doteq\prod_{i,j<m}\rho'_{ij}\).
 \end{problem}
 
-\emph{The two ends} (read from the proof).  There are path data on the first path, a real point, a constant and a linear map \(\mathcal E\) (in this sheet) from the forms on \(\Yt^m_0\) of principal level \((\pi_M)^b\) onto \(H(Y_0)\), chosen before the twist and the forms, such that the integral of a conjugate form \(\varphi'\) on \(Y_m\) against the lower chain of \(\mathcal E\varphi\) at the twist \(\vartheta\), before the passage to algebraic forms, is the constant times the period of these data.  On the last path every space is definite (Problem~\ref{pr:nodes}), and the proof expresses its period through a finite sum, over the tuples, of class integrals of a pairing of two chains of algebraic forms.  Transferring by Problem~\ref{pr:compose}, bounding the denominators and the size of that finite sum, and reading the values of \(\Theta_\vartheta\) from such periods by pairing with forms supported on one class, the proof obtains the following statement.
+\emph{The two ends} (read from the proof).  There are path data on the first path, a real point, a constant and a linear map \(\mathcal E\) (in this sheet) from the forms on \(\Yt^m_0\) of principal level \((\pi_M)^b\) onto \(H(Y_0)\), chosen before the twist and the forms, such that the integral of a conjugate form \(\varphi'\) on \(Y_m\) against the lower chain of \(\mathcal E\varphi\) at the twist \(\vartheta\), before the passage to algebraic forms, is the constant times the period of these data.  On the last path every space is definite (Problem~\ref{pr:nodes}), and the proof expresses its period through a finite sum, over the tuples, of class integrals of a pairing of two chains of algebraic forms.  After the transfer of Problem~\ref{pr:compose}, write \(\Xi_\vartheta\) for the terminal period with the outer form \(\varphi\) and the form supported on the class of \(g\) with dual value \(v\).  We use the period estimates from the proof.  For a choice of \(c\doteq\prod_{i,j<m}\rho'_{ij}\), the pairing of \(v\) with \((c(\vartheta)/c(1))(\Theta_\vartheta\mathcal E\varphi)(g)\) is a fixed scalar times \(\Xi_\vartheta\).  There is a positive integer \(D\le\exp(x^{99}b^2)\), independent of the twist, such that \(D\Xi_\vartheta\) is integral at \(\eta\) for each \(\eta:\C\to\C_p\) at a prime \(p\nmid\Nm Q_\vartheta\) when the two outer forms have gauge at most \(1\) at \(\eta\).  At the trivial twist, if the squared norms of the conjugate values of the outer form \(\varphi\) are at most \(B_\varphi\), then
+\[
+  \lvert\sigma(\Xi_1)\rvert\le
+  \exp(x^{200}b^2)\,\lVert\sigma v\rVert\sqrt{B_\varphi},
+\]
+with the dual Weyl norm on \(v\).  In the dual pairing the clearing factor is \(hD\), with \(h\) the hook number of the dual Weyl module.  The proof uses \(hD\exp(x^{200}b^2)\le\exp(x^{201}b^2)\) to obtain the following input.
 
 \emph{Short lifts} (read from the proof).  There is \(c\colon\Tw\to\C^\times\) with \(c \doteq \prod_{0 \le i, j < m}\rho'_{ij}\) such that \(H(Y_0)\) is spanned by forms \(z\) satisfying both conditions.
 \begin{enumerate}
@@ -196,7 +207,7 @@ with \(\prod_{i,j<m}c_{ij}\doteq\prod_{i,j<m}\rho'_{ij}\).
 
 \begin{definition}\label{def:aux}
 Let \(\gamma\colon\Tw\to\C\).  A form \(y \in T\) is \emph{auxiliary for \(\gamma\)} if
-(i) for every prime \(\ell\), every field isomorphism \(\iota\colon\C\to\overline{\mathbb Q}_\ell\) (Section~\ref{sd-sec:heights}) and every \(\vartheta \in \Tw\) with \(\gcd(\ell, \Nm Q_\vartheta) = 1\), the form \(\gamma(\vartheta)\Theta_\vartheta y\) lies in the target lattice \(\mathfrak L_{\vartheta,\iota}\) of Definition~\ref{ob-def:target-lattice}, that is, is integral at \(\iota\); and
+(i) for every prime \(\ell\), every field isomorphism \(\iota\colon\C\to\overline{\mathbb Q}_\ell\) (Section~\ref{sd-sec:heights}) and every \(\vartheta \in \Tw\) with \(\gcd(\ell, \Nm Q_\vartheta) = 1\), the form \(\gamma(\vartheta)\Theta_\vartheta y\) lies in the target lattice \(\mathfrak L_{\vartheta,\iota}\) of Definition~\ref{ob-def:target-lattice}, that is, has gauge at most \(1\) at every finite adelic argument (Definition~\ref{ob-def:gauge}); and
 (ii) \(\lVert y\rVert_\sigma^2 \le \exp(2x_1^2b^2)\) for every \(\sigma \in \operatorname{Aut}(\C)\), with \(\lVert\cdot\rVert_\sigma\) the length of Definition~\ref{ob-def:target-lattice}, computed from \(\Theta_1 y\).
 \end{definition}
 
@@ -230,7 +241,7 @@ There are an integer \(e_\gamma\) and a function \(\gamma\colon\Tw\to\C\), with 
 such that \(T\) is spanned over \(\C\) by the forms that are auxiliary for \(\gamma\).
 \end{theorem}
 
-By Problem~\ref{pr:turn-pair}, \(\prod_{i,j<m}\rho'_{ij}\) is a product of \(m^2t\) ratios \(R_P(\vartheta^n, 1)\) of ramified critical pairs with \(1 \le n \le m\); from this Theorem~\ref{dch-thm:small-ratios} bounds, for a family \(\theta\) with small ratios, the height of \(\iota \mapsto \lvert\gamma(\theta_\iota)\rvert^{-1}\), which Chapter~\ref{tc-chap} uses.
+By Problem~\ref{pr:turn-pair}, \(\prod_{i,j<m}\rho'_{ij}\) is a product of \(m^2t\) ratios \(R_P(\vartheta^n, 1)\) of ramified critical pairs with \(1 \le n \le m\); from this Theorem~\ref{dch-thm:small-ratios} bounds, for a family \(\theta\) with small ratios, the height of \(\iota \mapsto \lvert\gamma(\theta_\iota)\rvert^{-1}\) by \(m^2tx_1\).  The basis-completion cost uses twice this bound for the inverse squared modulus (Problems~\ref{tc-pr:denom} and~\ref{tc-pr:C}).
 
 \begin{leanremark}
 \raggedright \begin{sloppypar}
@@ -243,8 +254,8 @@ In the Lean proof \cite{GL} (\tl{grh/\allowbreak src/\allowbreak New/}; the name
 \item[\ref{pr:nodes}] The formulas for the numbers of negative signs.  For the last statement compare \(r + 1 + (j+1)(t-1) + j(t+1)\) with \(r + (2j+1)t\).
 \item[\ref{pr:grid-order}] Before moving \(U_j\), read the height of
 the \(L\)-steps and their order from right to left across the grid.
-\item[\ref{pr:turn-pair}] Section~\ref{ob-sec:characters} gives the weights and tame parts of the \(\mu_j^0\).  For the bounds, \(\kappa_j \ge \frac32\Delta\) for \(j \ge 1\), and \(\kappa(\tau) \le b\); \((2m + \frac12)\Delta \le b\) follows from \(\Delta = 2r^8\), \(r \le 3x^5\), \(m \le 2\sqrt x\) and \(x^{10^6} \le x_1 \le b\) (Definition~\ref{da-def:data}); \(\rho'_{ij}(1) = 1\) uses the nonvanishing recalled in Section~\ref{c3-sec:integrals}; for nontriviality, \(0 < i + j + 2 \le 2m < q_2\).
-\item[\ref{pr:turn-ranks}] The formulas of Section~\ref{sec:paths}.  For the last inequality, all ranks are at most \(2n_m\), and \(n_m \le \Delta/2\).
+\item[\ref{pr:turn-pair}] Use \(\kappa_l(\tau)=\kappa(\tau)+(l+\frac12)\Delta\) and \(\kappa(\tau)\le b\).  For \(\rho'_{ij}(1)=1\), use the nonvanishing in Section~\ref{c3-sec:integrals}.
+\item[\ref{pr:turn-ranks}] Use the rank and signature formulas of Section~\ref{sec:paths} and compare the largest rank with \(2n_m\).
 \item[\ref{pr:completion}] If \(k\), \(k'\) have the same last rows of the inverse, describe all \(k'\) with the same last rows of the inverse as \(k\).
 \item[\ref{pr:line}] Expand \(\lvert\hat F\rvert^2\) and use orthogonality of the characters \(v \mapsto \mathbf e(av)\).
 \item[\ref{pr:line-scalar}] Use the Chinese remainder theorem and multiply the squared moduli.
@@ -255,7 +266,7 @@ dimensions at the diagonal turns.
 \item[\ref{pr:gamma}] Problems~\ref{dch-pr:abs-ratio} and~\ref{pr:turn-pair}, with \(\nu(\vartheta)=\Nm Q_\vartheta\).
 \item[\ref{pr:onto}] \(T = e_0H(Y_0)\) and \(e_0\) is an idempotent.
 \item[\ref{pr:exponent}] \(x^{10^6} \le x_1 \le b\).
-\item[\ref{pr:aux-forms}] Theorem~\ref{a2-thm:good-part} with \(s = 1\), \(\xi = \vartheta\) and \(\lambda = \gamma(\vartheta)\), then Problem~\ref{pr:exponent}.  An \(\iota \mid \ell\) induces a ring homomorphism \(\C \to \C_\ell\).  By the remark after Definition~\ref{ob-def:target-lattice}, \(\lVert y\rVert_\sigma^2\) is the weighted sum \(\lVert\Theta_1 y\rVert_\sigma^2\) of Section~\ref{ta-sec:theorem-a}.
+\item[\ref{pr:aux-forms}] Theorem~\ref{a2-thm:good-part} with \(s = 1\), \(\xi = \vartheta\) and \(\lambda = \gamma(\vartheta)\), then Problem~\ref{pr:exponent}.  Compose \(\iota\mid\ell\) with \(\overline{\mathbb Q}_\ell\subset\C_\ell\) (Section~\ref{sd-sec:heights}).  By the remark after Definition~\ref{ob-def:target-lattice}, \(\lVert y\rVert_\sigma^2\) is the weighted sum \(\lVert\Theta_1 y\rVert_\sigma^2\) of Section~\ref{ta-sec:theorem-a}.
 \end{description}
 
 \begin{thebibliography}{GL}

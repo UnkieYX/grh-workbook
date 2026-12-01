@@ -5,6 +5,7 @@
 \usepackage[hidelinks]{hyperref}
 \externaldocument[sd-]{20261125T000000--slope-method__workbook}
 \externaldocument[kl-]{20261125T009000--kronecker-limit-and-chowla-selberg__workbook}
+\externaldocument[st-]{20261124T214500--supersingular-theta-divisibility__workbook}
 \externaldocument[tn-]{20261125T002100--definite-theta-lifts-and-norms__workbook}
 \externaldocument[da-]{20261126T030300--the-data__workbook}
 \externaldocument[ob-]{20261126T040100--spaces-forms-and-twists__workbook}
@@ -58,11 +59,11 @@ Euler products of Hecke \(L\)-functions \cite[Ch.~VII, \S8]{Ne}.  Chapter~\ref{t
 A quantity is fixed if it depends only on \(q_0\) and \(d\) and on any additional parameters declared fixed in a statement.  We write \(A \ll B\) or \(A = O(B)\) if \(\lvert A\rvert \le c\lvert B\rvert\) for a fixed \(c>0\), \(A\asymp B\) if \(A\ll B\) and \(B\ll A\), and \(x\ggg 1\) if \(x\) is sufficiently large in terms of the fixed parameters.  We write \(A=o(B)\) if \(\lvert A\rvert\le \varepsilon\lvert B\rvert\) for every fixed \(\varepsilon>0\) once \(x\) is sufficiently large in terms of \(\varepsilon\) as well.
 
 \medskip
-Throughout we take admissible data with \(x\ggg 1\).  The height estimate of Chapter~\ref{col-chap} uses the quotient \(\Hc_j(\vartheta)/\Hc_j(1)\) of products of Hecke values (Problem~\ref{l1-pr:quotient}).  How can a ratio of \(L\)-values be bounded at every \(\iota \mid \ell\)?  For a critical pair with \(z \ge 2\), the squared norm of a theta lift from \(\mathrm U(1)\), divided by \((\Nm Q_\xi)^{2z-1}\), is the partial Hecke value times a constant independent of the twist \(\xi\).  An integer multiple is integral away from \(\Nm Q_\xi\), and for a main pair the untwisted squared norm has bounded height.
+Throughout we take admissible data with \(x\ggg 1\).  The height estimate of Chapter~\ref{col-chap} uses \(Z_j(1)/Z_j(\vartheta)=(D_{\vartheta^j}/D_1)(\Hc_j(\vartheta^j)/\Hc_j(1))^{-d_T}\) for an \(m\)-fold twist \(\vartheta\) (Problem~\ref{l1-pr:quotient}), with \(D\) the compression determinant and \(d_T\) the dimension of the target forms.  How can a ratio of \(L\)-values be bounded at every \(\iota \mid \ell\)?  For a critical pair with \(z \ge 2\), the squared norm of a theta lift from \(\mathrm U(1)\), divided by \((\Nm Q_\xi)^{2z-1}\), is the partial Hecke value times a constant independent of the twist \(\xi\).  An integer multiple is integral away from \(\Nm Q_\xi\), and for a main pair the untwisted squared norm has bounded height.
 
 \section{A Hecke value as a squared norm}\label{sec:toy}
 
-In this section only, \(c_a\), \(\vartheta_0\) and \(L(\bar\upsilon_n, s)\) have the meanings of Sections~\ref{tn-sec:smallest} and~\ref{tn-sec:norm}.  By Problem~\ref{tn-pr:U1U1} the lift \(\Theta_{(4)}\) between two lines is multiplication by \(c_4/4\), and Problem~\ref{tn-pr:hecke-norm} gives
+In this section only, \(c_a\) and \(L(\bar\upsilon_n,s)\) have the meanings of Sections~\ref{tn-sec:smallest} and~\ref{tn-sec:norm}, and \(\vartheta_0=c_0=\sum_{\alpha\in\Z[\ii]}e^{-\pi|\alpha|^2}\) (Section~\ref{st-sec:moments}).  By Problem~\ref{tn-pr:U1U1} the lift \(\Theta_{(4)}\) between two lines is multiplication by \(c_4/4\), and Problem~\ref{tn-pr:hecke-norm} gives
 \[
   \frac{c_4^2}{16} = 2100\,\vartheta_0^2\,(2\pi)^{-8}\,L(\bar\upsilon_8, 8) .
 \]
@@ -73,7 +74,7 @@ This lift has rank one.  Its Hecke value is bounded by the Euler product.
 \(L(\bar\upsilon_8, 8) = \sum_{\mathfrak a} (\bar\alpha/\lvert\alpha\rvert)^8\, \Nm\mathfrak a^{-4}\), the sum over the nonzero ideals \(\mathfrak a = (\alpha)\) of \(\Z[\ii]\), with coefficients of absolute value \(1\).  Hence \(\log L(\bar\upsilon_8, 8) \le \log\zeta_{\Q(\ii)}(4)\).
 \end{problem}
 
-In the proof the character is lifted to a definite space of rank \(n\), with a finite datum on columns of length \(n\) at finitely many places.  At each such place \(w\), with residue field \(\F_q\), three factors enter: the mean of the squared absolute value of the datum on \(\F_q^n\), the index of the target level in the integral group, and \((1 - q^{-n})^{-1}\), restored from the denominator Euler product in the vacuum sum.  At a \emph{chosen} place the datum is the indicator of a fixed basis vector, and the level fixes that vector.  At a place of the modulus \(Q_\xi\) it is the residue character of one coordinate, extended by zero, whose squared absolute value is the indicator of the complement of the coordinate hyperplane; the level preserves the hyperplane.
+In the proof the character is lifted to a definite space of rank \(n\), with a finite datum on columns of length \(n\) at finitely many places.  At each such place \(w\), with residue field \(\F_q\), three factors enter: the mean of the squared absolute value of the datum on \(\F_q^n\), the index of the target level in the integral group, and \((1 - q^{-n})^{-1}\), restored from the denominator Euler product in the vacuum sum.  At a \emph{chosen} place \(w\mid\pi_M\), the datum is the indicator of a fixed basis vector, and the level fixes that vector.  At a place of the modulus \(Q_\xi\) it is the residue character of one coordinate, extended by zero, whose squared absolute value is the indicator of the complement of the coordinate hyperplane; the level preserves the hyperplane.
 
 \begin{problem}\label{pr:chosen-place}
 For \(q = 3\), \(n = 4\): one fixed vector is a proportion \(1/81\) of \(\F_3^4\), \(\mathrm{GL}_4(\F_3)\) acts transitively on the \(80\) nonzero vectors, \((1 - 3^{-4})^{-1} = 81/80\), and the product is \(1\).  In general \(q^{-n}(q^n - 1)(1 - q^{-n})^{-1} = 1\).
@@ -85,7 +86,7 @@ For \(q = 3\), \(n = 4\): the vectors with nonzero first coordinate are a propor
 
 \section{The lift of a character}\label{sec:lift}
 
-Critical pairs \(P = (\nu, z)\), with \(\nu\) of weight \(-\wt_P\), the partial Hecke values \(L^S(z, \mu)\) and the ratios \(R_P(\xi, \epsilon)\), with \(R_P(\xi) := R_P(\xi, 1)\), are those of Definition~\ref{ob-def:pair}.
+Critical pairs \(P = (\nu, z)\), with \(\nu\) of weight \(-\wt_P\), the partial Hecke values \(L^S(z, \mu)\) and the ratios \(R_P(\xi, \epsilon)\), with \(R_P(\xi) := R_P(\xi, 1)\), are those of Definition~\ref{ob-def:pair}, with \(1\le z\le t=5r\), \(z\le\wt_P(\tau)\le4b\), and the Euler factors at \(S\cup\bar S\) omitted.
 
 \begin{definition}\label{def:row}
 The \emph{row} of a critical pair \(P = (\nu, z)\) is \(\lambda_P(\tau) := \wt_P(\tau) - z \ge 0\), for \(\tau \in \Phi\).  In this chapter \(\lvert\lambda_P\rvert := \sum_{\tau\in\Phi}\lambda_P(\tau)\).
@@ -95,13 +96,13 @@ The \emph{row} of a critical pair \(P = (\nu, z)\) is \(\lambda_P(\tau) := \wt_P
 Let \(P = (\nu, z)\) be a critical pair with \(z \ge 2\) and \(\xi\) a tame character.  Consider the theta lift of the constant function \(1\) on \(\mathrm U(1)\) to the standard definite space of rank \(2z\), for the character \(\nu\xi\), with the following datum: at infinity the highest vector of the weight with one row of length \(\lambda_P(\tau)\) at each \(\tau\); at the places of \(\Mcal\) the indicator of one fixed basis vector, at the places of \(Q_\xi\) the residue characters of \(\xi\) at one fixed coordinate, extended by zero (as in Section~\ref{sec:toy}); the vacuum elsewhere.  Define the \emph{lift of the constant} \(\phi_{P,\xi}\) as the theta lift of \(1\) with the specified datum times the index of the chosen level of \(\mathrm U(1)\) and times \(\cvac^{2z}(\pi_M\cjet)^{\lvert\lambda_P\rvert}\).
 \end{definition}
 
-The class sum of the theta kernel of this datum over \(\mathrm U(1)\) at the chosen level equals the theta lift of \(1\) times the source level index; multiplying this class sum by \(\cvac^{2z}(\pi_M\cjet)^{\lvert\lambda_P\rvert}\) gives \(\phi_{P,\xi}\).  Its squared norm is computed by Theorem~\ref{c1-thm:rallis} for this sharp datum, which the proof checks (\emph{Status}: the Rallis inner product formula \cite{Ra,Li}).  At infinity the Fock vector is paired with itself.
+The class sum of the theta kernel of this datum over \(\mathrm U(1)\) at the chosen level equals the theta lift of \(1\) times the source level index; multiplying this class sum by \(\cvac^{2z}(\pi_M\cjet)^{\lvert\lambda_P\rvert}\) gives \(\phi_{P,\xi}\).  For this sharp datum Theorem~\ref{c1-thm:rallis} expresses the squared norm as the integral of a Weil matrix coefficient on the source group times the volumes of the two quotients, before inserting the lift normalization \cite{Ra,Li}.  The scale \(\pi_M\cjet\) rescales the Taylor variables in the kernel (Definition~\ref{d2-def:jet-series}).  At infinity the Fock vector is paired with itself.
 
 \begin{problem}\label{pr:fock-row}
 In the Fock space of Section~\ref{tn-sec:norm}, with variables \(u_{\tau,1},\dots,u_{\tau,2z}\) at \(\tau\), the vector \(\prod_\tau u_{\tau,1}^{\lambda_P(\tau)}\) has squared norm \(\prod_\tau \lambda_P(\tau)!\).
 \end{problem}
 
-For a critical pair \(P = (\nu, z)\) with \(z \ge 2\), the proof combines the formula of Theorem~\ref{c1-thm:rallis}, the vacuum sum (the partial Hecke value divided by the product of \((1-\varepsilon_w q_w^{-z})^{-1}\) over the finite places outside \(\Mcal\cup Q_\xi\) and its conjugates, with opposite signs \(\varepsilon_w\) at distinct conjugate places and \(+1\) at a self-conjugate place), the local factors of Problems~\ref{pr:chosen-place} and~\ref{pr:twist-place}, and Problem~\ref{pr:fock-row}.  It obtains a complex number \(C_P \ne 0\), independent of \(\xi\), with
+We use the evaluation of the rank-one vacuum integral in \cite[CharacterLiftNorm, lines 580--589]{GL}.  It is the partial Hecke value divided by the product of \((1-\varepsilon_w q_w^{-z})^{-1}\) over the places outside \(\Mcal\cup Q_\xi\) and its conjugates.  At distinct conjugate places the signs are opposite, and \((1-q^{-z})(1+q^{-z})=1-q^{-2z}\).  At a self-conjugate place the sign is \(+1\).  Combining this input with Theorem~\ref{c1-thm:rallis} and Problems~\ref{pr:chosen-place}, \ref{pr:twist-place} and~\ref{pr:fock-row} gives a complex number \(C_P\ne0\), independent of \(\xi\), with
 \[
   \lVert\phi_{P,\xi}\rVert^2 = C_P\, L^{\Mcal\cup Q_\xi}\bigl(z, (\nu\xi)^{-1}\bigr)\,(\Nm Q_\xi)^{2z-1}
 \]
@@ -145,8 +146,10 @@ A critical pair \(P = (\nu, z)\) is \emph{main for} \(j\) if \(m < z \le r\), \(
 \end{definition}
 
 \begin{problem}\label{pr:jet-mono}
-\(s_\infty(y+1) \ge s_\infty(y)\) for every integer \(y \ge 0\), where \(s_\infty(y) = \log y! + y\log(M/\Omega)\) and \(\Omega\) is the scale of Section~\ref{da-sec:amounts}.
+\(s_\infty(y+1) \ge s_\infty(y)\) for every integer \(y \ge 0\), where \(s_\infty(y) = \log y! + y\log(M/\Omega)\) and \(\Omega\le1\) by Problem~\ref{da-pr:omega}.
 \end{problem}
+
+Recall \(\kappa_j(\tau)=\kappa(\tau)+(j+\tfrac12)\Delta\) with \(\Delta=2r^8\) (Section~\ref{ob-sec:weights}).
 
 \begin{problem}\label{pr:row-range}
 If \(P\) is main for \(j\), then \(\kappa(\tau) \le \lambda_P(\tau) \le \kappa(\tau) + x^{42}\) for every \(\tau \in \Phi\).
@@ -157,11 +160,15 @@ For a critical pair \(P=(\nu,z)\) and \(\sigma\in\Aut(\C)\) fixing \(K\), write 
   \log\bigl\lvert\sigma\bigl(\lVert\phi_{P,1}\rVert^2\bigr)\bigr\rvert
   = c_{\sigma,z} + \delta_{\sigma,P} + \sum_{\tau\in\Phi} s_\infty(\lambda_P(\tau)) + O(f) .
 \]
-The error is the logarithm of the absolute value of the partial \(L\)-function of the inverse transported character at \(z\) away from \(\Mcal\) (Problem~\ref{pr:euler-size}).  The factors \(M^{\lvert\lambda_P\rvert}\), \(\Omega^{-\lvert\lambda_P\rvert}\) and \(\prod_\tau\lambda_P(\tau)!\) come from \(\lvert\pi_M\rvert^2 = M\), from conjugating the scaled jets, and from Problem~\ref{pr:fock-row}.  The formula is read from the proof, which conjugates the CM theta series and uses the Chowla--Selberg formula to compute the common area of the resulting lattices \cite[Thm.~5.4]{Sh}, Theorem~\ref{kl-thm:cs}.  For \(2\le z\le r\) the proof also gives a critical pair \(P_0 := (\upsilon^{-z},z)\) with empty row and trivial tame part, with \(\log(\Nc d_{P_0}^2)=O(x^{33})\).
+The error is the logarithm of the absolute value of the partial \(L\)-function of the inverse transported character at \(z\) away from \(\Mcal\) (Problem~\ref{pr:euler-size}).  The factors \(M^{\lvert\lambda_P\rvert}\), \(\Omega^{-\lvert\lambda_P\rvert}\) and \(\prod_\tau\lambda_P(\tau)!\) come from \(\lvert\pi_M\rvert^2 = M\), from conjugating the scaled jets, and from Problem~\ref{pr:fock-row}.  The formula is read from the proof, which conjugates the CM theta series and uses the Chowla--Selberg formula, which gives the product of \(\sqrt{\Im\tau_Q}\lvert\eta(\tau_Q)\rvert^2\) over the ideal classes, to compute the common area of the resulting lattices (Theorem~\ref{kl-thm:cs} and \cite[Thm.~5.4]{Sh}).  For \(2\le z\le r\) the proof also gives a critical pair \(P_0 := (\upsilon^{-z},z)\) with empty row and trivial tame part, with \(\log(\Nc d_{P_0}^2)=O(x^{33})\).
+
+Here \([E:\Q]=2f\), \(f\asymp x^{11}\log x\), and \(B=fxb(\log b)^3/(mk)\) (Problems~\ref{da-pr:degree} and~\ref{da-pr:T} and Definition~\ref{da-def:budget}).
 
 \begin{problem}\label{pr:budget-size}
 For the data, \(x^{33}+f=o(B)\).
 \end{problem}
+
+In the height convention of Section~\ref{sd-sec:heights}, the archimedean cost of a multiplier may be negative.
 
 \begin{problem}\label{pr:height}
 Let \(P = (\nu, z)\) be main for \(j\) and \(H := \alg_{P_0}(1)/\lVert\phi_{P,1}\rVert^2\).  Then \(\log\lvert\sigma H\rvert \le B - \sum_\tau s_\infty(\kappa(\tau))\) for every \(\sigma \in \Aut(\C)\) and \(\lvert H\lVert\phi_{P,1}\rVert^2\rvert_\iota \le 1\) for every \(\iota\).  Hence the constant family \(\iota \mapsto \lVert\phi_{P,1}\rVert^2\) has height at most \(B - \sum_\tau s_\infty(\kappa(\tau))\).
@@ -178,7 +185,17 @@ Let \(P = (\nu, z)\) be a critical pair with \(z \ge 2\).
 
 \section{The Hecke product as a product of ratios}\label{sec:product}
 
-The lengths \(z_i\), signs \(\epsilon_i\) and characters \(\nu_i\), \(i \in \{\varnothing, +, -\}\), and the Hecke value product \(\Hc_j(\vartheta)\) are those of Definition~\ref{l1-def:hecke-product}; each \((\nu_i, z_i)\) is a critical pair.  At \(v = 1\) we use that \(L^S(1, \mu) \ne 0\) for an automorphic character \(\mu\) of \(\mathrm U(1)\) with nonzero weight and a tame part, for every finite set \(S\) of finite places of \(E\) (\emph{Status}: classical \cite[Ch.~XV]{La}).
+For the three exchange factors of Definition~\ref{l1-def:hecke-product}, retain the characters \(\nu_i\) defined there.  Their signs, lengths and negative weights are
+\[
+\begin{array}{c|c|c|l}
+ i & z_i & \epsilon_i & \wt_{(\nu_i,z_i)}(\tau) \\
+ \hline
+ \varnothing & (7m+k)/2 & 1 & \kappa_j(\tau)-j-(t-11m-1)/2 \\
+ + & m & 1 & m \\
+ - & m/2 & -1 & m/2 .
+\end{array}
+\]
+Their tame parts are \(\omega^j,\omega^j,\omega^{-j}\), respectively, with each \(\omega_w\) of order \(q_2>m\) at the chosen places (Section~\ref{ob-sec:characters} and Definition~\ref{da-def:data}).  Each \((\nu_i,z_i)\) is a critical pair.  At \(v = 1\) we use that \(L^S(1, \mu) \ne 0\) for an automorphic character \(\mu\) of \(\mathrm U(1)\) with nonzero weight and a tame part, for every finite set \(S\) of finite places of \(E\) (\emph{Status}: classical \cite[Ch.~XV]{La}).
 
 \begin{problem}\label{pr:hecke-product}
 Let \(1 \le j \le m\) and let \(\vartheta\) be a twist.
