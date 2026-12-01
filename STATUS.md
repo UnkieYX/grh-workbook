@@ -14,6 +14,10 @@ Proved here in general are the deductions: the theorem from A, B and C; Theorem 
 
 *Hecke operators and theta lifts* counts the \(2\)-neighbours containing a given vector using the reduction of \(x\cdot x/2\).  This proves the degree-one commutation relation at \(2\) and gives the eigenvalue on constant functions in the rank-sixteen example.
 
+### 1 December 2026. The square-root error in Bombieri's count
+
+*The chain and the square root* shows that every upper bound supplied by Bombieri's dimension criterion exceeds \(q+1\) by more than \(2g\sqrt q+g^2\).
+
 ### 1 December 2026. Valuations of the single theta function
 
 *The invariant derivation at a supersingular prime* gives the exact valuation of every derivative of order divisible by four at \(p=3\), and of the derivatives of order divisible by \(p+1\) at each inert prime.  The same congruence covers any residue class whose initial Taylor coefficient is a unit.
