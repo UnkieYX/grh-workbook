@@ -10,6 +10,10 @@ Proved here in general are the deductions: the theorem from A, B and C; Theorem 
 
 ## What changed
 
+### 1 December 2026. Part VIII in asymptotic form
+
+The chapters on short forms (Part VIII, ending with Theorem A) now state their error terms asymptotically, in the conventions of *The data*. Theorem A gives an \(O(U)\) error in the squared-norm exponent after the exact gain cancellation, with \(U=fa(\log b)^3\); the bound \(U\log b\) and the explicit index bound still serve the main inequality. The composite lift costs \(O(fa\log b)\) in size, the total divisibility loss is \(o(U)\), and the level prime, the marked primes and the small non-split primes each have their losses in \(O\)-form, while the exact gain identities, colength exponents and stage bounds stay explicit. A card audit corrected the split-place congruence in *The seesaw tensor*, completed the Schur-entry reduction at a small non-split prime, restricted the exceptional-prime predicate, corrected the target of the Frobenius-cycle maps, and stated the hypotheses of the direct-lift identities at the level prime. Inputs are named where the problems use them, and Lean source locators are collected in the formalization remarks.
+
 ### 1 December 2026. Part VII in asymptotic form
 
 The chapters on enough forms (Part VII, ending with Theorem B) now state their error terms asymptotically, in the conventions of *The data*: the moment excess is \(O(b^{-6})\), the near-isometry error \(O(b^{-4})\), and the restriction loss \(o(d_Tb^{-2})\). The normalizations, the moment window, the factors per real place and the endpoint \(n\ge(1-4b^{-2})d_T\) of Theorem B stay exact. After a reader's pass, each sheet states the inputs it uses where they are used.
