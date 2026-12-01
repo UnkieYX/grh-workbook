@@ -10,6 +10,10 @@ Proved here in general are the deductions: the theorem from A, B and C; Theorem 
 
 ## What changed
 
+### 1 December 2026. The sizes of the data
+
+*The data* now gives the sizes of the ranks, jets and level prime in asymptotic form. It compares the direction amount with the sum of the actual weights and the main amount with the error. The exact Stirling term, the centering identity and the window for the level prime are retained. The sheet records \(M<N\), checks the sparsity hypotheses in the existence argument and gives the worked parameter example and its least inert prime.
+
 ### 1 December 2026. Selmer classes, local comparison and the data
 
 The exercises on Eisenstein congruences, strict Selmer classes and local Galois comparison now put their conclusions and hints where they are used. *The data* specifies the range for the existence construction and gives the centering identity. *Spaces, forms and twists* states the weight, level and character of the single lift in the text.
