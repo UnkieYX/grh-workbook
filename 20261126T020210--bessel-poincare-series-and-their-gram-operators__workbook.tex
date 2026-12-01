@@ -78,9 +78,10 @@
 
 \paragraph{Prerequisites.}
 From Chapter~\ref{ps-chap}: Poincar\'e series on \(\mathrm{SL}_2(\Z)\), the unfolding of Problem~\ref{ps-pr:unfold}, Problem~\ref{ps-pr:k12}, and the main term of the dimension (Section~\ref{ps-sec:dim}).  From Chapter~\ref{dt-chap}: class sets, the groups \(\Gamma_L\), forms and their norm (Section~\ref{dt-sec:forms}), Problems~\ref{dt-pr:aut}, \ref{dt-pr:class-one}, \ref{dt-pr:sym-norm} and~\ref{dt-pr:forms-2}, and the mass of rank two, written here \(\mathrm{mass}_2=1/32\).  From Chapter~\ref{tn-chap}: the period of Section~\ref{tn-sec:seesaw}.  From Chapter~\ref{rl-chap}: Hilbert--Schmidt norms, Problems~\ref{rl-pr:translate-gram}, \ref{rl-pr:moment-min} and~\ref{rl-pr:near-isom}, near isometries, and Theorems~\ref{rl-thm:spread} and~\ref{rl-thm:few}.  From Chapter~\ref{da-chap}: the data, and the spaces and forms of Chapter~\ref{ob-chap} (\(Y_0\), \(X_0\), the chosen places \(\cMc\), the group \(\Gb\), the idempotent \(e_0\), the forms \(H(Y_0)\), the target \(T\) of dimension \(d_T\), the source \(S\supseteq\Sr\) of dimension \(D_X\), and the operators \(T_w\)).  The Bessel periods of Gan, Gross and Prasad \cite[\S\S12, 23]{GGP}, at the level of the definition.  Finite volume \cite{Bo63} and rapid decay of cusp forms \cite{BoPC}.  Norms of linear maps are Hilbert--Schmidt norms, \(\lVert L\rVert^2=\Tr(L^*L)\), and \(\log\) is the natural logarithm.  For the unfolding used in the second moment, see Chapter~\ref{m1-chap}.
+A quantity is fixed if it depends only on \(q_0\) and \(d\) and on any additional parameters declared fixed in a statement.  We write \(A\ll B\) or \(A=O(B)\) if \(\lvert A\rvert\le c\lvert B\rvert\) for a fixed \(c>0\), \(A\asymp B\) if \(A\ll B\) and \(B\ll A\), and \(x\ggg 1\) if \(x\) is sufficiently large in terms of the fixed parameters.  We write \(A=o(B)\) if for every fixed \(c>0\) the bound \(\lvert A\rvert\le c\lvert B\rvert\) holds for \(x\ggg 1\).
 
 \medskip
-In Chapter~\ref{ps-chap} a Fourier coefficient of a cusp form is, up to an explicit factor, its inner product with a Poincar\'e series, and Petersson's formula expands the inner products of two Poincar\'e series.  In the proof, a Poincar\'e map represents Bessel periods on a unitary group, and the Gram operators between it and its translates by a finite group have an expansion in integrals indexed by rational points.  After projection to the good forms and restriction to the ramified source, a finite set of translates spans almost all of the target (Theorem~\ref{thm:B}).  The estimates behind this are developed in Chapters~\ref{m1-chap}--\ref{m5-chap}.  How does the Gram operator group into double cosets in a finite example, and what does a second moment over translates give?  Hermitian forms \(h\) and inner products are linear in the first variable; Chapter~\ref{rl-chap} uses the other convention, and the statements recalled from it do not depend on the choice.
+In Chapter~\ref{ps-chap} a Fourier coefficient of a cusp form is, up to an explicit factor, its inner product with a Poincar\'e series, and Petersson's formula expands the inner products of two Poincar\'e series.  In the proof, a Poincar\'e map represents Bessel periods on a unitary group, and the Gram operators between it and its translates by a finite group have an expansion in integrals indexed by rational points.  After projection to the good forms and restriction to the ramified source, a finite set of translates spans almost all of the target.  The estimates behind this are developed in Chapters~\ref{m1-chap}--\ref{m5-chap}.  How does the Gram operator group into double cosets in a finite example, and what does a second moment over translates give?  Hermitian forms \(h\) and inner products are linear in the first variable; Chapter~\ref{rl-chap} uses the other convention, and the statements recalled from it do not depend on the choice.
 
 \section{The Bessel subgroup}\label{sec:subgroup}
 
@@ -173,7 +174,7 @@ So for \(4\mid a\) the series \(P\xi_j\) with \(4\mid j\) and \(0\le2j<a\) are o
 
 \section{Translates of one Poincar\'e map}\label{sec:gram}
 
-The proof gives three estimates for the scaled Poincar\'e map of the data: a second moment over the finite group (Theorem~\ref{m4-thm:second-moment}), the near isometry of its projection to the good forms (Theorem~\ref{m5-thm:good}), and an upper bound for the dimension of the target (Theorem~\ref{m5-thm:count}).  We apply the two translate theorems of Chapter~\ref{rl-chap} to obtain Theorem~\ref{thm:spread} and, using also the dimension bound for \(\Sr\), Theorem~\ref{thm:B}.  How small can the second moment of the Gram operators between a Poincar\'e map and its translates be, and how does its upper bound combine with near isometry of the projected map to give a spanning estimate?
+How does the second moment of the Gram operators combine with near isometry of the projected map to give a spanning estimate?
 
 Let \(\Xc\) and \(\Yc\) be finite-dimensional complex inner product spaces, let \(\rho\) be a unitary representation of a finite group \(\Gb\) on \(\Yc\), and let \(\Pc^\circ\colon\Xc\to\Yc\) be linear.  Put \(\Kc_s:=\Pc^{\circ*}\rho(s)\Pc^\circ\in\operatorname{End}\Xc\) for \(s\in\Gb\); it is the \emph{Gram operator} between \(\Pc^\circ\) and its translate \(\rho(s)\Pc^\circ\).  Recall two facts from Chapter~\ref{rl-chap}.  By Problem~\ref{rl-pr:translate-gram}, \(\Tr\bigl((\rho(s)\Pc^\circ\Pc^{\circ*}\rho(s)^{-1})(\rho(t)\Pc^\circ\Pc^{\circ*}\rho(t)^{-1})\bigr)=\lVert\Kc_{s^{-1}t}\rVert^2\), so \(s\mapsto\lVert\Kc_s\rVert^2\) is of \emph{positive type}: there are vectors \(u_s\), \(s\in\Gb\), of an inner product space with \(\langle u_s,u_t\rangle=\lVert\Kc_{s^{-1}t}\rVert^2\).  By Problem~\ref{rl-pr:moment-min}, if \(p\) is the orthogonal projection onto a \(\Gb\)-stable subspace \(\Yc_0\) and \(p\Pc^\circ\) is an isometry, then \(\dim\Yc_0\sum_{s\in\Gb}\lVert\Kc_s\rVert^2\ge\#\Gb\,(\dim\Xc)^2\).  Chapter~\ref{m1-chap} computes the Gram operators of a Poincar\'e map on a finite group: there the lower bound is attained when the weight is irreducible (Problems~\ref{m1-pr:induced} and~\ref{m1-pr:schur-equality}), and the translates by a subgroup act on the source through a representation, as \(\Rb\) does below.
 
@@ -195,47 +196,46 @@ Here \(u_c\) is the class cutoff and \(W\) the full Bessel function; both are ma
 
 The same sums taken over all \(\gamma\in U(Y_0)(F)\) give the entries of \(\Kc_s\): this is the block identity, Theorem~\ref{m1-thm:blocks}, the analogue of Problem~\ref{pr:expansion}.  The proof derives from it that \(\Kc_{st}=\Kc_s\rB(t)\) for \(s\in\Gb\) and \(t\in\Rb\) (read from the proof; not proved here); this gives \(\rho(t)\Pc^\circ=\Pc^\circ\rB(t)\) for \(t\in\Rb\) (Problem~\ref{m1-pr:intertwine}).
 
-\paragraph{Fillings.}  The strip bound, the second-moment bound and the near-isometry estimate for a pair of projectors have versions for admissible fillings (Definition~\ref{def:filling}).
+\paragraph{Fillings.}  The strip bound, the second-moment bound and the near-isometry estimate for a pair of projectors have versions for admissible fillings.
 
 \begin{definition}[fillings]\label{def:filling}
 Among the data of a \emph{filling} are a CM field \(E\) with a CM type, the ranks \(\varrho\) and \(k\) of Section~\ref{sec:subgroup} with \(X_0\) standard definite, a prime \(N\) and an integral finite idele \(\pi\) with \(\pi\bar\pi=N\), a purely imaginary generator \(\delta_E\) of the different of \(E\), and a real \(b\ge1000\).  The two level primes \(p_i\) differ from \(N\), and above each there are \(f\) chosen places of norm \(p_i\), where \(f\) is the number of infinite places of \(E\).  The chosen places are distinct and no conjugate of a chosen place is chosen.  The filling includes a level in \(U(X_0)\) with trivial class stabilizers, a Bessel system at each infinite place, and further arithmetic and size conditions.  It is \emph{admissible} if it satisfies the standing hypotheses of the proof.  For a filling, \(\Gb\), the classes, the coordinate space, \(\Rb\), \(\rB\), \(\deg\) and \(\mathrm{mass}_r\) are defined using its groups and Bessel systems, \(D_X\) is the dimension of its coordinate space, and \(\nu\) is a positive number attached to it.  Let \(\rho\) be a representation of \(\Gb\) on a complex inner product space \(\Yc\).  A linear map \(P\) from the coordinate space to \(\Yc\) \emph{satisfies the block identity} if \(\langle Pe_{c,i},\rho(s)Pe_{c',i'}\rangle=\nu^{-1}\Amp(U(F);c,s,c')_{ii'}\) for every \(s\in\Gb\), all classes \(c,c'\) and all Bessel coordinates \(i,i'\), where \(U(F)\) is the group of rational points of the unitary group of the filling and the amplitude sums are those of Definition~\ref{m1-def:amplitude}, formed for the filling.  The estimates below take \(\Yc\) finite-dimensional.  \emph{Weil data} require \(E\) to contain a primitive \(5040\)-th root of unity, and consist of a splitting character, a purely imaginary element \(j_E\) and a finite idele, subject to further conditions.
 \end{definition}
 
-The proof verifies that the data give an admissible filling and constructs Weil data for its field.  For every filling, \(\rB(s)=0\) for \(s\notin\Rb\).  For an admissible filling over a field containing a primitive \(5040\)-th root of unity, \(\nu\) is the common covolume in Definition~\ref{def:scaled} and the restriction of \(\rB\) to \(\Rb\) is a unitary representation.  In the estimates below we use the filling of the data.
+The proof verifies that the data give an admissible filling and constructs Weil data for its field.  For every filling, \(\rB(s)=0\) for \(s\notin\Rb\).  For an admissible filling over a field containing a primitive \(5040\)-th root of unity, \(\nu\) is the common covolume in Definition~\ref{def:scaled} and the restriction of \(\rB\) to \(\Rb\) is a unitary representation.
 
-The second moment over the whole group is Theorem~\ref{m4-thm:second-moment}: with \(D_{\mathrm{main}}=D_X^2/(\deg\cdot\mathrm{mass}_r)\) (Definition~\ref{m1-def:two-sizes}),
+\paragraph{Second moment.}  For the data of Chapter~\ref{da-chap} with \(x\ggg 1\), write \(L=\log b\) and \(D_{\mathrm{main}}=D_X^2/(\deg\cdot\mathrm{mass}_r)\) (Definition~\ref{m1-def:two-sizes}).  Theorem~\ref{m4-thm:second-moment} gives
 \[
- \sum_{s\in\Gb}\lVert\Kc_s\rVert^2\le(1+9b^{-4})\,D_{\mathrm{main}} .
+ \sum_{s\in\Gb}\lVert\Kc_s\rVert^2\le(1+O(b^{-6}))\,D_{\mathrm{main}} .
 \]
-Chapter~\ref{m4-chap} proves the whole-group bound using the link bound (Definition~\ref{m2-def:link} and Theorem~\ref{m2-thm:link-bound}), the \emph{truncation bound} (Theorem~\ref{m2-thm:cut}, which passes from the link second moment formed with the \(W_\tau^\flat\) to the full second moment), and a sieve over ratios of successive leading minors of the \emph{pairing matrix}, whose entries are the \emph{Bessel pairings} \(h(\gamma v_b,v_a)\) for a rational term \(\gamma\) (Definition~\ref{m2-def:frame}).  In the proof \cite{GL}, \tl{Filling.sieve} gives the sieve, \tl{Filling.linkSecondMoment\_le\_of\_le\_meetNorm} gives the link bound, and \tl{Filling.sqrt\_secondMoment\_compl\_besselS\_le} gives the truncation bound.  For the data, Chapter~\ref{m8-chap} derives the link and truncation bounds from the size, count and tail estimates and the \emph{congruence saving} from congruences between terms over the same block (Theorem~\ref{m8-thm:gain}).  Chapter~\ref{m6-chap} derives the sieve recurrence for pairs of tuples with a common last entry.  To bound the Gram operators near the Bessel subgroup, Chapter~\ref{m2-chap} uses its bound for links at meeting reductions and its truncation bound (Theorems~\ref{m2-thm:link-bound} and~\ref{m2-thm:cut}).  For \(j=0,1\), the sum of \(\lVert\Kc_s-\rB(s)\rVert^2\) over the \(s\in\Gb\) whose component in \(\Gb_j\) equals that of an element of \(\Rb\) is at most \(b^{-12}\,\#\Rb\,D_X\) (Theorem~\ref{m2-thm:strip}); hence \(\lVert\Pc^{\circ*}\Pc^\circ-1\rVert^2\le b^{-12}D_X\) and \(\lVert\Kc_1\rVert^2\le2D_X\) (Problem~\ref{m2-pr:near-one-data}).  For \(a\ge4\) divisible by \(4\), the first estimate fails in the toy of Section~\ref{sec:smallest} with the source of Problem~\ref{m1-pr:toy-fails}.  In the finite model at principal level of Problem~\ref{m1-pr:level-toy}, the Gram operator at \(1\) is the identity.
+The proof uses the link and truncation bounds of Chapter~\ref{m2-chap} (Theorems~\ref{m2-thm:link-bound} and~\ref{m2-thm:cut}) and the sieve over leading minors of the pairing matrix (Definition~\ref{m2-def:frame} and Chapter~\ref{m6-chap}).  Chapter~\ref{m8-chap} establishes the link and truncation bounds from the size, count and tail estimates and the congruence saving (Theorem~\ref{m8-thm:gain}).
 
-The second moment is to be compared with the target.  By Theorem~\ref{m5-thm:count},
+By Theorem~\ref{m5-thm:count}, \(d_T\le\#\Gb\cdot\deg\cdot\mathrm{mass}_r\).  The good forms on \(Y_0\) and on the definite space \(W_m\) have the same dimension by Corollary~\ref{c2-cor:equal}.  On \(W_m\) the level is free, and the forms of the chosen weight have dimension \(\#\Gb\cdot\deg\cdot\mathrm{mass}_r\).  Multiplying the bounds gives (Problem~\ref{m5-pr:spread-hyp})
 \[
- d_T\le\#\Gb\cdot\deg\cdot\mathrm{mass}_r .
+ d_T\sum_{s\in\Gb}\lVert\Kc_s\rVert^2\le\#\Gb\,(1+O(b^{-6}))\,D_X^2 .
 \]
-Its proof compares the good forms on \(Y_0\) with those on the definite space \(W_m\), which have the same dimension by Corollary~\ref{c2-cor:equal} of Chapter~\ref{c2-chap} (Part~IX); there the principal level is free, and the forms of the chosen weight have dimension exactly \(\#\Gb\cdot\mathrm{mass}_r\cdot\deg\).  Section~\ref{sec:smallest} shows the correction at a level with stabilizers.  With Theorem~\ref{m4-thm:second-moment} this gives (Problem~\ref{m5-pr:spread-hyp})
-\[
- d_T\sum_{s\in\Gb}\lVert\Kc_s\rVert^2\le\#\Gb\,(1+9b^{-4})\,D_X^2 ,
-\]
-\(1+9b^{-4}\) times the lower bound of Problem~\ref{rl-pr:moment-min} for an exactly isometric projected map, with \(\Yc_0=T\).
+The leading term is the lower bound of Problem~\ref{rl-pr:moment-min} when the projected map into \(T\) is isometric.
 
-\paragraph{Good forms.}  Recall from Chapter~\ref{rl-chap} that \(L\colon\Xc\to\Yc\) is a near isometry with error \(\varepsilon\) if \(\dim Z-\varepsilon\dim\Xc\le\lVert L\,\mathrm{pr}_Z\rVert^2\) for every subspace \(Z\subset\Xc\), where \(\mathrm{pr}_Z\) is the orthogonal projection onto \(Z\), and that by Problem~\ref{rl-pr:near-isom} this holds if \(\varepsilon\ge0\) and \(\lVert L^*L-1\rVert^2\le\varepsilon^2\dim\Xc\).  By Theorem~\ref{m5-thm:good}, \(e_0\Pc^\circ\) is a near isometry with error \(5b^{-4}\):
-\[
- \lVert e_0\Pc^\circ\,\mathrm{pr}_Z\rVert^2\ge\dim Z-5b^{-4}D_X\qquad\text{for every subspace \(Z\) of the coordinate space.}
-\]
-Its proof writes the action of \(e_0\) as a product of two commuting projections, one for each level prime.  For each prime the removed part is estimated using a trace against \(\rB\) and a remainder controlled by the strip estimate.
+\paragraph{Good forms.}  For \(j=0,1\), the sum of \(\lVert\Kc_s-\rB(s)\rVert^2\) over the \(s\in\Gb\) whose component in \(\Gb_j\) equals that of an element of \(\Rb\) is at most \(b^{-12}\,\#\Rb\,D_X\) (Theorem~\ref{m2-thm:strip}).  Hence \(\lVert\Pc^{\circ*}\Pc^\circ-1\rVert^2\le b^{-12}D_X\) and \(\lVert\Kc_1\rVert^2\le2D_X\) (Problem~\ref{m2-pr:near-one-data}).  The bound on \(\lVert\Kc_1-1\rVert^2\) fails in Problem~\ref{m1-pr:toy-fails}, whereas \(\Kc_1=1\) in the model at principal level (Problem~\ref{m1-pr:level-toy}).
 
-\paragraph{Few translates.}  Recall Theorems~\ref{rl-thm:spread} and~\ref{rl-thm:few}.  \emph{One translate}: let \(\rho\) be unitary, \(p\) the orthogonal projection onto a \(\Gb\)-stable subspace \(\Yc_0\), \(\varepsilon\ge0\), \(p\Pc^\circ\) a near isometry with error \(\varepsilon\), and \(\dim\Yc_0\sum_s\lVert\Kc_s\rVert^2\le\#\Gb\,(1+\varepsilon)(\dim\Xc)^2\).  Then for every subspace \(\mathcal F\subset\Yc_0\), with \(\omega:=\dim\mathcal F/\dim\Yc_0\) if \(\Yc_0\ne0\) and \(\omega:=0\) otherwise, some \(s\in\Gb\) has \(\dim\{x\in\Xc:p\rho(s)\Pc^\circ x\in\mathcal F\}\le\bigl(\frac{1+\omega}2+\frac32\varepsilon\bigr)\dim\Xc\).  \emph{Few translates}: let \((B_s\colon\Xc\to\Yc_0)_{s\in\mathcal I}\) be a family of linear maps between finite-dimensional complex spaces, indexed by a set \(\mathcal I\), with \(\Xc\ne0\ne\Yc_0\) and \(0<\varepsilon<1/16\), such that for every subspace \(\mathcal F\subset\Yc_0\) some \(s\) has \(\dim B_s^{-1}(\mathcal F)\le\bigl(\frac{1+\omega}2+\frac32\varepsilon\bigr)\dim\Xc\).  Then there is a finite set \(J\subset\mathcal I\) with
+By Theorem~\ref{m5-thm:good}, \(e_0\Pc^\circ\) is a near isometry with error \(O(b^{-4})\).  Thus for every subspace \(Z\) of the coordinate space, with orthogonal projection \(\mathrm{pr}_Z\),
 \[
- \#J\cdot\dim\Xc\le\tfrac52\bigl(1+\log\tfrac1{16\varepsilon}\bigr)\dim\Yc_0,\qquad
- \dim\sum_{s\in J}B_s(\Xc)\ge(1-16\varepsilon)\dim\Yc_0 .
+ \lVert e_0\Pc^\circ\,\mathrm{pr}_Z\rVert^2\ge\dim Z-O(b^{-4}D_X).
 \]
+The proof writes \(e_0\) as a product of two commuting projections, one for each level prime.  For each prime it bounds the removed part by a trace against \(\rB\) and an error from the strip estimate.
+
+\paragraph{Few translates.}  The action \(\rho\) is unitary and \(e_0\) is the orthogonal projection to the \(\Gb\)-stable space \(T\).  Theorems~\ref{rl-thm:spread} and~\ref{rl-thm:few} use a common allowance \(\varepsilon\) for the relative second-moment excess and the near-isometry error.  When \(D_X,d_T>0\) and \(0<\varepsilon<1/16\), they give a set \(J\subseteq\Gb\) with
+\[
+ \#J\cdot D_X\le\tfrac52\bigl(1+\log\tfrac1{16\varepsilon}\bigr)d_T,\qquad
+ \dim\sum_{s\in J}e_0\rho(s)\Pc(S)\ge(1-16\varepsilon)d_T .
+\]
+The changes of coordinates and the nonzero scalar in Definition~\ref{def:scaled} preserve preimage dimensions and image spaces.
 
 \begin{problem}\label{pr:constants}
-Let \(\varepsilon:=(8b^2)^{-1}\).  (a) If \(b\ge9\), then \(5b^{-4}\le\varepsilon\) and \(9b^{-4}\le\varepsilon\).  (b) If \(b^2\ge2\), then \(16\varepsilon=2b^{-2}\) and \(\frac52\bigl(1+\log(b^2/2)\bigr)\le5\log(1+2b^2)\); if \(b^2>2\), then \(0<\varepsilon<1/16\).
+Write \(\varepsilon=(8b^2)^{-1}\).  (i) The relative moment excess and the near-isometry error are bounded above by \(o(b^{-2})\), so \(\varepsilon\) is a common allowance.  (ii) We have \(0<16\varepsilon=2b^{-2}<1\) and \(\frac52(1+\log(b^2/2))\le5\log(1+2b^2)\).
 \end{problem}
 
-By Problem~\ref{pr:constants}(a), Theorems~\ref{m5-thm:good}, \ref{m4-thm:second-moment} and~\ref{m5-thm:count} give the hypotheses of the one-translate theorem with \(\varepsilon=(8b^2)^{-1}\) and \(\Yc_0=T\).  Nonzero scalars and the coefficient isomorphism \(C\) of Definition~\ref{def:scaled} do not change the dimensions of preimages.
+With the allowance in Problem~\ref{pr:constants}(i), Theorem~\ref{rl-thm:spread} gives the following.
 
 \begin{theorem}[one translate]\label{thm:spread}
 For every subspace \(\mathcal F\subset T\), with \(\omega:=\dim\mathcal F/d_T\) (and \(\omega:=0\) if \(d_T=0\)), there is \(s\in\Gb\) such that the preimage of \(\mathcal F\) under \(e_0\rho(s)\Pc\colon S\to T\) has dimension at most \(\bigl(\frac{1+\omega}2+\frac32(8b^2)^{-1}\bigr)D_X\).
@@ -253,22 +253,25 @@ For linear maps \(B_s\colon\Xc\to\Yc\), a finite set \(J\) of indices and a subs
 \end{problem}
 
 \begin{problem}\label{pr:loss}
-For \(b\ge2\), \(5b^{-8}\log(1+2b^2)\le2b^{-2}\).  Hence if \(\#J\cdot D_X\le5d_T\log(1+2b^2)\) and \(\dim\Sr\ge(1-b^{-8})D_X\), then \(\#J\,(D_X-\dim\Sr)\le2b^{-2}d_T\).
+If \(\#J\cdot D_X\le5d_T\log(1+2b^2)\) and \(\dim\Sr\ge(1-b^{-8})D_X\), then \(\#J\,(D_X-\dim\Sr)\ll d_T L b^{-8}\), with loss at most \(2b^{-2}d_T\) for \(b\ge2\).
 \end{problem}
 
-The target is not zero, since the source is not zero and \(e_0\Pc^\circ\) is a near isometry with error less than \(1\).  Theorem~\ref{thm:spread}, the few-translates theorem with Problem~\ref{pr:constants}(b), and Problems~\ref{pr:restrict} and~\ref{pr:loss} prove the following.
+Since \(D_X>0\), near isometry with error less than \(1\) gives \(d_T>0\).  Theorem~\ref{thm:spread} and Theorem~\ref{rl-thm:few} with Problem~\ref{pr:constants}(ii) give \(\#J\cdot D_X\le5d_T\log(1+2b^2)\) and a deficit at most \(2b^{-2}d_T\) before restriction.  By Problems~\ref{pr:restrict} and~\ref{pr:loss}, restricting to \(\Sr\) adds a loss of \(O(d_T L b^{-8})=o(d_T b^{-2})\), at most \(2b^{-2}d_T\).  This gives the spanning estimate used in Chapter~\ref{mi-chap}.
 
 \begin{theorem}[Theorem~B]\label{thm:B}
-For all data of Chapter~\ref{da-chap}, \(d_T>0\), and there is a finite set \(J\subseteq\Gb\) with
+For these data, \(d_T>0\), and there is a finite set \(J\subseteq\Gb\) with
 \[
- \#J\cdot\dim\Sr\le5\,d_T\log(1+2b^2)\qquad\text{and}\qquad(1-4b^{-2})\,d_T\le\dim\sum_{s\in J}e_0\rho(s)\Pc(\Sr).
+ \begin{aligned}
+   \#J\cdot\dim\Sr &\le5\,d_T\log(1+2b^2)\ll d_T L,\\
+   (1-4b^{-2})\,d_T &\le\dim\sum_{s\in J}e_0\rho(s)\Pc(\Sr).
+ \end{aligned}
 \]
 \end{theorem}
 
-These maps \(e_0\rho(s)\Pc\) on \(\Sr\) have the same ranges as the maps \(A_s\) of Chapter~\ref{ta-chap}, which differ from them by the scalar \(c_Bc_{\mathrm{ss}}^{-1}\#\Gb\), nonzero because \(c_{\mathrm{ss}}\ne0\) (Theorem~\ref{ss-thm:seesaw}) and \(c_B\) is a product of powers of primes (Definition~\ref{ta-def:normalized}).  Before restriction to \(\Sr\) the missing dimension is at most \(2b^{-2}d_T\); the restriction costs at most a further \(2b^{-2}d_T\).  Theorem~\ref{thm:B} supplies the spanning estimate used, with Theorems~A and~C, in Chapter~\ref{mi-chap}.
+These maps \(e_0\rho(s)\Pc\) on \(\Sr\) have the same ranges as the maps \(A_s\) of Chapter~\ref{ta-chap}, which differ from them by the scalar \(c_Bc_{\mathrm{ss}}^{-1}\#\Gb\), nonzero because \(c_{\mathrm{ss}}\ne0\) (Theorem~\ref{ss-thm:seesaw}) and \(c_B\) is a product of powers of primes (Definition~\ref{ta-def:normalized}).
 
 \begin{leanremark}
-\raggedright In the Lean proof \cite{GL}, the period map is \tl{Data.poincareAt}, with \tl{inner\_poincareAt}.  The chosen map is \tl{Data.poincare} and the scaled map is \tl{Data.scaledPoincare}.  The block identity is \tl{Data.hasAmplitudeBlocks\_scaledPoincare}, and the Bessel representation is \tl{Filling.besselTranslate}.  The one-translate and spanning statements follow from \tl{Data.isSpread\_goodPoincare} and \tl{Data.enough\_forms}, using \tl{Data.range\_normalizedPoincare}.  Target positivity is \tl{Data.targetDim\_pos}.
+\raggedright In \cite{GL}, the period map and its pairing are \tl{Data.poincareAt} and \tl{Data.inner\_poincareAt}.  The chosen and scaled maps are \tl{Data.poincare} and \tl{Data.scaledPoincare}.  The block identity is \tl{Data.hasAmplitudeBlocks\_scaledPoincare} and the Bessel representation is \tl{Filling.besselTranslate}.  The moment estimates use \tl{Filling.sieve}, \tl{Filling.linkSecondMoment\_le\_of\_le\_meetNorm} and \tl{Filling.sqrt\_secondMoment\_compl\_besselS\_le}.  The one-translate and spanning statements are \tl{Data.isSpread\_goodPoincare} and \tl{Data.enough\_forms}, with \tl{Data.range\_normalizedPoincare} and \tl{Data.targetDim\_pos}.
 \end{leanremark}
 
 \section*{Hints}
@@ -296,10 +299,10 @@ These maps \(e_0\rho(s)\Pc\) on \(\Sr\) have the same ranges as the maps \(A_s\)
 
 \subsection*{\S\ref{sec:gram}}
 \begin{description}
-\item[\ref{pr:constants}] For (b), \(\log(1+2b^2)\ge1\) and \(b^2/2\le1+2b^2\).
+\item[\ref{pr:constants}] For (ii), compare \(1\) and \(\log(b^2/2)\) with \(\log(1+2b^2)\).
 \item[\ref{pr:ramified}] \(T_w\) is diagonalizable.
 \item[\ref{pr:restrict}] Choose a complement of \(Z\) in \(\Xc\).
-\item[\ref{pr:loss}] \(\log(1+2b^2)\le2b^2\).
+\item[\ref{pr:loss}] Multiply the two hypotheses.  For the explicit bound, use \(\log(1+2b^2)\le2b^2\).
 \end{description}
 
 \begin{thebibliography}{GGP}
