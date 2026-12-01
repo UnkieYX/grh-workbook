@@ -3,6 +3,8 @@
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{xr-hyper}
 \usepackage[hidelinks]{hyperref}
+\externaldocument[da-]{20261126T030300--the-data__workbook}
+\externaldocument[ta-]{20261126T030600--theorem-a-short-forms__workbook}
 \externaldocument[fm-]{20261125T009500--fock-model-and-theta-intertwiners__workbook}
 \externaldocument[ob-]{20261126T040100--spaces-forms-and-twists__workbook}
 \externaldocument[ss-]{20261126T030400--the-seesaw-identity__workbook}
@@ -63,9 +65,14 @@
 From Chapter~\ref{s3-chap}: the cuts \(\Cut_j(\xi)\), their multiplicities \(\mult_j\) and the seesaw tensor \(\ssx\) (Definitions~\ref{s3-def:cut} and~\ref{s3-def:ss}), the generator ideles \(\varpi_\xi\), \(\varpi_M\) (Definition~\ref{s3-def:u}), Problems~\ref{s3-pr:mult-dvd} and~\ref{s3-pr:cut-count}, and Theorem~\ref{s3-thm:proportional}.  From Chapter~\ref{s2-chap}: the join \(\boxtimes\), the zero term \(\zt\), the stacked map \(A\) and the evaluated pair datum \(\ev_i(\xi,y)\) (Definition~\ref{s2-def:evaluated}).  From Chapter~\ref{ss-chap}: the translations \(\mathfrak t\in\Tc\), the translated vacua \(v_j(\mathfrak t)\), the data \(\mathbf 1_j(\xi)\) of the lower chain, the levels \(K^X_j\), the restriction \(\res\), chain data and the composite lift \(B_{\vartheta,\Psi}\) (Section~\ref{ss-sec:theorem}), and Problems~\ref{ss-pr:lattice}, \ref{ss-pr:unit}, \ref{ss-pr:degenerate}.  In a tensor over pairs, later pairs stand on the left.  From Chapter~\ref{fm-chap}: theta lines and intertwiners (Problems~\ref{fm-pr:G-line}, \ref{fm-pr:I-explicit}, \ref{fm-pr:p-neighbours}, Theorem~\ref{fm-thm:compose}).  From Chapter~\ref{ob-chap}: the adelic frames of the spaces (Section~\ref{ob-sec:spaces}), \(Q_\xi\) and \(\Nm Q_\xi\) (Section~\ref{ob-sec:twists}), the integral vacuum and \(\cvac\) (Section~\ref{ob-sec:vacuum}), and the ring \(\Oc^{[q]}\) of the \(z\in\C\) with \(\lvert\eta(z)\rvert_\ell\le1\) for every prime \(\ell\nmid q\) and every ring map \(\eta\colon\C\to\C_\ell\).  The Weil representation over the finite adeles in its Schr\"odinger and lattice models \cite{We}, \cite[Ch.~2]{MVW}.  As in Chapter~\ref{s2-chap}, \(\mathbf 1_j(\xi)\) is the finite datum of the lift \(Y_{j-1}\to Y_j\); \(\omega^X_j\) is the finite Weil action on the data of the lift \(X_j\to X_{j+1}\).
 
 \medskip
-This chapter is the last of the four that prove the seesaw identity, Theorem~\ref{ss-thm:seesaw}, which Theorem~A uses.  Theorem~\ref{s3-thm:proportional} gives it on automorphic forms, for ramified source forms, with the tensor \(\ssx\), a weighted sum over the cuts of evaluated pair data, in place of a chain datum.  Which scalar and which common denominator suffice to express \(\ssx\) in glued vacuum tensors \(\gl(\mathfrak t)\)?  Three local facts answer this: Fourier inversion on a residue module, the lattice model of the vacuum, and a neighbour lattice at \(N\).  One complex unit (a nonzero scalar, as in Problem~\ref{ss-pr:unit}) then works for all twists.
+The normalized translates in Theorem~A divide by the seesaw scalar (Definition~\ref{ta-def:normalized}).  On ramified source forms Theorem~\ref{s3-thm:proportional} gives the automorphic seesaw identity with a scalar \(c'\), possibly zero, independent of the twist.  Recall the tensor in that identity (Definition~\ref{s3-def:ss}),
+\[
+  \ssx=\sum_{c_0,\dots,c_{m-1}}\frac{\ev_\varrho(\xi,c)\otimes\dots\otimes\ev_0(\xi,c)}
+                                          {\prod_{j<m}\mult_j(c_j)},
+  \qquad c_j\in\Cut_j(\xi),\quad c_m=1.
+\]  Which scalar and which common denominator suffice to express \(\ssx\) in glued vacuum tensors \(\gl(\mathfrak t)\)?  Three local facts answer this: Fourier inversion on a residue module, the lattice model of the vacuum, and a neighbour lattice at \(N\).  One complex unit (a nonzero scalar, as in Problem~\ref{ss-pr:unit}) then works for all twists.
 
-Throughout, \(\xi\) is a tame character and \(q:=\Nm Q_\xi\).  A finite adelic vector is \emph{integral away from \(q\)} if its entries are integral at every finite place not above a prime dividing \(q\).
+Throughout, \(\xi\) is a tame character and \(q:=\Nm Q_\xi\) is prime to \(MN\) (Section~\ref{ob-sec:twists}).  A finite adelic vector is \emph{integral away from \(q\)} if its entries are integral at every finite place not above a prime dividing \(q\).
 
 \section{Residue modules and Fourier inversion}\label{sec:residues}
 
@@ -86,7 +93,7 @@ The point mass at \(\mathfrak i\) is \(\lvert \mathsf A_{\mathfrak m}\rvert^{-1}
 \end{problem}
 
 \begin{problem}\label{pr:delta-den}
-Each \(\bar\pi_Mt_{\mathfrak b}\) is integral away from \(q\), and \(\#(\Oc_E/\pi_M\Oc_E)^n\) divided by \(\lvert \mathsf A_{\mathfrak m}\rvert\) is \(q^{-n}\in\Oc^{[q]}\).  So \(\mathbf 1_j(\xi)\) is a combination of the \(\Heis(\z)\vac\), over the \(\z\) with \(\bar\pi_M\z\) integral away from \(q\), with denominator \(\#(\Oc_E/\pi_M\Oc_E)^n\) and size \(1\).
+Recall \(\#(\Oc_E/\pi_M\Oc_E)=M^f\), where \(f=[E:\Q]/2\) and \(\pi_M\bar\pi_M=M\) (Problem~\ref{s3-pr:cut-count}).  Each \(\bar\pi_Mt_{\mathfrak b}\) is integral away from \(q\), and \(\#(\Oc_E/\pi_M\Oc_E)^n\) divided by \(\lvert \mathsf A_{\mathfrak m}\rvert\) is \(q^{-n}\in\Oc^{[q]}\).  So \(\mathbf 1_j(\xi)\) is a combination of the \(\Heis(\z)\vac\), over the \(\z\) with \(\bar\pi_M\z\) integral away from \(q\), with denominator \(\#(\Oc_E/\pi_M\Oc_E)^n\) and size \(1\).
 \end{problem}
 
 \section{The lattice model}\label{sec:lattice}
@@ -101,7 +108,7 @@ Let \(h\in U(V)(\mathbb A_f)\).  A vector \(f\) of the finite part with \(\Heis(
 Let \(h\in U(V)(\mathbb A_f)\) be integral away from \(q\), and let \(\bar\pi_M\z_0\) be integral away from \(q\).  Then \(\omega(h)\Heis(\z_0)\vac\) is a combination of the \(\Heis(\z)\vac\), over the \(\z\) with \(\bar\pi_M\z\) integral away from \(q\), with denominator \(1\) and size \(1\).
 \end{problem}
 
-The action \(\omega_j\) on the data of the lower chain is that of Problem~\ref{pr:move} times a determinant-character factor, which at points integral away from \(q\) has \(\ell\)-adic norm \(1\) for \(\ell\nmid q\) and absolute value \(1\) under every \(\sigma\in\Aut\C\).  So the moved data \(\mathbf 1_j(\xi)^y\) at points integral away from \(q\) keep the denominators of Problem~\ref{pr:delta-den} and size \(1\).  If the two translations become integral away from \(q\) after multiplication by \(\bar\pi_M\), the join of their translated vacua is a root of unity times a translated vacuum on \(\Hom(Y_{2i+1},Y_{2i}^-\oplus Y_{2i+2})\), whose translation becomes integral away from \(q\) after multiplication by \(\pi_M\) on the first block and by \(\bar\pi_M\) on the second.  Evaluation translates the joined datum by \(A_f\), the finite stacked map in scaled lattice coordinates (Section~\ref{s2-sec:induction}), takes its finite zero term along the isotropic part \(I\) of the splitting, and applies \(\boxtimes^{-1}\) on the definite spaces.
+The action \(\omega_j\) on the data of the lower chain is that of Problem~\ref{pr:move} times a determinant-character factor, which at points integral away from \(q\) has \(\ell\)-adic norm \(1\) for \(\ell\nmid q\) and absolute value \(1\) under every \(\sigma\in\Aut\C\).  So the moved data \(\mathbf 1_j(\xi)^y\) at points integral away from \(q\) keep the denominators of Problem~\ref{pr:delta-den} and size \(1\).  If the two translations become integral away from \(q\) after multiplication by \(\bar\pi_M\), the join of their translated vacua is a root of unity times a translated vacuum on \(\Hom(Y_{2i+1},Y_{2i}^-\oplus Y_{2i+2})\), whose translation becomes integral away from \(q\) after multiplication by \(\pi_M\) on the first block and by \(\bar\pi_M\) on the second.  Recall the evaluation map of Definition~\ref{s2-def:evaluated}.  On the joined datum it is \(\boxtimes^{-1}\zt_f\Heis(A_f)\), where \(A_f\) is the finite stacked map in the orthonormal frames scaled by the inverse of the self-dual idele, and \(\zt_f\) takes the finite zero term along the isotropic part \(I\) of the splitting.
 
 \begin{problem}\label{pr:reduction}
 Let \(F\) be a nonarchimedean local field with integers \(\Oc_F\), \(W\) a finite-dimensional \(F\)-vector space with a nondegenerate symmetric or alternating bilinear form, \(L\subset W\) a lattice with \(L=\{x:\langle x,L\rangle\subseteq\Oc_F\}\), and \(I\subseteq W\) an isotropic subspace.  Then the image of \(L\cap I^\perp\) in \(I^\perp/I\) is a lattice equal to its own dual.
@@ -133,9 +140,16 @@ To a residue modulo \(N\) at \(w\), with representative \(y\in\{0,\dots,N-1\}\),
 \(G\) is integral, and \(G'\Z_5^2+\Z_5^2=\Z_5^2+\Z_5\cdot\tfrac15(1,1)^t\); the five classes modulo \(\Z_5^2\) are those of \(\tfrac15(y,y)^t\), \(y=0,\dots,4\).  The translation attached to \(y\) is \(-\tfrac15(y,y)^t\) at \(\bar w\), so one residue labels both rows.
 \end{problem}
 
-\emph{Black box.}  For every pair \(i\) of the proof the zero-term lattice is the neighbour lattice; the lift of its columns is integral and orthogonal to the finite stacked map.  We take the lattice equality and the two properties of the lift from \cite{GL}.
+We use the integral lifting calculation of \cite[AdmissibleEvaluation, lines 329--359 and 649--793]{GL}.  In the test for an integral lift to \(L\cap I^\perp\), at \(w\in P\) the last entries \(a,b\) of a quotient column have \(a/\pi_N\equiv c\) and \(b/\pi_N\equiv\bar u_{-1}c\) modulo the local integers for a common isotropic coefficient \(c\) in scaled coordinates.  Equivalently \(b\equiv\bar u_{-1}a\pmod{\pi_N}\), which in the toy model is \(b\equiv a\pmod 5\).  The neighbour columns with these congruences have integral lifts orthogonal to \(A_f\), including the scaled last row away from \(N\) in the final pair.  The two lattices are self-dual, so the inclusion given by these lifts is equality, with the conjugate component determined by duality at a split place.
 
-A representative of the neighbour lattice modulo its integral points is indexed by one residue modulo \(N\) for each basis vector of \(X_{2i+1}\) and each \(w\in P\), specifying both rows \(e\), \(e''\), and one class away from \(N\).  Under the join on the definite spaces, the pair gluing \(\Gl_i\) of Definition~\ref{ss-def:composite} corresponds to the sum of the Heisenberg operators of these residue translations.  Let \(C_i\) be \(c_i'\) times the number of classes away from \(N\); it depends only on the data.  The proof obtains: for \(n\) prime to \(N\) and \(\z\) on \(\Hom(Y_{2i+1},Y_{2i}^-\oplus Y_{2i+2})\) with \(\pi_M\) times its first block and \(\bar\pi_M\) times its second integral away from \(n\), the evaluation of \(\Heis(\z)\vac\) is a finite sum of the vectors \(C_i\,\Gl_i(\Heis(t_1)\vac\otimes\Heis(t_2)\vac)\), with \(\bar\pi_Mt_1\), \(\bar\pi_Mt_2\) integral away from \(n\), whose coefficients become integral away from \(n\) after multiplication by \(\#(\Oc_E/\pi_M\Oc_E)^{(n_{2i}+n_{2i+2})n_{2i+1}}\) and have \(\sigma\)-conjugates of absolute sum at most \(1\) for every \(\sigma\in\Aut\C\).
+A representative of the neighbour lattice modulo its integral points is indexed by one residue modulo \(N\) for each basis vector of \(X_{2i+1}\) and each \(w\in P\), specifying both rows \(e,e''\), and a class from the quotient away from \(N\).  Under the definite join these translations give \(\Gl_i\), which sums over last-column shifts \(-y/N\) on the first edge and their conjugate last-row shifts on the second (Definition~\ref{ss-def:composite}).
+
+\emph{Pair evaluation input} \cite[AdmissibleEvaluation, lines 489--548 and 587--644, and NeighbourVacuum, lines 318--365]{GL}.  Let \(n\) be prime to \(N\) and let \(\z\) be a translation with \(\pi_M\) times its first block and \(\bar\pi_M\) times its second integral away from \(n\).  Write \(\z'\) for its part away from \(N\), \(\operatorname{pr}_I\) for the orthogonal projection to the definite quotient in the chosen splitting, and \(r_a\) for a representative of class \(a\) in the neighbour quotient away from \(N\).  Write \((z_{1,a},z_{2,a})\) for the blocks of \(\operatorname{pr}_I(\z')+r_a\).  The translation parameters are \(t_{1,a}=u_{-1}\bar z_{1,a}^{\,t}\) and \(t_{2,a}=z_{2,a}\).  If \(K\) is the number of these classes and \(C_i=c_i'K\), the input is
+\[
+  \boxtimes^{-1}\zt_f\Heis(A_f)\Heis(\z)\vac
+    = C_i\sum_a \frac{\epsilon_a}{K}\,\Gl_i\bigl(\Heis(t_{1,a})\vac\otimes\Heis(t_{2,a})\vac\bigr).
+\]
+Here \(\epsilon_a\) is zero or a root of unity, and \(\bar\pi_Mt_{1,a},\bar\pi_Mt_{2,a}\) are integral away from \(n\).  The number \(K\) divides \(\#(\Oc_E/\pi_M\Oc_E)^{(n_{2i}+n_{2i+2})n_{2i+1}}\) \cite[NeighbourLattice, line 838]{GL}.  The average therefore gives this denominator and absolute sum at most \(1\) at each conjugate.
 
 \section{Invariance}\label{sec:joint}
 
@@ -147,7 +161,11 @@ Let \(\mathrm{sw}\) exchange the coordinates of \(\Q^2\).  For \(v=(1,2)^t\) and
 Let a group \(H\) act on finite sets \(\mathcal X_0,\dots,\mathcal X_{m-1}\) and linearly on a complex vector space; let \(\mult_j\colon\mathcal X_j\to\Z_{>0}\) be \(H\)-invariant and \(\mathcal E\) a function on \(\mathcal X_0\times\dots\times\mathcal X_{m-1}\) with \(\mathcal E(bc)=b\,\mathcal E(c)\) for \(b\in H\).  Then \(\sum_c\prod_j\mult_j(c_j)^{-1}\mathcal E(c)\) is fixed by \(H\).
 \end{problem}
 
-In the proof, let \(b_j\in K^X_j\) for \(j<m\) and \(b_m:=1\).  For \(j<m\) the image of \(b_j\) in \(U(Y_j)(\mathbb A_f)\) lies in the finite Bessel subgroup, permutes \(\Cut_j(\xi)\) and keeps the multiplicities; and evaluation is equivariant: the evaluated pair datum at the translated points is \(\omega^X_{2i}(b_{2i},b_{2i+1})\otimes\omega^X_{2i+1}(b_{2i+1},b_{2i+2})\) applied to \(\ev_i(\xi,y)\).  By Problem~\ref{pr:joint}, \(\ssx\) is fixed by \(\bigotimes_j\omega^X_j(b_j,b_{j+1})\) for all such \(b\).
+For \(j<m\), the embedding fixing the string gives
+\[
+  K^X_j\hookrightarrow R_j(\mathbb A_f)\cap K^{Y\circ}_j .
+\]
+For an odd string, in the glued lattice coordinates at \(N\) one divides the last row of \(b_j-1\) by \(\pi_N\) and its last column by \(\bar\pi_N\).  The row congruence in Definition~\ref{ss-def:definite} and the column congruence for the unitary inverse make these divisions integral, since at each place one divisor is a unit \cite[GluedLevel, lines 88--118]{GL}.  For \(j=0\) the embedding also preserves \(K_M\) by the congruence at \(M\) \cite[Cut, lines 173--207]{GL}.  Thus \(b_j\in K^X_j\) permutes \(\Cut_j(\xi)\) and preserves its multiplicities (Definition~\ref{s3-def:cut} and Problem~\ref{s3-pr:stab}).  Take \(b_m=1\).  We use equivariance of evaluation \cite[EdgePairEvaluation, line 988]{GL}: the evaluated pair datum at the translated points is \(\omega^X_{2i}(b_{2i},b_{2i+1})\otimes\omega^X_{2i+1}(b_{2i+1},b_{2i+2})\) applied to \(\ev_i(\xi,y)\).  By Problem~\ref{pr:joint}, \(\ssx\) is fixed by \(\bigotimes_j\omega^X_j(b_j,b_{j+1})\) for all such \(b\).
 
 \section{Denominators and sizes}\label{sec:theorem}
 
@@ -158,7 +176,7 @@ Write \(\cres:=M^{fn_m^2}\) for the \emph{residue count}.
 Since \(q\) is prime to \(N\), the pair evaluation applies with \(n=q\).  Thus for \(0\le i\le\varrho\) and points \(y\) integral away from \(q\), \(\ev_i(\xi,y)\) is a combination of the vectors \(C_i\,\Gl_i(\Heis(t_1)\vac\otimes\Heis(t_2)\vac)\), over \(t_1,t_2\) with \(\bar\pi_Mt_1\), \(\bar\pi_Mt_2\) integral away from \(q\), with denominator \(\#(\Oc_E/\pi_M\Oc_E)^{\mathfrak e_i}\) and size \(1\), with \(C_i\) from the neighbour-lattice evaluation in Section~\ref{sec:neighbour} and \(\mathfrak e_i:=\dim Y_{2i}\dim Y_{2i+1}+\dim Y_{2i+1}\dim Y_{2i+2}+(n_{2i}+n_{2i+2})n_{2i+1}\).
 
 \begin{problem}\label{pr:pair-exponent}
-Substituting \(1,2,3\) for the three \(Y\)-dimensions and for the three \(X\)-ranks in \(\mathfrak e_i\) gives \(16\le4\cdot3^2\).  For the ranks of the proof, \(\mathfrak e_i\le4n_m^2\), so \(\#(\Oc_E/\pi_M\Oc_E)^{\mathfrak e_i}\) divides \(\cres^4\).
+Recall that \(\dim_E X_j=n_j=k+j(t+1)\) with \(k=r+1-m\), and that \(\dim_E Y_j=r+jt\) for \(j<m\) and \(\dim_E Y_m=n_m-1\) (Section~\ref{da-sec:data} and Problem~\ref{da-pr:signs}).  Substituting \(1,2,3\) for the three \(Y\)-dimensions and for the three \(X\)-ranks in \(\mathfrak e_i\) gives \(16\le4\cdot3^2\).  For the ranks of the proof, \(\mathfrak e_i\le4n_m^2\), so \(\#(\Oc_E/\pi_M\Oc_E)^{\mathfrak e_i}\) divides \(\cres^4\).
 \end{problem}
 
 \begin{problem}\label{pr:substitute}
@@ -197,6 +215,8 @@ Let \(c'=2\), \(\cgl=3\), denominator \(4\) and \(r=(\tfrac14,-\tfrac12)\).  App
 \begin{problem}\label{pr:truncate}
 Let \(\mathcal V\) be the set of finite places above the primes dividing \(Mq\), and \(\mathbf 1_{\mathcal V}\mathfrak t:=(\mathbf 1_{\mathcal V}\mathfrak t_j)_j\).  If every \(\bar\pi_M\mathfrak t_j\) is integral away from \(q\), then \(v_j(\mathbf 1_{\mathcal V}\mathfrak t)=v_j(\mathfrak t)\) for every \(j\), so \(\gl(\mathbf 1_{\mathcal V}\mathfrak t)=\gl(\mathfrak t)\).
 \end{problem}
+
+The chain-datum conditions of Definition~\ref{ss-def:chain-datum} concern the support above \(M q\) with \(\bar\pi_M\mathfrak t_j\) integral away from \(q\), coefficients in \(\Oc^{[q]}\), absolute coefficient sum at most \(\cres^{3m}\) at every conjugate when \(q=1\), and invariance of the glued sum under the definite levels with \(b_m=1\).
 
 \begin{problem}\label{pr:chain-datum}
 Let the tame character \(\xi\) be a twist \(\vartheta\), with \(\cgl\) as in Theorem~\ref{thm:tensor}, coefficients \(r_{\vartheta,\mathfrak t}\) for this choice in Theorem~\ref{thm:tensor}, and \(\mathcal V\) as in Problem~\ref{pr:truncate} for \(q=\Nm Q_\vartheta\).  If \(c'\cgl\ne0\), put \(\Psi(\mathfrak t):=\cres^{2m}\sum r_{\vartheta,\mathfrak t'}\) over the \(\mathfrak t'\) with \(\mathbf 1_{\mathcal V}\mathfrak t'=\mathfrak t\); otherwise \(\Psi:=0\).  Then \(\Psi\) is a chain datum for \(\vartheta\); for \(Q_\vartheta=\varnothing\) its size is at most \(\cres^{2m}\cres^{m}=M^{3fmn_m^2}\).

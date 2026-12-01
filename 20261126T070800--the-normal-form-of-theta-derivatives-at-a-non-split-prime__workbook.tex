@@ -3,6 +3,7 @@
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{xr-hyper}
 \usepackage[hidelinks]{hyperref}
+\externaldocument[ec-]{20261124T223000--elliptic-curves-for-the-proof__workbook}
 \externaldocument[ob-]{20261126T040100--spaces-forms-and-twists__workbook}
 \externaldocument[ba-]{20261126T030200--the-bound-is-attained__workbook}
 \externaldocument[pf-]{20261125T013700--pairings-on-a-formal-group-of-height-two__workbook}
@@ -39,24 +40,26 @@
 \refstepcounter{chap}\label{chap}
 
 \paragraph{Prerequisites.}
-Section~\ref{ba-sec:general} gives the normalized CM lattice \(\Lambda\), its half-period \(t\), the constant \(a_1\), and the parameter \(y\).
-Section~\ref{pf-sec:count} defines \(I_p^\circ\), and Chapter~\ref{d1-chap} gives the credit \(\gamma_p\) and the modulus \(\pi_p\).
-Use the coefficient embedding \(\eta\colon\C\to\C_p\) and normalized valuation \(\val\) of Chapter~\ref{ob-chap}.
-A series is integral if its coefficients lie in \(\Op\).
+Use the normalized CM lattice \(\Lambda\) and its half-period \(t\) from Section~\ref{ba-sec:general}.  Read Taylor coefficients through \(\eta\colon\C\to\C_p\), with \(\val p=1\) (Definition~\ref{ob-def:gauge}); a series is integral if its coefficients lie in \(\Op\).
 
 \section{One curve}\label{sec:curve}
 
 Let \(d\equiv 7\pmod 8\) be prime, \(K=\Q(\sqrt{-d})\), and \(\Lambda\) a CM lattice as in Section~\ref{ba-sec:general}, of area \(A_\Lambda\).
-Let \(\sigma_\Lambda\) be the odd theta function with \(\sigma_\Lambda'(0)=1\) for the form \(H_\Lambda(w,z)=(\pi/A_\Lambda)\bar w z\) and multiplier \(1\) on \(2\Lambda\) and \(-1\) elsewhere.
+Let \(\sigma_\Lambda\) be the odd theta function with \(\sigma_\Lambda'(0)=1\) and translation law
+\[
+  \sigma_\Lambda(z+\omega)=\epsilon(\omega)\,
+      \exp(H_\Lambda(\omega,z+\omega/2))\,\sigma_\Lambda(z)
+  \qquad(\omega\in\Lambda),
+\]
+where \(H_\Lambda(w,z)=(\pi/A_\Lambda)\bar w z\) and \(\epsilon(\omega)=1\) on \(2\Lambda\) and \(-1\) elsewhere.  The classical Weierstrass sigma law has the same signs and uses the quasi-period map in the exponent (Problem~\ref{ec-pr:sigma-qp}).
 Write
 \[
   \tth(z):=\exp(-H_\Lambda(t,z))\frac{\sigma_\Lambda(z+t)}{\sigma_\Lambda(t)},
   \qquad g:=-\log\tth,\qquad x(z):=\wp_\Lambda(z+t)-\wp_\Lambda(t).
 \]
-The half-period makes \(\tth\) even.
-The quotient of \(\sigma_\Lambda\) by the Weierstrass sigma function is the exponential of a quadratic, which contributes a constant to \(g''\), so \(g''=g''(0)+x\).
-Read all coefficients through \(\eta\).
-In the integral CM model, \(a_1\) and \(\eta(\sqrt{-d})g''(0)\) are integral, and \(x\) belongs to the ring \(\Op[[y]]\) of integral series in \(y(z)\), which is closed under differentiation by the invariant differential on the Weierstrass model \cite{GL}.
+The half-period makes \(\tth\) even \cite[ThetaSections, lines 162--182]{GL}.
+The quotient of \(\sigma_\Lambda\) by the Weierstrass sigma function is the exponential of a quadratic.  Since \(\sigma'/\sigma\) has derivative \(-\wp_\Lambda\) for Weierstrass sigma (Section~\ref{ec-sec:tori}), \(g''=g''(0)+x\).
+In the integral CM model of Section~\ref{ba-sec:general}, \(a_1^2=12\wp_\Lambda(t)\) and \(y(z)=\tfrac12(\wp_\Lambda'(z+t)-a_1x(z))\).  Here \(a_1\) is integral, \(x\in\Op[[y]]\), and this ring is closed under differentiation by \(y'=1+3x^2-a_1 y\).  We use the input \(\eta(\sqrt{-d})g''(0)\in\Op\) from \cite[LogTheta, line 353]{GL}.
 
 \begin{problem}\label{pr:g-coeff}
 (i) The normalization \(g_2=12\wp_\Lambda(t)^2-4\) gives \(x\equiv z^2\pmod{z^4}\) and
@@ -67,18 +70,18 @@ In the integral CM model, \(a_1\) and \(\eta(\sqrt{-d})g''(0)\) are integral, an
 \end{problem}
 
 Let \(p\) be non-split in \(K\), and write \(\pi_p=p\) at an inert prime and \(\pi_p=\pi_d:=\eta(\sqrt{-d})\) at the ramified prime.
-The one-variable theta expansion \cite{GL} gives \(\varpi\) with \(\val\varpi=1/(p-1)-\gamma_p\), integral series \(\widetilde W,\Ec\) with \(\Ec(0)=0\), and integral coefficients \(\lambda_{ej}\).
-With \(\cv:=\varpi^{p+1}/p\) they satisfy
+The shifts \(I_p^\circ\) are the positive odd integers at an inert prime and all nonnegative integers at \(p=d\) (Section~\ref{pf-sec:count}).  Use the counting scale \(\rho(d,p)=1/(p-1)-\gamma_p\) of Problem~\ref{d1-pr:gamma-sum}.
+
+\emph{One-curve factorization input} \cite[Exponent, line 702]{GL}.  There are \(\varpi\) with \(\val\varpi=\rho(d,p)\), integral series \(\widetilde W,\Ec\) with \(\Ec(0)=0\), and integral coefficients \(\lambda_{ej}\).  With \(\cv:=\varpi^{p+1}/p\) they satisfy
 \[
   \begin{gathered}
     \tth(\varpi z)=\widetilde W(z)\exp(\cv\Ec(z)),\\
     \Ec\equiv\sum_{e\in I_p^\circ}\sum_{j\ge0}\lambda_{ej}(z^{p^e}z)^{p^j}\pmod{\pi_p}.
   \end{gathered}
 \]
-For \(G\in\Op[[y]]\), the rescaled series \(G(\varpi' z)\) is integral whenever \(\val\varpi'\ge\val\varpi\), by the same construction of the scaled parameter.
+For \(G\in\Op[[y]]\), the rescaled series \(G(\varpi' z)\) is integral whenever \(\val\varpi'\ge\val\varpi\), by the scaled-parameter bound \cite[FormalParameter, line 276]{GL}.
 
-At an inert prime, let \(\mathsf T\) be the part of \(y\) in degrees \(1\pmod{p^2-1}\) and \(g_\flat\) the part of \(g\) in degrees \(p+1\pmod{p^2-1}\).
-The construction gives \(\Ec=-\cv^{-1}g_\flat(\varpi z)\) and \(\Ec\equiv\lambda_{10}y_\varpi^{p+1}\pmod p\), where \(y_\varpi:=\mathsf T(\varpi z)/\varpi\) is integral and
+At an inert prime, \(\mathsf T=y_{\mathrm{av}}\) of Problem~\ref{ba-pr:teich-parameter}, the part of \(y\) in degrees \(1\pmod{p^2-1}\).  Write \(g_\flat\) for the part of \(g\) in degrees \(p+1\pmod{p^2-1}\).  The inert input gives \(\Ec=-\cv^{-1}g_\flat(\varpi z)\) and \(\Ec\equiv\lambda_{10}y_\varpi^{p+1}\pmod p\) \cite[Exponent, lines 196 and 420--437]{GL}.  For the scale of Problem~\ref{ba-pr:rescale}, \(y_\varpi:=\mathsf T(\varpi z)/\varpi\) is integral and
 \[
   y_\varpi\equiv\sum_{k\ge0}z^{p^{2k}}\pmod p.
 \]
@@ -92,7 +95,7 @@ with distinct degrees for distinct \((e,j)\).
 \end{problem}
 
 For the leading coefficient we use Liu's calculation \cite[\emph{Integral rescaling of the local exponential}]{Liu}.
-Averaging the integral CM pullbacks \(a^{-1}y(az)\) over \(a^{p^2-1}=1\) gives \(\mathsf T\equiv y\pmod{y^2}\) in \(\Op[[y]]\).
+Problem~\ref{ba-pr:teich-parameter} gives \(\mathsf T\in y+y^2\Op[[y]]\) by averaging the integral pullbacks \(a^{-1}y(az)\), obtained by limits of CM endomorphisms.
 Hence \(\Op[[\mathsf T]]=\Op[[y]]\), and since \(\mathsf T\equiv z\pmod{z^{p^2}}\), both \(x\) and \(x'\) have integral coefficients in degrees below \(p^2\).
 
 \begin{problem}\label{pr:first-coefficient}
@@ -119,7 +122,7 @@ The one-curve factorization, exponent congruence and inert unit condition are \t
 \section*{Hints}
 
 \begin{description}
-\item[\ref{pr:g-coeff}] (i) Use the Weierstrass equation and \(\wp_\Lambda'(t)=0\).  (ii) Differentiate the equation for \(x''\) and use \(g''=g''(0)+x\).  Expand the derivatives of \(\tth=\exp(-g)\) at \(0\) and count the copies of \(g''(0)\) in a term of order \(2j\).
+\item[\ref{pr:g-coeff}] (i) Expand \(\wp_\Lambda'^2=4\wp_\Lambda^3-g_2\wp_\Lambda-g_3\) (Problem~\ref{ec-pr:wp-laurent}) at the half-period.  (ii) Differentiate the equation for \(x''\) and use \(g''=g''(0)+x\).  Expand the derivatives of \(\tth=\exp(-g)\) at \(0\) and count the copies of \(g''(0)\) in a term of order \(2j\).
 \item[\ref{pr:support}] Multiply the even and odd Frobenius powers of \(z\), and recover the indices from the two nonzero base-\(p\) digits.
 \item[\ref{pr:first-coefficient}] Extract \([z^{p-1}](x^j x')'\) using Problem~\ref{pr:g-coeff}.  Reduce the recurrence in the residue field of \(\Op\) and compare \(h_0\) and \(h_{(p-1)/2}\).  For \(\Ec\), use \(g''=g''(0)+x\).
 \item[\ref{pr:jet-ring}] Use \(\tth'=-g'\tth\), \(g''=g''(0)+x\), and \(d=-\eta(\sqrt{-d})^2\).

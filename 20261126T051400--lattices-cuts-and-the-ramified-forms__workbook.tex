@@ -74,7 +74,13 @@ Let \(y\) and \(z'\) be functions on \([U(Y_0)]=U(Y_0)(F)\backslash U(Y_0)(\A)\)
 \[
   \int_{[U(Y_0)]} y(h)\sum_{c\in K_M/\KY0} z'(hc)\,dh=[K_M:\KY0]\int_{[U(Y_0)]}y\,z' .
 \]
-Hence, for every tame \(\xi\), every \(\varphi\in S\) and every form \(z\) on \(Y_1\) as in Problem~\ref{s2-pr:stage},
+For tame \(\xi\), \(\varphi\in S\) and \(z\) as in Problem~\ref{s2-pr:stage}, the transpose \(\Theta^\top_{\xi,1}z\) is \(\KY0\)-fixed, and the sum of the right translates of its conjugate over \(K_M/\KY0\) belongs to \(H(Y_0)\) \cite[PoincareMap, lines 215--246, and SeesawIdentity, lines 358--396]{GL}.  Recall from Definition~\ref{bp-def:poincare} that
+\[
+  \langle\Pc_{g,\lambda}\varphi,y\rangle
+  =\int_{[R_0]}\Wc_{\lambda,\varphi}(r)\,\overline{y(rg)}\,dr
+  \qquad (y\in H(Y_0)).
+\]
+Then
 \[
   \int_{[U(Y_1)]} z\;\Theta_{\xi,1}\Pc_{g,\lambda}\varphi=[\KYo0:K_M]\sum_{c\in K_M/\KY0}\ \int_{R_1(F)\backslash U(Y_1)(\A)}\Wc_1\,z ,
 \]
@@ -91,7 +97,7 @@ Let \(B_j\) be the finite component of the adelic frame of Section~\ref{ob-sec:s
 \end{definition}
 
 \begin{definition}\label{def:graded}
-A lattice is \emph{graded} if it contains the part of each grade of each of its vectors.
+A lattice is \emph{graded} if it contains the part of each grade of each of its vectors.  The definite basis vectors have grade \(0\), and string vector \(f_i\) in a string of length \(s\) has grade \(s-1-2i\) (Definition~\ref{s1-def:degree}).
 \end{definition}
 
 As the frame of \(x\) is orthonormal, \(\Lambda(x)\) is self-dual.  The standard lattice \(\Lambda(1)\) is graded.  At a place \(w\mid\pi_N\), the standard lattice of an odd string is spanned, in the last definite coordinate and the middle string coordinate, by vectors \((1,\epsilon/N)\) and \((0,\epsilon')\) with units \(\epsilon,\epsilon'\).  In the toy \(N=5\), the place has degree one, \(\epsilon=\epsilon'=1\).  In \(\Q_5^2=\Q_5e_1\oplus\Q_5e_2\) call \(e_1\) the definite coordinate and \(e_2\) the string coordinate, and define \(\Lambda^\pm\) as in Definition~\ref{def:lattices} with \(X^\perp=\Q_5e_2\); no form is fixed here.
@@ -112,11 +118,13 @@ A function on \(\Z/25\) invariant under translation by \(5\Z/25\) has Fourier tr
 Let \(\varpi_\xi\) and \(\varpi_M\) be the generator ideles fixed in the proof for the ideals \((\pi_M)\prod_{w\in Q_\xi}w\) and \((\pi_M)\); each has component \(1\) away from the places dividing its ideal.  Define the \emph{idele of the modulus} by \(\uu:=\varpi_\xi/\varpi_M\).  It is a uniformizer at every \(w\in Q_\xi\) and a unit at every other finite place.
 \end{definition}
 
-In this sheet \(\au:=\varpi_W/\bar\varpi_M\), where \(\varpi_W\) is the self-dual scale of the Weil data.  Throughout this paragraph let \(0\le j\le m-2\).  The finite datum of lift \(j+1\) is fixed by the finite Heisenberg translations by \(\varpi_\xi v\) for every integral vector \(v\) in the finite space of maps from \(Y_j\) to \(Y_{j+1}\).  The proof shows: let \(\Wc_{j+1}(g_\infty,x')\ne0\), so that the integrand defining it (Definitions~\ref{s1-def:transfer} and~\ref{s2-def:stage}) is nonzero at some \(r\in R_j(\A)\), and let \(x\) be the finite part of \(r(g_j,y_j)\); if \(r_1\in R_j(\Af)\) and \(r_2\in R_{j+1}(\Af)\) make \(\Lambda(r_1x)\) and \(\Lambda(r_2x')\) graded, then
+In this sheet \(\au:=\varpi_W/\bar\varpi_M\), where \(\varpi_W\) scales the rational string map by \(\varpi_W^{-1}\) in the orthonormal finite frames.  In those coordinates the translation pairing is the self-dual additive character of \(\operatorname{tr}(\bar v^t z)\), with \(\operatorname{tr}\) the matrix trace.  Thus the annihilator of \(\varpi_\xi\) times the integral matrix lattice is \(\bar\varpi_\xi^{-1}\) times that lattice.  If the graded constant term is nonzero, the negative-degree part of the scaled string map agrees with that of a map in this annihilator, giving the factor \(\bar\varpi_\xi/\varpi_W=\bar\uu/\au\) in rational coordinates \cite[Frequency, lines 223--307]{GL}.
+
+Let \(0\le j\le m-2\).  The finite datum of lift \(j+1\) is fixed by translations by \(\varpi_\xi v\) for integral matrices \(v\) \cite[UnfoldingStages, line 977]{GL}.  We use the following support implication \cite[UnfoldingStages, lines 1130--1155]{GL}.  Let \(\Wc_{j+1}(g_\infty,x')\ne0\), so that the integrand defining it (Definitions~\ref{s1-def:transfer} and~\ref{s2-def:stage}) is nonzero at some \(r\in R_j(\A)\), and let \(x\) be the finite part of \(r(g_j,y_j)\); if \(r_1\in R_j(\Af)\) and \(r_2\in R_{j+1}(\Af)\) make \(\Lambda(r_1x)\) and \(\Lambda(r_2x')\) graded, then
 \[
   (\bar\uu/\au)\,\st_{j+1}\Lambda^+_j(r_1x)\subseteq\Lambda^-_{j+1}(r_2x') .
 \]
-For the standard lattices it shows \(\st_{j+1}\Lambda^+_j(1)=\au\,\Lambda^-_{j+1}(1)\).
+For the standard lattices we use \(\st_{j+1}\Lambda^+_j(1)=\au\,\Lambda^-_{j+1}(1)\) \cite[UnfoldingStages, line 1044]{GL}.
 
 \begin{problem}\label{pr:standard}
 Use the string matrices \(J_3=\left(\begin{smallmatrix}0&0&1\\0&-5&0\\1&0&0\end{smallmatrix}\right)\), \(J_2=\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)\) and \(\st_1=\left(\begin{smallmatrix}1&0&0\\0&-5&0\end{smallmatrix}\right)\) of Chapter~\ref{s2-chap} (\(N=5\), string constant \(1\)), and let \(\hat\Oc\) be the integral finite adeles of \(\Q(\mathrm{i})\).  On the first string let \(L^-=\hat\Oc^3\) and \(L^+=\diag(1,\tfrac15,1)\hat\Oc^3\), on the second \(L'=\hat\Oc^2\).  Then \(L^-\) and \(L^+\) are dual for \(J_3\), \(L'\) is self-dual for \(J_2\), and \(\st_1L^+=L'\).
@@ -145,6 +153,8 @@ For \(z=\diag(2,1)\), the scaling of the definite coordinate by a generator of \
 \end{problem}
 
 In general, if \(\Lambda(x)\) is split at \(w\mid\pi_N\), then \(x^{-1}z_wx\), with \(z_w\) acting as a scalar on \(X_j\) and trivially on the string, is integral and \(1\) off \(w,\bar w\).  It belongs to \(\KY{j}\).
+
+For \(w\mid\pi_N\), \(z_w\) is the norm-one scalar supported at \(w,\bar w\) with reduction of order \(N-1\) at \(w\).  Its right translation \(T_w\) satisfies \(\sum_{i=0}^{N-2}T_w^i\varphi=0\) on \(\Sr\) (Section~\ref{ob-sec:source}).  The twist modulus \(\Nm Q_\xi\) is prime to \(MN\) (Section~\ref{ob-sec:twists}).
 
 \begin{problem}\label{pr:shift}
 For \(\mathrm{sh}\,e_k=e_{k+1\bmod 4}\) on \(\C^4\): \((1-\mathrm{sh})e_0=(1,-1,0,0)\) and \((1+\mathrm{sh}+\mathrm{sh}^2+\mathrm{sh}^3)(1-\mathrm{sh})e_0=0\).
@@ -201,7 +211,7 @@ Let \(C\) meet each \(G_0\)-orbit in at most one point, and \(\Cut=G_1\cdot C\).
 \end{problem}
 
 \begin{problem}\label{pr:cut-count}
-If \(0\le j<m\) and \(Q_\xi=\varnothing\), then \(\Cut_j(\xi)\subseteq\KYo j/\KY j\), with \(\mult_j(c)=1\) for every \(c\in\Cut_j(\xi)\), and
+Recall \(\dim_E Y_j=r+jt\) for \(j<m\) (Problem~\ref{da-pr:signs}), \(f=[E:\Q]/2\) (Problem~\ref{da-pr:degree}) and \(\#(\Oc_E/(\pi_M))=M^f\) since \(\pi_M\bar\pi_M=M\) (Definition~\ref{da-def:data}).  If \(0\le j<m\) and \(Q_\xi=\varnothing\), then \(\Cut_j(\xi)\subseteq\KYo j/\KY j\), with \(\mult_j(c)=1\) for every \(c\in\Cut_j(\xi)\), and
 \[
   \#\Cut_j(\xi)\le\#\mathrm{GL}_{r+jt}(\Oc_E/(\pi_M))\le M^{f(r+jt)^2}\le M^{fn_m^2}.
 \]
@@ -211,7 +221,10 @@ If \(0\le j<m\) and \(Q_\xi=\varnothing\), then \(\Cut_j(\xi)\subseteq\KYo j/\KY
 \section{Summing over the cuts}\label{sec:sum}
 
 Fix \(1\le j\le m-1\), and let \(G_0,G_1\) be as in Definition~\ref{def:cut}.  A level \(K'\) here means a subgroup of \(\KYo j\) containing a neighbourhood of the identity.
-We use quotient integration in stages \cite[Ch.~VII, \S2]{Bou}.
+We use quotient integration in stages \cite[Ch.~VII, \S2]{Bou}.  In passing from finite integration to a sum over right \(K'\)-classes, the volume cancels the level index,
+\[
+  [\KYo j:K']\,\operatorname{vol}(K')=\operatorname{vol}(\KYo j).
+\]
 
 \begin{problem}\label{pr:remove}
 Let \(F_\infty\) be a function on \(U(Y_j)_\infty\).  There is \(k(F_\infty)\in\C\) with the following property, for every level \(K'\), every finite \(G_1\)-stable set \(\Cut\) of classes modulo \(K'\), every complex function \(h_1\) on \(U(Y_j)(\Af)/K'\) and every continuous left \(R_j(F)\)-invariant function \(f_1\) on \(U(Y_j)(\A)\), integrable on \(R_j(F)\backslash U(Y_j)(\A)\), with \(\mult(x_f)\ne0\) wherever \(f_1(x)\ne0\).  If \(\int_{[R_j]}f_1(rx)\,dr=[\KYo j:K']\,F_\infty(x_\infty)\,h_1(x_fK')\) whenever \(x_fK'\in\Cut\), then
@@ -220,13 +233,13 @@ Let \(F_\infty\) be a function on \(U(Y_j)_\infty\).  There is \(k(F_\infty)\in\
 \]
 \end{problem}
 
-Problems~\ref{pr:base} and~\ref{pr:remove}, with Problem~\ref{s2-pr:stage} and Problem~\ref{pr:bounds} for the support, give the following by induction.  Fix \(g,\lambda\), a stage \(0\le j\le m-1\), and the grading of \(Y_{j+1}\) used in the stage function.  For every complex function \(F_\infty\) of the tuple of archimedean outer points there is \(c_j(F_\infty)\in\C\) with the following property.  Let \(\xi\) be tame, \(\varphi\in\Sr\), \(z\) a form on \(Y_{j+1}\) as in Problem~\ref{s2-pr:stage}, and \(S_1\) a complex function of the tuple of finite level classes.  Suppose that for every tuple \((g_k,y_k)_k\) with \(y_0\in K_M\) and \(y_m=1\), the integral of \(\Wc_{j+1}z\) over \(R_{j+1}(F)\backslash U(Y_{j+1})(\A)\) equals \(F_\infty((g_k)_k)\,S_1((y_k\KY k)_k)\).  Then the integral of \(z\,\Theta_{\xi,j+1}\cdots\Theta_{\xi,1}\Pc_{g,\lambda}\varphi\) over \([U(Y_{j+1})]\) equals
+At stage \(j+1\), the stage recursion integrates the preceding stage function against the translated graded constant term over \([R_j]\), with the point in outer slot \(j\) (Definition~\ref{s2-def:stage}).  The period against \(z\) is then the period against \(\Theta^\top_{\xi,j+1}z\) at that outer point, with the factor \([\KYo j:\KY j]\) on the integral on stage \(j+1\) (Problem~\ref{s2-pr:stage}).  Problems~\ref{pr:base}, \ref{pr:bounds} and~\ref{pr:remove} give the following by induction.  Fix \(g,\lambda\), a stage \(0\le j\le m-1\), and the grading of \(Y_{j+1}\) used in the stage function.  For every complex function \(F_\infty\) of the tuple of archimedean outer points there is \(c_j(F_\infty)\in\C\) with the following property.  Let \(\xi\) be tame, \(\varphi\in\Sr\), \(z\) a form on \(Y_{j+1}\) as in Problem~\ref{s2-pr:stage}, and \(S_1\) a complex function of the tuple of finite level classes.  Suppose that for every tuple \((g_k,y_k)_k\) with \(y_0\in K_M\) and \(y_m=1\), the integral of \(\Wc_{j+1}z\) over \(R_{j+1}(F)\backslash U(Y_{j+1})(\A)\) equals \(F_\infty((g_k)_k)\,S_1((y_k\KY k)_k)\).  Then the integral of \(z\,\Theta_{\xi,j+1}\cdots\Theta_{\xi,1}\Pc_{g,\lambda}\varphi\) over \([U(Y_{j+1})]\) equals
 \[
   c_j(F_\infty)\sum_{c_0\in\Cut_0(\xi),\dots,c_j\in\Cut_j(\xi)}\frac{S_1(c_0,\dots,c_j,1,1,\dots)}{\prod_{k=0}^j\mult_k(c_k)} ,
 \]
 where each \(1\) denotes the identity class at its stage.
 
-For interlacing highest weights, restriction from \(U(n+1)\) to \(U(n)\) has multiplicity one \cite[Thm.~8.1.1]{GW}; \emph{Status}: classical.  For the weights and integral Weyl modules of \(X_m,Y_m\), the proof fixes an integer matrix whose complex span is the space of intertwiners for the block embedding.
+For interlacing highest weights, restriction from \(U(n+1)\) to \(U(n)\) has multiplicity one \cite[Thm.~8.1.1]{GW}; \emph{Status}: classical.  For the weights and integral Weyl modules of \(X_m,Y_m\), the proof fixes an integer matrix whose complex span is the space of intertwiners for the block embedding \cite[Columns, line 747]{GL}.  The restriction \(\res\) evaluates at \(\diag(h,1)\), applies the integral branching map and multiplies by the fixed scalar \(b_N\) (Definition~\ref{ss-def:composite}).
 
 \begin{problem}\label{pr:top}
 Let \(l\) be a linear form on the value space of the algebraic forms on \(X_m\) of the prescribed weight.  There is \(c(l)\in\C\) with the following property, for every such form \(\psi\) and every \(h'\) with \(h'(g_\infty,x)=\langle v^+,\rho(g_\infty^{-1})P'(x)\rangle\) for an algebraic form \(P'\) on \(Y_m\) of the weight of the lower chain.  Identify \(Y_m\) with the complement of the last basis vector of \(X_m\).  If \(F'(k)\) is the coefficient \(l(h_\infty^{-1}\psi(h_f))\) of \(\psi\) at \(l\) (Section~\ref{s2-sec:induction}), evaluated at \(h=\diag(k,1)\), for every \(k\in U(Y_m)(\A)\), then
@@ -244,7 +257,7 @@ Define the \emph{seesaw tensor} of a tame character \(\xi\) by
 with \(c_m:=1\), in the order of Chapter~\ref{s2-chap}; the evaluated data do not depend on the representatives of the classes.
 \end{definition}
 
-In the proof \(\Theta^\top_{\xi,j+1}\) preserves the forms of Problem~\ref{s2-pr:stage}, and both sides below have the shape of \(h'\) in Problem~\ref{pr:top}, where pairing with such \(h'\) is nondegenerate.  So Problems~\ref{pr:base}, \ref{pr:bounds}, \ref{pr:remove} and~\ref{pr:top}, with Theorem~\ref{s2-thm:two-lifts} and the facts quoted, prove the following.
+At the top, with \(y_m=1\), Theorem~\ref{s2-thm:two-lifts} identifies \(\Wc_m(h(g_m,1))\) with the coefficient at \(l\) of the definite chain on \(\phi^\ev_\varrho(\xi,y)\otimes\dots\otimes\phi^\ev_0(\xi,y)\), evaluated at \(\diag(h,1)\); \(l\) depends on \(\lambda\) and the archimedean outer points.  In the cut sum take \(F_\infty((g_k)_k)=c(l)\) from Problem~\ref{pr:top}, and \(S_1((y_k\KY k)_k)\) the pairing against \(h'\) of the restriction of that definite chain.  The fixed scalar \(c_{m-1}(F_\infty)\) is independent of \(\xi,\varphi,h'\).  The proof uses that the transpose preserves conjugate type and that these pairings detect the automorphic forms on \(Y_m\) \cite[SeesawIdentity, lines 173 and 540--580]{GL}.
 
 \begin{theorem}\label{thm:proportional}
 Let \(\lambda\) be a linear form on the values of source forms and \(g\) a point of the archimedean unitary group of \(Y_0\).  There is \(c'\in\C\), possibly zero, such that for every tame character \(\xi\) and every \(\varphi\in\Sr\)
@@ -265,7 +278,7 @@ The inputs taken as given are the one-lift inclusion and the image of the standa
 
 \subsection*{\S\ref{sec:first}}
 \begin{description}
-\item[\ref{pr:base}] Then use the transpose relation, the definition of \(\Pc_{g,\lambda}\) and Problem~\ref{s2-pr:stage}; \(\Theta^\top_{\xi,1}z\) is \(\KY0\)-fixed and the \(K_M\)-trace of its conjugate lies in \(H(Y_0)\).
+\item[\ref{pr:base}] Then use the transpose relation, the definition of \(\Pc_{g,\lambda}\) and Problem~\ref{s2-pr:stage}.
 \end{description}
 
 \subsection*{\S\ref{sec:lattices}}
@@ -285,7 +298,7 @@ The inputs taken as given are the one-lift inclusion and the image of the standa
 \item[\ref{pr:toy-cut}] \(H\) is transitive on \(H/H_0\).
 \item[\ref{pr:stab}] The classes counted at \(c\) form a \(\Stab_c\)-orbit in \(G_0/G_1\).
 \item[\ref{pr:mult-dvd}] (a) Cauchy's theorem.  (b) \(u^p\equiv1\pmod{p^2}\).  (c) At a selected class \(c\), \([\Stab_c:\Stab_c\cap G_1]<\infty\); let \(\Stab_c\) act on \(\Stab_c/(\Stab_c\cap G_1)\); Problem~\ref{pr:stab}.
-\item[\ref{pr:cut-count}] Use Definition~\ref{def:cut} and reduce integral representatives modulo \(\pi_M\), using the rank in Problem~\ref{da-pr:signs} and \(\#\Oc_E/(\pi_M)=M^f\).
+\item[\ref{pr:cut-count}] Use Definition~\ref{def:cut} and reduce integral representatives modulo \(\pi_M\), in the finite frame.
 \end{description}
 
 \subsection*{\S\ref{sec:sum}}

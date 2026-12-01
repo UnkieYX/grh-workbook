@@ -55,13 +55,13 @@ Hermitian lattices over the integers of a CM field, finite adeles, the different
 A quantity is fixed if it depends only on \(q_0\) and \(d\) and on any additional parameters declared fixed in a statement.  We write \(A \ll B\) or \(A = O(B)\) if \(\lvert A\rvert \le c\lvert B\rvert\) for a fixed \(c>0\), \(A\asymp B\) if \(A\ll B\) and \(B\ll A\), and \(x\ggg 1\) if \(x\) is sufficiently large in terms of the fixed parameters.
 
 \medskip
-For data with \(x\ggg 1\), write \(U=fa\log^3 b\) as in Section~\ref{da-sec:amounts}.  We show that the \(4^{-f}e^U\)-short source forms span \(S\), the starting point for input~1 of Theorem~\ref{ta-thm:A}.  Why should short forms span at all?  If the group \(\Gamma\) of rational unitary matrices acts freely on the cosets \(gK\) of the level \(K\), the values of a form at class representatives may be prescribed arbitrarily.  It is then enough to find, at each representative \(g\), a basis of the Weyl module consisting of vectors that are integral at \(g\) and short at every conjugate.
+For data with \(x\ggg 1\), write \(U=fa\log^3 b\) as in Section~\ref{da-sec:amounts}.  By Section~\ref{ta-sec:theorem-a}, a \(Z\)-short form is integral at every \(p\)-adic embedding and has pointwise Weyl squared norms at most \(Z\) at every conjugate.  We show that the \(4^{-f}e^U\)-short source forms span \(S\), reserving a factor of \(4\) for each of the \(f\) ramification differences in Problem~\ref{ta-pr:ramify-short}.  Why should short forms span at all?  If the group \(\Gamma\) of rational unitary matrices acts freely on the cosets \(gK\) of the level \(K\), the values of a form at class representatives may be prescribed arbitrarily.  It is then enough to find, at each representative \(g\), a basis of the Weyl module consisting of vectors that are integral at \(g\) and short at every conjugate.
 
 \section{Free levels}\label{sec:free}
 
 Let \(E\) be a CM field with a CM type, \(f\) its number of infinite places \(\tau\), \(\Phi_\tau\) the chosen embeddings, \(z\mapsto\bar z\) complex conjugation, \(\Oh\) the integral finite adeles.  For \(n\ge1\), \(G_f\) is the finite adelic unitary group of the standard definite form \(\sum_i\bar x_iy_i\) on \(E^n\), \(\Gamma\) its group of rational points, and \(\Ko = G_f\cap\mathrm{GL}_n(\Oh)\) the stabilizer of \(\Oh^n\), as in Section~\ref{ob-sec:spaces}.  A \emph{level} is a subgroup \(K\subseteq\Ko\) containing a neighbourhood of the identity; its \emph{classes} are the finitely many double cosets \(\Gamma gK\).  For a nonzero ideal \(\mathfrak a\) of \(\Oc_E\), \(\Ko(\mathfrak a)\) consists of the elements of \(\Ko\) that reduce to \(1\) modulo \(\mathfrak a\).
 
-A \emph{weight} \(\kappa=(\kappa_\tau)\) is a dominant weight \(\kappa_{\tau,1}\ge\dots\ge\kappa_{\tau,n}\) of \(\mathrm{GL}_n\) at each \(\tau\).  Write \(\lvert\kappa\rvert_{<n}:=\sum_\tau\sum_i(\kappa_{\tau,i}-\kappa_{\tau,n})\).  Its Weyl module \(W_\kappa\) carries the action \(\rho_\kappa\) of \(\prod_\tau\mathrm{GL}_n\), the gauge of Definition~\ref{ob-def:gauge}, and the Weyl squared norm \(\lvert\cdot\rvert^2\), invariant under \(\prod_\tau U(n)\).  A form of weight \(\kappa\) and level \(K\) is a function \(F\colon G_f\to W_\kappa\) with \(F(\gamma gk)=\gamma F(g)\) for \(\gamma\in\Gamma\), \(k\in K\), where \(\gamma\) acts by \(\rho_\kappa((\Phi_\tau(\bar\gamma))_\tau)\), with conjugation and each embedding applied entrywise, as for the source forms (Section~\ref{ob-sec:source}).
+A \emph{weight} \(\kappa=(\kappa_\tau)\) is a dominant weight \(\kappa_{\tau,1}\ge\dots\ge\kappa_{\tau,n}\) of \(\mathrm{GL}_n\) at each \(\tau\).  Write \(\lvert\kappa\rvert_{<n}:=\sum_\tau\sum_i(\kappa_{\tau,i}-\kappa_{\tau,n})\).  Its Weyl module \(W_\kappa\) carries the action \(\rho_\kappa\) of \(\prod_\tau\mathrm{GL}_n\), the gauge \(\lVert v\rVert_{g,\eta}=\lVert g^{-1}\cdot\eta(v)\rVert_\infty\), with the local action of Definition~\ref{ob-def:gauge}, and the Weyl squared norm \(\lvert\cdot\rvert^2\), invariant under \(\prod_\tau U(n)\).  A form of weight \(\kappa\) and level \(K\) is a function \(F\colon G_f\to W_\kappa\) with \(F(\gamma gk)=\gamma F(g)\) for \(\gamma\in\Gamma\), \(k\in K\), where \(\gamma\) acts by \(\rho_\kappa((\Phi_\tau(\bar\gamma))_\tau)\), with conjugation and each embedding applied entrywise, as for the source forms (Section~\ref{ob-sec:source}).
 
 \begin{definition}\label{def:free}
 A level \(K\) is \emph{free} if \(\Gamma\cap gKg^{-1}=\{1\}\) for every \(g\in G_f\).
@@ -70,6 +70,8 @@ A level \(K\) is \emph{free} if \(\Gamma\cap gKg^{-1}=\{1\}\) for every \(g\in G
 \begin{problem}\label{pr:units}
 \(U(2)(\Z[i])\) consists of the \(32\) monomial matrices whose nonzero entries belong to \(\{\pm1,\pm i\}\); \(16\) of them are \(\equiv1\bmod(1+i)\), and only \(1\) is \(\equiv1\bmod(2+i)\).  Hence on \(\Z[i]^2\) the level \(\Ko(1+i)\) is not free and \(\Ko(2+i)\) is free.
 \end{problem}
+
+The source and final levels both impose identity reduction at every chosen place (Section~\ref{ob-sec:source} and Definition~\ref{ob-def:final-level}).  In Problem~\ref{m5-pr:one-place-free}, the coset stabilizers are finite and the local identity kernel \(1+pM_n(\Z_p)\) at a chosen place over the odd split prime \(p\) is torsion-free.
 
 \begin{problem}\label{pr:free}
 For the data, a level on a standard definite space is free if its elements reduce to \(1\) at one chosen place.  In particular, the level of the source forms and the levels of the targets of the lower chains are free.
@@ -91,10 +93,10 @@ At a free level the sum defining \(\varphi_{x,v}(y)\) has at most one term; \(\v
 At the level \(\Ko\) of \(\Z[i]^2\) (not free), write \(\Sym^d\) as forms of degree \(d\) in \(e_1,e_2\).  Then \(\sum_\gamma\gamma^{-1}e_1^4=16(e_1^4+e_2^4)\) and \(\sum_\gamma\gamma^{-1}e_1^2=0\), the sums over \(U(2)(\Z[i])\).  The forms of level \(\Ko\) and weight \(\Sym^4\) form a line, and those of weight \(\Sym^2\) are \(0\).
 \end{problem}
 
-For forms \(F,F'\) of the same weight and level \(K\) put \(\langle F,F'\rangle:=\sum_c\#(\Gamma\cap g_cKg_c^{-1})^{-1}\langle F(g_c),F'(g_c)\rangle_W\), with the Weyl inner product, conjugate-linear in the first argument.  We use one fact read from the proof \cite{GL}: if \(u\) has gauge at most \(1\) at \(g\) for \(\eta\circ(z\mapsto\bar z)\) and \(v\) has gauge at most \(1\) at \(g\) for \(\eta\), then \(\lvert\eta\langle u,v\rangle_W\rvert\le1\).  \emph{Status}: read from the proof; not proved here.
+For forms \(F,F'\) of the same weight and level \(K\) put \(\langle F,F'\rangle:=\sum_c\#(\Gamma\cap g_cKg_c^{-1})^{-1}\langle F(g_c),F'(g_c)\rangle_W\), with the Weyl inner product, conjugate-linear in the first argument.  We use the following pairing bound from \cite[PAdicGauge, \texttt{gramForm\_mem\_embValRing}]{GL}.  If \(u\) has gauge at most \(1\) at \(g\) for \(\eta\circ(z\mapsto\bar z)\) and \(v\) has gauge at most \(1\) at \(g\) for \(\eta\), then \(\lvert\eta\langle u,v\rangle_W\rvert_p\le1\).
 
 \begin{problem}\label{pr:pairing}
-At a free level, \(\langle F,F'\rangle=\sum_c\langle F(g_c),F'(g_c)\rangle_W\).  For a field isomorphism \(\iota\colon\C\to\overline{\Q}_\ell\), write \(\bar\iota(z)=\iota(\bar z)\) and \(\Oc_\iota=\{z\in\C:\lvert\iota(z)\rvert_\ell\le1\}\) as in Sections~\ref{sd-sec:heights} and~\ref{sd-sec:index}.  If \(F\) is integral at \(\bar\iota\) and \(F'\) at \(\iota\), then \(\langle F,F'\rangle\in\Oc_\iota\).  The same conclusions hold for two forms transforming on the right under the same character \(\chi\) of \(K\) with \(\lvert\chi\rvert=1\).  Hence the target lattice satisfies the pairing condition of a twisted lattice (Chapter~\ref{at-chap}, Section~\ref{at-sec:toy}).
+At a free level, \(\langle F,F'\rangle=\sum_c\langle F(g_c),F'(g_c)\rangle_W\).  For a field isomorphism \(\iota\colon\C\to\overline{\Q}_\ell\), write \(\bar\iota(z)=\iota(\bar z)\) and \(\Oc_\iota=\{z\in\C:\lvert\iota(z)\rvert_\ell\le1\}\) as in Sections~\ref{sd-sec:heights} and~\ref{sd-sec:index}.  If \(F\) is integral at \(\bar\iota\) and \(F'\) at \(\iota\), then \(\langle F,F'\rangle\in\Oc_\iota\).  The same conclusions hold for two forms transforming on the right under the same character \(\chi\) of \(K\) with \(\lvert\chi\rvert=1\).  For the target lattice of Definition~\ref{ob-def:target-lattice}, this gives the mixed pairing condition of Section~\ref{at-sec:toy}.  For \(u,v\in T\) and an \(m\)-fold twist \(\vartheta\) of level prime to \(\ell\), \(\langle\Theta_\vartheta u,\Theta_\vartheta v\rangle\in\Oc_\iota\) whenever the lifted forms are integral at \(\bar\iota\) and \(\iota\), respectively.
 \end{problem}
 
 \section{Short bases}\label{sec:short}
@@ -143,7 +145,7 @@ Let \(\B=\B(g)\), \(A=g^{-1}\B\), and let \(\mathsf X\in M_n(E)\) have \(A^{-1}-
 For \(C\ge0\), at most \((1+2C)^{2f}\) algebraic integers of \(E\) have all conjugates of absolute value at most \(C\).
 \end{problem}
 
-Problems~\ref{pr:short-basis}--\ref{pr:count-integers} prove the following.
+The full-level count bounds class sums from pointwise bounds once one allows for the index of the smaller level.  Problems~\ref{pr:short-basis}--\ref{pr:count-integers} give the count.
 
 \begin{theorem}\label{thm:class-count}
 Let \(E\) be a CM field with \(f\) infinite places, \(N'\) a positive integer in its different, and \(\csb=6N'(fn)^2\).  The standard definite space of rank \(n\) has at most \((1+2\csb^3)^{4fn^2}\) classes \(\Gamma\backslash G_f/\Ko\).
@@ -170,7 +172,12 @@ The vectors \(\fl_\kappa(y)\), with all entries of all \(y_\tau\) roots of unity
 \end{problem}
 
 \begin{problem}\label{pr:eval-short}
-Fix short bases, and read \(\mathsf X^{(\tau)}\) with \(j\) the identity.  For \(\tau\) let \(\B_\tau:=\B(g^{\kappa_{\tau,n}})\) be the short basis at the point \(g^{\kappa_{\tau,n}}\in G_f\) (not a power of \(\B(g)\)).  For \(y\) with root-of-unity entries put \(v_y:=\prod_\tau\det(\B_\tau^{(\tau)})\cdot\fl_\kappa\bigl((\B(g)^{(\tau)}y_\tau)_\tau\bigr)\).
+Fix short bases.  For \(\tau\) let \(\B_\tau:=\B(g^{\kappa_{\tau,n}})\) be the short basis at the point \(g^{\kappa_{\tau,n}}\in G_f\) (not a power of \(\B(g)\)).  For \(j=\eta\colon\C\to\C_p\) the determinant twist in \(g^{-1}\) gives the local identity
+\[
+  \det(g^{(\tau)})^{-\kappa_{\tau,n}}\det(\B_\tau^{(\tau)})
+  =\det\bigl((g^{-\kappa_{\tau,n}}\B_\tau)^{(\tau)}\bigr).
+\]
+For \(y\) with root-of-unity entries use \(j=\mathrm{id}_{\C}\) to define \(v_y:=\prod_\tau\det(\B_\tau^{(\tau)})\cdot\fl_\kappa\bigl((\B(g)^{(\tau)}y_\tau)_\tau\bigr)\).
 \begin{enumerate}
 \item[(a)] \(v_y\) has gauge at most \(1\) at \(g\) for every \(\eta\colon\C\to\C_p\) and every \(p\).
 \item[(b)] \(\lvert\sigma v_y\rvert^2\le\csb^{6(nf+\lvert\kappa\rvert_{<n})}\) for every \(\sigma\in\Aut(\C)\).
@@ -178,6 +185,8 @@ Fix short bases, and read \(\mathsf X^{(\tau)}\) with \(j\) the identity.  For \
 \end{problem}
 
 If \(E\subseteq\Q(\zeta_n)\), then \(n\in\mathfrak D_E\) by the formula for the cyclotomic different \cite[Ex.~2.8(b)]{Wa} and transitivity of the different in towers \cite[Ch.~III, \S2]{Ne}.
+
+For the data \(q_1,f\ll x^{11}\log x\) and \(k\ll x^5\) (Problems~\ref{da-pr:T} and~\ref{da-pr:m-big}), while \(a=xb\) and \(\log b\gg\log x\) by Definition~\ref{da-def:data}.
 
 \begin{problem}\label{pr:data-bound}
 For the data, \(N'=q_1d\) lies in the different of \(E\).  With \(n=k\),
@@ -225,7 +234,7 @@ The inputs taken as given are transference, the integral basis of products of mi
 \subsection*{\S\ref{sec:eval}}
 \begin{description}
 \item[\ref{pr:eval-span}] Which polynomial corresponds to a linear functional that annihilates all these evaluations?
-\item[\ref{pr:eval-short}] (a) At \(\eta\), compare the determinant factor with that of the integral matrix \(g^{-\kappa_{\tau,n}}\B_\tau\) under the same embedding.  (b) After applying \(\sigma\), use Hadamard's inequality on the determinants and a QR decomposition of each \(z_\tau=\sigma(\B(g)^{(\tau)}y_\tau)\).  If \(z_\tau=Q_\tau R_\tau\) with \(Q_\tau\) unitary and \(R_\tau\) upper triangular, which flag minors of \(R_\tau\) can be nonzero?
+\item[\ref{pr:eval-short}] (a) Use the gauge formula and Definition~\ref{def:short-basis}.  (b) After applying \(\sigma\), use Hadamard's inequality on the determinants and a QR decomposition of each \(z_\tau=\sigma(\B(g)^{(\tau)}y_\tau)\).  If \(z_\tau=Q_\tau R_\tau\) with \(Q_\tau\) unitary and \(R_\tau\) upper triangular, which flag minors of \(R_\tau\) can be nonzero?
 \item[\ref{pr:data-bound}] Use Problem~\ref{da-pr:rd} for the cyclotomic containment.  For the logarithmic estimate use Problem~\ref{da-pr:T} and the ranks and scales of Section~\ref{da-sec:data}.
 \end{description}
 

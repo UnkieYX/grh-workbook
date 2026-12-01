@@ -8,6 +8,7 @@
 \externaldocument[hn-]{20261125T013500--hecke-nondegeneracy-on-the-tree__workbook}
 \externaldocument[sd-]{20261125T000000--slope-method__workbook}
 \externaldocument[da-]{20261126T030300--the-data__workbook}
+\externaldocument[s4-]{20261126T051500--the-seesaw-tensor-translated-vacua-gluing-and-the-unit__workbook}
 \externaldocument[ss-]{20261126T030400--the-seesaw-identity__workbook}
 \externaldocument[ta-]{20261126T030600--theorem-a-short-forms__workbook}
 \externaldocument[ob-]{20261126T040100--spaces-forms-and-twists__workbook}
@@ -72,7 +73,7 @@ For the application to Theorem~A, we show that for every prime \(p\) and every r
 
 \section{The gain at a prime}\label{sec:gain}
 
-We use \(q_0\), \(d\), \(K\), \(\chi_K\), \(q_1\), \(E\), \(\Phi\), \(f\), \([\nu]\) for \(\nu\) prime to \(q_1\), the partner \([-n]\sigma\) for \(n\) prime to \(q_1\), \(\Phi_a\), \(\Phi_b\), the weight \(\kappa\) and \(\sfin\) as in Chapter~\ref{da-chap}; recall that \(a/x_1 \le \kappa(\sigma) \le b \le a\) and that \(q_1\) is \(q_0\) times a product of powers of \(2\) and \(3\).
+We use \(q_0\), \(d\), \(K\), \(\chi_K\), \(q_1\), \(E\), \(\Phi\), \(f\), \([\nu]\) for \(\nu\) prime to \(q_1\), the partner \([-n]\sigma\) for \(n\) prime to \(q_1\), \(\Phi_a\), \(\Phi_b\), the weight \(\kappa\) and \(\sfin\) as in Chapter~\ref{da-chap}; recall that \(a/x_1 \le \kappa(\sigma) \le b \le a\), that \(\Phi_a=\mathrm{cl}_{q_0}^{-1}(1)\) (Section~\ref{da-sec:field}), and that \(q_1\) is \(q_0\) times a product of powers of \(2\) and \(3\).  The parameters satisfy \(d\equiv q_0/2-1\pmod{q_0}\) (Definition~\ref{da-def:parameters}).
 
 \begin{problem}\label{pr:qone-split}
 Every prime dividing \(q_1\) splits in \(K\).  Hence a prime \(p\) with \(\chi_K(p) \ne 1\) is prime to \(q_1\), and \([-p^e]\) is the place of the class of \(-p^e\).
@@ -84,15 +85,22 @@ For a prime \(p\), let \(c_p = 1/2\) if \(p = d\) and \(c_p = 1\) otherwise, and
   \qquad
   \gain(p) = m\Bigl(\sum_{\tau \in \Phi_a} \sfp(a, \tau) + k \sum_{\sigma \in \Phi} \sfp(\kappa(\sigma), \sigma)\Bigr) .
 \]
-The first sum records the \(a\) columns of height one at each \(a\)-place; the second counts the local term at \(\kappa(\sigma)\) with multiplicity \(k\) at every place.
+The first sum records the \(a\) columns of height one at each \(a\)-place (Definition~\ref{ob-def:diagram}); the second counts the local term at \(\kappa(\sigma)\) with multiplicity \(k\) at every place.
 
 \begin{problem}\label{pr:shape}
-Let \(p \ne d\) be inert in \(K\), \(\tau \in \Phi_a\), and suppose that \(\kappa([-p^e]\tau) = w\) for every positive odd integer \(e\).  Then \(\sfp(a, \tau) = \sum_{e \ge 1,\ e\ \mathrm{odd}} (a/p^e - w)_+\), the first sum of Theorem~\ref{ip-thm:main} without the integer parts.  Evaluated at \(p = 13\), \(a = 13^4\) and \(w = 1\), the sum is \(2208\).
+Let \(p \ne d\) be inert in \(K\), \(\tau \in \Phi_a\), and suppose that \(\kappa([-p^e]\tau) = w\) for every positive odd integer \(e\).  Then \(\sfp(a, \tau) = \sum_{e \ge 1,\ e\ \mathrm{odd}} (a/p^e - w)_+\), the version of \(\sum_{e\ge1,\ e\ \mathrm{odd}}(\lfloor a/p^e\rfloor-w)_+\) from Theorem~\ref{ip-thm:main} with \(a/p^e\) in place of its floor.  Evaluated at \(p = 13\), \(a = 13^4\) and \(w = 1\), the sum is \(2208\).
 \end{problem}
 
 \begin{problem}\label{pr:gain-zero}
 \(\gain(p) = 0\) if \(\chi_K(p) = 1\) or \(p \ge x_1\).
 \end{problem}
+
+Recall from Section~\ref{da-sec:amounts} that
+\[
+  \sfin(y,\sigma)=\sum_{\substack{n\le a\\(n,q_1)=1}}\Lambda(n)(1-\chi_K(n))
+    \Bigl(\frac{y}{n}-\kappa([-n]\sigma)\Bigr)_+ ,
+\]
+where \(\Lambda\) is the von Mangoldt function.
 
 \begin{problem}\label{pr:part-at-p}
 Let \(p\) be prime and \(y \le a\).  The terms of \(\sfin(y, \sigma)\) indexed by powers of \(p\) add up to \(2\, \sfp(y, \sigma) \log p\).
@@ -140,10 +148,10 @@ So at an exceptional prime the local loss allowance need not cover the collision
 Fix a prime \(p\) and a ring map \(\eta\colon \C \to \C_p\); \(\Oc_\eta\) is the ring of Chapter~\ref{ob-chap}.
 
 \begin{definition}\label{def:gauge}
-The \emph{gauge} \(\lVert\omega\rVert_g\) of a Weyl vector \(\omega\) at a point \(g\) of the finite adelic group, and the phrases ``a form has \emph{valuation at least \(c\)}'' and ``a form is \emph{integral}'', at \(p\) and \(\eta\), are those of Definition~\ref{ob-def:gauge}.
+The \emph{gauge} \(\lVert\omega\rVert_g\) of a Weyl vector \(\omega\) is the coordinate sup norm of \(g^{-1}\cdot\eta(\omega)\) in the Weyl action of Definition~\ref{ob-def:gauge}.  A form has valuation at least \(c\) if its gauge is at most \(p^{-c}\) at every \(g\), and is integral if it has valuation at least \(0\).
 \end{definition}
 
-With \(S \supseteq S_\ram\) the source forms and the ramified ones (Chapter~\ref{ob-chap}), let \(S_\eta \subseteq S\) be the \(\Oc_\eta\)-module of integral source forms and \(S_{\ram,\eta} = S_\eta \cap S_\ram\).
+Let \(S_\eta\subseteq S\) be the \(\Oc_\eta\)-module of integral source forms on \(X_0\) and \(S_{\ram,\eta}=S_\eta\cap S_\ram\), where \(S_\ram\) is defined by \(\sum_{i=0}^{N-2}T_w^i\varphi=0\) for each \(w\mid\pi_N\) (Section~\ref{ob-sec:source}).  A twist \(\vartheta\) is a tame character with nontrivial local characters precisely on \(Q_\vartheta\), with \(\Nm Q_\vartheta\) prime to \(MN\) (Section~\ref{ob-sec:twists}).
 
 The translations \(\mathfrak t = (\mathfrak t_j)_{j \ge 0} \in \Tc\) and the translated vacua \(v_j(\mathfrak t)\) are those of Definition~\ref{ss-def:definite}.
 
@@ -155,7 +163,7 @@ For a twist \(\vartheta\), a finitely supported \(\Psi\colon \Tc \to \C\) is a \
 For a tame character \(\xi\) and a finitely supported \(\Psi\colon\Tc\to\C\), the \emph{restricted chain} is \(R_{\xi,\Psi}:=\mathrm{res}\circ\bigl(\sum_{\mathfrak t}\Psi(\mathfrak t)\,\Theta^{\mathfrak t}_{m-1}\cdots\Theta^{\mathfrak t}_0\bigr)\) on \(S\), where \(\Theta^{\mathfrak t}_j\) is the definite lift from \(X_j\) to \(X_{j+1}\) of Definition~\ref{ss-def:definite}, built from \(\xi\) with datum \(v_j(\mathfrak t)\), and \(\mathrm{res}\) is the restriction to \(Y_m\) of Definition~\ref{ss-def:composite}.  We use this map for a twist \(\vartheta\) and a weak chain datum for \(\vartheta\).  In this chapter and in Chapters~\ref{d2-chap}, \ref{d3-chap}, \ref{d5-chap} and~\ref{d6-chap}, the lift from \(X_j\) to \(X_{j+1}\) carries its source index \(j\ge0\).  The chain uses \(0\le j<m\), corresponding to lifts \(1,\dots,m\) of Chapter~\ref{ss-chap}.
 \end{definition}
 
-The proof supplies the following expansion \cite{GL}.  We use it to estimate valuations away from \(N\).
+A chain datum has coefficients integral away from \(\Nm Q_\vartheta\), translations supported over \(M\Nm Q_\vartheta\) with \(\bar\pi_M\mathfrak t_j\) integral away from \(\Nm Q_\vartheta\), and a glued sum fixed by the definite levels (Definition~\ref{ss-def:chain-datum}, which also bounds the coefficient sum for the trivial twist).  Since \(N\) is prime to this support, \(\mathrm{gl}(\mathfrak t)=\sum_y\mathrm{pl}(\mathfrak t+\mathfrak g_y)\), with gluing shifts \(\mathfrak g_y\) supported above \(N\) and \(\mathrm{pl}\) the product of ordinary translated vacua (Definition~\ref{s4-def:plain} and the expansion following it).  We use the resulting chain expansion as an input \cite[ChainDatumExpansion, line 357]{GL}.
 
 \begin{theorem}\label{thm:plain}
 For every twist \(\vartheta\) and every chain datum \(\Psi\) for \(\vartheta\) there is a weak chain datum \(\Psi'\) for \(\vartheta\) with \(B_{\vartheta,\Psi}\varphi = R_{\vartheta,\Psi'}\varphi\) for all \(\varphi \in S\).
@@ -170,7 +178,7 @@ We use three inputs.  In~(i) and~(ii), let \(\Psi'\) be a weak chain datum for \
   \Dc_j(\Phi') \ge \frac{\gain(p)}{m} - C_p(\Phi') + c_p\, \#(\Phi_a \cap \Phi')\,\frac{a}{x_1} - \frac{fa(\log b)^2}{mp} .
 \]
 \end{enumerate}
-Inputs~(i) and~(ii) are read from the proof.  Chapter~\ref{d2-chap} proves the first part of~(iii) from statements (II)--(IV) of Section~\ref{d2-sec:kernel} and the bound on jets along products of minors, Theorem~\ref{pf-thm:count}, applied to the jet series of a standard datum.  It proves the second part by comparing the predicted divisibility of the diagram of the lift with the prime sums that define \(\gain(p)\).  The stage bound credits each erased box with \(\gamma_p := c_p\sum_{e \in I_p} p^{-e}\), which is \(p/(p^2 - 1)\) at an inert prime and \(1/(2d - 2)\) at \(p = d\) (Problem~\ref{d1-pr:gamma-sum}).  A prime \(p < x_1\) divides neither \(M\) nor \(N\), since \(p_0, p_1 \ge b^{10}\) and \(N > M\) (Chapter~\ref{da-chap}).
+Inputs~(i) and~(ii) are read from \cite[LocalDivisibility, lines 146--172, and ChainValuation, line 174]{GL}.  Chapter~\ref{d2-chap} proves the first part of~(iii) from statements (II)--(IV) of Section~\ref{d2-sec:kernel} and the bound on jets along products of minors, Theorem~\ref{pf-thm:count}, applied to the jet series of a standard datum.  It proves the second part by comparing the predicted divisibility of the diagram of the lift with the prime sums that define \(\gain(p)\).  The stage bound credits each erased box with \(\gamma_p := c_p\sum_{e \in I_p} p^{-e}\), which is \(p/(p^2 - 1)\) at an inert prime and \(1/(2d - 2)\) at \(p = d\) (Problem~\ref{d1-pr:gamma-sum}).  A prime \(p < x_1\) divides neither \(M\) nor \(N\), since \(p_0, p_1 \ge b^{10}\) and \(N > M\) (Definition~\ref{da-def:data} and Problem~\ref{da-pr:MN}).
 
 \begin{problem}\label{pr:gauge-chain}
 Let \(\mathcal V_0, \dots, \mathcal V_m\) be finite-dimensional \(\C_p\)-spaces with sup norms in fixed bases, let \(\Theta^{\mathfrak t}_j\colon \mathcal V_j \to \mathcal V_{j+1}\) satisfy \(\lVert\Theta^{\mathfrak t}_j u\rVert \le p^{-\rho_j}\lVert u\rVert\) for \(\mathfrak t\) in a finite set, and let \(\Psi(\mathfrak t) \in \C_p\) have \(\lvert\Psi(\mathfrak t)\rvert_p \le 1\).  Then \(\bigl\lVert\sum_{\mathfrak t} \Psi(\mathfrak t)\Theta^{\mathfrak t}_{m-1}\cdots\Theta^{\mathfrak t}_0 u\bigr\rVert \le p^{-(\rho_0 + \dots + \rho_{m-1})}\lVert u\rVert\).
@@ -190,7 +198,7 @@ Let \(p\) be inert in \(K\).  Each place \(\sigma\), represented by the embeddin
 If \(\Mk\) is a full mark, then \(C_p(\Phi_{\Mk}) = 0\).
 \end{problem}
 
-For \(v \in \Mk\) let \(a_v = a \cdot \#\{\tau \in \Phi_a : v_\tau = v\}\), let \(T_v\) be the Hecke operator at the split pair \(v, \bar v\) of the double coset of \(\operatorname{diag}(p 1_{r_p}, 1)\) (where \(p\) is a uniformizer at \(v\) since \(p\) is unramified in \(E\), and \(r_p\) is the least nonnegative integer with \(p^{r_p}\ge m\)), and let \(Y_v = p^{a_v} T_v\) on \(S\).  Let \(Y_{\Mk}\) be the product of the \(Y_v\), \(v \in \Mk\), in a fixed order.  By Theorem~\ref{d3-thm:full-mark}, for a full mark \(\Mk\), a weak chain datum \(\Psi'\) for \(\vartheta\) with \(p \nmid \Nm Q_\vartheta\), and \(\varphi \in S_\eta\), the form \(R_{\vartheta,\Psi'}(Y_{\Mk}^m\varphi)\) has valuation at least \(\gain(p) - 2L_p\).  Let \(j_p = \lceil 2mfa/p \rceil\).
+For \(v \in \Mk\) let \(a_v = a \cdot \#\{\tau \in \Phi_a : v_\tau = v\}\), let \(T_v\) be the Hecke operator at the split pair \(v, \bar v\) of the double coset of \(\operatorname{diag}(p 1_{r_p}, 1)\) (where \(p\) is a uniformizer at \(v\) since \(p\) is unramified in \(E\), and \(r_p\) is the least nonnegative integer with \(p^{r_p}\ge m\)), and let \(Y_v = p^{a_v} T_v\) on \(S\).  Let \(Y_{\Mk}\) be the product of the \(Y_v\), \(v \in \Mk\), in a fixed order.  Write \(j_p=\lceil 2mfa/p\rceil\).  For a full mark \(\Mk\) and a weak chain datum \(\Psi'\) for \(\vartheta\) with \(p\nmid\Nm Q_\vartheta\), the full-mark estimate gives valuation at least \(\gain(p)-2L_p\) for \(R_{\vartheta,\Psi'}\) on \(Y_{\Mk}^m S_\eta\) (Theorem~\ref{d3-thm:full-mark}).  Adding \(p^{j_p}S_\eta\) lets us bound the colength by working modulo \(p^{j_p}\).
 
 \begin{problem}\label{pr:crude}
 Under the hypotheses of Problem~\ref{pr:collision-chain}, \(B_{\vartheta,\Psi}(p^{j_p}\varphi)\) has valuation at least \(\gain(p) - L_p\) for \(\varphi \in S_\eta\).
@@ -200,7 +208,7 @@ Under the hypotheses of Problem~\ref{pr:collision-chain}, \(B_{\vartheta,\Psi}(p
 Let \(p < x_1\) be exceptional, \(\Mk\) a full mark, \(p \nmid \Nm Q_\vartheta\), and \(\Psi\) a chain datum for \(\vartheta\).  On \(S' = Y_{\Mk}^m S_\eta + p^{j_p} S_\eta\), \(B_{\vartheta,\Psi}\) has valuation at least \(\gain(p) - 2L_p\).
 \end{problem}
 
-How large is \(S'\) in \(S_\eta\)?  We use the colength of Chapter~\ref{sd-chap} and the phrase ``onto modulo \(p^u\) up to colength \(c\)'' as defined in Chapter~\ref{hn-chap}.  By~\eqref{d4-eq:mark-colength}, for a mark \(\Mk\), \(v \in \Mk\) and every integer \(u \ge 0\), \(Y_v\) is onto \(S_\eta\) modulo \(p^u\) up to colength \(\bigl(12a_v/(mp) + u/(m^2 f)\bigr) D_X\).  Chapter~\ref{d4-chap} deduces this from the theorem on elementary divisors, Theorem~\ref{d4-thm:elementary-divisors}; the theorem and its application at a marked prime are read from the proof there.
+How large is \(S'\) in \(S_\eta\)?  Recall the criterion of Sections~\ref{sd-sec:index} and~\ref{hn-sec:colength}.  To be onto \(\mathcal L\) modulo \(p^u\) up to colength \(c\), \(Y\) must preserve \(\mathcal L\) and there must be an integer \(0\le l\le c\) such that each finite tuple in \(\mathcal L\) admits a square matrix over the coefficient ring, with determinant dividing \(p^l\), carrying the tuple into \(Y\mathcal L+p^u\mathcal L\).  By~\eqref{d4-eq:mark-colength}, for a mark \(\Mk\), \(v \in \Mk\) and every integer \(u \ge 0\), \(Y_v\) is onto \(S_\eta\) modulo \(p^u\) up to colength \(\bigl(12a_v/(mp) + u/(m^2 f)\bigr) D_X\).  Chapter~\ref{d4-chap} deduces this from the theorem on elementary divisors, Theorem~\ref{d4-thm:elementary-divisors}; the theorem and its application at a marked prime are read from the proof there.
 
 \begin{problem}\label{pr:colength-add}
 Let \(\Oc\) be a commutative ring, \(p \in \Oc\), \(\mathcal L\) a submodule of an \(\Oc\)-module \(\mathcal W\), and \(Y_1\), \(Y_2\) \(\Oc\)-linear endomorphisms of \(\mathcal W\) that are onto \(\mathcal L\) modulo \(p^u\) up to colengths \(c_1\) and \(c_2\).  Then \(Y_1Y_2\) is onto \(\mathcal L\) modulo \(p^u\) up to colength \(c_1 + c_2\).
@@ -238,7 +246,7 @@ For every finite set \(A\) of natural numbers, \(\sum_{p \in A} \loss(p)\log p \
 \end{problem}
 
 \begin{problem}\label{pr:final}
-For the data of Chapter~\ref{da-chap}, \(faL^2(1+\log x_1)^2=O(UL^{-2/3})=o(U)\).
+For the data of Definition~\ref{da-def:data}, where \((\log x_1)^6\le L\) and \(x_1\ge x^{10^6}\), \(faL^2(1+\log x_1)^2=O(UL^{-2/3})=o(U)\).
 \end{problem}
 
 \section{The theorem}\label{sec:theorem}

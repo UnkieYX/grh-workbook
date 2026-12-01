@@ -113,50 +113,48 @@ The vectors of \(\Z^k\) with all coordinates in \(\{0, \pm1\}\) span \(\C^k\).  
 
 \section{Theorem A}\label{sec:theorem-a}
 
-For data with \(x\ggg 1\), write \(\Sigma := \sum_{p \in \Pi}\gain(p)\log p\), where \(\Pi\) consists of the primes \(p<x_1\) with \(\chi_K(p)\ne 1\).  The composite lift \(B_{\vartheta,\Psi}\) of Chapter~\ref{ss-chap} is defined on all source forms.  For a twist \(\vartheta\) it depends on a chain datum \(\Psi\) for \(\vartheta\), a finitely supported function on the translations.  Write \(G_f(V)\) for the group of finite adelic points of the unitary group of a space \(V\).  For a form \(F\) on \(X_0\) or on \(Y_m\) and \(\sigma \in \Aut(\C)\), \(\lvert\sigma F(g)\rvert^2\) denotes the Weyl squared norm of the conjugate value.  By Theorem~\ref{d6-thm:size}, if \(\Psi\) is a chain datum for the trivial twist, \(\sigma \in \Aut(\C)\), \(\varphi \in S\), \(c \in \R\), and \(\lvert\sigma\varphi(g)\rvert^2 \le e^c\) for every \(g \in G_f(X_0)\), then for every \(y \in G_f(Y_m)\)
-\[
-  \lvert\sigma(B_{1,\Psi}\varphi)(y)\rvert^2 \le \exp\bigl(c + \hm - m\,\rem + 2\Sigma + O(fa\log b)\bigr) .
-\]
+For data with \(x\ggg 1\), write \(\Sigma := \sum_{p \in \Pi}\gain(p)\log p\), where \(\Pi\) consists of the primes \(p<x_1\) with \(\chi_K(p)\ne 1\).  The composite lift \(B_{\vartheta,\Psi}\) of Chapter~\ref{ss-chap} is defined on all source forms.  For a twist \(\vartheta\) it depends on a chain datum \(\Psi\) for \(\vartheta\), a finitely supported function on the translations.  Write \(G_f(V)\) for the group of finite adelic points of the unitary group of a space \(V\).  For a form \(F\) on \(X_0\) or on \(Y_m\) and \(\sigma \in \Aut(\C)\), \(\lvert\sigma F(g)\rvert^2\) denotes the Weyl squared norm of the conjugate value.
 
-The spaces \(S \supseteq \Sram\) of source forms and ramified source forms, the set \(\Sram^{\mathrm{int}}\) of ramified forms integral at every field isomorphism \(\iota\colon\C\to\overline{\Q}_p\) for every prime \(p\) (Section~\ref{sd-sec:heights}), the dimension \(D_X = \dim S\), the group \(\Gb\) and its action \(\rho\) on the principal forms \(H(Y_0)\), the target \(T\), tame characters \(\xi\), twists and \(m\)-fold twists \(\vartheta\) with their moduli \(Q_\vartheta\), and the lower chain \(\Theta_\xi\) are as in Chapter~\ref{ob-chap}; the Poincar\'e map \(\mathcal{P}\colon S \to H(Y_0)\) is that of Chapter~\ref{bp-chap}.  A form is integral at a ring homomorphism \(\eta\colon \C \to \C_p\) if all its values have gauge at most \(1\) at \(\eta\) (Definition~\ref{ob-def:gauge}); integrality at \(\iota\) is integrality at the homomorphism induced by \(\iota\), and \(\Oc_\iota\) is the ring of \(z \in \C\) with \(\lvert\iota(z)\rvert_p \le 1\).  For \(Z > 0\) a form \(\varphi\) is \emph{\(Z\)-short} if it is integral at every \(\eta\colon \C \to \C_p\), for every prime \(p\), and \(\lvert\sigma\varphi(g)\rvert^2 \le Z\) for all \(\sigma \in \Aut(\C)\) and all \(g\).  For a form \(F\) on \(Y_m\) of specified level \(K\) and character, \(\lVert F\rVert_\sigma^2\) is the sum over the double classes at level \(K\) of \(\lvert\sigma F(g)\rvert^2\) at the chosen representatives \(g\), each weighted by the reciprocal of the order of its stabilizer.  For \(\lambda \in \C\) the squared norm of \(\sigma(\lambda F(g))\) is \(\lvert\sigma(\lambda)\rvert^2\) times that of \(\sigma F(g)\), and the gauge of \(\lambda F(g)\) at \(\eta\) is \(\lvert\eta(\lambda)\rvert_p\) times that of \(F(g)\).
+The spaces \(S \supseteq \Sram\) of source forms and ramified source forms, the set \(\Sram^{\mathrm{int}}\) of ramified forms integral at every field isomorphism \(\iota\colon\C\to\overline{\Q}_p\) for every prime \(p\) (Section~\ref{sd-sec:heights}), the dimension \(D_X = \dim S\), the group \(\Gb\) and its action \(\rho\) on the principal forms \(H(Y_0)\), the target \(T\), tame characters \(\xi\), twists and \(m\)-fold twists \(\vartheta\) with their moduli \(Q_\vartheta\), and the lower chain \(\Theta_\xi\) are as in Chapter~\ref{ob-chap}; the Poincar\'e map \(\mathcal{P}\colon S \to H(Y_0)\) is that of Definition~\ref{bp-def:poincare}.  A form is integral at a ring homomorphism \(\eta\colon \C \to \C_p\) if all its values have gauge at most \(1\) at \(\eta\) (Definition~\ref{ob-def:gauge}); integrality at \(\iota\) is integrality at the homomorphism induced by \(\iota\), and \(\Oc_\iota\) is the ring of \(z \in \C\) with \(\lvert\iota(z)\rvert_p \le 1\).  For \(Z > 0\) a form \(\varphi\) is \emph{\(Z\)-short} if it is integral at every \(\eta\colon \C \to \C_p\), for every prime \(p\), and \(\lvert\sigma\varphi(g)\rvert^2 \le Z\) for all \(\sigma \in \Aut(\C)\) and all \(g\).  For a form \(F\) on \(Y_m\) of specified level \(K\) and character, \(\lVert F\rVert_\sigma^2\) is the sum over the double classes at level \(K\) of \(\lvert\sigma F(g)\rvert^2\) at the chosen representatives \(g\), each weighted by the reciprocal of the order of its stabilizer.  For \(\lambda \in \C\) the squared norm of \(\sigma(\lambda F(g))\) is \(\lvert\sigma(\lambda)\rvert^2\) times that of \(\sigma F(g)\), and the gauge of \(\lambda F(g)\) at \(\eta\) is \(\lvert\eta(\lambda)\rvert_p\) times that of \(F(g)\).
 
-In addition to the pointwise size bound of Theorem~\ref{d6-thm:size}, we use the following five inputs.
-\begin{enumerate}
-\item The \(e^U\)-short forms in \(\Sram\) span \(\Sram\).
-\item \emph{Seesaw.}  With the seesaw constant \(c_{\mathrm{ss}} \in \C^\times\) of Chapter~\ref{ss-chap}: for every twist \(\vartheta\) there is a chain datum \(\Psi\) for \(\vartheta\) with \(\Theta_\vartheta(\mathcal{P}\varphi) = c_{\mathrm{ss}}B_{\vartheta,\Psi}\varphi\) for all \(\varphi \in \Sram\) (Theorem~\ref{ss-thm:seesaw}, at the point and the linear form that define \(\mathcal P\)).
-\item \emph{Good part.}  Let \(z \in H(Y_0)\), \(s \in \Gb\), \(c \in \R\) and \(\sigma \in \Aut(\C)\).  If \(\lvert\sigma(\Theta_1 z)(g)\rvert^2 \le e^c\) for all \(g \in G_f(Y_m)\), then \(\lVert\Theta_1(\#\Gb\,\rho(e_0)\rho(s)z)\rVert_\sigma^2 \le e^{x^{99} + c}\).  For every prime \(p\), every ring homomorphism \(\eta\colon \C \to \C_p\), every tame character \(\xi\) and every \(\lambda \in \C\), if \(\lambda\,\Theta_\xi z\) is integral at \(\eta\), so is \(\lambda\,\Theta_\xi(\#\Gb\,\rho(e_0)\rho(s)z)\).  Both statements are proved in Theorem~\ref{a2-thm:good-part}.
-\item \emph{Divisibility.}  Theorem~\ref{dl-thm:divisibility}.  Its module \(S_{\mathrm{ram},\eta}\) consists of the forms in \(\Sram\) integral at \(\eta\).  We write \(j_{p,\eta}\) and \(S'_{p,\eta}\) for the integer \(l\) and the module \(S'\) of its part~(d) at \((p, \eta)\).  That the colength of \(S'_{p,\eta}\) in \(S_{\mathrm{ram},\eta}\) divides \(p^{j_{p,\eta}}\) means, by the definition of colength divisibility, that every finite family in \(S_{\mathrm{ram},\eta}\) is carried into \(S'_{p,\eta}\) by a square matrix over \(\Oc_\eta\), the ring of \(z \in \C\) with \(\lvert\eta(z)\rvert_p \le 1\), whose determinant divides \(p^{j_{p,\eta}}\).
-\item \(\dim \Sram \ge (1 - f/(N - 1))D_X\), and \(f/(N - 1) \le b^{-8}\) (Theorem~\ref{a2-thm:ramified-dim}).
-\end{enumerate}
-Moreover \(b \ge 2\) and \(N \ge x_1\) (Definition~\ref{da-def:data}, Problems~\ref{da-pr:chain} and~\ref{da-pr:MN}).
-
-Theorem~\ref{a1-thm:short-span}(b) gives the starting point for input~1: the \(4^{-f}e^U\)-short forms in \(S\) span \(S\).
+For \(w\mid\pi_N\), \((T_w\varphi)(g)=\varphi(gz_w)\), where \(z_w\) is the integral norm-one scalar of Section~\ref{ob-sec:source}.  The gauges of a fixed vector at \(g\) and \(gz_w\) are equal because \(z_w\) acts through unit scalars in the local Weyl modules (Definition~\ref{ob-def:gauge}).
 
 \begin{problem}\label{pr:translate-short}
-Let \(w \mid \pi_N\) be a prime of \(E\), \(T_w\) the operator of Section~\ref{ob-sec:source}, and \(Z > 0\).  If \(\varphi \in S\) is \(Z\)-short, then \((1 - T_w)\varphi\) is \(4Z\)-short.
+Let \(w \mid \pi_N\) and \(Z > 0\).  If \(\varphi \in S\) is \(Z\)-short, then \((1 - T_w)\varphi\) is \(4Z\)-short.
 \end{problem}
+
+Theorem~\ref{a1-thm:short-span}(b) gives spanning of \(S\) by \(4^{-f}e^U\)-short forms.  The congruence \(N\equiv1\bmod q_1d\) makes \(N\) split completely in \(E\) (Definition~\ref{da-def:data} and Problem~\ref{da-pr:rd}), and \(\pi_N\bar\pi_N=N\) selects one place from each conjugate pair.  The operators satisfy \(T_w^{N-1}=1\) since \(z_w^{N-1}\) belongs to the source level (Section~\ref{ob-sec:source}).
 
 \begin{problem}\label{pr:ramify-short}
-There are \(f\) primes \(w \mid \pi_N\) of \(E\).  By Problems~\ref{pr:translate-short} and~\ref{ss-pr:ram-image}, \(\prod_{w \mid \pi_N}(1 - T_w)\) maps \(4^{-f}e^U\)-short forms to \(e^U\)-short forms, and the \(e^U\)-short forms in \(\Sram\) span \(\Sram\).
+There are \(f\) primes \(w \mid \pi_N\) of \(E\).  By Problems~\ref{pr:translate-short} and~\ref{ss-pr:ram-image}, \(\prod_{w \mid \pi_N}(1 - T_w)\) maps \(4^{-f}e^U\)-short forms to \(e^U\)-short forms, and the \(e^U\)-short forms in \(\Sram\) span \(\Sram\), as required for input~1 of Theorem~A.
 \end{problem}
 
+By Theorem~\ref{ss-thm:seesaw}, there is \(c_{\mathrm{ss}}\in\C^\times\) such that for every twist \(\vartheta\) some chain datum \(\Psi\) satisfies \(\Theta_\vartheta(\mathcal P\varphi)=c_{\mathrm{ss}}B_{\vartheta,\Psi}\varphi\) for all \(\varphi\in\Sram\).  Use the error \(\err\) of Theorem~\ref{dl-thm:divisibility}, with \(\sum_{p\in A}\err(p)\log p\le U\) for every finite set \(A\) of primes.
+
 \begin{definition}\label{def:normalized}
-Choose \(\err\) as in input~4 and \(c_{\mathrm{ss}}\) as in input~2.  Following \cite{Liu}, apply the normalization of Section~\ref{sec:model} with \(\gamma_p=\gain(p)-\err(p)\).  Write \(g_p = \lfloor\gain(p) - \err(p)\rfloor\) and \(c_B := \prod_{p \in \Pi \cup \{N\}}p^{-g_p}\).  For \(s \in \Gb\) define the \emph{normalized translate} \(A_s\colon \Sram \to T\) by
+Following \cite{Liu}, use the normalization of Section~\ref{sec:model} with \(\gamma_p=\gain(p)-\err(p)\).  Write \(g_p = \lfloor\gain(p) - \err(p)\rfloor\) and \(c_B := \prod_{p \in \Pi \cup \{N\}}p^{-g_p}\).  Since \(N\ge x_1\) by Problem~\ref{da-pr:MN}, \(\gain(N)=0\) by Problem~\ref{dl-pr:gain-zero}.  The factor at \(N\) accounts for its local error (Section~\ref{dl-sec:sum}).  For \(s \in \Gb\) define the \emph{normalized translate} \(A_s\colon \Sram \to T\) by
 \[
   A_s\varphi = c_B\,c_{\mathrm{ss}}^{-1}\,\#\Gb\,\rho(e_0)\rho(s)\,\mathcal{P}\varphi .
 \]
 \end{definition}
 
-Write \(\epsilon_p = \gain(p)-\err(p)-g_p\) for \(p\in\Pi\cup\{N\}\).  Since \(N\ge x_1\), Problem~\ref{dl-pr:gain-zero} gives \(\gain(N)=0\).  The logarithmic identity of Problem~\ref{pr:cB-local} becomes
+Write \(\epsilon_p = \gain(p)-\err(p)-g_p\) for \(p\in\Pi\cup\{N\}\).  The logarithmic identity of Problem~\ref{pr:cB-local} becomes
 \[
   2\log c_B + 2\Sigma = 2\sum_{p\in\Pi\cup\{N\}}\bigl(\err(p)+\epsilon_p\bigr)\log p,
   \qquad 0\le \epsilon_p<1.
 \]
-By Theorem~\ref{dl-thm:divisibility}(c), \(\sum_{p\in A}\err(p)\log p\le U\) for every finite set \(A\) of primes.
+Recall \(x<x_1\), \(x_1^{10^6}\le b\) and \(m\le 2\sqrt{x}\) from Definition~\ref{da-def:data}, and \(\log N\le 30m\log b\) from Problem~\ref{da-pr:MN}.
 
 \begin{problem}\label{pr:scales}
 \(\sum_{p \in \Pi \cup \{N\}}\log p \le b\) and \(x^{99}+b=o(U)\).
 \end{problem}
+
+By Theorem~\ref{d6-thm:size}, if \(\Psi\) is a chain datum for the trivial twist, \(\sigma \in \Aut(\C)\), \(\varphi \in S\), \(c \in \R\), and \(\lvert\sigma\varphi(g)\rvert^2 \le e^c\) for every \(g \in G_f(X_0)\), then for every \(y \in G_f(Y_m)\)
+\[
+  \lvert\sigma(B_{1,\Psi}\varphi)(y)\rvert^2 \le \exp\bigl(c + \hm - m\,\rem + 2\Sigma + O(fa\log b)\bigr) .
+\]
+
+The size part of the good-part input (input~3, Theorem~\ref{a2-thm:good-part}) says that for \(z\in H(Y_0)\), \(s\in\Gb\), \(c\in\R\) and \(\sigma\in\Aut(\C)\), a pointwise squared norm bound \(e^c\) for \(\sigma\Theta_1 z\) gives \(\lVert\Theta_1(\#\Gb\,\rho(e_0)\rho(s)z)\rVert_\sigma^2\le e^{c+x^{99}}\).
 
 \begin{problem}\label{pr:short-lifts}
 Every \(e^U\)-short \(\varphi \in \Sram\) lies in \(\Sram^{\mathrm{int}}\) and satisfies
@@ -166,15 +164,21 @@ Every \(e^U\)-short \(\varphi \in \Sram\) lies in \(\Sram^{\mathrm{int}}\) and s
 for all \(s \in \Gb\) and \(\sigma \in \Aut(\C)\).
 \end{problem}
 
+The ramified dimension input (input~5, Theorem~\ref{a2-thm:ramified-dim}) gives \(\dim\Sram\ge(1-f/(N-1))D_X\) and \(f/(N-1)\le b^{-8}\), with \(b\ge 2\) by Definition~\ref{da-def:data}.
+
 \begin{problem}\label{pr:dim-ramified}
 \(D_X \le 2\dim \Sram\).
 \end{problem}
 
 Vectors of \(T\) integral at \(\iota\), and the index of a finite family in \(T\), are those of the target lattice (Definition~\ref{ob-def:target-lattice}): \(y \in T\) is integral at \(\iota\) above \(p\) if \(\Theta_\vartheta y\) is integral at \(\iota\) for every \(m\)-fold twist \(\vartheta\) of level prime to \(p\).  A finite family \((y_i)\) has index at most \(\delta\) if there are numbers \(\delta_p \ge 0\), one for each prime, with \(\sum_{p\in F}\delta_p\log p\le\delta\) for every finite set \(F\) of primes, such that for every \(p\) and every \(\iota\) above \(p\) there is a square matrix \(u\) over \(\Oc_\iota\), indexed by the family, with \(\lvert\iota(\det u)\rvert_p\ge p^{-\delta_p}\) and \(\sum_j u_{ij}y_j\) integral at \(\iota\) for every \(i\).  At a given \(\iota\), the same matrix serves every allowed twist.
 
+For a prime \(p\) and a ring map \(\eta\colon\C\to\C_p\), write \(S'_{p,\eta}\) and \(j_{p,\eta}\) for the module \(S'\subseteq S_{\mathrm{ram},\eta}\) and integer \(l\) supplied by Theorem~\ref{dl-thm:divisibility}(d).  For every twist of level prime to \(p\) and every chain datum for it, \(B_{\vartheta,\Psi}\varphi\) has valuation at least \(\gain(p)-\err(p)\) on this module.  For \(p\notin\Pi\cup\{N\}\) both \(\gain(p)\) and \(\err(p)\) vanish (Problem~\ref{dl-pr:gain-zero} and Theorem~\ref{dl-thm:divisibility}(b)).  The integrality part of input~3 says that for \(z\in H(Y_0)\), \(s\in\Gb\), a tame character \(\xi\) and \(\lambda\in\C\), integrality of \(\lambda\Theta_\xi z\) at \(\eta\) implies integrality of \(\lambda\Theta_\xi(\#\Gb\,\rho(e_0)\rho(s)z)\) there.
+
 \begin{problem}\label{pr:integral-image}
 Let \(\iota\) lie above \(p\), and let \(\eta\) be the homomorphism induced by \(\iota\).  Then \(A_s\varphi\) is integral at \(\iota\) for every \(\varphi \in S'_{p,\eta}\) and every \(s \in \Gb\).
 \end{problem}
+
+The same divisibility theorem gives \(j_{p,\eta}\le D_X\err(p)\).  For any finite family in \(S_{\mathrm{ram},\eta}\) there is a square matrix over the ring \(\Oc_\eta=\{z\in\C:\lvert\eta(z)\rvert_p\le1\}\) carrying the family into \(S'_{p,\eta}\), with determinant dividing \(p^{j_{p,\eta}}\).
 
 \begin{problem}\label{pr:index-one-translate}
 For each \(s \in \Gb\), every finite family in \(A_s(\Sram^{\mathrm{int}})\) has index at most \(\dim \Sram \cdot 2U\).
@@ -195,7 +199,7 @@ with one implied constant for all these forms.  In particular the spanning bound
 \end{theorem}
 
 \begin{leanremark}
-\raggedright In the Lean proof \cite{GL}, Theorem~\ref{thm:A}(a) with \(U\log b\) is \texttt{span\_short\_integralRamified\_eq\_top}.  Part~(b) is \texttt{indexLe\_normalizedPoincare}, using \texttt{TwistedLattice.indexLe\_card\_mul} to sum over translates.  The definitions of \(c_B\), \(A_s\) and \(\Sram^{\mathrm{int}}\) are \texttt{Data.invGainFactor}, \texttt{Data.normalizedPoincare} and \texttt{Data.integralRamified}.  Input~1 is \texttt{Data.span\_isShort\_ramifiedSourceForms\_eq\_top}.  Problem~\ref{pr:translate-short} applies \texttt{IsShort.sub\_translate} to a source form and the scalar matrix of \(z_w\).  Input~3 is \texttt{normSqAt\_goodProjTranslate\_le} with \texttt{goodProjTranslate\_mem\_integralForms}, and input~5 is \texttt{le\_finrank\_ramifiedSourceForms} with \texttt{f\_div\_N\_sub\_one\_le}.  The definitions of \(c_B\) and \(A_s\) use the witnesses \texttt{Data.divisibilityError} for \(\err\) and \texttt{Data.seesawConst} for \(c_{\mathrm{ss}}\).
+\raggedright In the Lean proof \cite{GL}, Theorem~\ref{thm:A}(a) with \(U\log b\) is \texttt{span\_short\_integralRamified\_eq\_top}.  Part~(b) is \texttt{indexLe\_normalizedPoincare}, using \texttt{TwistedLattice.indexLe\_card\_mul} to sum over translates.  The definitions of \(c_B\), \(A_s\) and \(\Sram^{\mathrm{int}}\) are \texttt{Data.invGainFactor}, \texttt{Data.normalizedPoincare} and \texttt{Data.integralRamified}.  Spanning by \(e^U\)-short ramified forms is \texttt{Data.span\_isShort\_ramifiedSourceForms\_eq\_top}.  Problem~\ref{pr:translate-short} applies \texttt{IsShort.sub\_translate} to a source form and the scalar matrix of \(z_w\).  The good-part estimate is \texttt{normSqAt\_goodProjTranslate\_le} with \texttt{goodProjTranslate\_mem\_integralForms}, and the ramified dimension estimate is \texttt{le\_finrank\_ramifiedSourceForms} with \texttt{f\_div\_N\_sub\_one\_le}.  The definitions of \(c_B\) and \(A_s\) use the witnesses \texttt{Data.divisibilityError} for \(\err\) and \texttt{Data.seesawConst} for \(c_{\mathrm{ss}}\).
 \end{leanremark}
 
 \section*{Hints}
@@ -219,12 +223,11 @@ with one implied constant for all these forms.  In particular the spanning bound
 \subsection*{\S\ref{sec:theorem-a}}
 \begin{description}
 \item[\ref{pr:translate-short}] Compare the gauge of a fixed value vector at \(g\) and at \(gz_w\).  What does the triangle inequality give for the norm before squaring?
-\item[\ref{pr:ramify-short}] Use the splitting of \(N\) in \(E\) and \(\pi_N\bar\pi_N=N\) to count the places above \(\pi_N\).  Compare Problems~\ref{ss-pr:ram-image} and~\ref{pr:short-span}.
-\item[\ref{pr:scales}] Bound the number of primes below \(x_1\) by \(x_1\) and use Problem~\ref{da-pr:MN} for \(\log N\).  Compare \(x^{99}\) with \(b\) using the scale inequalities.
+\item[\ref{pr:ramify-short}] Compare Problems~\ref{ss-pr:ram-image} and~\ref{pr:short-span}.
+\item[\ref{pr:scales}] Bound the number of primes below \(x_1\) by \(x_1\).
 \item[\ref{pr:short-lifts}] Use the seesaw at the trivial twist and start with \(z=c_{\mathrm{ss}}^{-1}\mathcal P\varphi\) in the good-part estimate.
-\item[\ref{pr:dim-ramified}] Input~5.
 \item[\ref{pr:integral-image}] Apply the valuation identity of Problem~\ref{pr:cB-local} to the seesaw and divisibility bounds for each twist of level prime to \(p\), then use the good-part input.
-\item[\ref{pr:index-one-translate}] Use input~4 on the tuple of preimages and Problem~\ref{pr:integral-image} on its cleared entries.  Take \(\delta_p=D_X\err(p)\) and use Problem~\ref{pr:dim-ramified}.
+\item[\ref{pr:index-one-translate}] Apply the colength bound to the tuple of preimages and use Problem~\ref{pr:integral-image}.
 \end{description}
 
 \begin{thebibliography}{GL}

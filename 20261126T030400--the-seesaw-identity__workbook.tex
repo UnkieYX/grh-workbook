@@ -77,6 +77,13 @@ Now lift \(P\varphi\) from \(Y\) to a lattice \(L' = I_{n'}\), \(n' \in \{1,2\}\
 \]
 the vector obtained from the line \(\Oc e_2\) alone.  Products are taken in the symmetric algebra, as in Chapter~\ref{dt-chap}.
 
+By \eqref{tn-eq:lift}, the block of the weight-\((d)\) lift from \(L\) to \(L'\) is
+\[
+  \frac{1}{\lvert\Gamma_L\rvert}
+  \sum_{x\in\Hom_\Oc(L,L')}\Sym^d(x)e^{-\pi\operatorname{tr}(x^*x)} .
+\]
+The Gaussian moments are \(c_d=\sum_{\alpha\in\Oc}\alpha^d e^{-\pi|\alpha|^2}\) (Section~\ref{tn-sec:smallest}).
+
 \begin{problem}\label{pr:split}
 For \(x = (x_1, x_2)\) and \(\varphi \in \Sym^j(\C e_1)\), \(\Sym^a(x)(\varphi\, e_2^{a-j}) = \bigl(\Sym^j(x_1)\varphi\bigr)\, x_2^{a-j}\).
 \end{problem}
@@ -133,7 +140,7 @@ Let \(\Lambda \subset \Lambda_0 \subset \Q_p^n\) be lattices with \([\Lambda_0 :
 
 \section{The seesaw identity}\label{sec:theorem}
 
-We use the field \(E\), the levels \(M = p_0p_1\) and \(N\), the elements \(\pi_M\) and \(\pi_N\), the spaces \(X_j\) and \(Y_j\), the source forms \(S \supseteq S_{\ram}\), tame characters \(\xi\) and twists \(\vartheta\) with their moduli \(Q\), and the characters \(\mu_j^0\) of the lifts, as in Chapter~\ref{ob-chap}.  Recall \(\varrho = m/2 - 1\) (Chapter~\ref{da-chap}).
+The lower chain starts at \(Y_0=X_0\perp S_0\) and ends at the definite space \(Y_m\), the orthogonal complement of the last coordinate line of \(X_m\) (Section~\ref{ob-sec:spaces}).  The definite chain starts at \(X_0\) and ends at \(X_m\).  We use the field \(E\), the levels \(M = p_0p_1\) and \(N\), the elements \(\pi_M\) and \(\pi_N\), the spaces \(X_j\) and \(Y_j\), the source forms \(S \supseteq S_{\ram}\), tame characters \(\xi\) and twists \(\vartheta\) with their moduli \(Q\), and the characters \(\mu_j^0\) of the lifts, as in Chapter~\ref{ob-chap}.  Recall \(\varrho = m/2 - 1\) (Chapter~\ref{da-chap}).
 
 \begin{definition}[the lower chain]\label{def:lower}
 For \(0 \le j \le m\) let \(K^{Y\circ}_j := K^\circ(Y_j)\) be the standard lattice stabilizer of \(Y_j\) (Section~\ref{ob-sec:spaces}) and, for a tame character \(\xi\), \(K^Y_j(\xi) \subseteq K^{Y\circ}_j\) its subgroup of elements that reduce to the identity at the places dividing \(\pi_M\) and at those in \(Q_\xi\); \(K_M\) is the principal level of \(Y_0\) (Section~\ref{ob-sec:forms}), so that \(K^Y_0(\xi) \subseteq K_M \subseteq K^{Y\circ}_0\).  Let \(R_0 = \mathcal U \rtimes U(X_0)\) be the Bessel subgroup of \(Y_0\) and \(\psi_{\mathcal U}\) its character (Chapter~\ref{bp-chap}).  The Bessel function \(\Wc_{\lambda,\varphi}\) of a source form \(\varphi\) formed with a linear form \(\lambda\), and the Poincar\'e map \(\Pc_{g,\lambda}\colon S\to H(Y_0)\) for a point \(g\) of the archimedean unitary group of \(Y_0\), are those of Definition~\ref{bp-def:poincare}.  Its defining identity is \(\langle \Pc_{g,\lambda}\varphi, y\rangle = \int_{[R_0]} \Wc_{\lambda,\varphi}(r)\,\overline{y(r(g,1))}\,dr\) for \(y\in H(Y_0)\), with the Petersson product linear in the first variable, as in Chapter~\ref{bp-chap}.  Let \(\upsilon\) be as in Section~\ref{ob-sec:characters}.  For a tame character \(\xi\) and \(1 \le j \le m\), \emph{lift \(j\) of the lower chain}, \(\Theta_{\xi,j}\), goes from forms on \(Y_{j-1}\) to forms on \(Y_j\).  Its Weil representation \(\omega_j\), of \(U(Y_{j-1})(\mathbb A) \times U(Y_j)(\mathbb A)\) on the data on \(\Hom(Y_{j-1}, Y_j)\), uses on each of the two spaces, of rank \(n\), the character \(\mu_j^0\xi^j\upsilon^{\lfloor n/2\rfloor}\).  Its datum \(\phi_j(\xi)\) is the product of the joint harmonic at infinity for the parameters of \(Y_{j-1}\) and \(Y_j\) and the finite datum \(\mathbf 1_j(\xi)\), specified in the Schr\"odinger model by the indicator of the reduction of the inclusion matrix at the places dividing \(\pi_M\) and at those in \(Q_\xi\), with vacuum away from these places and their conjugates.  The lift is the theta lift with this datum multiplied by the index \([K^{Y\circ}_{j-1} : K^Y_{j-1}(\xi)]\).  The composite \(\Theta_{\xi,m}\cdots\Theta_{\xi,1}\), followed by the passage to algebraic forms on \(Y_m\), is the lower chain \(\Theta_\xi\) of Chapter~\ref{ob-chap}.
@@ -142,7 +149,7 @@ For \(0 \le j \le m\) let \(K^{Y\circ}_j := K^\circ(Y_j)\) be the standard latti
 The proof checks that this datum sends forms of the prescribed source type to forms of the prescribed target type.
 
 \begin{definition}[the definite chain]\label{def:definite}
-A \emph{finite datum} for a lift is its vector in the finite part of the corresponding Weil representation (Subsection~\ref{ob-sec:theta-lift}).  Let \(\Tc\) be the set of tuples \(\mathfrak t = (\mathfrak t_j)_{j \ge 0}\) of matrices \(\mathfrak t_j\) of finite adeles of \(E\), with rows indexed by the basis of \(X_{j+1}\) and columns by that of \(X_j\).  Write \(\mathrm{Heis}(\cdot)\) for the finite Heisenberg operators on the finite data on \(\Hom(X_j, X_{j+1})\).  The \emph{translated vacuum} \(v_j(\mathfrak t)\) is the integral vacuum of \(\Hom(X_j, X_{j+1})\) (Section~\ref{ob-sec:vacuum}) translated by \(\mathrm{Heis}(\mathfrak t_j)\).  For \(j \ge 0\), \(K^X_j\) is the level of \(X_j\): the integral finite adelic unitary matrices that reduce to the identity at every \(w \in \mathcal M\) and have last row congruent to \((0, \dots, 0, 1)\) modulo \(\pi_N\); \(K^X_0\) is the level of the source forms.  For a tame character \(\xi\), \(1 \le j \le m\) and a finite datum \(v\) on \(\Hom(X_{j-1}, X_j)\), \(\Theta^X_{\xi,j}(v)\) is lift \(j\) of the definite chain: the algebraic theta lift from \(X_{j-1}\) to \(X_j\), of the weights of Definition~\ref{ob-def:diagram}.  Its kernel uses the rank twists of \(\mu_j^0\xi^j\) on the two spaces and the matrix of Schur jets of the jet series of the datum at the scale \(\pi_M c_{\mathrm{jet}}\), with \(c_{\mathrm{jet}}\) the jet scale of Definition~\ref{d2-def:jet-series}; the integral over the source quotient uses Haar measure on \(U(X_{j-1})(\mathbb A_f)\) normalized by \(\operatorname{vol}(K^X_{j-1})=1\).  The lift is linear in \(v\), and lift \(j\) uses data on \(\Hom(X_{j-1}, X_j)\), such as \(v_{j-1}(\mathfrak t)\).  For \(j \ge 0\), \(\omega^X_j\) is the finite Weil action of \(U(X_j)(\mathbb A_f) \times U(X_{j+1})(\mathbb A_f)\) on these data for the tame character \(\xi\) (written \(\omega^X\) when the lift is clear).  A \emph{pair tensor} for pair \(i\) \((0 \le i \le \varrho)\) is a tensor of finite data on \(\Hom(X_{2i}, X_{2i+1})\) and on \(\Hom(X_{2i+1}, X_{2i+2})\).  For pair tensors \(\mathsf T_0, \dots, \mathsf T_\varrho\),
+A \emph{finite datum} for a lift is its vector in the finite part of the corresponding Weil representation (Subsection~\ref{ob-sec:theta-lift}).  Let \(\Tc\) be the set of tuples \(\mathfrak t = (\mathfrak t_j)_{j \ge 0}\) of matrices \(\mathfrak t_j\) of finite adeles of \(E\), with rows indexed by the basis of \(X_{j+1}\) and columns by that of \(X_j\).  Write \(\mathrm{Heis}(\cdot)\) for the finite Heisenberg operators on the finite data on \(\Hom(X_j, X_{j+1})\).  The \emph{translated vacuum} \(v_j(\mathfrak t)\) is the integral vacuum of \(\Hom(X_j, X_{j+1})\) (Section~\ref{ob-sec:vacuum}) translated by \(\mathrm{Heis}(\mathfrak t_j)\).  For \(j \ge 0\), \(K^X_j\) is the level of \(X_j\): the integral finite adelic unitary matrices that reduce to the identity at every \(w \in \mathcal M\) and have last row congruent to \((0, \dots, 0, 1)\) modulo \(\pi_N\); \(K^X_0\) is the level of the source forms.  For a tame character \(\xi\), \(1 \le j \le m\) and a finite datum \(v\) on \(\Hom(X_{j-1}, X_j)\), \(\Theta^X_{\xi,j}(v)\) is lift \(j\) of the definite chain: the algebraic theta lift from \(X_{j-1}\) to \(X_j\), of the weights of Definition~\ref{ob-def:diagram}.  Its kernel uses the rank twists of \(\mu_j^0\xi^j\) on the two spaces and the matrix of Schur jets of the jet series of the datum at the scale \(\pi_M c_{\mathrm{jet}}\), where \(c_{\mathrm{jet}}\in\C^\times\) is a fixed Taylor scale for the given data (Definition~\ref{d2-def:jet-series}); the integral over the source quotient uses Haar measure on \(U(X_{j-1})(\mathbb A_f)\) normalized by \(\operatorname{vol}(K^X_{j-1})=1\).  The lift is linear in \(v\), and lift \(j\) uses data on \(\Hom(X_{j-1}, X_j)\), such as \(v_{j-1}(\mathfrak t)\).  For \(j \ge 0\), \(\omega^X_j\) is the finite Weil action of \(U(X_j)(\mathbb A_f) \times U(X_{j+1})(\mathbb A_f)\) on these data for the tame character \(\xi\) (written \(\omega^X\) when the lift is clear).  A \emph{pair tensor} for pair \(i\) \((0 \le i \le \varrho)\) is a tensor of finite data on \(\Hom(X_{2i}, X_{2i+1})\) and on \(\Hom(X_{2i+1}, X_{2i+2})\).  For pair tensors \(\mathsf T_0, \dots, \mathsf T_\varrho\),
 \[
   \Theta^X_\xi(\mathsf T_\varrho \otimes \dots \otimes \mathsf T_0)
 \]
@@ -155,7 +162,7 @@ For \(0 \le i \le \varrho\) the \emph{pair gluing} \(\mathrm{Gl}_i\), for the do
   \mathrm{gl}_0(\mathfrak t) := 1 \in \C , \qquad
   \mathrm{gl}_{i+1}(\mathfrak t) := \mathrm{Gl}_i\bigl(v_{2i}(\mathfrak t)\otimes v_{2i+1}(\mathfrak t)\bigr) \otimes \mathrm{gl}_i(\mathfrak t) \quad (0\le i\le\varrho),
 \]
-and for a finitely supported \(\Psi \colon \Tc \to \C\) the glued tensor is \(\Psi^{\mathrm{gl}} := \sum_{\mathfrak t} \Psi(\mathfrak t)\,\mathrm{gl}(\mathfrak t)\).  Choose an integral branching map as in \emph{The size of the composite lift}.  The \emph{restriction} \(\mathrm{res}\) takes an algebraic form on \(X_m\) to one on \(Y_m\) by evaluating at \(\operatorname{diag}(h,1)\), applying that map and multiplying by the scalar \(b_N\) below.  The weight calculation in the proof gives
+and for a finitely supported \(\Psi \colon \Tc \to \C\) the glued tensor is \(\Psi^{\mathrm{gl}} := \sum_{\mathfrak t} \Psi(\mathfrak t)\,\mathrm{gl}(\mathfrak t)\).  Choose an integral branching map from the Weyl module of \(X_m\) to that of \(Y_m\), with the weights of Definition~\ref{ob-def:diagram} and Section~\ref{ob-sec:chain}.  This map has an integer matrix in the integral Weyl coordinates and intertwines the action of \(\operatorname{diag}(h,1)\) with that of \(h\) \cite[Columns, \texttt{Data.isBranchingMap\_branching}]{GL}.  The \emph{restriction} \(\mathrm{res}\) takes an algebraic form on \(X_m\) to one on \(Y_m\) by evaluating at \(\operatorname{diag}(h,1)\), applying that map and multiplying by the scalar \(b_N\) below.  The weight calculation in the proof gives
 \[
   b_N = \prod_\tau \tau(\bar\pi_N)^{m\Delta/2 - a_\tau},
 \]
@@ -180,6 +187,32 @@ A finitely supported \(\Psi \colon \Tc \to \C\) is a \emph{chain datum} for the 
 \end{enumerate}
 \end{definition}
 
+The proof proceeds in four steps, along the lines of Section~\ref{sec:step}.  Both sides are paired with a form \(x\) on \(Y_m\).  Under the integral, the transposed lifts act successively on \(\bar x\), of conjugate type, as suggested by Problem~\ref{pr:transpose}.
+\begin{enumerate}
+\item Chapter~\ref{s1-chap} transfers the resulting adelic Bessel period through one lift (Theorem~\ref{s1-thm:transfer}).
+\item The transfers are taken two at a time by Theorem~\ref{s2-thm:two-lifts}.  After each pair the function on the definite group is a coefficient of the definite chain with the pair data obtained from those two transfers.
+\item A linear contribution invariant under any \(T_w\) vanishes on \(S_{\ram}\) because the sum of the \(N-1\) powers of \(T_w\) annihilates \(S_{\ram}\) (Section~\ref{ob-sec:source}).  This allows the finite variables to be summed over cuts, finite sets of cosets with weights as in Problem~\ref{pr:cut}.  By Theorem~\ref{s3-thm:proportional} there is \(c' \in \C\), possibly zero, such that for every tame character \(\xi\) and every \(\varphi \in S_{\ram}\)
+\[
+  \Theta_{\xi,m}\cdots\Theta_{\xi,1}\Pc_{g,\lambda}\varphi = c'\,\mathrm{res}\,\Theta^X_\xi(\mathrm{ss}_\xi)\varphi ,
+\]
+an equality of automorphic forms on \(Y_m\), with the seesaw tensor \(\mathrm{ss}_\xi\) of Definition~\ref{s3-def:ss}.
+\item By Theorem~\ref{s4-thm:tensor} there is \(c_{\mathrm{gl}} \in \C\), depending only on the data, such that for every tame \(\xi\) one has \(\mathrm{ss}_\xi = c_{\mathrm{gl}}\sum_{\mathfrak t} r_\xi(\mathfrak t)\,\mathrm{gl}(\mathfrak t)\).  Only finitely many coefficients are nonzero.  On their support every \(\bar\pi_M\mathfrak t_j\) is integral away from \(\mathrm{Nm}\,Q_\xi\), and every \(c_{\mathrm{res}}^{2m} r_\xi(\mathfrak t)\) lies in \(\Oc^{[\mathrm{Nm}\,Q_\xi]}\).  If \(Q_\xi = \emptyset\), then \(\sum_{\mathfrak t} \lvert\sigma(r_\xi(\mathfrak t))\rvert \le c_{\mathrm{res}}^m\) for every field automorphism \(\sigma\) of \(\C\).
+
+If \(c'c_{\mathrm{gl}}\ne0\), take \(c=c'c_{\mathrm{gl}}/c_{\mathrm{res}}^{2m}\).  Chapter~\ref{s4-chap} proves that setting the translation components away from \(M\,\mathrm{Nm}\,Q_\vartheta\) to zero leaves each glued tensor unchanged and that \(\mathrm{ss}_\vartheta\) is jointly invariant.  Sum the cleared coefficients over equal truncated tuples to obtain \(\Psi\).  Then \(c\Psi^{\mathrm{gl}}=c'\mathrm{ss}_\vartheta\), so \(\Psi^{\mathrm{gl}}\) is jointly invariant.  Whenever \(Q_\vartheta=\emptyset\), the triangle inequality gives \(\sum_{\mathfrak t}\lvert\sigma(\Psi(\mathfrak t))\rvert\le c_{\mathrm{res}}^{3m}\) for every \(\sigma\in\operatorname{Aut}(\C)\).  If \(c'c_{\mathrm{gl}}=0\), take \(c=1\) and \(\Psi=0\) for every twist.  Passing to algebraic forms gives the identity below.
+\end{enumerate}
+
+For a ramified source form \(\varphi\), the two routes from \(\varphi\) to a form on \(Y_m\) are
+\[
+  \begin{array}{ccccc}
+    \varphi & \xrightarrow{\Pc_{g,\lambda}} & \Pc_{g,\lambda}\varphi
+      & \xrightarrow{\Theta_\vartheta} & \Theta_\vartheta(\Pc_{g,\lambda}\varphi) \\
+    \Vert &&&& \Vert \\
+    \varphi & \xrightarrow{\Theta^X_\vartheta(\Psi^{\mathrm{gl}})}
+      & \Theta^X_\vartheta(\Psi^{\mathrm{gl}})\varphi
+      & \xrightarrow{c\mathrm{res}} & cB_{\vartheta,\Psi}(\varphi).
+  \end{array}
+\]
+
 \begin{theorem}[the seesaw identity]\label{thm:seesaw}
 Let \(D\) be admissible data, \(\lambda\) a linear form on the values of the source forms, and \(g\) a point of the archimedean unitary group of \(Y_0\).  There is \(c \in \C^\times\) such that for every twist \(\vartheta\) there is a finitely supported \(\Psi \colon \Tc \to \C\) which is a chain datum for \(\vartheta\) and satisfies
 \[
@@ -189,26 +222,6 @@ The equality is of algebraic forms on \(Y_m\).
 \end{theorem}
 
 For the pair \((g,\lambda)\) that defines \(\Pc\) (Definition~\ref{bp-def:poincare}), choose one such scalar and denote it by \(c_{\mathrm{ss}}\).  This is the \emph{seesaw constant} in the normalized translates \(A_s\) of Definition~\ref{ta-def:normalized}.
-
-For the chosen \(\Pc\) and a ramified source form \(\varphi\), the two routes are
-\[
-  \begin{array}{ccccc}
-    \varphi & \xrightarrow{\Pc} & \Pc\varphi
-      & \xrightarrow{\Theta_\vartheta} & \Theta_\vartheta(\Pc\varphi) \\
-    \Vert &&&& \Vert \\
-    \varphi & \xrightarrow{\Theta^X_\vartheta(\Psi^{\mathrm{gl}})}
-      & \Theta^X_\vartheta(\Psi^{\mathrm{gl}})\varphi
-      & \xrightarrow{c_{\mathrm{ss}}\mathrm{res}} & c_{\mathrm{ss}}B_{\vartheta,\Psi}(\varphi).
-  \end{array}
-\]
-
-Chapters~\ref{s1-chap}--\ref{s4-chap} develop the proof of Theorem~\ref{thm:seesaw}, along the lines of Section~\ref{sec:step}, from statements read from the proof that each of them lists.  Both sides are paired with a form \(x\) on \(Y_m\).  Under the integral, the transposed lifts act successively on \(\bar x\), of conjugate type, as suggested by Problem~\ref{pr:transpose}.  Theorem~\ref{s1-thm:transfer} transfers the resulting Bessel period through one lift.  Theorem~\ref{s2-thm:two-lifts} takes the transfers two at a time: after each pair, the function left on the definite group is a coefficient of the definite chain with evaluated pair data.  Theorem~\ref{s3-thm:proportional} sums the finite variables over the cuts of Definition~\ref{s3-def:cut}, with weights as in Problem~\ref{pr:cut}: there is \(c' \in \C\), possibly zero, such that for every tame character \(\xi\) and every \(\varphi \in S_{\ram}\)
-\[
-  \Theta_{\xi,m}\cdots\Theta_{\xi,1}\Pc_{g,\lambda}\varphi = c'\,\mathrm{res}\,\Theta^X_\xi(\mathrm{ss}_\xi)\varphi ,
-\]
-an equality of automorphic forms on \(Y_m\), with the seesaw tensor \(\mathrm{ss}_\xi\) of Definition~\ref{s3-def:ss}.  By Theorem~\ref{s4-thm:tensor} there is \(c_{\mathrm{gl}} \in \C\), depending only on the data, such that for every tame \(\xi\) one has \(\mathrm{ss}_\xi = c_{\mathrm{gl}}\sum_{\mathfrak t} r_\xi(\mathfrak t)\,\mathrm{gl}(\mathfrak t)\).  Only finitely many coefficients are nonzero.  On their support every \(\bar\pi_M\mathfrak t_j\) is integral away from \(\mathrm{Nm}\,Q_\xi\), and every \(c_{\mathrm{res}}^{2m} r_\xi(\mathfrak t)\) lies in \(\Oc^{[\mathrm{Nm}\,Q_\xi]}\).  If \(Q_\xi = \emptyset\), then \(\sum_{\mathfrak t} \lvert\sigma(r_\xi(\mathfrak t))\rvert \le c_{\mathrm{res}}^m\) for every field automorphism \(\sigma\) of \(\C\).
-
-If \(c'c_{\mathrm{gl}}\ne0\), take \(c=c'c_{\mathrm{gl}}/c_{\mathrm{res}}^{2m}\).  Chapter~\ref{s4-chap} proves that setting the translation components away from \(M\,\mathrm{Nm}\,Q_\vartheta\) to zero leaves each glued tensor unchanged and that \(\mathrm{ss}_\vartheta\) is jointly invariant.  Sum the cleared coefficients over equal truncated tuples to obtain \(\Psi\).  Then \(c\Psi^{\mathrm{gl}}=c'\mathrm{ss}_\vartheta\), so \(\Psi^{\mathrm{gl}}\) is jointly invariant.  Whenever \(Q_\vartheta=\emptyset\), the triangle inequality gives \(\sum_{\mathfrak t}\lvert\sigma(\Psi(\mathfrak t))\rvert\le c_{\mathrm{res}}^{3m}\) for every \(\sigma\in\operatorname{Aut}(\C)\).  If \(c'c_{\mathrm{gl}}=0\), take \(c=1\) and \(\Psi=0\) for every twist.  Passing to algebraic forms gives the stated identity.
 
 \begin{leanremark}
 \raggedright Theorem~\ref{thm:seesaw} is \tl{Data.seesaw\_identity} in the Lean proof \cite{GL}; the objects of Definitions~\ref{def:lower}--\ref{def:chain-datum} are \tl{Data.liftY}, \tl{Data.lowerChain}, \tl{Data.liftKernel}, \tl{Data.levelX}, \tl{Data.Translations}, \tl{Data.gluedTensor}, \tl{Data.restrictToY}, \tl{Data.compositeLift} and \tl{Data.IsChainDatum}.  The passage to algebraic forms is \tl{lowerChain\_eq\_of\_lowerChainUpTo\_eq}, and the image formula for \(S_{\ram}\) is \tl{ramifiedSourceForms\_eq\_range}.  The declarations of the four steps are named in Chapters~\ref{s1-chap}--\ref{s4-chap}.
@@ -225,6 +238,8 @@ Let \(n \ge 1\) be an integer and let \(F\) be a linear endomorphism of a finite
 \begin{problem}\label{pr:mean-several}
 Let \(n \ge 1\) be an integer, and let \(F_1, \dots, F_l\) be commuting linear endomorphisms of a finite-dimensional complex vector space \(V\) with \(F_k^n = 1\) for every \(k\).  Then \(\bigcap_k \ker\bigl(\sum_{i=0}^{n-1} F_k^i\bigr) = \operatorname{im}\prod_k (1 - F_k)\).
 \end{problem}
+
+Since \(z_w^{N-1}\) lies in the source level, \(T_w^{N-1}=1\) on \(S\) (Section~\ref{ob-sec:source}).
 
 \begin{problem}\label{pr:ram-image}
 \(S_{\ram}\) is the image of \(\prod_{w \mid \pi_N}(1 - T_w)\) acting on \(S\), with \(T_w\) right translation by the scalar \(z_w\) of Section~\ref{ob-sec:source}.
@@ -246,7 +261,7 @@ Let \(V, V'\) be complex vector spaces, \(A, A' \colon V \to V'\) linear maps, a
 For \(\lambda = 0\), prove that Theorem~\ref{thm:seesaw} holds with \(c = 1\) and \(\Psi = 0\) for every twist.
 \end{problem}
 
-By Theorem~\ref{bp-thm:B} some \(A_s\) is nonzero on \(S_{\ram}\), so \(\Pc\) is not zero there; Theorem~B gives no nonvanishing after the lower chain.
+By Theorem~\ref{bp-thm:B}, the sum of the projected, translated Poincar\'e ranges \(e_0\rho(s)\Pc(S_{\ram})\) has positive dimension for the data.  The nonzero scalar in Definition~\ref{ta-def:normalized} preserves each range, so some \(A_s\) is nonzero on \(S_{\ram}\) and \(\Pc(S_{\ram})\ne0\).
 
 
 \section*{Hints}
@@ -269,7 +284,7 @@ By Theorem~\ref{bp-thm:B} some \(A_s\) is nonzero on \(S_{\ram}\), so \(\Pc\) is
 \subsection*{\S\ref{sec:claim}}
 \begin{description}
 \item[\ref{pr:mean}] \(F\) is diagonalizable; for Problem~\ref{pr:mean-several} use simultaneous eigenspaces.
-\item[\ref{pr:ram-image}] Problem~\ref{pr:mean-several} with \(F_k=T_w\) and \(n=N-1\): the \(T_w\) commute, and \(T_w^{N-1}=1\) on \(S\).
+\item[\ref{pr:ram-image}] Problem~\ref{pr:mean-several} with \(F_k=T_w\) and \(n=N-1\): the \(T_w\) commute.
 \item[\ref{pr:degenerate}] Check that \(\Pc_{g,0} = 0\), that \(\Psi = 0\) is a chain datum, and that \(B_{\vartheta,0} = 0\); the composite lift is linear in the glued tensor.
 \end{description}
 

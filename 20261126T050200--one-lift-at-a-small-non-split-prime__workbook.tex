@@ -4,7 +4,6 @@
 \usepackage{xr-hyper}
 \usepackage[hidelinks]{hyperref}
 \externaldocument[j2-]{20261126T080600--frames-and-couplings-the-normal-form-at-all-places__workbook}
-\externaldocument[nf-]{20261126T070800--the-normal-form-of-theta-derivatives-at-a-non-split-prime__workbook}
 \externaldocument[da-]{20261126T030300--the-data__workbook}
 \externaldocument[ob-]{20261126T040100--spaces-forms-and-twists__workbook}
 \externaldocument[dl-]{20261126T030500--divisibility-of-the-composite-lift__workbook}
@@ -83,7 +82,7 @@ Let \(p\) be a prime with \(\chi_K(p) \ne 1\), \(j \ge 0\), \(\Phi' \subseteq \P
 \end{definition}
 
 \begin{problem}\label{pr:diagram}
-Let \(0 \le j < m\).  Read at heights below \(n_{j+1}\), the diagram of the data has \(\bo(\tau) = a\,\mathbf 1_{\Phi_a}(\tau)\), \(\bl(\tau) \le \kappa(\tau) + x^{60}\) and \(k\kappa(\tau) \le \bb(\tau) \le k\kappa(\tau) + x^{60}\) for every \(\tau \in \Phi\).
+Recall \(n_j=k+j(t+1)\) (Section~\ref{da-sec:data}), \(\Delta=2r^8\) and \(\kappa_1=\kappa+\frac32\Delta\) (Section~\ref{ob-sec:weights}).  Let \(0 \le j < m\).  Read at heights below \(n_{j+1}\), the diagram of the data has \(\bo(\tau) = a\,\mathbf 1_{\Phi_a}(\tau)\), \(\bl(\tau) \le \kappa(\tau) + x^{60}\) and \(k\kappa(\tau) \le \bb(\tau) \le k\kappa(\tau) + x^{60}\) for every \(\tau \in \Phi\).
 \end{problem}
 
 \section{A model on \texorpdfstring{\((\Z/40)^\times\)}{(Z/40)x}}\label{sec:model}
@@ -92,12 +91,21 @@ For \(\tau \in \Phi_a\) and \(e \in I_p\), the first positive part in \(\Dc(\bet
 
 The \emph{model}: \(\Phi = (\Z/40)^\times\) with \([\nu]\) the class of \(\nu\) for \((\nu, 40) = 1\), \(q_0 = 8\), \(\Phi_a = \{\tau \equiv 1 \bmod 8\}\), \(\Phi_b = \{7\}\), \(x = 6\), \(b = 343\), \(a = xb = 2058\), \(x_1 = 49\), \(k = 2\), \(\kappa = b\) on \(\Phi_b\) and \(\kappa = a/x_1 = 42\) elsewhere.  The primes \(3\), \(7\) are treated as inert: \(c_p = 1\), \(I_p\) is the set of odd \(e \ge 1\), and \(\gamma_p := c_p\sum_{e \in I_p} p^{-e} = p/(p^2-1)\).  The \emph{model diagram} has \(a\) columns of height one at each \(a\)-place, \(\kappa(\tau)\) columns of height \(k\) at every \(\tau\), and no others; it is read at heights below \(3\).  These numbers are not data (\(18480 \nmid 8\)); the model keeps only the bookkeeping.
 
+Recall from Sections~\ref{dl-sec:gain} and~\ref{dl-sec:collisions} that a collision outside \(\Phi'\) has \(e\in I_p\) and \(\tau,\tau_e\in\Phi_a\smallsetminus\Phi'\); it contributes \(a/p^e\) to \(C_p(\Phi')\).  The gain per lift is
+\[
+  \begin{aligned}
+    \frac{\gain(p)}m & = \sum_{\tau\in\Phi_a}\sfp(a,\tau)
+      +k\sum_{\tau\in\Phi}\sfp(\kappa(\tau),\tau),\\
+    \sfp(y,\tau) & = c_p\sum_{e\in I_p}(y/p^e-\kappa(\tau_e))_+ .
+  \end{aligned}
+\]
+
 \begin{problem}\label{pr:toy-classes}
 In the model, \(-3\) has order \(2\) modulo \(8\), and at \(p = 3\) no pair is a collision.  At \(p = 7\), \(-7 \equiv 33 \pmod{40}\), the powers of \(33\) are \(\{1, 33, 9, 17\} = \Phi_a\), and every \((\tau, e)\) with \(\tau \in \Phi_a\) and \(e\) odd is a collision outside \(\varnothing\).
 \end{problem}
 
 \begin{problem}\label{pr:toy-gain}
-In the model, \(\gain(3)/m = 25718/9\) and \(\gain(7)/m = 1022\).  For the collision sum \(C_p(\Phi')\) of \(a/p^e\) over collisions outside \(\Phi'\) (Section~\ref{dl-sec:collisions}), \(C_7(\varnothing) = 2401/2\) and \(C_7(\{1, 9\}) = 0\).
+In the model, \(\gain(3)/m = 25718/9\) and \(\gain(7)/m = 1022\).  For the collision sums, \(C_7(\varnothing) = 2401/2\) and \(C_7(\{1, 9\}) = 0\).
 \end{problem}
 
 In the next three problems \(\beta\) is any diagram with \(\bo = a\,\mathbf 1_{\Phi_a}\) and, for some real \(\varepsilon \ge 0\) (a letter of this chapter only) and every \(\tau\), \(\bl(\tau) \le \kappa(\tau) + \varepsilon\) and \(k\kappa(\tau) \le \bb(\tau) \le k\kappa(\tau) + \varepsilon\); \(\Phi' \subseteq \Phi\), and \(\bo\), \(\bl\), \(\bb\) in the terms of \(\Dc(\beta \smallsetminus \Phi')\) are those of \(\beta \smallsetminus \Phi'\) (only \(\bo\) changes).  The model diagram is the case \(\varepsilon = 0\) with equalities.
@@ -127,7 +135,7 @@ In the model, at \(p = 3\) and \(\Phi' = \varnothing\) both sides of Problem~\re
 
 \section{The data}\label{sec:data}
 
-For admissible data with \(x\ggg 1\), let \(\beta\) be the diagram read at heights below \(n_{j+1}\), \(0 \le j < m\), and let \(p < x_1\) be a prime with \(\chi_K(p) \ne 1\).  In the row comparisons take \(\varepsilon = x^{60}\).
+For admissible data with \(x\ggg 1\), let \(\beta\) be the diagram read at heights below \(n_{j+1}\), \(0 \le j < m\), and let \(p < x_1\) be a prime with \(\chi_K(p) \ne 1\).  In the row comparisons take \(\varepsilon=x^{60}\).  Recall \(m\le2\sqrt{x}\), \(r\le3x^5\), \(x^{10^6}\le x_1\) and \(x_1^{10^6}\le b\) (Definition~\ref{da-def:data}).
 
 \begin{problem}\label{pr:errors}
 If \(p^e \ge x_1\), then both positive parts in the gain vanish.  For every \(\tau\),
@@ -138,7 +146,7 @@ If \(p^e \ge x_1\), then both positive parts in the gain vanish.  For every \(\t
 \end{problem}
 
 \begin{problem}\label{pr:ramified-correction}
-Let \(p = d\).  The places \(\tau\) and \(\tau_0 = [-1]\tau\) are neither both in \(\Phi_a\) nor both in \(\Phi_b\).  For every \(\Phi' \subseteq \Phi\), the correction \(\frac12 \sum_\tau \operatorname{rc}(\tau)\) for \(\beta \smallsetminus \Phi'\) is \(\ll fb/d\).
+Let \(p=d\).  Recall that \(\Phi_b\) lies in class \(-1\) modulo \(q_0\) (Definition~\ref{da-def:data}).  The places \(\tau\) and \(\tau_0 = [-1]\tau\) are neither both in \(\Phi_a\) nor both in \(\Phi_b\).  For every \(\Phi' \subseteq \Phi\), the correction \(\frac12 \sum_\tau \operatorname{rc}(\tau)\) for \(\beta \smallsetminus \Phi'\) is \(\ll fb/d\).
 \end{problem}
 
 \begin{problem}\label{pr:assemble}
@@ -151,10 +159,10 @@ For every \(\Phi' \subseteq \Phi\),
 
 \section{One kernel}\label{sec:kernel}
 
-Fix a twist \(\vartheta\) and \(j \ge 0\).  A \emph{datum} of the lift is an element of the finite part of the Schwartz space of \(\mathrm{Hom}(X_j, X_{j+1})\), the complex span of the finite Heisenberg translates of the vacuum.  Take the theta kernel from \(X_j\) to \(X_{j+1}\) with source level \(K^X_j\) and the rank twists of \(\mu_{j+1}^0\vartheta^{j+1}\) on the two spaces.  This is the kernel of Definition~\ref{ss-def:definite} for \(j < m\), and we use the same prescription for \(j \ge m\).  For a datum \(\varphi\), let \(\Jc_\varphi\) denote this kernel evaluated at \(\varphi\), a linear map from the Weyl vectors of the weight of \(X_j\) to those of \(X_{j+1}\).  Its diagram is \(\beta\) read at heights below \(n_{j+1}\).  Fix a prime \(p\) and a ring map \(\eta\colon \C \to \C_p\).
+Fix a twist \(\vartheta\) and \(j \ge 0\).  A \emph{datum} of the lift is an element of the finite part of the Schwartz space of \(\mathrm{Hom}(X_j, X_{j+1})\), the complex span of the finite Heisenberg translates of the vacuum.  Take the theta kernel from \(X_j\) to \(X_{j+1}\) with source level \(K^X_j\) and the rank twists of \(\mu_{j+1}^0\vartheta^{j+1}\) on the two spaces.  This is the kernel of Definition~\ref{ss-def:definite} for \(j < m\), and we use the same prescription for \(j \ge m\).  For a datum \(\varphi\), let \(\Jc_\varphi\) denote this kernel evaluated at \(\varphi\), a linear map from the Weyl vectors of the weight of \(X_j\) to those of \(X_{j+1}\).  Its diagram is \(\beta\) read at heights below \(n_{j+1}\).  Fix a prime \(p\) and a ring map \(\eta\colon \C \to \C_p\).  The gauge at \(g\) is the coordinate sup norm after transport by \(g^{-1}\) in the Weyl action of Definition~\ref{ob-def:gauge}.
 
 \begin{definition}\label{def:standard}
-Let \(\delta \in \Oc_K\).  A \emph{standard datum of denominator \(\delta\)} on \(\mathrm{Hom}(X_j, X_{j+1})\) is an element of the \(\Oc_\eta\)-span of the translates by \(\Heis(y)\) of the integral vacuum, over the finite adelic \(y\) such that \(\delta y\) is integral at every finite place of \(E\) above \(p\).
+Let \(\delta \in \Oc_K\).  A \emph{standard datum of denominator \(\delta\)} on \(\mathrm{Hom}(X_j, X_{j+1})\) is an element of the \(\Oc_\eta\)-span of the translates by \(\Heis(y)\) of the integral vacuum \(c_{\mathrm{vac}}^{n_j n_{j+1}}\mathrm{vac}\) of Section~\ref{ob-sec:vacuum}, where \(\mathrm{vac}\) denotes the ordinary vacuum, over the finite adelic \(y\) such that \(\delta y\) is integral at every finite place of \(E\) above \(p\).
 \end{definition}
 
 \begin{definition}\label{def:raises}
@@ -162,10 +170,10 @@ A datum \(\varphi\) \emph{multiplies gauges by at most} \(c \in \mathbb R\) if \
 \end{definition}
 
 \begin{definition}\label{def:jet-series}
-The \emph{jet series} of a datum \(\varphi\) at scale \(c_0 \in \C\) is the Taylor series at \(0\) of \(z \mapsto \mathrm{th}_\varphi(c_0 z)\), where \(\mathrm{th}_\varphi\) is the theta function of \(\varphi\), an entire function of a family \(z = (z_\tau)_{\tau \in \Phi}\) of \(n_{j+1}\times n_j\) matrices in the standard bases of \(X_{j+1}\) and \(X_j\).  Define the \emph{jet scale} by \(\cjet := \cper\sqrt{2\pi/\sqrt d}/\Omega_0\), where \(\cper\) is the period factor used in the proof (the quotient by the Chowla--Selberg unit of the principal \(f\)-th root, \(f\) the number of infinite places of \(E\), of the inverse of the value at a finite idele chosen in the proof of the character \(x \mapsto \upsilon(x)\lvert x\rvert^{-1/2}\), \(\upsilon\) the splitting character of the Weil data of \(E\)) and \(\Omega_0\) (a letter of this chapter) is the complex number fixed in the proof such that \(\Omega_0\Oc_K\) is the period lattice of the CM curve of \(K\).  A \emph{jet} of a series \(F\) is \(Q(\partial)F(0)\) for a polynomial \(Q\).
+The \emph{jet series} of a datum \(\varphi\) at scale \(c_0 \in \C\) is the Taylor series at \(0\) of \(z \mapsto \mathrm{th}_\varphi(c_0 z)\), where \(\mathrm{th}_\varphi\) is the theta function of \(\varphi\), an entire function of a family \(z = (z_\tau)_{\tau \in \Phi}\) of \(n_{j+1}\times n_j\) matrices in the standard bases of \(X_{j+1}\) and \(X_j\).  Define the \emph{jet scale} by \(\cjet:=\cper\sqrt{2\pi/\sqrt d}/\Omega_0\), where \(\Omega_0\Oc_K\) is the normalized period lattice of the CM curve and \(\cper\) is the period factor of \cite[TightFrames, lines 115--126, and WeilData, lines 459--475]{GL}.  A \emph{jet} of a series \(F\) is \(Q(\partial)F(0)\) for a polynomial \(Q\).
 \end{definition}
 
-The kernel of the lift is the theta kernel at scale \(\pi_M \cjet\), and \(\lvert \eta \pi_M \rvert \le 1\) \cite{GL}.  The next four statements relate the jet series to the gauge bound.
+The kernel of the lift is the theta kernel at scale \(\pi_M \cjet\), and \(\lvert \eta \pi_M \rvert \le 1\) \cite{GL}.  We use Theorem~\ref{j2-thm:integral} as input (I) and Theorem~\ref{j2-thm:normal-form} as input (IV), both proved in Chapter~\ref{j2-chap}.  The period factor makes the linear forms in the theta product integral after multiplication by \(\eta(\cper)\), as stated in Section~\ref{j2-sec:standard}.
 
 \emph{(I) Integrality.}  If \(\delta \ne 0\) and \(\varphi\) is standard of denominator \(\delta\), then every jet of its jet series at scale \(\bar\delta d \cjet\), along a polynomial with coefficients in \(\Oc_\eta\), is integral at \(\eta\).
 
@@ -173,9 +181,17 @@ The kernel of the lift is the theta kernel at scale \(\pi_M \cjet\), and \(\lver
 Let \(F\) be a power series over \(\C_p\), \(c' \in \C_p\), and \(Q\) homogeneous of degree \(l\) over \(\C_p\).  Then \(Q(\partial)[F(c'z)](0) = c'^l Q(\partial)F(0)\).  Hence, under (I), for \(c \in \C\) and homogeneous \(Q\) of degree \(l\) with coefficients in \(\Oc_\eta\), the jet along \(Q\) of the jet series of \(\varphi\) at scale \(c\cjet\) has absolute value at most \(\lvert \eta(c/(\bar\delta d)) \rvert^l\) after \(\eta\).
 \end{problem}
 
-\emph{(II) Kernel and jets.}  Let \(c_0 \in \C\) and \(\mathfrak b \in \mathbb R\).  If every entry of \(\mathrm{schur}_\beta(\partial)F(0)\) has absolute value at most \(\mathfrak b\) after \(\eta\), for the jet series \(F\) at scale \(c_0\) of every standard datum of denominator \(\delta\), then every standard datum of denominator \(\delta\) multiplies the gauges of the theta kernel at scale \(c_0\) by at most \(\mathfrak b\).  Here \(\mathrm{schur}_\beta(z)\) is the matrix, in the bases of standard fillings, of the map of Weyl modules of shape \(\beta\) induced by \(z\); its entries are polynomials with integral coefficients.
+\emph{(II) Kernel and jets} \cite[ThetaLiftGauge, line 186]{GL}.  Let \(c_0 \in \C\) and \(\mathfrak b \in \mathbb R\).  If every entry of \(\mathrm{schur}_\beta(\partial)F(0)\) has absolute value at most \(\mathfrak b\) after \(\eta\), for the jet series \(F\) at scale \(c_0\) of every standard datum of denominator \(\delta\), then every standard datum of denominator \(\delta\) multiplies the gauges of the theta kernel at scale \(c_0\) by at most \(\mathfrak b\).  Here \(\mathrm{schur}_\beta(z)\) is the matrix, in the bases of standard fillings, of the map of Weyl modules of shape \(\beta\) induced by \(z\); its entries are polynomials with integral coefficients.
 
 \emph{(III) Schur entries.}  If no column of \(\beta\) has height strictly between \(n_j\) and \(n_{j+1}\) (note \(n_j < n_{j+1}\)), then for every series \(F\) over \(\C_p\) and every entry of \(\mathrm{schur}_\beta(\partial)F(0)\) there is an integral family \(\mu\) such that the absolute value of the entry is at most \(\lvert P_\mu(\partial)F(0)\rvert\), for the product of minors \(P_\mu\) of the output filling indexing the row of that entry.
+
+For a fixed output filling \(i'\), the standard basis expansion \cite[Count, \texttt{minorProd\_eq\_sum}]{GL} gives
+\[
+  P_\mu(\partial)F(0)
+    = \sum_i \bigl(\mathrm{schur}_\beta(\partial)F(0)\bigr)_{i',i}\,
+      P_i(\mu)\prod_{\tau\in\Phi}\det(\mu_{\tau u k})_{0\le u,k<n_j}^{\,\beta(\tau,n_j)} .
+\]
+Here \(i\) runs over standard input fillings, and \(P_i(\mu)\) is the product of their flag minors of heights below \(n_j\).  The determinant factor accounts for height \(n_j\) on the output side.  These input polynomials remain linearly independent over the residue field by the standard basis theorem \cite{DEP}, so the coefficients of this expansion are the Schur jets for row \(i'\).
 
 \begin{problem}\label{pr:unit-value}
 A polynomial over \(\Oc_{\C_p}\) in finitely many variables with a unit coefficient takes a unit value at some point with integral coordinates.
@@ -195,7 +211,7 @@ Let \(\mathfrak b \ge 0\).  Over \(\C_p\), a matrix with entries of norm at most
 
 \emph{(IV) Normal form.}  Let \(\chi_K(p) \ne 1\), \(\varphi\) a standard datum of denominator \(1\) and \(c \in \C\) with \(\lvert \eta c \rvert \le 1\).  Then the jet series of \(\varphi\) at scale \(c\cjet\), read in \(\C_p\) through \(\eta\), has the normal form of Section~\ref{pf-sec:count} for the exponents \(I_p^\circ\), the partner rule \(([-p^e]\cdot)_e\), some \(\varpi\) with \(\val \varpi = 1/(p-1) - \gamma_p\), and some integral family of coefficients.
 
-\emph{Status}: Theorems~\ref{j2-thm:integral} and~\ref{j2-thm:normal-form} give (I) and (IV), respectively; Chapter~\ref{j2-chap} deduces them from the one-curve results of Chapter~\ref{nf-chap} and the theta-product factorization, whose period factor makes the linear forms integral at every prime.  Statements (II) and (III) are read from the proof \cite{GL}; (III) uses the standard basis theorem \cite{DEP}.
+In Theorem~\ref{pf-thm:count} the row number \(N\) is \(n_{j+1}\), the box count \(B\) is \(\lvert\beta\rvert\) with \(\beta(\tau,0)=0\), and the scale valuation \(\rho(d,p)\) is \(1/(p-1)-\gamma_p\) by Problem~\ref{d1-pr:gamma-sum}.  For the marked variant, Theorem~\ref{d1-thm:count-charges} adds row charges that pay for pairings exempted from the congruence conditions (Definition~\ref{d1-def:charges}).
 
 \begin{problem}\label{pr:kernel-bound}
 Let \(\chi_K(p) \ne 1\).  For every standard datum of denominator \(1\), with jet series \(F\) at scale \(\pi_M\cjet\) read through \(\eta\), every standard filling and every integral family \(\mu\),
@@ -238,7 +254,7 @@ In the Lean proof \cite{GL} (paths relative to \tl{grh/src/}; the namespace \tl{
 
 \subsection*{\S\ref{sec:stage}}
 \begin{description}
-\item[\ref{pr:diagram}] Below \(n_{j+1}\) the possible heights are \(1\), \(k\) and \(k + i(t+1)\) with \(1 \le i \le j\); height \(1\) occurs exactly at the \(a\)-places.  Use \(\kappa_1 = \kappa + \tfrac32\Delta\), \(\Delta = 2r^8\), \(r \le 3x^5\), \(m \le 2\sqrt x\).
+\item[\ref{pr:diagram}] Sum over the heights below \(n_{j+1}\), using \(r\le3x^5\) and \(m\le2\sqrt{x}\).
 \end{description}
 
 \subsection*{\S\ref{sec:model}}
@@ -262,7 +278,7 @@ In the Lean proof \cite{GL} (paths relative to \tl{grh/src/}; the namespace \tl{
 \item[\ref{pr:scaling}] Compare monomials; the jet series at scale \(c\cjet\) is that at scale \(\bar\delta d \cjet\) with \(z\) replaced by \((c/(\bar\delta d)) z\).
 \item[\ref{pr:unit-value}] Reduce modulo the maximal ideal; \(\bar{\mathbb F}_p\) is infinite.
 \item[\ref{pr:fits}] \(n_j = k + j(t+1)\).
-\item[\ref{pr:kernel-bound}] (IV) and Theorem~\ref{pf-thm:count} for each standard datum; the directions in (III) may depend on the entry, so use the common bound in (II).  Extend \(\beta\) by \(\beta(\tau, 0) = 0\) when comparing \(\Dc(\beta)\) with the predicted divisibility of Theorem~\ref{pf-thm:count}.
+\item[\ref{pr:kernel-bound}] (IV) and Theorem~\ref{pf-thm:count} for each standard datum; the directions in (III) may depend on the entry, so use the common bound in (II).
 \end{description}
 
 \subsection*{\S\ref{sec:collision-size}}

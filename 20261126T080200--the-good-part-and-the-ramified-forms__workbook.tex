@@ -75,11 +75,11 @@ Let \(e\) be a central idempotent of \(\C[G]\) and \(u \in G\).  Then \(\lvert\e
 For \(s \in \Gb\), write \(\ps := \#\Gb\,\rho(e_0)\rho(s)\colon H(Y_0) \to T\) for the \emph{good translate}.
 \end{definition}
 
-By Definition~\ref{ta-def:normalized}, the normalized translate satisfies \(A_s\varphi = c_B\,c_{\mathrm{ss}}^{-1}\,\ps(\mathcal P\varphi)\) for every \(\varphi \in \Sram\).  The proof relates the lower chain of \(\ps z\) to that of \(z\) through the action of \(\Gb\).  For a tame character \(\xi\) and \(s \in \Gb\) it fixes an element \(\tilde s_\xi\) of \(K^\circ(Y_m)\) that reduces to \(\diag(s_w, 1)\) at each chosen place \(w\), where \(s = (s_w)_{w \in \mathcal M}\), and to \(1\) at every \(w \in Q_\xi\), and shows that for all \(y \in H(Y_0)\) and \(g \in G_f(Y_m)\)
+By Definition~\ref{ta-def:normalized}, the normalized translate satisfies \(A_s\varphi = c_B\,c_{\mathrm{ss}}^{-1}\,\ps(\mathcal P\varphi)\) for every \(\varphi \in \Sram\).  The principal action \(\rho(s)\) is right translation by an integral lift of \(s\) (Section~\ref{ob-sec:forms}).  For a tame character \(\xi\) and \(s\in\Gb\), the translation law \cite[RowChain, \texttt{lowerChain\_principalRep}]{GL} uses an element \(\tilde s_\xi\) of \(K^\circ(Y_m)\) that reduces to \(\diag(s_w, 1)\) at each chosen place \(w\), where \(s = (s_w)_{w \in \mathcal M}\), and to \(1\) at every \(w \in Q_\xi\).  It gives, for all \(y \in H(Y_0)\) and \(g \in G_f(Y_m)\),
 \[
   \Theta_\xi(\rho(s)y)(g) = (\Theta_\xi y)(g\,\tilde s_\xi) .
 \]
-\emph{Status}: read from the proof \cite{GL}.  In this chapter \(u\) denotes an element of \(\Gb\), and for every element of \(\Gb\), such as \(us\), the element fixed in this way is written with a tilde and the subscript \(\xi\).
+Only blocks after the first enter the character factors, and they are identity here \cite[RowChain, lines 323--334]{GL}.  In this chapter \(u\) denotes an element of \(\Gb\), and for every element of \(\Gb\), such as \(us\), the element fixed in this way is written with a tilde and the subscript \(\xi\).
 
 \begin{problem}\label{pr:expansion}
 For every tame character \(\xi\), \(z \in H(Y_0)\), \(s \in \Gb\) and \(g \in G_f(Y_m)\),
@@ -88,7 +88,7 @@ For every tame character \(\xi\), \(z \in H(Y_0)\), \(s \in \Gb\) and \(g \in G_
 \]
 \end{problem}
 
-Integrality is measured by the gauge.  We use the following classical fact.  \emph{Integral Weyl modules.}  The Weyl module of a highest weight has a basis, dual to the products of minors indexed by semistandard tableaux, in which an invertible matrix \(h\) with entries in a commutative ring \(A\) and \(\det h \in A^\times\) acts by a matrix with entries in \(A\) \cite{DEP}, \cite{Fu}.  \emph{Status}: classical.  The proof takes the coordinates of Definition~\ref{ob-def:gauge} dual to a chosen integral basis of products of minors, in which the action of such matrices is again integral \cite{GL}.
+In the integral basis, the gauge is \(\lVert\omega\rVert_g=\lVert g^{-1}\cdot\eta(\omega)\rVert_\infty\), with the local action of Definition~\ref{ob-def:gauge}.  We use the following classical fact.  \emph{Integral Weyl modules.}  The Weyl module of a highest weight has a basis, dual to the products of minors indexed by semistandard tableaux, in which an invertible matrix \(h\) with entries in a commutative ring \(A\) and \(\det h \in A^\times\) acts by a matrix with entries in \(A\) \cite{DEP}, \cite{Fu}.  \emph{Status}: classical.  The proof takes the coordinates of Definition~\ref{ob-def:gauge} dual to a chosen integral basis of products of minors, in which the action of such matrices is again integral \cite{GL}.
 
 \begin{problem}\label{pr:gauge}
 Fix a prime \(p\), a ring homomorphism \(\eta\colon \C \to \C_p\), a framed space \(V\) and a point \(g\) of its finite adelic group.  For Weyl vectors \(\omega, \omega'\) and \(\lambda \in \C\): \(\lVert\lambda\omega\rVert_g = \lvert\eta(\lambda)\rvert_p\lVert\omega\rVert_g\), \(\lVert\omega + \omega'\rVert_g \le \max(\lVert\omega\rVert_g, \lVert\omega'\rVert_g)\), and \(\lVert\omega\rVert_{gh} = \lVert\omega\rVert_g\) for every \(h \in K^\circ(V)\).
@@ -98,23 +98,29 @@ Fix a prime \(p\), a ring homomorphism \(\eta\colon \C \to \C_p\), a framed spac
 Let \(p\) be a prime, \(\eta\colon\C\to\C_p\) a ring homomorphism, \(\xi\) a tame character, \(\lambda \in \C\), \(z \in H(Y_0)\) and \(s \in \Gb\).  If \(\lambda\,\Theta_\xi z\) is integral at \(\eta\), so is \(\lambda\,\Theta_\xi\,\ps z\).
 \end{problem}
 
-In Problem~\ref{pr:s3} the denominator \(3\) of \(e\) is cleared by \(\#G = 6\): this is the role of the factor \(\#\Gb\).  The price is paid in size.
+The pointwise size uses the Weyl norm of the conjugate value \(\sigma(\Theta_1 z)(g)\), as in Section~\ref{ta-sec:theorem-a}.
 
 \begin{problem}\label{pr:pointwise}
 Let \(z \in H(Y_0)\), \(s \in \Gb\), \(\sigma \in \Aut(\C)\) and \(c \in \R\).  If \(\lvert\sigma(\Theta_1 z)(g)\rvert^2 \le e^c\) for every \(g \in G_f(Y_m)\), then \(\lvert\sigma(\Theta_1\,\ps z)(g)\rvert^2 \le (\#\Gb)^4e^c\) for every \(g\).  In the model of Problem~\ref{pr:s3}, with the identity in place of \(\Theta_1\), \(z = (1, 0, 0)\) and \(c = 0\), for every \(s \in S_3\) the coordinates of \(6e\,s(1, 0, 0)\) have absolute value at most \(\sum_u \lvert 6e(u)\rvert = 8 \le (\#G)^2 = 36\), and the largest is \(4\).
 \end{problem}
 
-The proof gives the following class count \cite{GL}.  Let \(G_f\) be the finite adelic unitary group of a standard definite Hermitian space of rank at most \(n_m\), and \(\Gamma\) its group of rational points.  If a level \(K\) contains the principal congruence subgroup of \(\pi_M\pi_N\), then \(\#(\Gamma\backslash G_f/K) \le e^{x^{30}}\).
+For a standard definite space of rank \(n\le n_m\), write \(c(K)=\#(\Gamma\backslash G_f/K)\) for its class count.  If \(K\subseteq K^\circ\), then \(c(K)\le c(K^\circ)[K^\circ:K]\) by counting the cosets above each full-level class.  If \(K\) contains the principal congruence subgroup of \(\pi_M\pi_N\), the index is at most \((MN)^{2fn^2}\), by reduction modulo \(MN\).  Theorem~\ref{a1-thm:class-count}, with \(N'=q_1d\) in the different (Problem~\ref{a1-pr:data-bound}), gives
+\[
+  \log c(K) \ll fn^2\bigl(\log x+\log(MN)\bigr).
+\]
+Here \(n_m=k+m(t+1)\), \(m\le2\sqrt{x}\), \(k\le r\le 3x^5\), \(t=5r\), and \(q_1,f\ll x^{11}\log x\) (Section~\ref{da-sec:data} and Problem~\ref{da-pr:T}).  Together with \(\log(MN)\le (22+30m)\log b\) (Problem~\ref{da-pr:MN}), the logarithm is \(O(x^{45/2}\log x\log b)\).  We use the bound \(c(K)\le e^{x^{30}}\) in the form of \cite[Estimates, \texttt{card\_stdClasses\_le\_exp}]{GL}.
 
 \begin{problem}\label{pr:count}
-The final level \(K_{\mathrm{last}}(1)\) contains the principal congruence subgroup of \(\pi_M\pi_N\) in \(K^\circ(Y_m)\) (Definition~\ref{ob-def:final-level}).  Thus there are at most \(e^{x^{30}}\) classes at this level.
+For the trivial twist, \(Q_1=\varnothing\), so \(K_{\mathrm{last}}(1)\) imposes just the identity reduction at the chosen places (Definition~\ref{ob-def:final-level}).  It contains the principal congruence subgroup of \(\pi_M\pi_N\) in \(K^\circ(Y_m)\).  Thus there are at most \(e^{x^{30}}\) classes at this level, since \(Y_m\) has rank \(n_m-1\) by Section~\ref{da-sec:data}.
 \end{problem}
+
+Problem~\ref{ob-pr:group-order} gives \(\log\Nc\le x^{32}\), while \(a=xb\) and \(b\ge x_1^{10^6}\) with \(x_1\ge x^{10^6}\) by Definition~\ref{da-def:data}.
 
 \begin{problem}\label{pr:group-size}
 \(\#\Gb\) divides \(\Nc\), and \(x^{30} + 4\log\Nc \le x^{99} = o(U)\).
 \end{problem}
 
-Each class has weight at most \(1\) in the squared norm.  Combining Problems~\ref{pr:pointwise}--\ref{pr:group-size} with Problem~\ref{pr:good-integral} gives input~3 of Section~\ref{ta-sec:theorem-a}.
+The squared norm is the sum of the pointwise squared Weyl norms over classes, with reciprocal stabilizer weights at most \(1\) (Section~\ref{ta-sec:theorem-a}).  Combining Problems~\ref{pr:pointwise}--\ref{pr:group-size} with Problem~\ref{pr:good-integral} gives input~3 of Section~\ref{ta-sec:theorem-a}.
 
 \begin{theorem}[the good part]\label{thm:good-part}
 Let \(z \in H(Y_0)\), \(s \in \Gb\), \(c \in \R\) and \(\sigma \in \Aut(\C)\).  If \(\lvert\sigma(\Theta_1 z)(g)\rvert^2 \le e^c\) for all \(g \in G_f(Y_m)\), then
@@ -128,11 +134,13 @@ For every prime \(p\), every ring homomorphism \(\eta\colon \C \to \C_p\), every
 
 \section{The ramified forms}\label{sec:ramified}
 
-Let \(K^X_0\) be the source level of Section~\ref{ob-sec:source} and \(K^+ := \langle K^X_0, z_w : w\mid\pi_N\rangle\).  The subgroup \(K^X_0\) is normal in \(K^+\) because the \(z_w\) are central.  The prime \(N\) splits completely in \(E\) by Problem~\ref{da-pr:rd}, and \(N=\pi_N\bar\pi_N\) gives one place \(w\mid\pi_N\) per conjugate pair above \(N\).  We use Liu's count by adjoining the scalars at all these places \cite[Proposition \emph{Dimension of the ramified source}]{Liu}.
+Let \(K^X_0\) be the source level of Section~\ref{ob-sec:source}, with identity reduction at the chosen places and last row \((0,\dots,0,1)\) modulo \(\pi_N\).  At \(w\mid\pi_N\), the scalar \(z_w\) reduces to a generator of \(\F_N^\times\) and is \(1\) away from \(w,\bar w\).  Put \(K^+ := \langle K^X_0, z_w : w\mid\pi_N\rangle\); \(K^X_0\) is normal in \(K^+\) because the \(z_w\) are central.  Since \(N\equiv1\bmod q_1d\), it splits completely in \(E\) by Problem~\ref{da-pr:rd}, and \(N=\pi_N\bar\pi_N\) gives one place \(w\mid\pi_N\) per conjugate pair above \(N\).  We use Liu's count by adjoining the scalars at all these places \cite[Proposition \emph{Dimension of the ramified source}]{Liu}.
 
 \begin{problem}\label{pr:scalar-quotient}
 The level \(K^+\) is free, and \(C_N := K^+/K^X_0\) is isomorphic to \(\prod_{w\mid\pi_N}\F_N^\times\), with the class of \(z_w\) generating the \(w\)-factor.
 \end{problem}
+
+At a free level, evaluation at one representative per class identifies the forms with one copy of the weight space for each class (Problem~\ref{a1-pr:dim-free}).
 
 \begin{problem}\label{pr:ramified-characters}
 Over each \(K^+\)-class, the \(K^X_0\)-classes form a free transitive \(C_N\)-set.  The source forms supported over that class are the regular representation of \(C_N\) tensored with the source weight space.  In particular,
@@ -140,6 +148,8 @@ Over each \(K^+\)-class, the \(K^X_0\)-classes form a free transitive \(C_N\)-se
  \dim\Sram = \left(1-\frac{1}{N-1}\right)^f D_X .
 \]
 \end{problem}
+
+For the comparison with the level prime, \(f\ll x^{11}\log x\) (Problem~\ref{da-pr:T}), \(b\ge x_1^{10^6}\) with \(x_1\ge x^{10^6}\) (Definition~\ref{da-def:data}), and \(\log N\ge m\log b\) with \(m\ge 10000\) (Problems~\ref{da-pr:MN} and~\ref{da-pr:m-big}).
 
 \begin{problem}\label{pr:f-N}
 For data, \(f \le b\) and \(N - 1 \ge b^9\); hence \(f/(N - 1) \le b^{-8}\).
@@ -151,7 +161,7 @@ Apply Bernoulli's inequality to Problem~\ref{pr:ramified-characters} and use Pro
 \(\dim \Sram \ge (1 - f/(N - 1))D_X\), and \(f/(N - 1) \le b^{-8}\).
 \end{theorem}
 
-In the proof of Theorem~\ref{bp-thm:B}, the chosen finite set \(J \subseteq \Gb\) satisfies \(\#J\,D_X \le 5d_T\log(1 + 2b^2)\), where \(d_T = \dim_\C T\); for this \(J\), Theorem~\ref{thm:ramified-dim} and Problem~\ref{bp-pr:loss} give \(\#J\,(D_X - \dim\Sram) \le 2b^{-2}d_T\).
+By Problem~\ref{bp-pr:restrict}, restricting each projected translate to \(\Sram\) costs at most \(D_X-\dim\Sram\) dimensions.  In the proof of Theorem~\ref{bp-thm:B}, the chosen finite set \(J \subseteq \Gb\) satisfies \(\#J\,D_X \le 5d_T\log(1 + 2b^2)\), where \(d_T = \dim_\C T\); for this \(J\), Theorem~\ref{thm:ramified-dim} and Problem~\ref{bp-pr:loss} give \(\#J\,(D_X - \dim\Sram) \le 2b^{-2}d_T\).
 
 Taken as given are the compatibility of the lower chain with translations and the class count (read from the proof), integral Weyl modules (classical), and the results on free levels of Chapter~\ref{a1-chap}.  For input~1 of Theorem~A, Problem~\ref{ta-pr:ramify-short} obtains spanning by \(e^U\)-short forms in \(\Sram\) from spanning by \(4^{-f}e^U\)-short forms in \(S\) (Theorem~\ref{a1-thm:short-span}).
 
@@ -174,13 +184,13 @@ Taken as given are the compatibility of the lower chain with translations and th
 \item[\ref{pr:gauge}] \((gh)^{-1} = h^{-1}g^{-1}\), and \(h\), \(h^{-1}\) are integral at every finite place; use the integral Weyl modules.
 \item[\ref{pr:good-integral}] Problems~\ref{pr:expansion}, \ref{pr:coeff-bounds} and~\ref{pr:gauge} at the points \(g\) and \(g\,\widetilde{us}_\xi\).
 \item[\ref{pr:pointwise}] The triangle inequality for the Weyl norm, and Problem~\ref{pr:coeff-bounds} for \(\sigma(e_0(u))\).
-\item[\ref{pr:count}] At \(w \in \mathcal M\), \(w\) divides \(\pi_M\); \(Q_1 = \varnothing\).  Recall the rank of \(Y_m\) from Section~\ref{da-sec:data}.
-\item[\ref{pr:group-size}] Embed each \(\mathrm{GL}_r(k_w)\) in \(\mathrm{GL}_{rt}(k_w)\) and use Problem~\ref{ob-pr:group-order}.  Compare \(x^{99}\) with \(a = xb\) using the scale inequalities.
+\item[\ref{pr:count}] Each chosen place \(w\) divides \(\pi_M\).
+\item[\ref{pr:group-size}] Embed each \(\mathrm{GL}_r(k_w)\) in \(\mathrm{GL}_{rt}(k_w)\).
 \end{description}
 
 \subsection*{\S\ref{sec:ramified}}
 \begin{description}
-\item[\ref{pr:scalar-quotient}] The scalar \(z_w\) is \(1\) off \(w,\bar w\), and \(N>M\), so use Problem~\ref{a1-pr:free} at a chosen place.  Test a product of powers of the \(z_w\) against the last-row congruence at each \(w\mid\pi_N\).
+\item[\ref{pr:scalar-quotient}] By Problem~\ref{a1-pr:free}, identity reduction at one chosen place is enough for freeness.  Use \(N>M\) from Problem~\ref{da-pr:MN} and test a product of scalars against the last-row congruence.
 \item[\ref{pr:ramified-characters}] Choose a representative \(g\) of a \(K^+\)-class and evaluate at \(gz\) for lifts \(z\) of \(C_N\), using freeness as in Problem~\ref{a1-pr:dim-free}.  On a character of \(C_N\), when does \(\sum_{i=0}^{N-2}T_w^i\) vanish?
 \item[\ref{pr:f-N}] Compare the bound for \(f\) in Problem~\ref{da-pr:T} with the lower bound for \(b\).  For \(N\), use Problems~\ref{da-pr:MN} and~\ref{da-pr:m-big}.
 \end{description}
