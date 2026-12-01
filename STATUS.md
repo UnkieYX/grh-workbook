@@ -10,6 +10,10 @@ Proved here in general are the deductions: the theorem from A, B and C; Theorem 
 
 ## What changed
 
+### 1 December 2026. Local cocycles and characters in the Selmer datum
+
+*From a representation to a Selmer datum* now cites a stable-lattice theorem and derives the rank over the coefficient ring by counting the restrictions to \(P\) and to \(K\) separately.  Exercises construct the tame character from the class character and its residue characters, identify its inverse avatar, and show that extending coefficients preserves the crystalline cocycles under a locally trivial twist.  The Overview updates its list of inputs accordingly.
+
 ### 1 December 2026. Eichler's commutation relation at two
 
 *Hecke operators and theta lifts* counts the \(2\)-neighbours containing a given vector using the reduction of \(x\cdot x/2\).  This proves the degree-one commutation relation at \(2\) and gives the eigenvalue on constant functions in the rank-sixteen example.
