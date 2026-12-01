@@ -10,6 +10,10 @@ Proved here in general are the deductions: the theorem from A, B and C; Theorem 
 
 ## What changed
 
+### 1 December 2026. Selmer classes, local comparison and the data
+
+The exercises on Eisenstein congruences, strict Selmer classes and local Galois comparison now put their conclusions and hints where they are used. *The data* specifies the range for the existence construction and gives the centering identity. *Spaces, forms and twists* states the weight, level and character of the single lift in the text.
+
 ### 1 December 2026. The main inequality and the Overview
 
 *The main inequality* is now asymptotic, in the conventions of *The data*: \((m\,\mathrm{rem})_+\ll fa(\log b)^4\), with the main terms exact and the errors absorbed, and then \(R_{q_0}(y)\le y^{-1/2+\varepsilon}\) for real \(y\ggg1\). It states the determinant and index bounds for the same family, recalls the positivity of the main amount, and gives the explicit bounds for the total remainder and the prime sum at the first scale.  The Overview gives the fraction supplied by the greedy step, counts the Hecke ratios in the period and determinant comparisons, and uses the existence theorem for the data to obtain the bound at integers.

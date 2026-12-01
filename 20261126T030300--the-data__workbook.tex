@@ -4,6 +4,7 @@
 \usepackage{xr-hyper}
 \usepackage[hidelinks]{hyperref}
 \externaldocument[c2-]{20261125T001100--inert-primes-and-estimate-b__workbook}
+\externaldocument[zr-]{20261125T001000--zeros-to-ramp-sums__workbook}
 \externaldocument[gf-]{20261125T005000--galois-fourier-and-averaging__workbook}
 \externaldocument[sp-]{20261125T005500--columns-from-a-sphere__workbook}
 \externaldocument[cs-]{20261125T003000--the-chain-and-the-square-root__workbook}
@@ -84,7 +85,7 @@ Since \(1680 \mid 18480 \mid q_0\) and \(3 \mid T(s)\), and \(3 \cdot 1680 = 504
 Let \(E = E_s := K(\zeta_{q_1})\), with \(\zeta_{q_1}\) a primitive \(q_1\)-th root of unity, let \(\Phi\) be the set of infinite places of \(E\), \(f := \#\Phi\), and let \(\rd_E := \lvert \operatorname{disc} E \rvert^{1/[E:\Q]}\) be the root discriminant.  The power \(\zeta_{q_1}^{q_1/5040}\) is the primitive \(5040\)-th root of unity needed for the Weil data in Definition~\ref{bp-def:filling}.
 Fix an embedding \(E \to \C\) over \(K\).  By Problem~\ref{gf-pr:cm-type} of Chapter~\ref{gf-chap}, composition with this embedding gives a bijection from \(\mathrm{Gal}(E/K)\) to \(\Phi\).  Give \(\Phi\) the transported group law.  By Problem~\ref{gf-pr:galois}, the action on \(\zeta_{q_1}\) identifies \(\mathrm{Gal}(E/K)\) with \((\Z/q_1)^\times\).  The label of a place is its image in \((\Z/q_1)^\times\).  The place with label \(1\) is the identity.  For \(k \in \Z\) prime to \(q_1\) let \([k] \in \Phi\) be the place with label \(k \bmod q_1\).
 
-For an integer \(n \ge 1\) prime to \(q_1\) and a place \(\tau \in \Phi\), the \emph{partner} of \(\tau\) for \(n\) is the product \([-n]\tau\) in \(\Phi\).  Its label is \(-n\) times the label of \(\tau\) modulo \(q_1\).
+For an integer \(n \ge 1\) prime to \(q_1\) and a place \(\tau \in \Phi\), the \emph{partner} of \(\tau\) for \(n\) is the product \([-n]\tau\) in \(\Phi\).  Its label is \(-n\) times the label of \(\tau\) modulo \(q_1\).  For an odd power of a prime \(p\nmid q_1\) inert in \(K\), Frobenius changes the sign of \(\sqrt{-d}\), so returning to the embedding over \(K\) conjugates the cyclotomic factor (Problem~\ref{gf-pr:frobenius-partner}).
 
 For \(q' \mid q_1\), let \(\mathrm{cl}_{q'} \colon \Phi \to (\Z/q'\Z)^\times\) send a place to its label reduced modulo \(q'\).  Let \(\Phi_a := \mathrm{cl}_{q_0}^{-1}(1)\).
 
@@ -110,7 +111,7 @@ For \(s \ge 1\), \(\rd_E \ge \rd_{\Q(\zeta_{2^s})} = 2^{s-1}\).
 
 The parameters fix \(K\) and its class number.  The choice of \(x\) determines the range for \(s\), and \(T(s)\), \(q_1\), \(q_2\), \(E_s\), \(f\) and \(\rd_E\) vary with \(s\).
 
-Recall the sparsity condition from Section~\ref{sp-sec:two}.  For a prime \(\ell\), let \(q_{(\ell)}\) be the largest divisor of \(q_1\) prime to \(\ell\).  For a nonnegative integer \(L\), a finite set \(\mathcal{P} \subseteq \Phi\) is \emph{sparse for the primes up to \(L\)} if for every prime \(\ell \le L\) and all integers \(0 < i < i' < l_0(s)\) there are no \(\sigma, \tau, \tau' \in \mathcal{P}\), distinct or not, and no signs \(\varepsilon, \varepsilon' \in \{\pm1\}\) with
+Fix a nonnegative integer \(L\).  For a prime \(\ell\), let \(q_{(\ell)}\) be the largest divisor of \(q_1\) prime to \(\ell\).  A finite set \(\mathcal{P} \subseteq \Phi\) is \emph{sparse for the primes up to \(L\)} if for every prime \(\ell \le L\) and all integers \(0 < i < i' < l_0(s)\) there are no \(\sigma, \tau, \tau' \in \mathcal{P}\), distinct or not, and no signs \(\varepsilon, \varepsilon' \in \{\pm1\}\) with
 \[
   \mathrm{cl}_{q_{(\ell)}}(\tau/\sigma) = \varepsilon\,\ell^i
   \quad\text{and}\quad
@@ -118,7 +119,9 @@ Recall the sparsity condition from Section~\ref{sp-sec:two}.  For a prime \(\ell
   \quad\text{in } \Z/q_{(\ell)}\Z.
 \]
 
-For \(\kappa \colon \Phi \to \Z_{\ge 0}\), integers \(m \ge 0\) and \(M \ge 0\), and real \(L\), let
+If \(\mathcal P\) is sparse, then for \(\sigma\in\mathcal P\) and a prime \(p\le L\) prime to \(q_1\), at most one exponent \(0<i<l_0(s)\) has \([-p^i]\sigma\in\mathcal P\).
+
+The lower bound below for \(\log N\) offsets the excess size of the long rows in the theta lift, up to the allowed error.  For \(\kappa \colon \Phi \to \Z_{\ge 0}\), integers \(m \ge 0\) and \(M \ge 0\), and real \(L\), let
 \[
   L_-(\kappa, m, M, L) := \frac mf \sum_{\tau \in \Phi} \log \kappa(\tau) + (m - 1) \log \frac{M \rd_E}{2\pi} - \frac{15}{2} L ,
 \]
@@ -182,13 +185,24 @@ We define the \emph{unit of error} by \(U := f a \log^3 b\).
 The \emph{denominator budget} is \(B := U/(mk) = fa\log^3 b/(mk)\).
 \end{definition}
 
-Evaluating the logarithmic derivatives at \(1\) gives \(c_1 = -1 - \CS(d)\) for the constant recalled in Chapter~\ref{gf-chap}.  Define the \emph{main prime sum} and the \emph{total remainder} by
+The constant of Section~\ref{zr-sec:dirichlet} at \(q=1\) is \(c_1=D_{d,1}(1)=L'(1,\chi_K)/L(1,\chi_K)-\gamma-1=-1-\CS(d)\).  Define the \emph{main prime sum} and the \emph{total remainder} by
 \[
   \smain := a \Bigl( \log a - \frac1f \sum_{\tau \in \Phi} \log \kappa(\tau) + c_1 \Bigr),
   \qquad
   \rem := \sum_{\tau \in \Phi_a} \bigl( \sfin(a, \tau) - \smain \bigr) .
 \]
-Here \(\Phi_a = \mathrm{cl}_{q_0}^{-1}(1)\).  Chapter~\ref{gf-chap} expresses \(\rem\) through remainders of prime sums in progressions.
+Here \(\Phi_a = \mathrm{cl}_{q_0}^{-1}(1)\).  With the prime-sum remainders \(R_q\) of \eqref{gf-eq:Rq}, the centering identity \eqref{gf-eq:rem} reads
+\[
+  \frac{\rem}{a}=\#\Phi_b\bigl(R_{q_0}(x)-R_{q_0}(x_1)\bigr)+\#\Phi_a R_1(x_1).
+\]
+The size comparison uses the main amount \(\hmain\) in both bounds, with the correction \(-m\,\rem\) in the upper bound.
+
+An explicit sufficient size condition used in the proof is \(10^{12} C \le \log\log b\), where
+\[
+  C := v_0 + (2d + 6) + q_0 + \lvert \CS(d) \rvert
+       + \sum_w \bigl\lvert \log \lvert \Phi_{q_0}'(w) \rvert \bigr\rvert ,
+\]
+where \(w\) runs over the primitive \(q_0\)-th roots of unity, \(\Phi_{q_0}\) is the cyclotomic polynomial, and \(v_0\) is the fixed bound used for the integral vacuum in Chapter~\ref{ob-chap}.
 
 \begin{problem}\label{pr:weights}
 \(x_1 \mid a\), and \(a/x_1 \le \kappa(\tau) \le b\) for every \(\tau \in \Phi\).
@@ -245,7 +259,7 @@ For data, \(b^{20} \le M \le b^{22}\), \(m\log b \le \log N \le 30 m \log b\), a
 
 \section{Existence}\label{sec:existence}
 
-How can we choose the scales and still have room to find the required primes?  Fix parameters \((q_0, d)\) and \(0 < \varepsilon < 1/100\).  In this section \(\varepsilon\) is also fixed, so the threshold in \(x \ggg 1\) may depend on it.
+How can we choose the scales and still have room to find the required primes?  Fix parameters \((q_0, d)\) and \(0 < \varepsilon < 1/100\).  Assume \(x\ggg 1\) throughout this section, with \(q_0,d,\varepsilon\) fixed.
 
 \begin{problem}\label{pr:least}
 Let \(x > 1\), let \(m\) be the least power of \(2\) with \(m \ge \sqrt x\), and \(r\) the least power of \(3\) with \(r \ge x^5\).  Then \(2 \le m < 2\sqrt x\) and \(3 \le r < 3x^5\).  If \(c \ge 0\) and \(b\) is the least multiple of an integer \(n \ge 1\) with \(b > c\), then \(b \le c + n\).
@@ -267,7 +281,11 @@ Set \(W := x^{\varepsilon/6}\) and \(Q := q_2^2\).  For \(Q \ge 1\) we write \(\
 (i) \(Q \le W^A\) for some fixed \(A > 0\), and (ii) for every real \(u \ge W\) there is a prime \(p \equiv 1 \pmod Q\) with \(u < \log p \le u + \log 2\).
 \end{problem}
 
-Take a fixed integer \(D>66/\varepsilon\) and choose \(H\) as in Problem~\ref{sp-pr:count}.  The bounds \(2^s\asymp x^{11}\), \(l_0(s)=O(\log x)\) and \(L:=(r+1-m)5r=O(x^{10})\) give the hypotheses of that problem and Theorem~\ref{sp-thm:progressions}.  These give a set \(\Phi_b\) of class \(-1\) modulo \(q_0\), sparse for the primes up to \(L\), with \(T(s)\le\#\Phi_b\log b\) since \(W^6\le\log b\).  Use it to define \(\kappa\) by Definition~\ref{def:data}(4).
+Take a fixed integer \(D>66/\varepsilon\) and choose \(H\) as in Problem~\ref{sp-pr:count}.  The bounds \(2^s\asymp x^{11}\), \(l_0(s)=O(\log x)\) and \(L:=(r+1-m)5r=O(x^{10})\) give the hypotheses of that problem and Theorem~\ref{sp-thm:progressions},
+\[
+  W\le 2^s\le W^D,\qquad 2l_0(s)(L+1)<2^s .
+\]
+The two remaining density conditions, \((2l_0(s))^D\le W\) and \(3l_0(s)D2^D\le W^3\), compare powers of \(\log x\) with powers of \(W\).  These give a set \(\Phi_b\) of class \(-1\) modulo \(q_0\), sparse for the primes up to \(L\), with \(T(s)\le\#\Phi_b\log b\) since \(W^6\le\log b\).  Use it to define \(\kappa\) by Definition~\ref{def:data}(4).
 
 Denote by \(h_K\) the class number of \(K\), and apply Problem~\ref{pr:window}(ii) at \(u = 10\log b + 2iW\) for \(0 \le i \le h_K\).  Since \(h_K\) is fixed and \(W^6 \le \log b\), we have \(2h_K W + \log 2 \le \log b\).  The intervals for \(\log p\) are disjoint since \(2W > \log 2\), and are contained in \([10\log b, 11\log b]\).  The resulting primes split in \(K\) by Problem~\ref{pr:rd}, since \(q_1 d \mid q_2\).  Problem~\ref{pr:alpha} gives two of them, \(p_0,p_1\), and \(\alpha\) with \(\alpha\bar\alpha = p_0p_1\).  Take \(M := p_0p_1\) and \(\pi_M = \bar\alpha\) in \(\Oc_E\).
 
@@ -284,17 +302,11 @@ Fix parameters \((q_0, d)\) and \(0 < \varepsilon < 1/100\).  For every integer 
 \begin{leanremark}
 \raggedright In the Lean proof \cite{GL} (\texttt{grh/src/}, with the namespace \texttt{New.} omitted below), Definition~\ref{def:parameters} is \texttt{Parameters} and Definition~\ref{def:data} is \texttt{Data}, with fields including \texttt{natX}, \texttt{natX\(_1\)}, \texttt{natB}, \texttt{m}, \texttt{r}, \texttt{towerExp}, \texttt{bPlaces}, \texttt{weight}, \texttt{levelPrime}, \texttt{piMBar}, \texttt{N}, \texttt{piN} (\texttt{New/Reduction/Data/FieldsAndPlaces.lean}, \texttt{New/Reduction/Data/AdmissibleData.lean}); \(\hdir\), \(\hmain\), \(\rem\) are \texttt{Data.directionAmount}, \texttt{Data.mainAmount}, \texttt{Data.totalRemainder}; \(U\) and \(B\) are \texttt{Data.errorUnit} and \texttt{Data.denominatorBudget}; the spaces \(Y_j\) are \texttt{Data.spaceY}, with Gram matrices for \(j<m\) given by \texttt{Data.spaceY\_gram\_eq} and standard endpoint \(Y_m\) by \texttt{Data.isStd\_spaceY\_last}; \(\varrho\) is \texttt{Data.\(\varrho\)}, the number of hyperbolic planes of the shape \texttt{Data.shape} of \(Y_0\); and Theorem~\ref{thm:existence} is \texttt{eventually\_exists\_data\_scales}
 (\texttt{New/Reduction/OneSidedBound.lean}).  The construction uses
-\texttt{eventually\_exists\_data} (\texttt{New/Reduction/Data/Existence.lean}).  Its prime window lemma is \texttt{exists\_prime\_modEq\_one\_log\_mem} (\texttt{Lib/Analytic/Primes.lean}).  For large width \(W\) and fixed \(A\), it requires \(W \le U \le W^A\) for the start \(U\) and gives a prime \(p\) with \(\log p \in [U, U+W]\).  The proof of existence also uses \texttt{exists\_three\_term\_free}, \texttt{Parameters.exists\_prime\_pair\_norm} and \texttt{Parameters.exists\_mul\_star\_eq\_prime}.
+\texttt{eventually\_exists\_data} (\texttt{New/Reduction/Data/Existence.lean}).  Its prime window lemma is \texttt{exists\_prime\_modEq\_one\_log\_mem} (\texttt{Lib/Analytic/Primes.lean}).  The proof of existence also uses \texttt{exists\_three\_term\_free}, \texttt{Parameters.exists\_prime\_pair\_norm} and \texttt{Parameters.exists\_mul\_star\_eq\_prime}.
 
-The formalization makes \(x \ggg 1\) explicit with the hypothesis \(10^{12} C \le \log\log b\) in \texttt{Data.constantBound\_le}.  It defines \(C\) in \texttt{Parameters.constantBound} (\texttt{New/Reduction/Data/AdmissibleData.lean}) by
-\[
-  C := v_0 + (2d + 6) + q_0 + \lvert \CS(d) \rvert
-       + \sum_w \bigl\lvert \log \lvert \Phi_{q_0}'(w) \rvert \bigr\rvert ,
-\]
-where \(w\) runs over the primitive \(q_0\)-th roots of unity, \(\Phi_{q_0}\) is the cyclotomic polynomial, and \(v_0\) is \texttt{Parameters.vacuumBoundConst}, the fixed bound used for the integral vacuum.
+The explicit size condition is the field \texttt{Data.constantBound\_le}, with \(C\) defined by \texttt{Parameters.constantBound} (\texttt{New/Reduction/Data/AdmissibleData.lean}).
 
 The scale comparisons are in \texttt{Data.scale\_inequalities} (\texttt{New/Reduction/Data/Magnitudes.lean}).  The bound at Problem~\ref{pr:split}(ii) is \texttt{Parameters.thirteen\_le\_of\_chiK\_ne\_one} (\texttt{New/Reduction/Data/FieldsAndPlaces.lean}).  The bounds using the window for \(\log N\) are \texttt{Data.mul\_jetSize\_sub\_mainPrimeSum\_sub\_le} (\texttt{New/UpperBound/Size/ArchimedeanSize.lean}) and \texttt{Data.mainSecondMoment\_div\_identitySecondMoment\_mem\_Icc} (\texttt{New/Spanning/Unfolding/FillingAdmissible.lean}).  Problems~\ref{pr:class}, \ref{pr:rd}, \ref{pr:rd-lower}, \ref{pr:smain}, \ref{pr:alpha}, \ref{pr:least}, \ref{pr:eps}, \ref{pr:window} and~\ref{pr:eps-bounds} are derived here.
-The formalization extends \([k]\) to all integers \(k\), taking the identity place when \(k\) is not prime to \(q_1\), so that the definitions are total.
 The primitive \(5040\)-th root of unity is supplied by the \path{HasPrimitiveRoot5040} instance for \path{Parameters.E} in \path{New/Derivatives/Field/PrimeDecomposition.lean}.
 \end{leanremark}
 

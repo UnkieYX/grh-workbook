@@ -9,7 +9,6 @@
 \externaldocument[gr-]{20261125T011000--galois-representations-black-box__workbook}
 \externaldocument[tf-]{20261126T031000--twists-with-few-congruences__workbook}
 \externaldocument[oc-]{20261126T020430--the-minus-part-by-gauss-sums__workbook}
-\externaldocument[c32-]{20261126T030300--the-data__workbook}
 
 % Chapter number; \ref{chap} gives it.
 \newcounter{chap}
@@ -20,6 +19,8 @@
 \newtheorem{problem}{Problem}[section]
 \theoremstyle{plain}
 \newtheorem{theorem}{Theorem}[section]
+\theoremstyle{remark}
+\newtheorem*{leanremark}{In the Lean formalization}
 
 \newcommand{\Z}{\mathbb{Z}}
 \newcommand{\Q}{\mathbb{Q}}
@@ -116,9 +117,9 @@ There is a \(G\)-stable lattice on whose reduction \(G\) acts by a nonsplit exte
 
 We state three inputs for the Galois group \(\GQ\) of the maximal extension of \(\Q\) unramified outside \(p\) and \(\infty\) (Section~\ref{tt-sec:twists}).  Let \(f\) be a normalized cuspidal Hecke eigenform of weight \(k\ge2\) and level \(1\), let \(\lambda \mid p\) be a prime of the field of its coefficients, and let \(K\) be the completion at \(\lambda\).
 \begin{itemize}
-\item[(D)] There is a continuous \(\rho_f \colon \GQ \to \mathrm{GL}_2(K)\) with \(\tr \rho_f(\Frob_\ell) = a_\ell(f)\) and \(\det \rho_f = \chi^{k-1}\), for every prime \(\ell \ne p\), where \(\Frob_\ell\) denotes arithmetic Frobenius \cite{De}.
-\item[(I)] \(\rho_f\) is irreducible \cite[\S2]{Ri2}.
-\item[(O)] If \(a_p(f)\) is a \(\lambda\)-adic unit, then \(\rho_f|_{G_p}\) stabilizes a line on which the inertia group \(I_p\) acts by \(\chi^{k-1}\), and \(G_p\) acts on the quotient by an unramified character \cite[Thm.~2.1.4]{Wi}.
+\item \textbf{(D)} There is a continuous \(\rho_f \colon \GQ \to \mathrm{GL}_2(K)\) with \(\tr \rho_f(\Frob_\ell) = a_\ell(f)\) and \(\det \rho_f = \chi^{k-1}\), for every prime \(\ell \ne p\), where \(\Frob_\ell\) denotes arithmetic Frobenius \cite{De}.
+\item \textbf{(I)} \(\rho_f\) is irreducible \cite[\S2]{Ri2}.
+\item \textbf{(O)} If \(a_p(f)\) is a \(\lambda\)-adic unit, then \(\rho_f|_{G_p}\) stabilizes a line on which the inertia group \(I_p\) acts by \(\chi^{k-1}\), and \(G_p\) acts on the quotient by an unramified character \cite[Thm.~2.1.4]{Wi}.
 \end{itemize}
 Chapter~\ref{gr-chap}, \emph{Black box: Galois representations of eigenforms}, states the analogue of (D) as a black box, over CM fields; (I) and (O) are not part of it.  Its Section~\ref{gr-sec:es} shows in the simplest case, the eigenform \(f\) of weight \(2\) and level \(11\), where \(\rho_f\) comes from: it is the rational \(p\)-adic Tate module of \(J_0(11)\), and the Eichler--Shimura relation gives the analogue of (D).
 
@@ -140,7 +141,7 @@ Apply Theorem~\ref{thm:ribet-lemma} with \(\chi_1 = 1\) and \(\chi_2 = \omega^{k
 The class of \(\kappa\) vanishes on \(G_p\).
 \end{problem}
 
-Since \(H^1(\GQ, \F(\omega^{1-k})) = H^1(\GQ, \Z/p(1-k)) \otimes_{\F_p} \F\), and similarly for \(G_p\), Problems~\ref{pr:ss}--\ref{pr:unram}, Problem~\ref{tt-pr:mod-l} and Theorem~\ref{tt-thm:sha-class} prove the following.
+Here \(G_p\) is the decomposition group at \(p\).  By Problem~\ref{tt-pr:mod-l} and Theorem~\ref{tt-thm:sha-class}, the kernel of restriction from \(\GQ\) to \(G_p\) in \(H^1\) with coefficients \(\Z/p(1-k)\) is \(\Sha_p(\Q,k-1)[p]\), identified with \(\Hom(A^{(p-k)},\F_p)\), where \(A^{(i)}\) is the Teichm\"uller eigenspace of exponent \(i\) in the \(p\)-primary class group of \(\Q(\zeta_p)\) (Section~\ref{ds-sec:stickelberger}).  Extending coefficients to \(\F\) commutes with the kernel, so Problems~\ref{pr:ss}--\ref{pr:unram} give the following.
 
 \begin{theorem}[Ribet]\label{thm:ribet}
 Let \(k\) be even with \(4 \le k \le p-3\), and suppose that \(p \mid B_k\).  Then \(\Sha_p(\Q, k-1) \ne 0\), and \(A^{(p-k)} \ne 0\).
@@ -203,11 +204,11 @@ For \(f = \Delta\) and \(p = 691\), \(m + n = 1\): up to homothety \(\rho_\Delta
 To seek a lower bound on \(m+n\) in terms of the trace congruences, one can compare an integral deformation ring with a Hecke algebra.  For modularity theorems under ordinary residually reducible hypotheses over \(\Q\), see \cite{SW}.  For comparison with Problem~\ref{pr:691-segment}, Theorem~\ref{tt-thm:MW} gives \(\operatorname{length}_{\Z_{691}}\Sha_{691}(\Q,11)=1\).
 
 \paragraph{Further reading.}
-Chapter~\ref{tf-chap}, \emph{Twists with few congruences}, treats simultaneous twisting, and Chapter~\ref{oc-chap}, \emph{Odd classes by Gauss sums}, treats the bound for odd classes.  The Lean proof \cite{GL} gives the projection denominator bound in \texttt{Selmer.denominatorLe\_clearingBound}, in \texttt{grh/src/New/Congruences/FirstOrder/DenominatorBound.lean}, and the simultaneous twisting theorem in \texttt{Selmer.exists\_mFoldTwist\_hasDivisibleSelmerLengthLe}, in \texttt{grh/src/New/Congruences/Selmer/TwistingTheorem.lean}; here and below Lean names omit the namespace prefix \texttt{New.}
+Chapter~\ref{tf-chap}, \emph{Twists with few congruences}, treats simultaneous twisting, and Chapter~\ref{oc-chap}, \emph{Odd classes by Gauss sums}, treats the bound for odd classes.
 
 \section{From the CM field to characters}\label{sec:shapiro}
 
-The two results above use Galois representations over the CM field \texttt{Data.E} of Chapter~\ref{c32-chap}, \emph{The data}.  This field is abelian over \(\Q\) by the cyclotomic embedding \texttt{Parameters.toCycloField} \cite{GL}.  In this section \(E\) denotes an arbitrary abelian number field.  We consider the strict Selmer group over \(E\) and its character components.  Problem~\ref{tt-pr:induced} treats the cyclotomic case.
+The projection denominator bound and the simultaneous twisting theorem use Selmer groups over an abelian CM field.  For the strict local conditions below, the character components are twisted strict Selmer groups over \(\Q\), as in the cyclotomic case of Problem~\ref{tt-pr:induced}.
 
 Let \(E\) be an abelian number field with \(\Gamma := \Gal(E/\Q)\) of order prime to \(p\).  Let \(\Oc := \Zp[\mu_{\lvert\Gamma\rvert}]\), let \(W := W_e \otimes_{\Zp} \Oc\) with \(W_e = \mathbb{Q}_p/\Zp(-e)\) as in Chapter~\ref{tt-chap}, and let \(G_E \subseteq G_\Q\) be the absolute Galois groups.  Let \(\Sha_p(E, e)_\Oc\) be the group of classes in \(H^1(G_E, W)\) that vanish on the inertia group \(I_w\) of every place \(w \nmid p\) and on the decomposition group \(D_w\) of every \(w \mid p\).  Since \(\Oc\) is free of finite rank over \(\Zp\), continuous cohomology and the restriction maps commute with \(\otimes_{\Zp} \Oc\), so \(\Sha_p(E, e)_\Oc = \Sha_p(E, e) \otimes_{\Zp} \Oc\), with \(\Sha_p(E, e)\) as in Chapter~\ref{tt-chap}.  For a character \(\psi \colon \Gamma \to \Oc^\times\), let \(\Sha_p(\Q, e; \psi)_\Oc\) be defined in the same way from \(H^1(G_\Q, W \otimes \psi^{-1})\).  Let \(\Gamma\) act on \(\Oc[\Gamma]\) by left multiplication, so that \(G_\Q\) acts on it through \(\Gamma\), and let \(\gamma \in \Gamma\) act on \(H^1(G_E, W)\) by \((\gamma c)(h) := \tilde\gamma\, c(\tilde\gamma^{-1} h \tilde\gamma)\), for any lift \(\tilde\gamma \in G_\Q\) of \(\gamma\).
 
@@ -223,7 +224,16 @@ Let \(v\) be a prime of \(\Q\), and \(D = D_v\) or \(I_v\).  A class of \(H^1(G_
 \(\Sha_p(E, e)_\Oc \cong \bigoplus_\psi \Sha_p(\Q, e; \psi)_\Oc\).  The summand \(\Sha_p(\Q, e; \psi)_\Oc\), which comes from the summand \(W \otimes \psi^{-1}\) of Problem~\ref{pr:shapiro}, is the part on which \(\Gamma\) acts through \(\psi\).
 \end{problem}
 
-Every class killed by \(p\) in the \(\psi\)-part of \(\Sha_p(E, e)_\Oc\) lifts to \(H^1(G_\Q, \F(\omega^{-e}\bar\psi^{-1}))\), with \(\F\) the residue field of \(\Oc\).  As in \S\ref{sec:tangent}, a cocycle representing this lift gives an upper-triangular deformation of \(1\oplus\omega^e\bar\psi\) over \(\F[\varepsilon]\), with \(\varepsilon^2=0\).  The deformation allows ramification at \(p\) and at primes dividing the conductor of \(\psi\).  When the global and local residual invariants vanish, the coefficient maps are injective there and the strict local condition passes to the lift, as in Problem~\ref{tt-pr:mod-l}.  For \(E=\Q\) and positive odd \(e\), Theorem~\ref{tt-thm:MW} gives the length \(v_p(\num(B_{e+1}/(e+1)))\).  For \(E\subseteq\Q(\zeta_p)\), write the reduction of \(\psi\) as \(\omega^j\) after inflation to \(\Gal(\Q(\zeta_p)/\Q)\).  If \(i\equiv-e-j\not\equiv0\pmod{p-1}\), Problem~\ref{tt-pr:eta-rank} identifies the subgroup killed by \(p\) in this summand with \(\Hom(A^{(i)},\F_p)\).  For odd \(3\le i\le p-2\), Theorem~\ref{ds-thm:HR} gives the order of \(A^{(i)}\) and its criterion for nonvanishing.  The case \(i=1\) is discussed after Problem~\ref{ds-pr:gcd-c}.
+Every class killed by \(p\) in the \(\psi\)-part of \(\Sha_p(E, e)_\Oc\) lifts to \(H^1(G_\Q, \F(\omega^{-e}\bar\psi^{-1}))\), with \(\F\) the residue field of \(\Oc\).  As in \S\ref{sec:tangent}, a cocycle representing this lift gives an upper-triangular deformation of \(1\oplus\omega^e\bar\psi\) over \(\F[\varepsilon]\), with \(\varepsilon^2=0\).  The deformation allows ramification at \(p\) and at primes dividing the conductor of \(\psi\).  When the global and local residual invariants vanish, the coefficient maps are injective there and the strict local condition passes to the lift, as in Problem~\ref{tt-pr:mod-l}.  For \(E=\Q\) and positive odd \(e\), Theorem~\ref{tt-thm:MW} gives the length \(v_p(\num(B_{e+1}/(e+1)))\).  For \(E\subseteq\Q(\zeta_p)\), write the reduction of \(\psi\) as \(\omega^j\) after inflation to \(\Gal(\Q(\zeta_p)/\Q)\).  If \(i\equiv-e-j\not\equiv0\pmod{p-1}\), Problem~\ref{tt-pr:eta-rank} identifies the subgroup killed by \(p\) in this summand with \(\Hom(A^{(i)},\F_p)\).  For odd \(3\le i\le p-2\), Theorem~\ref{ds-thm:HR} gives the order of \(A^{(i)}\) and its criterion for nonvanishing.  For \(i=1\), \(A^{(1)}=0\) (Section~\ref{ds-sec:stickelberger}, after Problem~\ref{ds-pr:gcd-c}).
+
+\begin{leanremark}
+\raggedright In \cite{GL}, the projection denominator bound is
+\nolinkurl{Selmer.denominatorLe_clearingBound} in
+\nolinkurl{New/Congruences/FirstOrder/DenominatorBound.lean}, and the simultaneous twisting theorem is
+\nolinkurl{Selmer.exists_mFoldTwist_hasDivisibleSelmerLengthLe} in
+\nolinkurl{New/Congruences/Selmer/TwistingTheorem.lean}.
+The declaration names omit the namespace \nolinkurl{New}.
+\end{leanremark}
 
 \section*{Hints}
 
@@ -254,10 +264,13 @@ Every class killed by \(p\) in the \(\psi\)-part of \(\Sha_p(E, e)_\Oc\) lifts t
 \item[\ref{pr:tangent}] Expand \(\rho_\varepsilon(\sigma\tau) = \rho_\varepsilon(\sigma)\rho_\varepsilon(\tau)\).
 \item[\ref{pr:weights}] Conjugate each \(E_{ij}\) by \(\rho_0(\sigma)\) and by \(\mathrm{diag}(1,t)\).
 \item[\ref{pr:ordinary}] A rank-one summand reducing to \(\F_p e_2\) is spanned by \(e_2 + \varepsilon x e_1\).  For the weight \(0\) part, \(\Q\) has no nontrivial extension unramified at every prime.
-\item[\ref{pr:plus-side}] The Euler characteristic formula of Chapter~\ref{tt-chap}.
+\item[\ref{pr:plus-side}] Use the global Euler characteristic formula before Problem~\ref{tt-pr:sha2}, with \(M=\F_p(\omega^{k-1})\), \(H^i=H^i(\GQ,M)\) and \(c\) complex conjugation.
+\[
+  \frac{|H^0|\,|H^2|}{|H^1|}=\frac{|M^{c=1}|}{|M|}.
+\]
 \item[\ref{pr:trace-blind}] Problem~\ref{pr:ordinary}.
 \item[\ref{pr:red-ideal}] The upper left entry of \(\rho(\sigma\tau)\).
-\item[\ref{pr:trace-cong}] In the basis of \(L_m\), \(\rho\) is upper triangular modulo \(I\).  Compare the line \((\Oc/I)e_1\) with the reduction of the line of (O) under \(I_p\).  A character of \(\GQ\) unramified at \(p\) is trivial.  Then use the determinant.
+\item[\ref{pr:trace-cong}] Use Problem~\ref{pr:ss} to check the second coordinate of a generator of the saturated ordinary line in \(L_m\).  Then use the unramified quotient and the determinant.
 \item[\ref{pr:691-segment}] Problems~\ref{pr:ends} and~\ref{pr:trace-cong} at \(\ell = 2\), where \(\tau(2) = -24\).  The last statement is a finite computation with the product for \(\Delta\).
 \end{description}
 
