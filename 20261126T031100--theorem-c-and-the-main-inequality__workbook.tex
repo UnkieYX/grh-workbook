@@ -61,7 +61,7 @@ How does a determinant comparison bound the prime-sum remainder?  Theorems~A and
 Along an admissible family with \(x\ggg 1\), write \(L=\log b\), \(H=\main\), \(U=faL^3\) and \(F=UL\), where \(\main\) and \(\rem\) are the main amount and total remainder of Section~\ref{da-sec:amounts}.  Write \(D=\dim T\) and \(s_R=\dim S_{\mathrm{ram}}\) for the target and ramified source dimensions.
 For \(g\) in the finite group \(\bar G\), write \(A_g\colon S_{\mathrm{ram}}\to T\) for the normalized translate of the Poincar\'e map of Chapter~\ref{ta-chap}.  For \(z\in T\) and \(\sigma\in\operatorname{Aut}(\C)\), write \(\lVert z\rVert_\sigma^2\) for the squared length of its untwisted lift at the conjugate \(\sigma\) (Definition~\ref{ob-def:target-lattice}).
 
-We use the following bounds from Theorems~A, B and~C.
+The admissible fillings supplied in Section~\ref{bp-sec:gram} allow us to use Theorem~B along the family.  We use the following bounds from Theorems~A, B and~C.
 \begin{itemize}
 \item[(A1)] The set \(S_{\mathrm{short}}\) of integral forms \(\varphi\in S_{\mathrm{ram}}^{\mathrm{int}}\) with \(\lVert A_g\varphi\rVert_\sigma^2\le \exp(H-m\,\rem+F)\) for every \(g\) and \(\sigma\) spans \(S_{\mathrm{ram}}\) (Theorem~\ref{ta-thm:A}(a)).
 \item[(A2)] For finite \(J\subseteq\bar G\), every finite family drawn from \(\bigcup_{g\in J} A_g(S_{\mathrm{ram}}^{\mathrm{int}})\) has index at most \(2\,\#J\,s_R U\) (Theorem~\ref{ta-thm:A}(b)).
@@ -112,20 +112,21 @@ The main inequality gives
 \[
   R_{q_0}(x) \le O(L^5/m)+\lvert R_{q_0}(x_1)\rvert+L\,\lvert R_1(x_1)\rvert .
 \]
-Since \(L\to\infty\) along the family, the first term may also be taken to be \(\varphi(q_0)L^6/m\) for \(x\ggg1\).
+The first term may also be taken to be \(\varphi(q_0)L^6/m\) for \(x\ggg1\).
 \end{problem}
 
 The construction of the data chooses the level prime \(N\) using a prime window (Chapter~\ref{da-chap}, Problem~\ref{da-pr:window}).
 Fix \(0<\eta<1/100\) for the construction of Theorem~\ref{da-thm:existence}(i).  For \(q\in\{1,q_0\}\) and every fixed \(A>0\), Problem~\ref{zr-pr:R-limit}(ii) gives \(R_q(y)=O((\log y)^{-A})\) as \(y\to\infty\).
 
-A datum furnished by Theorem~\ref{da-thm:existence}(i) has \(\log x_1\ge x^{\eta/12}\) and, by Definition~\ref{da-def:data}(2), \(m\ge\sqrt x\).  Given enlarged thresholds \(x_0'(\eta)\ge x_0(\eta)\), part~(ii) of the theorem chooses \(\eta(x)\to0\) with \(x\ge x_0'(\eta(x))\), giving an admissible family indexed by all large integers.
+A datum furnished by Theorem~\ref{da-thm:existence}(i) has \(\log x_1\ge x^{\eta/14}\) and, by Definition~\ref{da-def:data}(2), \(m\ge\sqrt x\).
 
 \begin{problem}\label{pr:PNT}
-For fixed \(\eta\), all sufficiently large integers \(x\) and every real \(y\) with \(\log y\ge x^{\eta/12}\), one has \(\lvert R_q(y)\rvert\le x^{-2}\) for \(q\in\{1,q_0\}\).  Hence there is an admissible family, indexed by all large integers \(x\), with \(\lvert R_q(x_1)\rvert\le x^{-2}\) for these \(q\) and \(m\ge\sqrt x\).
+(i) For fixed \(\eta\) there is a threshold \(x_0'(\eta)\ge x_0(\eta)\) such that, for every integer \(x\ge x_0'(\eta)\) and real \(y\) with \(\log y\ge x^{\eta/14}\), one has \(\lvert R_q(y)\rvert\le x^{-2}\) for \(q\in\{1,q_0\}\).
+(ii) With these thresholds, Theorem~\ref{da-thm:existence}(ii) chooses \(\eta(x)\to0\) with \(x\ge x_0'(\eta(x))\) for all large integers.  This gives an admissible family indexed by those integers with \(\lvert R_q(x_1)\rvert\le x^{-2}\) for both moduli and \(m\ge\sqrt x\).
 \end{problem}
 
 \begin{problem}\label{pr:integers}
-For this family, \((R_{q_0}(x))_+\ll L^5/m+Lx^{-2}=x^{-1/2+o(1)}\).
+For this family, \((R_{q_0}(x))_+\ll L^5/m+(1+L)x^{-2}=x^{-1/2+o(1)}\).
 \end{problem}
 
 \begin{problem}\label{pr:floor}
@@ -177,8 +178,8 @@ A form of the fixed-modulus estimate used in Problem~\ref{pr:PNT} is \path{New.e
 
 \subsection*{\S\ref{sec:end}}
 \begin{description}
-\item[\ref{pr:Rx}] Use Problem~\ref{gf-pr:dense} and bound \(f/v\) by \(\varphi(q_0)L\).
-\item[\ref{pr:PNT}] Take \(A=36/\eta\).
+\item[\ref{pr:Rx}] Use Problem~\ref{gf-pr:dense} and \(f/v\le\varphi(q_0)L\).  Use \((m\,\rem)_+\ll faL^4\) for the \(O(L^5/m)\) term and \(m\,\rem\le faL^5\) for the explicit term.
+\item[\ref{pr:PNT}] Take \(A=42/\eta\) in (i) and enlarge the threshold so that the resulting \(O_\eta(x^{-3})\) is at most \(x^{-2}\) for both moduli.
 \item[\ref{pr:integers}] Apply Problem~\ref{pr:Rx} with the estimates of Problem~\ref{pr:PNT} and use \(L=x^{o(1)}\).
 \item[\ref{pr:floor}] Subtract the integrals in Problem~\ref{zr-pr:R-limit}(i), using \(E_{d,q}(t)=O_{q,d}(t)\).
 \item[\ref{pr:reals}] Bound the \(o(1)\) of Problem~\ref{pr:integers} by \(0<\varepsilon'<\min(\varepsilon,1/2)\), then use Problem~\ref{pr:floor} and the bound on \(\lfloor y\rfloor^\alpha\).

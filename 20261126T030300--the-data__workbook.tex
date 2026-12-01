@@ -11,6 +11,7 @@
 \externaldocument[sz-]{20261126T050300--the-size-of-the-composite-lift__workbook}
 \externaldocument[mo-]{20261126T051900--unfolding-twice-gram-operators-as-sums-over-rational-points__workbook}
 \externaldocument[bp-]{20261126T020210--bessel-poincare-series-and-their-gram-operators__workbook}
+\externaldocument[mi-]{20261126T031100--theorem-c-and-the-main-inequality__workbook}
 
 % Chapter number; \ref{chap} gives it.
 \newcounter{chap}
@@ -52,12 +53,14 @@ Cyclotomic fields and their discriminants \cite[Ch.~2--3]{Wa}, discriminants in 
 
 A \emph{datum} is a choice as in items (1)--(6) of Definition~\ref{def:data}.  An \emph{admissible family} for fixed parameters \(q_0,d\) assigns a datum with first scale \(x\) to each \(x\) in an infinite set \(X\) of integers, with
 \[
-  b=\exp(x^{o(1)}),\qquad x=x_1^{o(1)},\qquad (\log x_1)^2=o(\log b).
+  b=\exp(x^{o(1)}),\qquad x=x_1^{o(1)},\qquad x_1=\exp\bigl(o((\log b)^{1/6})\bigr).
 \]
-Throughout, \(\log\) is the natural logarithm.  Unless otherwise specified, asymptotic statements are along an admissible family as \(x\to\infty\) in \(X\), and \(x\ggg1\) means all but finitely many \(x\in X\).  We write \(A\ll B\) or \(A=O(B)\) if \(\lvert A\rvert\le c\lvert B\rvert\) with \(c>0\) depending only on \(q_0,d\) and any parameters declared fixed, \(A\asymp B\) if \(A\ll B\) and \(B\ll A\), \(A=o(B)\) if \(A/B\to0\), and \(A\sim B\) if \(A/B=1+o(1)\).
+Throughout, \(\log\) is the natural logarithm.  Unless otherwise specified, estimates and inequalities for the data hold for all sufficiently large \(x\) along each admissible family, written \(x\ggg1\).  The threshold may depend on the family.  Limits are taken as \(x\to\infty\) in \(X\).  We write \(A\ll B\) or \(A=O(B)\) if \(\lvert A\rvert\le c\lvert B\rvert\) with \(c>0\) depending only on \(q_0,d\) and any parameters declared fixed, \(A\asymp B\) if \(A\ll B\) and \(B\ll A\), \(A=o(B)\) if \(A/B\to0\), and \(A\sim B\) if \(A/B=1+o(1)\).
 
 \medskip
 Which fields, weights and levels give a chain of \(m\asymp\sqrt x\) lifts for each large integer \(x\)?
+
+The construction starts with a fixed exponent \(0<\eta<1/100\).  Enlarge its threshold \(x_0(\eta)\) to \(x_0'(\eta)\) so that the prime number theorem gives \(\lvert R_q(x_1)\rvert\le x^{-2}\) for the remainders of Chapter~\ref{gf-chap} with \(q=1,q_0\) (Problem~\ref{mi-pr:PNT}(i)).  With these thresholds, Theorem~\ref{thm:existence}(ii) gives a diagonal family indexed by all sufficiently large integers.  On this family, Problem~\ref{mi-pr:integers} bounds the positive part of \(R_{q_0}(x)\) by \(O(x^{-1/2+o(1)})\).
 
 \section{The modulus and the prime \texorpdfstring{\(d\)}{d}}\label{sec:parameters}
 
@@ -133,11 +136,17 @@ A datum for \((q_0,d)\) consists of the following choices.
 The chain of \(m\) lifts has target rank \(r\).  Write \(k:=r+1-m\) for the source rank, \(t:=5r\) for the step and \(n_j:=k+j(t+1)\) for \(j\ge0\).  We call \(M\) the \emph{principal level} and \(N\) the \emph{level}.
 
 \begin{problem}\label{pr:chain}
-Along an admissible family, for every fixed \(c\),
+Along an admissible family, \(L=x^{o(1)}\), \(\log x=o(L)\), and for every fixed \(c\),
 \[
   x^c=o(x_1),\qquad x_1^c=o(b),\qquad L^c=o(x).
 \]
 Also \(q_1d=x^{O(1)}\).
+
+For any fixed \(c>0\), for \(x\ggg1\) the datum satisfies
+\[
+  L^{100}\le x,\qquad x^{10^6}\le x_1,\qquad x_1^{10^6}\le b,\qquad
+  (\log x_1)^6\le L,\qquad \log L\ge10^{12}c.
+\]
 \end{problem}
 
 \begin{problem}\label{pr:M}
@@ -235,10 +244,10 @@ Every prime \(p\equiv1\pmod4\) is \(\pi\bar\pi\) for some \(\pi\in\Z[i]\subset\O
 \end{problem}
 
 \begin{problem}\label{pr:Lminus}
-If \(\log(xq_1d)\le L\), items (1)--(5) of Definition~\ref{def:data} give \(6mL\le L_-\le25mL\).
+For any choices satisfying items (1)--(5) of Definition~\ref{def:data}, if \(\log(xq_1d)\le L\), then \(6mL\le L_-\le25mL\).
 \end{problem}
 
-The lower endpoint of the window for \(\log N\) bounds the saving \(a\log N\) from below in Problem~\ref{sz-pr:level-pays}.  For each datum with an admissible filling, both endpoints enter the bounds \(b^{11kf}\le\mathcal D_{\mathrm{main}}/\mathcal D_{\mathrm{id}}\le(M/b^6)^{kf}\) for the ratio of the main to the identity second moment (Definition~\ref{mo-def:two-sizes}).
+The lower endpoint of the window for \(\log N\) bounds the saving \(a\log N\) from below in Problem~\ref{sz-pr:level-pays}.  For the admissible fillings of Section~\ref{bp-sec:gram}, both endpoints enter the bounds \(b^{11kf}\le\mathcal D_{\mathrm{main}}/\mathcal D_{\mathrm{id}}\le(M/b^6)^{kf}\) for the ratio of the main to the identity second moment (Definition~\ref{mo-def:two-sizes}).
 
 \begin{problem}\label{pr:MN}
 Along an admissible family with \(x\ggg1\), \(\log N\asymp mL\) and \(M<N\).
@@ -252,10 +261,14 @@ Can all the choices be made at a prescribed first scale?  For the construction f
 \(\sqrt x\le m<2\sqrt x\), \(x^5\le r<3x^5\) and \(s\le32\log x\).
 \end{problem}
 
-The least multiple of an integer \(n\ge1\) exceeding a real \(u\ge0\) is at most \(u+n\).  Write \(W:=x^{\varepsilon/6}\) and choose \(x_1:=\lfloor e^W\rfloor\) and \(b\) the least multiple of \(q_1x_1\) exceeding \(e^{W^6}\).  As above, write \(L:=\log b\).
+The least multiple of an integer \(n\ge1\) exceeding a real \(u\ge0\) is at most \(u+n\).  Write \(W:=x^{\varepsilon/7}\) and choose \(x_1:=\lfloor e^W\rfloor\) and \(b\) the least multiple of \(q_1x_1\) exceeding \(e^{W^7}\).  As above, write \(L:=\log b\).
 
 \begin{problem}\label{pr:eps}
-These choices satisfy item (1) of Definition~\ref{def:data}, with \(L\ge W^6\) and \(\log x_1\le W\).
+These choices satisfy item (1) of Definition~\ref{def:data}, with \(L\ge W^7\) and \(\log x_1\le W\).
+\end{problem}
+
+\begin{problem}\label{pr:eps-bounds}
+\(L=x^\varepsilon+o(1)\) and \(\log x_1=x^{\varepsilon/7}+o(1)\).
 \end{problem}
 
 Write \(Q:=q_2^2\) and \(\vartheta_1(z;Q):=\sum_{p\le z,\ p\equiv1\bmod Q}\log p\), summed over primes.  By Siegel--Walfisz \cite[Cor.~11.21]{MV}, for fixed \(A>0\) and some fixed \(c>0\),
@@ -270,11 +283,7 @@ The prime powers in the corresponding estimate for \(\psi\) contribute \(O(\sqrt
 (ii) For every \(u\ge W\) there is a prime \(p\equiv1\pmod Q\) with \(u<\log p\le u+\log2\).
 \end{problem}
 
-\begin{problem}\label{pr:eps-bounds}
-\(L=x^\varepsilon+o(1)\) and \(\log x_1=x^{\varepsilon/6}+o(1)\).
-\end{problem}
-
-To choose \(\Phi_b\), take a fixed integer \(D>66/\varepsilon\).  Then \(W\le2^s=m^{22}\le W^D\), \(l_0(s)\ll\log x\) and \(l_0(s)(kt+1)\ll x^{10}\log x=o(2^s)\).  Since \(D\) is fixed and \(l_0(s)\ll\log x\), we also have \((2l_0(s))^D\le W\) and \(3l_0(s)D2^D\le W^3\).  Thus Problem~\ref{sp-pr:count} and Theorem~\ref{sp-thm:progressions} give a set of class \(-1\), sparse up to \(kt\), with \(T(s)\le\#\Phi_b W^6\le\#\Phi_b L\).
+To choose \(\Phi_b\), take a fixed integer \(D>77/\varepsilon\).  Then \(W\le2^s=m^{22}\le W^D\), \(l_0(s)\ll\log x\) and \(2l_0(s)(kt+1)\ll x^{10}\log x=o(2^s)\).  Since \(D\) is fixed and \(l_0(s)\ll\log x\), we also have \((2l_0(s))^D\le W\) and \(3l_0(s)D2^D\le W^3\).  Thus Problem~\ref{sp-pr:count} and Theorem~\ref{sp-thm:progressions} give a set of class \(-1\), sparse up to \(kt\), with \(T(s)\le\#\Phi_b W^6\le\#\Phi_b W^7\le\#\Phi_b L\).
 
 The interval \([10L,11L]\) contains \(h_K+1\) disjoint intervals of length \(\log2\) above \(W\).  Problems~\ref{pr:window}(ii), \ref{pr:rd} and~\ref{pr:alpha} therefore supply \(p_0,p_1\) and \(\alpha\).  Since \(s\ll\log x\), we have \(\log(xq_1d)=O(\log x)\le L\), so Problem~\ref{pr:Lminus} gives \(L_-\ge6mL>W\).  A final window starting at \(L_-\) supplies \(N\), since \(\log2\le\sqrt L\), and Problem~\ref{pr:piN} gives its norm element since \(4\mid Q\).
 
@@ -282,13 +291,13 @@ The interval \([10L,11L]\) contains \(h_K+1\) disjoint intervals of length \(\lo
 (i) For fixed \(0<\varepsilon<1/100\) and each integer \(x\ge x_0(\varepsilon)\) there is a datum with first scale \(x\) and
 \[
   x^\varepsilon\le L\le 2x^\varepsilon,\qquad
-  x^{\varepsilon/12}\le\log x_1\le L^{1/6}.
+  x^{\varepsilon/14}\le\log x_1\le L^{1/7}.
 \]
-(ii) Let \(x_0'(\varepsilon)\ge x_0(\varepsilon)\) be given for each \(0<\varepsilon<1/100\).  There is a choice \(\varepsilon(x)\to0\) with \(x\ge x_0'(\varepsilon(x))\) for all large integers \(x\).  The data of item (i) with \(\varepsilon=\varepsilon(x)\) form an admissible family indexed by all large integers.
+(ii) Let \(x_0'(\varepsilon)\ge x_0(\varepsilon)\) be given for each \(0<\varepsilon<1/100\).  There is a choice \(\varepsilon(x)\to0\) with \(x\ge x_0'(\varepsilon(x))\) for all large integers \(x\).  Choose one datum from item (i) with \(\varepsilon=\varepsilon(x)\) at each such \(x\).  These data form an admissible family indexed by all large integers.
 \end{theorem}
 
 \begin{leanremark}
-\raggedright In \cite{GL} (namespace \texttt{New}), \texttt{Parameters} and \texttt{Data} specify the data.  The bounds \texttt{Data.constantBound\_le} and \texttt{Data.log\_N\_mem\_Icc} are explicit.  The Lean proof uses the explicit bounds \texttt{Data.scale\_inequalities} where the workbook uses admissible families.  The two amounts and the remainder are \texttt{Data.directionAmount}, \texttt{Data.mainAmount} and \texttt{Data.totalRemainder}.  Theorem~\ref{thm:existence}(i) corresponds to \texttt{eventually\_exists\_data\_scales} in \path{New/Reduction/OneSidedBound.lean}.
+\raggedright In \cite{GL} (namespace \texttt{New}), \texttt{Parameters} and \texttt{Data} specify the data.  The bounds \texttt{Data.constantBound\_le} and \texttt{Data.log\_N\_mem\_Icc} are explicit.  Taking \(c\) to be \path{P.constantBound} for the fixed parameters \texttt{P}, Problem~\ref{pr:chain} gives the five scale hypotheses in \path{New/Reduction/Data/AdmissibleData.lean} for \(x\ggg1\) along every admissible family.  Items (1)--(6) supply the remaining hypotheses, so statements about \texttt{Data}, including \texttt{Data.scale\_inequalities}, apply there.  The two amounts and the remainder are \texttt{Data.directionAmount}, \texttt{Data.mainAmount} and \texttt{Data.totalRemainder}.  Theorem~\ref{thm:existence}(i) corresponds to \texttt{eventually\_exists\_data\_scales} in \path{New/Reduction/OneSidedBound.lean}.
 
 In \path{New/Reduction/Data/FieldsAndPlaces.lean}, \path{Parameters.placeOfInt} extends \([k]\) to all integers by sending a nonunit modulo \(q_1\) to the identity place, and \path{Parameters.thirteen_le_of_chiK_ne_one} gives the bound in Problem~\ref{pr:split}(ii).  The primitive root is supplied by the \path{HasPrimitiveRoot5040} instance for \path{Parameters.E} in \path{New/Derivatives/Field/PrimeDecomposition.lean}.  The spaces and their Grams are \path{Data.spaceY}, \path{Data.spaceY_gram_eq} and \path{Data.isStd_spaceY_last} in \path{New/UpperBound/Objects/Rows.lean}.  The construction uses \path{eventually_exists_data} in \path{New/Reduction/Data/Existence.lean} and the prime-window input \path{exists_prime_modEq_one_log_mem} in \path{Lib/Analytic/Primes.lean}.
 \end{leanremark}
@@ -337,9 +346,9 @@ In \path{New/Reduction/Data/FieldsAndPlaces.lean}, \path{Parameters.placeOfInt} 
 \subsection*{\S\ref{sec:existence}}
 \begin{description}
 \item[\ref{pr:least}] Compare with the preceding powers of \(2\) and \(3\).
+\item[\ref{pr:eps-bounds}] Divide the rounding errors in \(b\) and \(x_1\) by \(e^{W^7}\) and \(e^W\), respectively, using \(\log q_1=O(\log x)\).
 \item[\ref{pr:window}] For (i), use \(s\ll\log x\) in \(Q=q_2^2\).  For (ii), compare \(\vartheta_1(2e^u;Q)\) and \(\vartheta_1(e^u;Q)\).
-\item[\ref{pr:eps-bounds}] Divide the rounding errors in \(b\) and \(x_1\) by \(e^{W^6}\) and \(e^W\), respectively, using \(\log q_1=O(\log x)\).
-\item[\ref{thm:existence}(ii)] Take \(\varepsilon(x)=1/n\) for the largest integer \(n>100\) with \(\max(x_0'(1/n),e^{n^2})\le x\).  Use \(\varepsilon(x)\log x\ge\sqrt{\log x}\) to compare \(x^{\varepsilon(x)/12}\) with \(\log x\).
+\item[\ref{thm:existence}(ii)] Take \(\varepsilon(x)=1/n\) for the largest integer \(n>100\) with \(\max(x_0'(1/n),e^{n^2})\le x\).  Use \(\varepsilon(x)\log x\ge\sqrt{\log x}\) to compare \(x^{\varepsilon(x)/14}\) with \(\log x\), and use \((\log x_1)^6/L\le L^{-1/7}\).
 \end{description}
 
 {\small

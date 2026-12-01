@@ -260,7 +260,7 @@ the size side, and the level at the prime \(N\) pays for the
 remaining excess up to the allowed error (Chapter~\ref{ovsize-chap},
 Problems~\ref{ovsize-pr:factorial-excess} and~\ref{ovsize-pr:level-pays}).
 
-Problem~\ref{ovi-pr:PNT} constructs a family with both remainders at \(x_1\) at most \(x^{-2}\) in absolute value.  Along it, \(L=x^{o(1)}\), so \eqref{eq:main} and \eqref{eq:rem} bound \(R_{q_0}(x)\) by \(x^{-1/2+o(1)}\).
+For fixed \(0<\eta<1/100\), enlarge the construction threshold \(x_0(\eta)\) to \(x_0'(\eta)\) so that both remainders at \(x_1\) are at most \(x^{-2}\) in absolute value (Problem~\ref{ovi-pr:PNT}(i)).  With these thresholds, Theorem~\ref{ovg-thm:existence}(ii) chooses a diagonal family indexed by all sufficiently large integers.  Along it \(L=x^{o(1)}\) and \(m\ge\sqrt x\), so \eqref{eq:main} and \eqref{eq:rem} give \((R_{q_0}(x))_+\ll x^{-1/2+o(1)}\) (Problem~\ref{ovi-pr:integers}).
 See Chapter~\ref{ovh-chap} (\emph{The places, the weights and the remainder}) and
 Chapter~\ref{ovi-chap} (\emph{The main inequality}).
 
@@ -384,14 +384,14 @@ The difference of the main terms is \(-(d_T-n)H\le 0\) since
   \eqref{eq:main}.
 \end{problem}
 
-Use the family of Problem~\ref{ovi-pr:PNT}, indexed by all large integers, with
-\(m\ge\sqrt x\) and \(\lvert R_q(x_1)\rvert\le x^{-2}\) for \(q=1,q_0\).
+Use the family of Problem~\ref{ovi-pr:PNT}(ii), indexed by all large integers, with
+\(m\ge\sqrt x\), \(L=x^{o(1)}\) and \(\lvert R_q(x_1)\rvert\le x^{-2}\) for \(q=1,q_0\).
 
 \begin{problem}\label{pr:final}
   With \(f=\varphi(q_0)\lvert\Phi_a\rvert\) and
   \(\lvert\Phi_a\rvert\le L\lvert\Phi_b\rvert\),
   \eqref{eq:main} and \eqref{eq:rem} give
-  \((R_{q_0}(x))_+\ll L^5/m+Lx^{-2}=x^{-1/2+o(1)}\).
+  \((R_{q_0}(x))_+\ll L^5/m+(1+L)x^{-2}=x^{-1/2+o(1)}\).
   Deduce \eqref{eq:target} at integers.
 \end{problem}
 
