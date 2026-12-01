@@ -46,6 +46,7 @@ The index `20261125T012000--grh-workbook__guide.org` is the only record of the c
 - To insert a chapter, add one line for it to the index at its place, e.g. `- [[file:ID--slug__workbook.html][Title]] \\`, and rebuild with `./preview-site.sh`.  The label's number is filled in, and later chapters are renumbered, by `scripts/make-chapters.py`, which also writes `chapters.tex`.  Commit both.  Side-series entries keep the names in their labels (`S3. Title`).
 - A sheet takes its number from the table: after `\newcounter{chap}`, write `\input{chapters}\chapnumber{ID}`, with `ID` the timestamp at the start of its file name.
 - Never rename or delete a `pr:` label in a posted sheet; readers' solutions are keyed to them.  If a problem must go, keep its label on the replacement or note the change in the commit message.
+- One `pr:` label per problem.  The solution editor looks up a problem by its first label, so a second label on a merged problem makes readers' saved solutions under it unreachable.  Do not merge posted problems.
 - In prose, refer to other sheets by `\ref{xx-chap}`, `\ref{xx-pr:label}` and so on, with `\externaldocument[xx-]{…}` in the preamble; in the index, link to the sheet by title.
 - `scripts/check-numbers.py`, run by `./preview-site.sh` and CI, fails on typed numbers outside `\cite[…]` and the bibliography.  A number that refers to another work (e.g. a chapter of Davenport outside a `\cite`) is allowed by a comment on its line: `% check-numbers: ok (Davenport): Ch.~12; Ch.~17`.
 
