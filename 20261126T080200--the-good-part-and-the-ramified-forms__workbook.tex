@@ -47,8 +47,8 @@
 \refstepcounter{chap}\label{chap}
 
 \paragraph{Prerequisites.}
-Characters of finite groups: orthogonality, the central idempotents of the group algebra and integrality of character values \cite{Se}.  From Chapter~\ref{da-chap}: the data (Definition~\ref{da-def:data}) and Problems~\ref{da-pr:degree}, \ref{da-pr:T}, \ref{da-pr:m-big} and~\ref{da-pr:MN}.  From Chapter~\ref{ob-chap}: the chosen places \(\mathcal M\), the group \(\Gb\), the idempotent \(e_0\) and the order \(\Nc\) (Section~\ref{ob-sec:chosen}); the action \(\rho\) of \(\Gb\) on the principal forms \(H(Y_0)\) and the target \(T = e_0H(Y_0)\) (Section~\ref{ob-sec:forms}); framed spaces (Section~\ref{ob-sec:spaces}); the gauge (Definition~\ref{ob-def:gauge}); the source forms \(S\), \(D_X = \dim S\), the operators \(T_w\), the scalars \(z_w\) and \(\Sram\) (Section~\ref{ob-sec:source}); tame characters and the lower chain \(\Theta_\xi\) (Sections~\ref{ob-sec:twists} and~\ref{ob-sec:chain}, Definition~\ref{ob-def:final-level}).  From Chapter~\ref{ta-chap}: the norm \(\lVert\cdot\rVert_\sigma\) and the inputs listed in Section~\ref{ta-sec:theorem-a}.  From Chapter~\ref{a1-chap}: free levels and their forms.
-A quantity is fixed if it depends only on \(q_0\) and \(d\) and on any additional parameters declared fixed in a statement.  We write \(A \ll B\) or \(A = O(B)\) if \(\lvert A\rvert \le c\lvert B\rvert\) for a fixed \(c>0\), \(A\asymp B\) if \(A\ll B\) and \(B\ll A\), and \(x\ggg 1\) if \(x\) is sufficiently large in terms of the fixed parameters.
+Characters of finite groups: orthogonality, the central idempotents of the group algebra and integrality of character values \cite{Se}.  From Chapter~\ref{da-chap}: the data (Definition~\ref{da-def:data}) and Problems~\ref{da-pr:degree}, \ref{da-pr:T}, \ref{da-pr:m-big} and~\ref{da-pr:MN}.  From Chapter~\ref{ob-chap}: the chosen places \(\mathcal M\), the group \(\Gb\), the idempotent \(e_0\) and the order \(\Nc\) (Section~\ref{ob-sec:chosen}); the action \(\rho\) of \(\Gb\) on the principal forms \(H(Y_0)\) and the target \(T = e_0H(Y_0)\) (Section~\ref{ob-sec:forms}); framed spaces (Section~\ref{ob-sec:spaces}); the gauge (Definition~\ref{ob-def:gauge}); the source forms \(S\), \(D_X = \dim S\), the operators \(T_w\), the scalars \(z_w\) and \(\Sram\) (Section~\ref{ob-sec:source}); tame characters and the lower chain \(\Theta_\xi\) (Sections~\ref{ob-sec:twists} and~\ref{ob-sec:chain}, Definition~\ref{ob-def:final-level}).  From Chapter~\ref{ta-chap}: the squared norm \(\lVert\cdot\rVert_\sigma^2\) of Section~\ref{ta-sec:theorem-a}.  From Chapter~\ref{a1-chap}: free levels and their forms.
+A quantity is fixed if it depends only on \(q_0\) and \(d\) and on any additional parameters declared fixed in a statement.  We write \(A \ll B\) or \(A = O(B)\) if \(\lvert A\rvert \le c\lvert B\rvert\) for a fixed \(c>0\), \(A\asymp B\) if \(A\ll B\) and \(B\ll A\), \(A=o(B)\) if for every fixed \(\varepsilon>0\) we have \(\lvert A\rvert\le\varepsilon\lvert B\rvert\) for sufficiently large \(x\), and \(x\ggg 1\) if \(x\) is sufficiently large in terms of the fixed parameters.
 
 \medskip
 For data with \(x\ggg 1\), write \(U = fa\log^3 b\) as in Section~\ref{da-sec:amounts}.  The normalized translates of Theorem~\ref{ta-thm:A} apply \(\#\Gb\,\rho(e_0)\rho(s)\) to principal forms.  Why does the factor \(\#\Gb\) suffice for integrality, and how much can the operator enlarge norms?  How much does imposing the \(f\) ramification conditions, one at each \(w\mid\pi_N\), reduce the dimension of \(S\)?
@@ -75,11 +75,11 @@ Let \(e\) be a central idempotent of \(\C[G]\) and \(u \in G\).  Then \(\lvert\e
 For \(s \in \Gb\), write \(\ps := \#\Gb\,\rho(e_0)\rho(s)\colon H(Y_0) \to T\) for the \emph{good translate}.
 \end{definition}
 
-By Definition~\ref{ta-def:normalized}, the normalized translate satisfies \(A_s\varphi = c_B\,c_{\mathrm{ss}}^{-1}\,\ps(\mathcal P\varphi)\) for every \(\varphi \in \Sram\).  The principal action \(\rho(s)\) is right translation by an integral lift of \(s\) (Section~\ref{ob-sec:forms}).  For a tame character \(\xi\) and \(s\in\Gb\), the translation law \cite[RowChain, \texttt{lowerChain\_principalRep}]{GL} uses an element \(\tilde s_\xi\) of \(K^\circ(Y_m)\) that reduces to \(\diag(s_w, 1)\) at each chosen place \(w\), where \(s = (s_w)_{w \in \mathcal M}\), and to \(1\) at every \(w \in Q_\xi\).  It gives, for all \(y \in H(Y_0)\) and \(g \in G_f(Y_m)\),
+By Definition~\ref{ta-def:normalized}, the normalized translate satisfies \(A_s\varphi = c_B\,c_{\mathrm{ss}}^{-1}\,\ps(\mathcal P\varphi)\) for every \(\varphi \in \Sram\).  The principal action \(\rho(s)\) is right translation by an integral lift of \(s\) (Section~\ref{ob-sec:forms}).  For a tame character \(\xi\) and \(s\in\Gb\), the translation law uses an element \(\tilde s_\xi\) of \(K^\circ(Y_m)\) that reduces to \(\diag(s_w, 1)\) at each chosen place \(w\), where \(s = (s_w)_{w \in \mathcal M}\), and to \(1\) at every \(w \in Q_\xi\).  It gives, for all \(y \in H(Y_0)\) and \(g \in G_f(Y_m)\),
 \[
   \Theta_\xi(\rho(s)y)(g) = (\Theta_\xi y)(g\,\tilde s_\xi) .
 \]
-Only blocks after the first enter the character factors, and they are identity here \cite[RowChain, lines 323--334]{GL}.  In this chapter \(u\) denotes an element of \(\Gb\), and for every element of \(\Gb\), such as \(us\), the element fixed in this way is written with a tilde and the subscript \(\xi\).
+In this chapter \(u\) denotes an element of \(\Gb\), and for every element of \(\Gb\), such as \(us\), the element fixed in this way is written with a tilde and the subscript \(\xi\).
 
 \begin{problem}\label{pr:expansion}
 For every tame character \(\xi\), \(z \in H(Y_0)\), \(s \in \Gb\) and \(g \in G_f(Y_m)\),
@@ -88,7 +88,7 @@ For every tame character \(\xi\), \(z \in H(Y_0)\), \(s \in \Gb\) and \(g \in G_
 \]
 \end{problem}
 
-In the integral basis, the gauge is \(\lVert\omega\rVert_g=\lVert g^{-1}\cdot\eta(\omega)\rVert_\infty\), with the local action of Definition~\ref{ob-def:gauge}.  We use the following classical fact.  \emph{Integral Weyl modules.}  The Weyl module of a highest weight has a basis, dual to the products of minors indexed by semistandard tableaux, in which an invertible matrix \(h\) with entries in a commutative ring \(A\) and \(\det h \in A^\times\) acts by a matrix with entries in \(A\) \cite{DEP}, \cite{Fu}.  \emph{Status}: classical.  The proof takes the coordinates of Definition~\ref{ob-def:gauge} dual to a chosen integral basis of products of minors, in which the action of such matrices is again integral \cite{GL}.
+In the integral basis, the gauge is \(\lVert\omega\rVert_g=\lVert g^{-1}\cdot\eta(\omega)\rVert_\infty\), with the local action of Definition~\ref{ob-def:gauge}.  We use the following classical fact.  \emph{Integral Weyl modules.}  The Weyl module of a highest weight has a basis, dual to the products of minors indexed by semistandard tableaux, in which an invertible matrix \(h\) with entries in a commutative ring \(A\) and \(\det h \in A^\times\) acts by a matrix with entries in \(A\) \cite{DEP}, \cite{Fu}.  \emph{Status}: classical.
 
 \begin{problem}\label{pr:gauge}
 Fix a prime \(p\), a ring homomorphism \(\eta\colon \C \to \C_p\), a framed space \(V\) and a point \(g\) of its finite adelic group.  For Weyl vectors \(\omega, \omega'\) and \(\lambda \in \C\): \(\lVert\lambda\omega\rVert_g = \lvert\eta(\lambda)\rvert_p\lVert\omega\rVert_g\), \(\lVert\omega + \omega'\rVert_g \le \max(\lVert\omega\rVert_g, \lVert\omega'\rVert_g)\), and \(\lVert\omega\rVert_{gh} = \lVert\omega\rVert_g\) for every \(h \in K^\circ(V)\).
@@ -98,8 +98,6 @@ Fix a prime \(p\), a ring homomorphism \(\eta\colon \C \to \C_p\), a framed spac
 Let \(p\) be a prime, \(\eta\colon\C\to\C_p\) a ring homomorphism, \(\xi\) a tame character, \(\lambda \in \C\), \(z \in H(Y_0)\) and \(s \in \Gb\).  If \(\lambda\,\Theta_\xi z\) is integral at \(\eta\), so is \(\lambda\,\Theta_\xi\,\ps z\).
 \end{problem}
 
-The pointwise size uses the Weyl norm of the conjugate value \(\sigma(\Theta_1 z)(g)\), as in Section~\ref{ta-sec:theorem-a}.
-
 \begin{problem}\label{pr:pointwise}
 Let \(z \in H(Y_0)\), \(s \in \Gb\), \(\sigma \in \Aut(\C)\) and \(c \in \R\).  If \(\lvert\sigma(\Theta_1 z)(g)\rvert^2 \le e^c\) for every \(g \in G_f(Y_m)\), then \(\lvert\sigma(\Theta_1\,\ps z)(g)\rvert^2 \le (\#\Gb)^4e^c\) for every \(g\).  In the model of Problem~\ref{pr:s3}, with the identity in place of \(\Theta_1\), \(z = (1, 0, 0)\) and \(c = 0\), for every \(s \in S_3\) the coordinates of \(6e\,s(1, 0, 0)\) have absolute value at most \(\sum_u \lvert 6e(u)\rvert = 8 \le (\#G)^2 = 36\), and the largest is \(4\).
 \end{problem}
@@ -108,10 +106,10 @@ For a standard definite space of rank \(n\le n_m\), write \(c(K)=\#(\Gamma\backs
 \[
   \log c(K) \ll fn^2\bigl(\log x+\log(MN)\bigr).
 \]
-Here \(n_m=k+m(t+1)\), \(m\le2\sqrt{x}\), \(k\le r\le 3x^5\), \(t=5r\), and \(q_1,f\ll x^{11}\log x\) (Section~\ref{da-sec:data} and Problem~\ref{da-pr:T}).  Together with \(\log(MN)\le (22+30m)\log b\) (Problem~\ref{da-pr:MN}), the logarithm is \(O(x^{45/2}\log x\log b)\).  We use the bound \(c(K)\le e^{x^{30}}\) in the form of \cite[Estimates, \texttt{card\_stdClasses\_le\_exp}]{GL}.
+Here \(n_m=k+m(t+1)\), \(m\le2\sqrt{x}\), \(k\le r\le 3x^5\), \(t=5r\), and \(q_1,f\ll x^{11}\log x\) (Section~\ref{da-sec:data} and Problem~\ref{da-pr:T}).  Together with \(\log(MN)\le (22+30m)\log b\) (Problem~\ref{da-pr:MN}), the logarithm is \(O(x^{45/2}\log x\log b)\).  Since \(\log b\le x^{1/100}\), this gives \(c(K)\le e^{x^{30}}\).
 
 \begin{problem}\label{pr:count}
-For the trivial twist, \(Q_1=\varnothing\), so \(K_{\mathrm{last}}(1)\) imposes just the identity reduction at the chosen places (Definition~\ref{ob-def:final-level}).  It contains the principal congruence subgroup of \(\pi_M\pi_N\) in \(K^\circ(Y_m)\).  Thus there are at most \(e^{x^{30}}\) classes at this level, since \(Y_m\) has rank \(n_m-1\) by Section~\ref{da-sec:data}.
+There are at most \(e^{x^{30}}\) classes at \(K_{\mathrm{last}}(1)\).
 \end{problem}
 
 Problem~\ref{ob-pr:group-order} gives \(\log\Nc\le x^{32}\), while \(a=xb\) and \(b\ge x_1^{10^6}\) with \(x_1\ge x^{10^6}\) by Definition~\ref{da-def:data}.
@@ -120,7 +118,7 @@ Problem~\ref{ob-pr:group-order} gives \(\log\Nc\le x^{32}\), while \(a=xb\) and 
 \(\#\Gb\) divides \(\Nc\), and \(x^{30} + 4\log\Nc \le x^{99} = o(U)\).
 \end{problem}
 
-The squared norm is the sum of the pointwise squared Weyl norms over classes, with reciprocal stabilizer weights at most \(1\) (Section~\ref{ta-sec:theorem-a}).  Combining Problems~\ref{pr:pointwise}--\ref{pr:group-size} with Problem~\ref{pr:good-integral} gives input~3 of Section~\ref{ta-sec:theorem-a}.
+The squared norm is the sum of the pointwise squared Weyl norms over classes, with reciprocal stabilizer weights at most \(1\) (Section~\ref{ta-sec:theorem-a}).  The pointwise estimate, class count, and integral action give the following theorem.
 
 \begin{theorem}[the good part]\label{thm:good-part}
 Let \(z \in H(Y_0)\), \(s \in \Gb\), \(c \in \R\) and \(\sigma \in \Aut(\C)\).  If \(\lvert\sigma(\Theta_1 z)(g)\rvert^2 \le e^c\) for all \(g \in G_f(Y_m)\), then
@@ -155,18 +153,18 @@ For the comparison with the level prime, \(f\ll x^{11}\log x\) (Problem~\ref{da-
 For data, \(f \le b\) and \(N - 1 \ge b^9\); hence \(f/(N - 1) \le b^{-8}\).
 \end{problem}
 
-Apply Bernoulli's inequality to Problem~\ref{pr:ramified-characters} and use Problem~\ref{pr:f-N} to obtain input~5 of Section~\ref{ta-sec:theorem-a}.
+Apply Bernoulli's inequality to Problem~\ref{pr:ramified-characters} and use Problem~\ref{pr:f-N} to obtain the ramified dimension bound.
 
 \begin{theorem}[the ramified forms]\label{thm:ramified-dim}
 \(\dim \Sram \ge (1 - f/(N - 1))D_X\), and \(f/(N - 1) \le b^{-8}\).
 \end{theorem}
 
-By Problem~\ref{bp-pr:restrict}, restricting each projected translate to \(\Sram\) costs at most \(D_X-\dim\Sram\) dimensions.  In the proof of Theorem~\ref{bp-thm:B}, the chosen finite set \(J \subseteq \Gb\) satisfies \(\#J\,D_X \le 5d_T\log(1 + 2b^2)\), where \(d_T = \dim_\C T\); for this \(J\), Theorem~\ref{thm:ramified-dim} and Problem~\ref{bp-pr:loss} give \(\#J\,(D_X - \dim\Sram) \le 2b^{-2}d_T\).
+In the proof of Theorem~\ref{bp-thm:B}, the chosen finite set \(J \subseteq \Gb\) satisfies \(\#J\,D_X \le 5d_T\log(1 + 2b^2)\), where \(d_T = \dim_\C T\); for this \(J\), Theorem~\ref{thm:ramified-dim} and Problem~\ref{bp-pr:loss} give \(\#J\,(D_X - \dim\Sram) \le 2b^{-2}d_T\).
 
-Taken as given are the compatibility of the lower chain with translations and the class count (read from the proof), integral Weyl modules (classical), and the results on free levels of Chapter~\ref{a1-chap}.  For input~1 of Theorem~A, Problem~\ref{ta-pr:ramify-short} obtains spanning by \(e^U\)-short forms in \(\Sram\) from spanning by \(4^{-f}e^U\)-short forms in \(S\) (Theorem~\ref{a1-thm:short-span}).
+Taken as given are the compatibility of the lower chain with translations (read from the proof), integral Weyl modules (classical), and the results on free levels of Chapter~\ref{a1-chap}.  Problem~\ref{ta-pr:ramify-short} obtains spanning by \(e^U\)-short forms in \(\Sram\) from spanning by \(4^{-f}e^U\)-short forms in \(S\) (Theorem~\ref{a1-thm:short-span}).
 
 \begin{leanremark}
-\raggedright In the Lean proof \cite{GL} (prefix \tl{New.Data.} omitted): Definition~\ref{def:good-translate} is \tl{goodProjTranslate}; the statement read in Section~\ref{sec:good} is \tl{lowerChain\_principalRep}; the coordinates used in the gauge are indexed by \tl{New.WeylIndexFamily}.  For the entries of the Weyl action matrix, see \tl{New.weylRep\_entry\_mem}.  The class count is \tl{card\_stdClasses\_le\_exp}.  The explicit bound \(e^{c+x^{99}}\) in Theorem~\ref{thm:good-part} is \tl{normSqAt\_goodProjTranslate\_le}, and its integrality statement is \tl{goodProjTranslate\_mem\_integralForms}.  Theorem~\ref{thm:ramified-dim} is \tl{le\_finrank\_ramifiedSourceForms} with \tl{f\_div\_N\_sub\_one\_le}.
+\raggedright In the Lean proof \cite{GL} (prefix \tl{New.Data.} omitted): Definition~\ref{def:good-translate} is \tl{goodProjTranslate}; the statement read in Section~\ref{sec:good} is \tl{lowerChain\_principalRep} (RowChain, lines 323--334 for the character factors); the coordinates used in the gauge are indexed by \tl{New.WeylIndexFamily}.  For the entries of the Weyl action matrix, see \tl{New.weylRep\_entry\_mem}.  The class count is \tl{card\_stdClasses\_le\_exp} (Estimates).  The explicit bound \(e^{c+x^{99}}\) in Theorem~\ref{thm:good-part} is \tl{normSqAt\_goodProjTranslate\_le}, and its integrality statement is \tl{goodProjTranslate\_mem\_integralForms}.  Theorem~\ref{thm:ramified-dim} is \tl{le\_finrank\_ramifiedSourceForms} with \tl{f\_div\_N\_sub\_one\_le}.
 \end{leanremark}
 
 \section*{Hints}
@@ -184,7 +182,7 @@ Taken as given are the compatibility of the lower chain with translations and th
 \item[\ref{pr:gauge}] \((gh)^{-1} = h^{-1}g^{-1}\), and \(h\), \(h^{-1}\) are integral at every finite place; use the integral Weyl modules.
 \item[\ref{pr:good-integral}] Problems~\ref{pr:expansion}, \ref{pr:coeff-bounds} and~\ref{pr:gauge} at the points \(g\) and \(g\,\widetilde{us}_\xi\).
 \item[\ref{pr:pointwise}] The triangle inequality for the Weyl norm, and Problem~\ref{pr:coeff-bounds} for \(\sigma(e_0(u))\).
-\item[\ref{pr:count}] Each chosen place \(w\) divides \(\pi_M\).
+\item[\ref{pr:count}] For the trivial twist, \(Q_1=\varnothing\).  Check the reduction at the chosen places and at \(w\mid\pi_N\) in Definition~\ref{ob-def:final-level}, and use the rank of \(Y_m\) from Section~\ref{da-sec:data}.
 \item[\ref{pr:group-size}] Embed each \(\mathrm{GL}_r(k_w)\) in \(\mathrm{GL}_{rt}(k_w)\).
 \end{description}
 

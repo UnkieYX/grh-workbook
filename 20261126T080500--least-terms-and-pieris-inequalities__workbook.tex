@@ -43,7 +43,7 @@
 \maketitle
 \refstepcounter{chap}\label{chap}
 
-For small exceptional primes, the index bound for families of normalized translates in Theorem~\ref{ta-thm:A}(b) uses a near-surjectivity bound for scaled Hecke operators modulo prime powers.  Chapter~\ref{d4-chap}, \emph{A Hecke operator is nearly onto} (D4 below), realizes these operators on edges.  For suitable variable weights, the root lemma bounds the \emph{exponent defect} (the signed weighted sum in Definition~\ref{d4-def:defect}) of a term attaining a finite least order across translates by determinant-one matrices acting in a fixed ordered pair of rows.  Order combines monomial weight with coefficient divisibility.  The proof counts zeros of an auxiliary polynomial with multiplicity in the style of Stepanov \cite[\S I]{Bo}.  Pieri's inequalities say that the defect, a linear expression in the exponents, is nonpositive for each set of variables, called a \emph{letter}.  For one letter, the fraction of the exponent simplex allowed is the reciprocal of the number of full flags, chains of subspaces with one of each dimension.  D4 uses the corresponding volume fraction to bound the dimension of the space of forms with bounded defects.  A related zero count bounds the sum of the dimensions of the spaces of deep forms, whose translates have only terms of sufficiently large total exponent in designated variables (Section~\ref{d4-sec:ends}).  The exercises establish Pieri's inequalities for least terms in the one-letter setting and in D4's two-letter model over \(\F_{25}\).
+How does a count of projective roots bound the least term across translates of a form?  We start with one letter, then treat the two-letter model over \(\F_{25}\) of Chapter~\ref{d4-chap}.
 
 \paragraph{Prerequisites.}
 Multiplicity of a zero of a binary form on the projective line.  Chapter~\ref{d4-chap} gives the matrix action on several sets of variables by means of a Frobenius cycle (Definition~\ref{d4-def:cycle}), the formula for the defect (Definition~\ref{d4-def:defect}), and the model used here over \(\F_{25}\).
@@ -107,7 +107,7 @@ With two sets of variables, the next bound will involve the exponents in both se
 
 \section{Two letters over \texorpdfstring{\(\F_{25}\)}{F25}}\label{sec:two-letters}
 
-In the column action of Definition~\ref{d4-def:cycle}, use \(\iota_s(g)\) in an even letter and \(\iota_s((g^{-1})^{\mathsf T})\) in an odd letter.  The row index specifies a variable within the letter.  We continue to write \(z^\alpha\) and \([z^\alpha]F\) for a monomial and its coefficient.
+In the column action of Definition~\ref{d4-def:cycle}, use \(\iota_s(g)\) in an even letter and \(\iota_s((g^{-1})^{\mathsf T})\) in an odd letter.
 
 \begin{definition}\label{def:root-variables}
 Fix an ordered pair of distinct rows \(a,a'\).  In an even letter \(s\), \(\xv_s,\yv_s\) have rows \(a,a'\), respectively.  In an odd letter, the rows are \(a',a\), respectively.  To compute the defect \(d_i(\alpha)\) for this pair, use the rows of \(\yv_s,\xv_s\) as \(u_s,\bar u_s\) in formula~\eqref{d4-eq:defect}.  A block is a group of consecutive rows.  \emph{Pieri's inequalities} on a block require \(d_i(\alpha)\le0\) at every letter \(i\) for each adjacent pair \(a,a+1\) in the block.
@@ -204,7 +204,7 @@ For \(0\le\mu\le4\), \(\Deep_1=0\).  If \(0\ne F\in\Deep_1\) and \(\mu=5\), each
 
 \section{The root lemma}\label{sec:root}
 
-The model argument in Problems~\ref{pr:aux-degree}--\ref{pr:root-model} treats two letters over \(\F_{25}\) with coefficient order \(l=0\).  We use the general root lemma as an input \cite[RootLemma, line 942]{GL}.
+The model argument in Problems~\ref{pr:aux-degree}--\ref{pr:root-model} treats two letters over \(\F_{25}\) with coefficient order \(l=0\).  We use the general root lemma as an input \cite{GL}.
 
 \begin{theorem}\label{thm:root}
 Let a Frobenius cycle of length \(N_0\ge1\) from \(W'\) to \(O\) be given as in Definition~\ref{d4-def:cycle}, allowing any commutative coefficient ring \(O\).  Fix distinct rows \(a,a'\), with \(\xv_s,\yv_s\) in rows \(a,a'\) in even letters and \(a',a\) in odd letters, respectively.  Take real weights such that \(\wt(\yv_s)-\wt(\xv_s)\in[1/2,1]\) for every \(s\).  Let \(F\) be a polynomial over \(O\), \(\alpha\) an exponent, and \(l\ge0\) an integer.  Suppose \(\varpi^{l+1}\) does not divide \([z^\alpha]F\) and every translate by \(\SL_2(W')\) in rows and columns \(a,a'\) has Gauss order at least \(l+\wt\cdot\alpha\).  Then at every letter \(i\), with \([s-i]\) the least nonnegative residue modulo \(N_0\),
@@ -215,13 +215,15 @@ Let a Frobenius cycle of length \(N_0\ge1\) from \(W'\) to \(O\) be given as in 
 Equivalently, \(d_i(\alpha)\le0\) for the ordered pair \(a,a'\).
 \end{theorem}
 
-Section~\ref{d4-sec:middle} of D4 divides the rows into two blocks of sizes \(r_0\) and \(n-r_0\).  The dimension estimate concerns forms whose translates by matrices acting separately on the two blocks have zero coefficient wherever the defect for the pair \((r_0-1,r_0)\) exceeds \(3t_0\) at some letter.  To bound the dimension, the proof packs a family of these forms into a single polynomial and selects a term in a block diagonal translate of that polynomial.  The term has nonpositive defect at every letter along every adjacent pair within either block.  The proof divides its exponent vector by the packing scale and then adds a shift.  It counts lattice points in the resulting degree range, with coordinates for all rows and letters and nonpositive defect at every letter along every adjacent pair, including the boundary pair.  The divisibility condition on the average in the same section uses the pair \((r_0-1,r_0)\) at the boundary between the blocks.
+The index bound for families of normalized translates in Theorem~\ref{ta-thm:A}(b) uses the near-surjectivity of the scaled Hecke operators at small exceptional primes.  Section~\ref{d4-sec:middle} divides the rows into two blocks of sizes \(r_0\) and \(n-r_0\).  The dimension estimate concerns forms whose translates by matrices acting separately on the two blocks have zero coefficient wherever the defect for the pair \((r_0-1,r_0)\) exceeds \(3t_0\) at some letter.  To bound the dimension, the proof packs a family of these forms into a single polynomial and selects a term in a block diagonal translate of that polynomial.  The term has nonpositive defect at every letter along every adjacent pair within either block.  The proof divides its exponent vector by the packing scale and then adds a shift.  It counts lattice points in the resulting degree range, with coordinates for all rows and letters and nonpositive defect at every letter along every adjacent pair, including the boundary pair.  The divisibility condition on the average in the same section uses the pair \((r_0-1,r_0)\) at the boundary between the blocks.
 
 \begin{leanremark}
 \raggedright
 In \cite{GL}, Theorem~\ref{thm:root} is \tl{FrobeniusCycle.\allowbreak defect\_\allowbreak nonpos\_\allowbreak of\_\allowbreak extreme\_\allowbreak term} in \tl{RootLemma.lean}.  Definition~\ref{def:aux} specializes \tl{FrobeniusCycle.\allowbreak RootAt.\allowbreak mainSubst} minus \tl{crossSubst}, with coefficient \tl{mergedCoeff} in the same namespace.
 
 The one-letter volume formula in Problem~\ref{pr:cone-share} is \tl{volume\_\allowbreak real\_\allowbreak pieriCone\_\allowbreak inter\_\allowbreak degreeSlab\_\allowbreak one} in \tl{PieriCone.lean}.  The volume fraction used in D4 is given by \tl{FrobeniusCycle.\allowbreak prod\_\allowbreak mul\_\allowbreak volume\_\allowbreak defectCone\_\allowbreak inter\_\allowbreak degreeSlab} in \tl{DefectCount.lean}.
+
+The use of the root count in the two-letter case is in \tl{RootLemma.lean}, line 942.
 \end{leanremark}
 
 \section*{Hints}

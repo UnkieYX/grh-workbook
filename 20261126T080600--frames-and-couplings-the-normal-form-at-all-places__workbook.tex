@@ -86,14 +86,12 @@ The Weierstrass uniformization gives \(\wp(t)=7/4\) and \(g_2=35/4\), so \(\wp_0
 Let \(g_0\) be the series with \(g_0(0)=g_0'(0)=0\) and \(g_0''=2+\wp_0\).
 Set \(\tth_0:=\exp(-g_0)\) and \(\Thm(z_1,z_2):=\tth_0(\mu_1(z))^2\tth_0(\mu_2(z))^2\).
 
-The degree-six terms of the product test where the \(5\)-adic pole occurs, using the mixed monomials of Problem~\ref{pr:five}.
-
 \begin{problem}\label{pr:jets}
 Through degree four the product \(\Thm\) is
 \[
   1-2z_1z_2+\tfrac98 z_1^2z_2^2-\tfrac7{48}(z_1^4+z_2^4).
 \]
-The two coefficients \([z_1^5z_2]\Thm=[z_1z_2^5]\Thm=133/960\) are the only degree-six coefficients of negative valuation at \(5\), and \(\partial_1^6\Thm(0)=0\).
+The two coefficients \([z_1^5z_2]\Thm=[z_1z_2^5]\Thm=133/960\) are the only degree-six coefficients of negative valuation at \(5\), and \(\partial_1^6\Thm(0)=0\).  Equivalently, \(5[\Thm]_6\equiv4(z_1^5z_2+z_2^5z_1)\pmod5\), where \([\Thm]_6\) is its degree-six part.
 \end{problem}
 
 \section{From powers to couplings}\label{sec:couplings}
@@ -125,7 +123,7 @@ At \(p=d\), the case \(e=0\) gives the degree-two coupling
 Use \(\tth,g,y\) for the curve of lattice \(\Omega_0\Oc_K\) in Definition~\ref{d2-def:jet-series}, read through \(\eta\).
 Here \(y=\tfrac12(\wp'(z+t)-a_1(\wp(z+t)-\wp(t)))\) is the local parameter at the half-period \(t\), with \(a_1^2=12\wp(t)\) (Section~\ref{nf-sec:curve}).
 Write \(\Op[[y(\mu_i(z)):i]]\) for the substitutions of \(y(\mu_i(z))\) into integral series.
-The one-curve input of Section~\ref{nf-sec:curve} gives integral series \(\widetilde W,\mathcal E\) with \(\mathcal E(0)=0\), an integral array \(\lambda\) with \(\lambda_{e0}\) a unit at inert \(p\), and a scale \(\varpi\) of valuation \(1/(p-1)-\gamma_p\), where \(\gamma_p=p/(p^2-1)\) at inert \(p\) and \(1/(2d-2)\) at \(p=d\) (Problem~\ref{d1-pr:gamma-sum}), with
+The one-curve input of Section~\ref{nf-sec:curve} gives integral series \(\widetilde W,\mathcal E\) with \(\mathcal E(0)=0\), an integral array \(\lambda\), and a scale \(\varpi\) of valuation \(1/(p-1)-\gamma_p\), where \(\gamma_p=p/(p^2-1)\) at inert \(p\) and \(1/(2d-2)\) at \(p=d\) (Problem~\ref{d1-pr:gamma-sum}), with
 \[
   \tth(\varpi z)=\widetilde W(z)\exp(c_\varpi\mathcal E(z)),\qquad
   \mathcal E(z)\equiv\sum_{e\in I_p^\circ}\sum_{j\ge0}\lambda_{ej}(z^{p^e}z)^{p^j}\pmod{\pi_p}.
@@ -148,7 +146,7 @@ For a resolution integral above \(p\) and \(H\in\Op[[y(\mu_i(z)):i]]\), set \(F=
 Then \(F(\varpi z)\exp\bigl(-c_\varpi\sum_i c_i\mathcal E(\mu_i(z))\bigr)\) is integral.
 \end{problem}
 
-The normal form of Section~\ref{pf-sec:count} writes the series at \(\varpi z\) as an integral \(W(z)\) times the exponential of \(c_\varpi\sum_{e,j}\lambda_{ej}\Gamma_e^{p^j}\).  Problems~\ref{pr:exponent} and~\ref{pr:products} give this form for theta products.
+Problems~\ref{pr:exponent} and~\ref{pr:products} give the normal form for theta products.
 
 \begin{theorem}[Theta products]\label{thm:products}
 Fix the field parameters, a non-split prime \(p\) and \(\eta\).
@@ -157,10 +155,10 @@ There are \(\varpi\) with \(\val\varpi=1/(p-1)-\gamma_p\) and an integral array 
 
 \section{The jet series of a standard datum}\label{sec:standard}
 
-On \(V=E^n\) with identity Gram matrix (Section~\ref{ob-sec:spaces}), a standard datum of denominator \(\delta\) is an \(\Oc_\eta\)-linear combination of translates by \(y\) of the integral vacuum with \(\delta y\) integral above \(p\) (Definition~\ref{d2-def:standard}); the integral vacuum is the scalar multiple of the standard-lattice vacuum from Section~\ref{ob-sec:vacuum}.
-The jet series at scale \(c_0\) is the Taylor series of the theta function at \(c_0z\), with jet \(Q(\partial)F(0)\) for a polynomial \(Q\); the jet scale is \(\cjet=\cper\sqrt{2\pi/\sqrt d}/\Omega_0\) (Definition~\ref{d2-def:jet-series}).
+On \(V=E^n\) with identity Gram matrix (Section~\ref{ob-sec:spaces}), a standard datum of denominator \(\delta\) is an \(\Oc_\eta\)-linear combination of translates by \(y\) of the integral vacuum with \(\delta y\) integral above \(p\) (Definition~\ref{d2-def:standard}).
+The jet scale is \(\cjet=\cper\sqrt{2\pi/\sqrt d}/\Omega_0\) (Definition~\ref{d2-def:jet-series}).
 
-\emph{Input (theta product of a standard datum)} \cite[StandardDataProducts, line 485; Scale, line 113; TightFrames, line 341]{GL}.
+\emph{Input (theta product of a standard datum)} \cite{GL}.
 For any prime \(p\), fix a standard datum \(\varphi\) of denominator \(0\ne\delta\in\Oc_K\).
 The jet series of \(\varphi\) at scale \(\bar\delta\sqrt{2\pi/\sqrt d}/\Omega_0\), read through \(\eta\), is
 \[
@@ -175,7 +173,7 @@ The product formula uses Fourier inversion for theta functions \cite{GL,Mu}.
 If \(F\) has the normal form with \(\varpi,\lambda\), and \(c'\in\Op\), then \(F(c'z)\) has the normal form for the same partners, exponents and \(\varpi\), with coefficients \((c')^{(p^e+1)p^j}\lambda_{ej}\).
 \end{problem}
 
-For a datum of denominator \(1\) at a non-split prime, Theorem~\ref{thm:products} and Problem~\ref{pr:rescale} with \(c'=\eta(c\cper)\) give the normal form used as input (IV) in the kernel estimate of Problem~\ref{d2-pr:kernel-bound}.
+For a datum of denominator \(1\) at a non-split prime, Theorem~\ref{thm:products} and Problem~\ref{pr:rescale} with \(c'=\eta(c\cper)\) give the normal form used as input (IV) of Section~\ref{d2-sec:kernel}.
 
 \begin{theorem}[Normal form]\label{thm:normal-form}
 Let \(\chi_K(p)\ne1\), \(\varphi\) be a standard datum of denominator \(1\) and \(c\in\C\) with \(\lvert\eta c\rvert\le1\).
@@ -202,6 +200,8 @@ The resolution and forms are \path{IsResolution} and \path{daggerForms} in \cite
 The product formula is \path{Parameters.exists_jetSeries_map_eq_thetaProd_pow_mul}.
 The theorems correspond to \path{Parameters.exists_hasNormalForm}, \path{Parameters.exists_hasNormalForm_jetSeries} and \path{Parameters.norm_jet_jetSeries_le_one}.
 \end{sloppypar}
+
+The theta product input uses StandardDataProducts, line 485, Scale, line 113, and TightFrames, line 341.
 \end{leanremark}
 
 \clearpage

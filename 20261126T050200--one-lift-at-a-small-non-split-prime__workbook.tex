@@ -170,32 +170,32 @@ A datum \(\varphi\) \emph{multiplies gauges by at most} \(c \in \mathbb R\) if \
 \end{definition}
 
 \begin{definition}\label{def:jet-series}
-The \emph{jet series} of a datum \(\varphi\) at scale \(c_0 \in \C\) is the Taylor series at \(0\) of \(z \mapsto \mathrm{th}_\varphi(c_0 z)\), where \(\mathrm{th}_\varphi\) is the theta function of \(\varphi\), an entire function of a family \(z = (z_\tau)_{\tau \in \Phi}\) of \(n_{j+1}\times n_j\) matrices in the standard bases of \(X_{j+1}\) and \(X_j\).  Define the \emph{jet scale} by \(\cjet:=\cper\sqrt{2\pi/\sqrt d}/\Omega_0\), where \(\Omega_0\Oc_K\) is the normalized period lattice of the CM curve and \(\cper\) is the period factor of \cite[TightFrames, lines 115--126, and WeilData, lines 459--475]{GL}.  A \emph{jet} of a series \(F\) is \(Q(\partial)F(0)\) for a polynomial \(Q\).
+The \emph{jet series} of a datum \(\varphi\) at scale \(c_0 \in \C\) is the Taylor series at \(0\) of \(z \mapsto \mathrm{th}_\varphi(c_0 z)\), where \(\mathrm{th}_\varphi\) is the theta function of \(\varphi\), an entire function of a family \(z = (z_\tau)_{\tau \in \Phi}\) of \(n_{j+1}\times n_j\) matrices in the standard bases of \(X_{j+1}\) and \(X_j\).  Define the \emph{jet scale} by \(\cjet:=\cper\sqrt{2\pi/\sqrt d}/\Omega_0\), where \(\Omega_0\Oc_K\) is the normalized period lattice of the CM curve and \(\cper\) is the period factor of \cite{GL}.  A \emph{jet} of a series \(F\) is \(Q(\partial)F(0)\) for a polynomial \(Q\).
 \end{definition}
 
-The kernel of the lift is the theta kernel at scale \(\pi_M \cjet\), and \(\lvert \eta \pi_M \rvert \le 1\) \cite{GL}.  We use Theorem~\ref{j2-thm:integral} as input (I) and Theorem~\ref{j2-thm:normal-form} as input (IV), both proved in Chapter~\ref{j2-chap}.  The period factor makes the linear forms in the theta product integral after multiplication by \(\eta(\cper)\), as stated in Section~\ref{j2-sec:standard}.
+The kernel of the lift is the theta kernel at scale \(\pi_M \cjet\), and \(\lvert \eta \pi_M \rvert \le 1\) \cite{GL}.
 
-\emph{(I) Integrality.}  If \(\delta \ne 0\) and \(\varphi\) is standard of denominator \(\delta\), then every jet of its jet series at scale \(\bar\delta d \cjet\), along a polynomial with coefficients in \(\Oc_\eta\), is integral at \(\eta\).
+\emph{(I) Integrality} (Theorem~\ref{j2-thm:integral}).  If \(\delta \ne 0\) and \(\varphi\) is standard of denominator \(\delta\), then every jet of its jet series at scale \(\bar\delta d \cjet\), along a polynomial with coefficients in \(\Oc_\eta\), is integral at \(\eta\).
 
 \begin{problem}\label{pr:scaling}
 Let \(F\) be a power series over \(\C_p\), \(c' \in \C_p\), and \(Q\) homogeneous of degree \(l\) over \(\C_p\).  Then \(Q(\partial)[F(c'z)](0) = c'^l Q(\partial)F(0)\).  Hence, under (I), for \(c \in \C\) and homogeneous \(Q\) of degree \(l\) with coefficients in \(\Oc_\eta\), the jet along \(Q\) of the jet series of \(\varphi\) at scale \(c\cjet\) has absolute value at most \(\lvert \eta(c/(\bar\delta d)) \rvert^l\) after \(\eta\).
 \end{problem}
 
-\emph{(II) Kernel and jets} \cite[ThetaLiftGauge, line 186]{GL}.  Let \(c_0 \in \C\) and \(\mathfrak b \in \mathbb R\).  If every entry of \(\mathrm{schur}_\beta(\partial)F(0)\) has absolute value at most \(\mathfrak b\) after \(\eta\), for the jet series \(F\) at scale \(c_0\) of every standard datum of denominator \(\delta\), then every standard datum of denominator \(\delta\) multiplies the gauges of the theta kernel at scale \(c_0\) by at most \(\mathfrak b\).  Here \(\mathrm{schur}_\beta(z)\) is the matrix, in the bases of standard fillings, of the map of Weyl modules of shape \(\beta\) induced by \(z\); its entries are polynomials with integral coefficients.
+\emph{(II) Kernel and jets} \cite{GL}.  Let \(c_0 \in \C\) and \(\mathfrak b \in \mathbb R\).  If every entry of \(\mathrm{schur}_\beta(\partial)F(0)\) has absolute value at most \(\mathfrak b\) after \(\eta\), for the jet series \(F\) at scale \(c_0\) of every standard datum of denominator \(\delta\), then every standard datum of denominator \(\delta\) multiplies the gauges of the theta kernel at scale \(c_0\) by at most \(\mathfrak b\).  Here \(\mathrm{schur}_\beta(z)\) is the matrix, in the bases of standard fillings, of the map of Weyl modules of shape \(\beta\) induced by \(z\); its entries are polynomials with integral coefficients.
+
+\begin{problem}\label{pr:unit-value}
+A polynomial over \(\Oc_{\C_p}\) in finitely many variables with a unit coefficient takes a unit value at some point with integral coordinates.
+\end{problem}
 
 \emph{(III) Schur entries.}  If no column of \(\beta\) has height strictly between \(n_j\) and \(n_{j+1}\) (note \(n_j < n_{j+1}\)), then for every series \(F\) over \(\C_p\) and every entry of \(\mathrm{schur}_\beta(\partial)F(0)\) there is an integral family \(\mu\) such that the absolute value of the entry is at most \(\lvert P_\mu(\partial)F(0)\rvert\), for the product of minors \(P_\mu\) of the output filling indexing the row of that entry.
 
-For a fixed output filling \(i'\), the standard basis expansion \cite[Count, \texttt{minorProd\_eq\_sum}]{GL} gives
+For a fixed output filling \(i'\), the standard basis expansion \cite{GL} gives
 \[
   P_\mu(\partial)F(0)
     = \sum_i \bigl(\mathrm{schur}_\beta(\partial)F(0)\bigr)_{i',i}\,
       P_i(\mu)\prod_{\tau\in\Phi}\det(\mu_{\tau u k})_{0\le u,k<n_j}^{\,\beta(\tau,n_j)} .
 \]
-Here \(i\) runs over standard input fillings, and \(P_i(\mu)\) is the product of their flag minors of heights below \(n_j\).  The determinant factor accounts for height \(n_j\) on the output side.  These input polynomials remain linearly independent over the residue field by the standard basis theorem \cite{DEP}, so the coefficients of this expansion are the Schur jets for row \(i'\).
-
-\begin{problem}\label{pr:unit-value}
-A polynomial over \(\Oc_{\C_p}\) in finitely many variables with a unit coefficient takes a unit value at some point with integral coordinates.
-\end{problem}
+Here \(i\) runs over standard input fillings, and \(P_i(\mu)\) is the product of their flag minors of heights below \(n_j\).  The common determinant factor accounts for height-\(n_j\) columns.  The products on the right are linearly independent modulo the maximal ideal by the standard basis theorem \cite{DEP}.  If the row is nonzero, divide by an entry of maximal absolute value and use Problem~\ref{pr:unit-value} to lift a residue point where the reduction is nonzero.
 
 \begin{problem}\label{pr:fits}
 For every \(j \ge 0\), the diagram of the data has no column of height \(h\) with \(n_j < h < n_{j+1}\).
@@ -209,9 +209,9 @@ For one column of height one, fix its output row, with input coordinates \(z_1, 
 Let \(\mathfrak b \ge 0\).  Over \(\C_p\), a matrix with entries of norm at most \(\mathfrak b\) multiplies sup norms by at most \(\mathfrak b\).  For \(p = 5\), \(\left(\begin{smallmatrix}5&2\\10&15\end{smallmatrix}\right)\) sends \((1,5)\) to \((15,85)\): sup norms \(1\) and \(1/5\).
 \end{problem}
 
-\emph{(IV) Normal form.}  Let \(\chi_K(p) \ne 1\), \(\varphi\) a standard datum of denominator \(1\) and \(c \in \C\) with \(\lvert \eta c \rvert \le 1\).  Then the jet series of \(\varphi\) at scale \(c\cjet\), read in \(\C_p\) through \(\eta\), has the normal form of Section~\ref{pf-sec:count} for the exponents \(I_p^\circ\), the partner rule \(([-p^e]\cdot)_e\), some \(\varpi\) with \(\val \varpi = 1/(p-1) - \gamma_p\), and some integral family of coefficients.
+\emph{(IV) Normal form} (Theorem~\ref{j2-thm:normal-form}).  Let \(\chi_K(p) \ne 1\), \(\varphi\) a standard datum of denominator \(1\) and \(c \in \C\) with \(\lvert \eta c \rvert \le 1\).  Then the jet series of \(\varphi\) at scale \(c\cjet\), read in \(\C_p\) through \(\eta\), has the normal form of Section~\ref{pf-sec:count} for the exponents \(I_p^\circ\), the partner rule \(([-p^e]\cdot)_e\), some \(\varpi\) with \(\val \varpi = 1/(p-1) - \gamma_p\), and some integral family of coefficients.
 
-In Theorem~\ref{pf-thm:count} the row number \(N\) is \(n_{j+1}\), the box count \(B\) is \(\lvert\beta\rvert\) with \(\beta(\tau,0)=0\), and the scale valuation \(\rho(d,p)\) is \(1/(p-1)-\gamma_p\) by Problem~\ref{d1-pr:gamma-sum}.  For the marked variant, Theorem~\ref{d1-thm:count-charges} adds row charges that pay for pairings exempted from the congruence conditions (Definition~\ref{d1-def:charges}).
+In Theorem~\ref{pf-thm:count} the row number \(N\) is \(n_{j+1}\), the box count \(B\) is \(\lvert\beta\rvert\) with \(\beta(\tau,0)=0\), and the scale valuation \(\rho(d,p)\) is \(1/(p-1)-\gamma_p\) by Problem~\ref{d1-pr:gamma-sum}.
 
 \begin{problem}\label{pr:kernel-bound}
 Let \(\chi_K(p) \ne 1\).  For every standard datum of denominator \(1\), with jet series \(F\) at scale \(\pi_M\cjet\) read through \(\eta\), every standard filling and every integral family \(\mu\),
@@ -248,6 +248,8 @@ In a second model let \(\Phi = (\Z/4)^\times\), let both places be \(a\)-places,
 \begin{sloppypar}
 In the Lean proof \cite{GL} (paths relative to \tl{grh/src/}; the namespace \tl{New.} is omitted from names), Theorem~\ref{thm:stage}(a) is \tl{Data.mem\_\allowbreak raises\_\allowbreak neg\_\allowbreak divisibilityBound} (\tl{New/\allowbreak UpperBound/\allowbreak Divisibility/\allowbreak ValuationAtNonSplitPrimes.lean}) and (b) is \tl{Data.le\_\allowbreak divisibilityBound} (\tl{New/\allowbreak UpperBound/\allowbreak Divisibility/\allowbreak JetExponent.lean}), with \(\Dc_j(\Phi')\) \tl{Data.divisibilityBound}.  Standard data, ``multiplies gauges by at most'' and the jet series are \tl{Parameters.standardData}, \tl{Kernel.raises} (at base points \(1, 1\)) and \tl{Space.jetSeries}.  Statements (I)--(IV) specialize \tl{Parameters.norm\_\allowbreak jet\_\allowbreak jetSeries\_\allowbreak le\_\allowbreak one}, \tl{Parameters.omega\_\allowbreak mem\_\allowbreak raises\_\allowbreak of\_\allowbreak schurJet\_\allowbreak le}, \tl{exists\_\allowbreak norm\_\allowbreak schurJet\_\allowbreak le\_\allowbreak norm\_\allowbreak jet\_\allowbreak minorProd} and \tl{Parameters.exists\_\allowbreak hasNormalForm\_\allowbreak jetSeries}; in (II) the three translating points of the declaration are taken to be \(1\).
 \end{sloppypar}
+
+The period factor is in TightFrames, lines 115--126, and WeilData, lines 459--475.  Input (II) is in ThetaLiftGauge, line 186.  The expansion used in (III) is \tl{minorProd\_eq\_sum} in Count.
 \end{leanremark}
 
 \section*{Hints}

@@ -71,7 +71,7 @@ A level \(K\) is \emph{free} if \(\Gamma\cap gKg^{-1}=\{1\}\) for every \(g\in G
 \(U(2)(\Z[i])\) consists of the \(32\) monomial matrices whose nonzero entries belong to \(\{\pm1,\pm i\}\); \(16\) of them are \(\equiv1\bmod(1+i)\), and only \(1\) is \(\equiv1\bmod(2+i)\).  Hence on \(\Z[i]^2\) the level \(\Ko(1+i)\) is not free and \(\Ko(2+i)\) is free.
 \end{problem}
 
-The source and final levels both impose identity reduction at every chosen place (Section~\ref{ob-sec:source} and Definition~\ref{ob-def:final-level}).  In Problem~\ref{m5-pr:one-place-free}, the coset stabilizers are finite and the local identity kernel \(1+pM_n(\Z_p)\) at a chosen place over the odd split prime \(p\) is torsion-free.
+The source and final levels both impose identity reduction at every chosen place (Section~\ref{ob-sec:source} and Definition~\ref{ob-def:final-level}).
 
 \begin{problem}\label{pr:free}
 For the data, a level on a standard definite space is free if its elements reduce to \(1\) at one chosen place.  In particular, the level of the source forms and the levels of the targets of the lower chains are free.
@@ -93,7 +93,7 @@ At a free level the sum defining \(\varphi_{x,v}(y)\) has at most one term; \(\v
 At the level \(\Ko\) of \(\Z[i]^2\) (not free), write \(\Sym^d\) as forms of degree \(d\) in \(e_1,e_2\).  Then \(\sum_\gamma\gamma^{-1}e_1^4=16(e_1^4+e_2^4)\) and \(\sum_\gamma\gamma^{-1}e_1^2=0\), the sums over \(U(2)(\Z[i])\).  The forms of level \(\Ko\) and weight \(\Sym^4\) form a line, and those of weight \(\Sym^2\) are \(0\).
 \end{problem}
 
-For forms \(F,F'\) of the same weight and level \(K\) put \(\langle F,F'\rangle:=\sum_c\#(\Gamma\cap g_cKg_c^{-1})^{-1}\langle F(g_c),F'(g_c)\rangle_W\), with the Weyl inner product, conjugate-linear in the first argument.  We use the following pairing bound from \cite[PAdicGauge, \texttt{gramForm\_mem\_embValRing}]{GL}.  If \(u\) has gauge at most \(1\) at \(g\) for \(\eta\circ(z\mapsto\bar z)\) and \(v\) has gauge at most \(1\) at \(g\) for \(\eta\), then \(\lvert\eta\langle u,v\rangle_W\rvert_p\le1\).
+For forms \(F,F'\) of the same weight and level \(K\) put \(\langle F,F'\rangle:=\sum_c\#(\Gamma\cap g_cKg_c^{-1})^{-1}\langle F(g_c),F'(g_c)\rangle_W\), with the Weyl inner product, conjugate-linear in the first argument.  We use the following pairing bound from \cite{GL}.  If \(u\) has gauge at most \(1\) at \(g\) for \(\eta\circ(z\mapsto\bar z)\) and \(v\) has gauge at most \(1\) at \(g\) for \(\eta\), then \(\lvert\eta\langle u,v\rangle_W\rvert_p\le1\).
 
 \begin{problem}\label{pr:pairing}
 At a free level, \(\langle F,F'\rangle=\sum_c\langle F(g_c),F'(g_c)\rangle_W\).  For a field isomorphism \(\iota\colon\C\to\overline{\Q}_\ell\), write \(\bar\iota(z)=\iota(\bar z)\) and \(\Oc_\iota=\{z\in\C:\lvert\iota(z)\rvert_\ell\le1\}\) as in Sections~\ref{sd-sec:heights} and~\ref{sd-sec:index}.  If \(F\) is integral at \(\bar\iota\) and \(F'\) at \(\iota\), then \(\langle F,F'\rangle\in\Oc_\iota\).  The same conclusions hold for two forms transforming on the right under the same character \(\chi\) of \(K\) with \(\lvert\chi\rvert=1\).  For the target lattice of Definition~\ref{ob-def:target-lattice}, this gives the mixed pairing condition of Section~\ref{at-sec:toy}.  For \(u,v\in T\) and an \(m\)-fold twist \(\vartheta\) of level prime to \(\ell\), \(\langle\Theta_\vartheta u,\Theta_\vartheta v\rangle\in\Oc_\iota\) whenever the lifted forms are integral at \(\bar\iota\) and \(\iota\), respectively.
@@ -172,7 +172,7 @@ The vectors \(\fl_\kappa(y)\), with all entries of all \(y_\tau\) roots of unity
 \end{problem}
 
 \begin{problem}\label{pr:eval-short}
-Fix short bases.  For \(\tau\) let \(\B_\tau:=\B(g^{\kappa_{\tau,n}})\) be the short basis at the point \(g^{\kappa_{\tau,n}}\in G_f\) (not a power of \(\B(g)\)).  For \(j=\eta\colon\C\to\C_p\) the determinant twist in \(g^{-1}\) gives the local identity
+Fix short bases.  For \(\tau\) let \(\B_\tau:=\B(g^{\kappa_{\tau,n}})\) be the short basis at the point \(g^{\kappa_{\tau,n}}\in G_f\).  For \(j=\eta\colon\C\to\C_p\) the determinant twist in \(g^{-1}\) gives the local identity
 \[
   \det(g^{(\tau)})^{-\kappa_{\tau,n}}\det(\B_\tau^{(\tau)})
   =\det\bigl((g^{-\kappa_{\tau,n}}\B_\tau)^{(\tau)}\bigr).
@@ -186,7 +186,7 @@ For \(y\) with root-of-unity entries use \(j=\mathrm{id}_{\C}\) to define \(v_y:
 
 If \(E\subseteq\Q(\zeta_n)\), then \(n\in\mathfrak D_E\) by the formula for the cyclotomic different \cite[Ex.~2.8(b)]{Wa} and transitivity of the different in towers \cite[Ch.~III, \S2]{Ne}.
 
-For the data \(q_1,f\ll x^{11}\log x\) and \(k\ll x^5\) (Problems~\ref{da-pr:T} and~\ref{da-pr:m-big}), while \(a=xb\) and \(\log b\gg\log x\) by Definition~\ref{da-def:data}.
+For the data \(q_1,f\ll x^{11}\log x\) and \(k\ll x^5\) (Problems~\ref{da-pr:T} and~\ref{da-pr:m-big} and Section~\ref{da-sec:data}), while \(a=xb\) and \(\log b\gg\log x\) by Definition~\ref{da-def:data}.
 
 \begin{problem}\label{pr:data-bound}
 For the data, \(N'=q_1d\) lies in the different of \(E\).  With \(n=k\),
@@ -208,13 +208,15 @@ The inputs taken as given are transference, the integral basis of products of mi
 
 \begin{leanremark}
 \raggedright In \cite{GL}, omitting \tl{New.}, Theorem~\ref{thm:short-span}(a) is \tl{span\_isShort\_eq\_top} with \(M=nf+\lvert\kappa\rvert_{<n}\).  Part~(b) is \tl{Data.span\_isShort\_eq\_top}.  The short basis and class count are \tl{Space.exists\_short\_basis\_stdSpace} and \tl{Space.card\_stdClasses\_le}.  Transference uses \tl{weak\_transference\_covering\_radius} and the Weyl pairing uses \tl{gramForm\_mem\_embValRing}.  The evaluation vector and squared norm are \tl{weylEval} and \tl{weylNormSq}.
+
+The local Gram matrix estimate is \tl{gramForm\_mem\_embValRing} in PAdicGauge.
 \end{leanremark}
 
 \section*{Hints}
 \subsection*{\S\ref{sec:free}}
 \begin{description}
 \item[\ref{pr:units}] Which columns of length \(1\) are possible?  For the assertion about all cosets, use Problem~\ref{dt-pr:class-one}.
-\item[\ref{pr:free}] The chosen places lie over odd primes that split completely in \(E\) (Section~\ref{ob-sec:chosen}).  Apply Problem~\ref{m5-pr:one-place-free}, and use the level conditions in Section~\ref{ob-sec:source} and Definition~\ref{ob-def:final-level}.
+\item[\ref{pr:free}] The chosen places lie over odd primes that split completely in \(E\) (Section~\ref{ob-sec:chosen}).  Apply Problem~\ref{m5-pr:one-place-free} at a chosen place.
 \item[\ref{pr:dim-free}] Compare two expressions for the same point as \(\gamma g_ck\).  For \(K'\), count the fibre over a class of \(K\).  For the numerical example, use the splitting of \(5\) and Problem~\ref{pr:units}.
 \item[\ref{pr:delta}] If \(\gamma,\gamma'\) both occur, \(\gamma'\gamma^{-1}\in\Gamma\cap xKx^{-1}\).  \(\Ko\) preserves gauges; rational unitary matrices act unitarily at every embedding.
 \item[\ref{pr:full-level}] \(\gamma^{-1}e_1\) is a unit multiple of \(e_1\) or \(e_2\).  The value at \(1\) is invariant under \(U(2)(\Z[i])\).
@@ -234,7 +236,7 @@ The inputs taken as given are transference, the integral basis of products of mi
 \subsection*{\S\ref{sec:eval}}
 \begin{description}
 \item[\ref{pr:eval-span}] Which polynomial corresponds to a linear functional that annihilates all these evaluations?
-\item[\ref{pr:eval-short}] (a) Use the gauge formula and Definition~\ref{def:short-basis}.  (b) After applying \(\sigma\), use Hadamard's inequality on the determinants and a QR decomposition of each \(z_\tau=\sigma(\B(g)^{(\tau)}y_\tau)\).  If \(z_\tau=Q_\tau R_\tau\) with \(Q_\tau\) unitary and \(R_\tau\) upper triangular, which flag minors of \(R_\tau\) can be nonzero?
+\item[\ref{pr:eval-short}] (a) Use the gauge formula and Definition~\ref{def:short-basis}.  (b) After applying \(\sigma\), use Hadamard's inequality on the determinants and a QR decomposition of each \(z_\tau=\sigma(\B(g)^{(\tau)}y_\tau)\).
 \item[\ref{pr:data-bound}] Use Problem~\ref{da-pr:rd} for the cyclotomic containment.  For the logarithmic estimate use Problem~\ref{da-pr:T} and the ranks and scales of Section~\ref{da-sec:data}.
 \end{description}
 

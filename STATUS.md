@@ -10,6 +10,10 @@ Proved here in general are the deductions: the theorem from A, B and C; Theorem 
 
 ## What changed
 
+### 1 December 2026. Part VIII card audit
+
+The short-form sheets state their inputs where the problems use them and collect Lean source locators in the formalization remarks. The audit corrects the split-place congruence, completes the Schur-entry reduction, and gives the hypotheses for the exceptional-prime and direct-lift bounds. The guide locates the two-place theta product in *Frames and couplings*.
+
 ### 1 December 2026. The error in Theorem A
 
 *Theorem A: short forms* gives an \(O(U)\) error in the squared-norm exponent after the exact gain cancellation. The bound \(U\log b\) and the explicit index bound still serve the main inequality.
