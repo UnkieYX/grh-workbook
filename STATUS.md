@@ -10,6 +10,94 @@ Proved here in general are the deductions: the theorem from A, B and C; Theorem 
 
 ## What changed
 
+### 1 December 2026. Theorem C
+
+The scale exercise gives \(m^2tx_1+x_1^2=o(b)\) and \(b=o(fa\log^4 b)\).  The determinant comparison retains the actual number of completing forms and gives the explicit lower bound used in the main inequality.
+
+### 1 December 2026. The cost of one lift
+
+The positive height allowances for one lift total \(O(d_TkB)\), and \(B\log b=o(h_{\mathrm{dir}})\).  The determinant quotient, component bounds and explicit single-lift endpoint retain the exact coefficient on the direction amount and the allowance used by Theorem C.
+
+### 1 December 2026. The comparison operator
+
+The relative sizes of the ranks verify the tower condition.  The logarithmic cost of the group order and hook number is \(O(x^{999})\), which fits within the explicit norm bound used for compression.
+
+### 1 December 2026. Compressions and false lifts
+
+The compression comparison uses a scalar independent of the twist. The quotient formula and the explicit local and archimedean bounds give the height estimate for one lift.
+
+### 1 December 2026. Products span
+
+The slice and peak bounds give a relative error of order \(B_*^{-18}\) in the injectivity argument.  The \(b^6\) separation, weighted integral bound and relative kernel approximation remain explicit.
+
+### 1 December 2026. Test forms and the height of a Hecke ratio
+
+The auxiliary algebraic parts cost \(O(x^{34})\) in the logarithm.  The archimedean allowance for the test multiplier is \(o(B)\).  The local valuation costs and the height bound \(6B-h_{\mathrm{dir}}\) used for the Hecke product remain explicit.
+
+### 1 December 2026. The bound is attained at many places
+
+The logarithmic size of the common normalizing scalar is bounded above by \(O(fb\log b/k)\).  The attained-coefficient theorem keeps the explicit bound \(fmb/k\) and the exact normalized valuation used by the test forms.
+
+### 1 December 2026. Hecke values as norms of lifts
+
+The Euler product contributes \(O(f)\) to the logarithm of the conjugate norm.  The empty-row comparison costs \(o(B)\), yielding the explicit height bound for the untwisted norm used in the test-form argument.
+
+### 1 December 2026. Twists with few congruences
+
+The regular-family construction chooses one twist for all the main summands at each isomorphism.  One clearing allowance per prime works for the good-form projection and all pairs of test forms at every lift index.  The precision \(2^{-\ell}\) and the budgets \(x_1\) and \(B\) remain explicit.
+
+### 1 December 2026. Denominators of projections to lifts
+
+The sum of the clearing bounds and the class number contribution over any finite set of primes is \(O(B/(\log b)^2)\).  The regular-family construction uses the explicit endpoints \(B\) for this sum and \(x^{999}\le x_1\) for the twist sum.
+
+### 1 December 2026. From a representation to a Selmer datum
+
+The common torsion level exercise asks for one choice of coefficient ring and data for the whole family.  The three normalized Selmer budgets and the precision \(2^{-\ell}\) used in the twisting theorem remain explicit.
+
+### 1 December 2026. Stickelberger systems for Hecke values
+
+The theorem displays the exact valuation allowance and norm identity separately.  The allowance \(4v_\ell(\#k_{w_0}-1)\) bounds the loss in passing from the system to a Hecke ratio.
+
+### 1 December 2026. Tied primes
+
+The tied-prime theorem displays the common prime-count bound and the exact Selmer length bound together. The count \(1+\mathrm{tot}_\varnothing\) works at every character level, so the polynomial construction can choose its radius before choosing the level.
+
+### 1 December 2026. Lengths as values of polynomials
+
+The polynomial construction chooses the common bound \(s_0\), then the radius \(\rho\), then the level \(h_1\). The shorter order-of-choices exercise retains the bounds on the number of places and the evaluation allowance used to construct small twists.
+
+### 1 December 2026. Roots of unity for many polynomials
+
+The theorem and its corollary specify which bounds determine the level before the polynomials are given. The valuation allowance stays explicit for the application to small twists.
+
+### 1 December 2026. Auxiliary primes: even classes at no cost
+
+The auxiliary-prime construction uses the stated triangle theorem and its exact weighted count. The application identifies the count and separation scalar used in the eigenvalue bound.
+
+### 1 December 2026. The local loss and the sparse places
+
+The sum of the local losses over any finite set of primes is \(O(B/(\log b)^2)\). The numerical bound used in the clearing-budget exercise and the local valuation and sparsity conditions remain explicit.
+
+### 1 December 2026. Turns and the auxiliary forms
+
+The short-lift exponent and the cost of the good projection are both \(o(x_1^2b^2)\). The spanning auxiliary forms retain the exact cutoff and the simultaneous integrality used by Theorem C.
+
+### 1 December 2026. Squares and the triangle
+
+The square-character check uses the order of the tame character directly. The chain Gram identity keeps the exact exponent of the twist modulus and the full product of pair ratios used in the determinant factorization.
+
+### 1 December 2026. The exchange identity
+
+The rank-two example now gives the small integral and its exchange factor where they are introduced. The squared modulus and the quotient of exchange factors retain the exact powers used in the chain determinant and the auxiliary forms.
+
+### 1 December 2026. Equal multiplicities
+
+The check of the trace-comparison hypotheses now refers to the admissible data and pairs the labels of infinite places. The joint multiplicities and Rallis determinants agree exactly.
+
+### 1 December 2026. The norm of one lift
+
+The polynomial majorant for the doubled Eisenstein series specifies its dependence on the spaces, Weil data, tests and levels. The single-lift Gram identity and the twist factor used in the chain determinant are exact.
+
 ### 1 December 2026. Odd Tate twists and congruence modules
 
 *Odd classes by Gauss sums* gives the reciprocity calculation, the Chebotarev step for the annihilator, and the detecting-set counts in the text. *Odd Tate twists* states Weibel's étale order formula and leaves the residual local calculation to the exercise. *Congruence modules* gives the weight-24 period norm ratio in the interior-coefficient normalization and places the class-group connection beside the Eisenstein congruence. *Denominators and the Stickelberger element* gives the Euclidean covolume calculation.
