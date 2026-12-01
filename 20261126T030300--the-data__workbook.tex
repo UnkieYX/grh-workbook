@@ -51,7 +51,10 @@
 \paragraph{Prerequisites.}
 Cyclotomic fields and their discriminants \cite[Ch.~2--3]{Wa}, discriminants in towers and finiteness of the class group \cite[Ch.~III, \S2 and Ch.~I, \S6]{Ne}, quadratic reciprocity \cite[Ch.~5]{IR}, and Chebyshev's bound \(\psi(u)\ll u\) \cite[Thm.~12]{RS}.  We use the quadratic character of Chapter~\ref{c2-chap}, the prime sums over CM places of Chapter~\ref{gf-chap}, the sparse sets of Chapter~\ref{sp-chap} and the chain of Chapter~\ref{cs-chap}.
 
-A \emph{datum} is a choice as in items (1)--(6) of Definition~\ref{def:data}.  An \emph{admissible family} for fixed parameters \(q_0,d\) assigns a datum with first scale \(x\) to each \(x\) in an infinite set \(X\) of integers, with
+A \emph{datum} is a choice as in items (1)--(6) of Definition~\ref{def:data}.
+\pn{not clear to me why we're referring forward, and splitting up the conditions.  We can just say here that we have an asymptotic parameter $x \rightarrow \infty$ and we use that to define asymptotic notation, like you say now.  Postpone ``admissible family'' or whatever until the actual definition, so all is in one place?}
+\pn{independently, why the magic number $1/6$?  I mean, maybe it's fine and the argument doesn't get any simpler by removing it, but still}
+An \emph{admissible family} for fixed parameters \(q_0,d\) assigns a datum to each \(x\) in an infinite set \(X\) of integers, with
 \[
   b=\exp(x^{o(1)}),\qquad x=x_1^{o(1)},\qquad x_1=\exp\bigl(o((\log b)^{1/6})\bigr).
 \]
@@ -96,10 +99,10 @@ Denote by \(\Phi\) the infinite places of \(E\) and write \(f:=\#\Phi\).  Fix an
 \end{problem}
 
 \begin{problem}\label{pr:degree}
-\([E:K]=f=\varphi(q_0)T(s)\), and every fibre of \(\mathrm{cl}_{q_0}\) has \(T(s)\) places.
+  \([E:K]=f=\varphi(q_0)T(s)\), and every \pn{British spelling of ``fiber''?} fibre of \(\mathrm{cl}_{q_0}\) has \(T(s)\) places.
 \end{problem}
 
-Write \(\rd_E:=\lvert\operatorname{disc}E\rvert^{1/[E:\Q]}\).  We use \(K\subset\Q(\zeta_d)\) and \(\rd_{\Q(\zeta_n)}=n\prod_{p\mid n}p^{-1/(p-1)}\) \cite[Ex.~2.1 and Prop.~2.7]{Wa}.  If \(F\subseteq F'\) are number fields, then \(\rd_F\le\rd_{F'}\) by the discriminant formula in a tower \cite[Ch.~III, \S2]{Ne}.
+Write \(\rd_E:=\lvert\operatorname{disc}E\rvert^{1/[E:\Q]}\).  We use \(K\subset\Q(\zeta_d)\) and \(\rd_{\Q(\zeta_n)}=n\prod_{p\mid n}p^{-1/(p-1)}\) \cite[Ex.~2.1 and Prop.~2.7]{Wa}.  If \(F\subseteq F'\) are number fields, then \(\rd_F\le\rd_{F'}\) by the discriminant formula in a tower \cite[Ch.~III, \S2]{Ne} \pn{do we need the actual formula in a tower in what follows?}.
 
 \begin{problem}\label{pr:rd}
 \(q_1d\mid q_2\) and \(E\subset\Q(\zeta_{q_1d})\), so \(\rd_E\le q_1d\) and every prime \(p\equiv1\pmod{q_1d}\) splits completely in \(E\).
@@ -136,8 +139,8 @@ A datum for \((q_0,d)\) consists of the following choices.
 The chain of \(m\) lifts has target rank \(r\).  Write \(k:=r+1-m\) for the source rank, \(t:=5r\) for the step and \(n_j:=k+j(t+1)\) for \(j\ge0\).  We call \(M\) the \emph{principal level} and \(N\) the \emph{level}.
 
 \begin{problem}\label{pr:chain}
-Along an admissible family, \(L=x^{o(1)}\), \(\log x=o(L)\), and for every fixed \(c\),
-\[
+  Along an admissible family, \(L=x^{o(1)}\), \(\log x=o(L)\), and for every fixed \(c\), \pn{why this formulation?  is this used somewhere?  feels a bit odd}
+  \[
   x^c=o(x_1),\qquad x_1^c=o(b),\qquad L^c=o(x).
 \]
 Also \(\log x_1=o(L)\) and \(q_1d=x^{O(1)}=o(b)\).
@@ -207,6 +210,7 @@ Assume \(x\le x_1\), as holds eventually by Problem~\ref{pr:chain}.  For \(0\le 
 \(\log(1/\Omega)\sim11\log x\) and \(\log(M/\Omega)\asymp L\).
 \end{problem}
 
+\pn{this next one is fine, but we really need this rather than just $\O(1/y)$, or do we?}
 For each integer \(n \ge 1\), write \(\log(n!) = (n+\tfrac12)\log n - n + \tfrac12\log(2\pi) + r_n\).  Robbins gives \(1/(12n+1) < r_n < 1/(12n)\) \cite[(1)--(2)]{Rob}.
 
 \begin{problem}\label{pr:jet}
@@ -255,7 +259,8 @@ For any choices satisfying items (1)--(5) of Definition~\ref{def:data}, if \(\lo
 The lower endpoint of the window for \(\log N\) bounds the saving \(a\log N\) from below in Problem~\ref{sz-pr:level-pays}.  For the admissible fillings of Section~\ref{bp-sec:gram}, both endpoints enter the bounds \(b^{11kf}\le\mathcal D_{\mathrm{main}}/\mathcal D_{\mathrm{id}}\le(M/b^6)^{kf}\) for the ratio of the main to the identity second moment following Definition~\ref{mo-def:two-sizes}.
 
 \begin{problem}\label{pr:MN}
-Along an admissible family with \(x\ggg1\), \(\log N\asymp mL\) and \(M<N\).
+  \pn{doesn't every admissible family satisfy $x \ggg 1$?  don't we just always assume that here?}
+  Along an admissible family with \(x\ggg1\), \(\log N\asymp mL\) and \(M<N\).
 \end{problem}
 
 \section{Existence}\label{sec:existence}
@@ -290,7 +295,7 @@ The prime powers in the corresponding estimate for \(\psi\) contribute \(O(\sqrt
 
 To choose \(\Phi_b\), take a fixed integer \(D>77/\varepsilon\).  Then \(W\le2^s=m^{22}\le W^D\), \(l_0(s)\ll\log x\) and \(2l_0(s)(kt+1)\ll x^{10}\log x=o(2^s)\).  Since \(D\) is fixed and \(l_0(s)\ll\log x\), we also have \((2l_0(s))^D\le W\) and \(3l_0(s)D2^D\le W^3\).  Thus Problem~\ref{sp-pr:count} and Theorem~\ref{sp-thm:progressions} give a set of class \(-1\), sparse up to \(kt\), with \(T(s)\le\#\Phi_b W^6\le\#\Phi_b W^7\le\#\Phi_b L\).
 
-The interval \([10L,11L]\) contains \(h_K+1\) disjoint intervals of length \(\log2\) above \(W\).  Problems~\ref{pr:window}(ii), \ref{pr:rd} and~\ref{pr:alpha} therefore supply \(p_0,p_1\) and \(\alpha\).  Since \(s\ll\log x\), we have \(\log(xq_1d)=O(\log x)\le L\), so Problem~\ref{pr:Lminus} gives \(L_-\ge6mL>W\).  A final window starting at \(L_-\) supplies \(N\), since \(\log2\le\sqrt L\), and Problem~\ref{pr:piN} gives its norm element since \(4\mid Q\).
+The interval \([10L,11L]\) contains \(h_K+1\) disjoint intervals of length \(\log2\) above \(W\).  Problems~\ref{pr:window}(ii), \ref{pr:rd} and~\ref{pr:alpha} therefore supply \(p_0,p_1\) and \(\alpha\).  Since \(s\ll\log x\), we have \(\log(xq_1d)=O(\log x)\le L\), so Problem~\ref{pr:Lminus} gives \(L_-\ge6mL>W\).  A final window starting at \(L_-\) supplies \(N\), since \(\log2\le\sqrt L\), and Problem~\ref{pr:piN} gives its norm element \pn{what ``norm element''?  don't forget the antecedents!  say what you're talking about!} since \(4\mid Q\).
 
 \begin{theorem}\label{thm:existence}
 (i) For fixed \(0<\varepsilon<1/100\) and each integer \(x\ge x_0(\varepsilon)\) there is a datum with first scale \(x\) and
