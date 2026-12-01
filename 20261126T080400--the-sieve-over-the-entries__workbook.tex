@@ -70,7 +70,7 @@
 Chapter~\ref{m3-chap}: heads (Definition~\ref{m3-def:head}), the additive character \(\psi_f\) of the finite adeles and \(\vol(\Oh)=2^f\lvert d_E\rvert^{-1/2}\) (Section~\ref{m3-sec:siegel}), Theorems~\ref{m3-thm:poisson} and~\ref{m3-thm:sieve}, Problem~\ref{m3-pr:schur}, and \(\e(\cdot)=e^{2\pi\ii\,\cdot}\).  Fourier analysis on finite abelian groups; Lebesgue integration; the product formula and the Euler product of the Dedekind zeta function \cite{Ne}.  The level \(M\), the prime \(N\) and the numbers \(\varrho\), \(k\), \(b\), \(f\), \(d_\tau\) are those of the data, as in Chapter~\ref{m3-chap}.  In the finite models \(q\ge1\) is an integer and \(j,l\) are residues or integers; in this sheet \(w\), \(\ff\) are functions, \(y\), \(z\) numbers, and \(\Nm\mathfrak b\) is the norm of an ideal.
 
 \medskip
-Theorem~\ref{m3-thm:sieve} bounds the sums \(\Sigma_i\) of densities of pairs of heads by a recurrence, \(\Sigma_{i+1}\le c_i(\Sigma_i+2c_{\mathrm{fr}}\lambda_i^2)\).  This sheet proves the recurrence from six properties of the forms (Definition~\ref{def:sieve-system}) and Poisson summation, and proves the bound on the sum over the frequencies that its error term needs (Theorem~\ref{thm:frequencies}).  The proof is cited as \cite{GL}.  Where does the factor \(2\) come from when one entry is summed out?
+Theorem~\ref{m3-thm:sieve} bounds sums of densities of pairs of heads by a recurrence.  How does Poisson summation give the recurrence, and why are there two error terms when one entry is summed out?
 
 \section{One step on \texorpdfstring{\(\Z/25\)}{Z/25}}\label{sec:model}
 
@@ -227,11 +227,16 @@ Let \(E\) be a totally complex number field with \(f\) infinite places and a cho
 \]
 \end{theorem}
 
-If some \(c_\tau=0\) in~\eqref{eq:eps}, every summand is \(0\).  Otherwise \(\lvert c_\tau/R_{\tau a}\rvert^{-1}\le\lvert M\tau(\delta_E)/(2\pi)\rvert^{2\varrho+1}/(MN)\le b^{23(2\varrho+1)}\) in the proof, and Problems~\ref{pr:product-formula} and~\ref{pr:one-place} and Theorem~\ref{thm:frequencies} bound the sum by
+If some \(c_\tau=0\) in~\eqref{eq:eps}, every summand is \(0\).  Otherwise \(\lvert c_\tau/R_{\tau a}\rvert^{-1}\le\lvert M\tau(\delta_E)/(2\pi)\rvert^{2\varrho+1}/(MN)\le b^{23(2\varrho+1)}\) in the proof.  For the decay constant in Theorem~\ref{m3-thm:sieve} write
 \[
- c'(6(3/2)^6 e^4)^fb^{138(2\varrho+1)f}\prod_\tau(\lvert M\tau(\delta_E)/(2\pi)\rvert^{2\varrho+1}/(MN))^{k_1}.
+ c_{\mathrm{dec}}:=c_{\mathrm{vol}}^f\prod_\tau
+ \left(\frac{\lvert M\tau(\delta_E)/(2\pi)\rvert^{2\varrho+1}}{MN}\right)^{k_1}.
 \]
-With \(6(3/2)^6 e^4\le b^3\) and similar size bounds the proof enlarges this to \(\varepsilon=c_{\mathrm{fr}}\) of Theorem~\ref{m3-thm:sieve}.
+Problems~\ref{pr:product-formula} and~\ref{pr:one-place} and Theorem~\ref{thm:frequencies} bound the sum in~\eqref{eq:eps} by
+\[
+ c_{\mathrm{dec}}(6(3/2)^6 e^4)^f b^{(2001(\varrho+1)^9+138(2\varrho+1))f}.
+\]
+Since \(b\ge1000\) and \(\varrho\ge1\), we have \(6(3/2)^6 e^4\le b^3\) and \(3+138(2\varrho+1)\le(\varrho+1)^9\).  This gives the bound \(c_{\mathrm{fr}}=b^{2002(\varrho+1)^9f}c_{\mathrm{dec}}\).
 
 \section{Heads, weights and the sieve}\label{sec:heads}
 
