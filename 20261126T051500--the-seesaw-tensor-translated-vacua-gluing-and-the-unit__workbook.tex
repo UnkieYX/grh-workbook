@@ -8,7 +8,6 @@
 \externaldocument[ss-]{20261126T030400--the-seesaw-identity__workbook}
 \externaldocument[s2-]{20261126T051300--two-lifts-at-a-time__workbook}
 \externaldocument[s3-]{20261126T051400--lattices-cuts-and-the-ramified-forms__workbook}
-\externaldocument[dl-]{20261126T030500--divisibility-of-the-composite-lift__workbook}
 
 % Chapter number; \ref{chap} gives it.
 \newcounter{chap}
@@ -153,10 +152,10 @@ In the proof, let \(b_j\in K^X_j\) for \(j<m\) and \(b_m:=1\).  For \(j<m\) the 
 \section{Denominators and sizes}\label{sec:theorem}
 
 \begin{definition}\label{def:cres}
-Define the \emph{residue count} by \(\cres:=M^{fn_m^2}\).
+Write \(\cres:=M^{fn_m^2}\) for the \emph{residue count}.
 \end{definition}
 
-Since \(q\) is prime to \(N\), the pair evaluation applies with \(n=q\).  Thus for \(0\le i\le\varrho\) and points \(y\) integral away from \(q\), \(\ev_i(\xi,y)\) is a combination of the vectors \(C_i\,\Gl_i(\Heis(t_1)\vac\otimes\Heis(t_2)\vac)\), over \(t_1,t_2\) with \(\bar\pi_Mt_1\), \(\bar\pi_Mt_2\) integral away from \(q\), with denominator \(\#(\Oc_E/\pi_M\Oc_E)^{\mathfrak e_i}\) and size \(1\), with \(C_i\) from the neighbour-lattice evaluation in Section~\ref{sec:neighbour} and \(\mathfrak e_i:=\dim Y_{2i}\dim Y_{2i+1}+\dim Y_{2i+1}\dim Y_{2i+2}+(n_{2i}+n_{2i+2})n_{2i+1}\).  The proof states this with the uniform denominator \(\cres^4\).
+Since \(q\) is prime to \(N\), the pair evaluation applies with \(n=q\).  Thus for \(0\le i\le\varrho\) and points \(y\) integral away from \(q\), \(\ev_i(\xi,y)\) is a combination of the vectors \(C_i\,\Gl_i(\Heis(t_1)\vac\otimes\Heis(t_2)\vac)\), over \(t_1,t_2\) with \(\bar\pi_Mt_1\), \(\bar\pi_Mt_2\) integral away from \(q\), with denominator \(\#(\Oc_E/\pi_M\Oc_E)^{\mathfrak e_i}\) and size \(1\), with \(C_i\) from the neighbour-lattice evaluation in Section~\ref{sec:neighbour} and \(\mathfrak e_i:=\dim Y_{2i}\dim Y_{2i+1}+\dim Y_{2i+1}\dim Y_{2i+2}+(n_{2i}+n_{2i+2})n_{2i+1}\).
 
 \begin{problem}\label{pr:pair-exponent}
 Substituting \(1,2,3\) for the three \(Y\)-dimensions and for the three \(X\)-ranks in \(\mathfrak e_i\) gives \(16\le4\cdot3^2\).  For the ranks of the proof, \(\mathfrak e_i\le4n_m^2\), so \(\#(\Oc_E/\pi_M\Oc_E)^{\mathfrak e_i}\) divides \(\cres^4\).
@@ -166,7 +165,7 @@ Substituting \(1,2,3\) for the three \(Y\)-dimensions and for the three \(X\)-ra
 Let \(z\) be a combination of the \(w_\gamma\), \(\gamma\in\mathcal Z\), with denominator \(\mathfrak d\) and size \(\mathfrak s\), and let each \(w_\gamma\) be a combination of the \(w'_{\gamma'}\), \(\gamma'\in\mathcal Z'\), with denominator \(\mathfrak d'\) and size \(\mathfrak s'\).  Then \(z\) is a combination of the \(w'_{\gamma'}\) with denominator \(\mathfrak d\mathfrak d'\) and size \(\mathfrak s\mathfrak s'\).  If \(z_k\) is a combination of the \(w_{k,\gamma}\) with denominator \(\mathfrak d_k\) and size \(\mathfrak s_k\) \((k<l)\), then \(z_{l-1}\otimes\dots\otimes z_0\) is a combination of the \(w_{l-1,\gamma_{l-1}}\otimes\dots\otimes w_{0,\gamma_0}\) with denominator \(\prod_k\mathfrak d_k\) and size \(\prod_k\mathfrak s_k\).
 \end{problem}
 
-The integral vacuum of \(\Hom(X_j,X_{j+1})\) is \(\cvac^{\,n_jn_{j+1}}\vac\) (Section~\ref{ob-sec:vacuum}).  Put
+The integral vacuum of \(\Hom(X_j,X_{j+1})\) is \(\cvac^{\,n_jn_{j+1}}\vac\) (Section~\ref{ob-sec:vacuum}).  Write
 \[
   \cgl:=\prod_{i=0}^{\varrho}\frac{C_i}{\cvac^{\,n_{2i}n_{2i+1}}\,\cvac^{\,n_{2i+1}n_{2i+2}}} ,
 \]
@@ -179,7 +178,7 @@ Each \(\mult_j(c)^{-1}\), \(c\in\Cut_j(\xi)\), lies in \(\Oc^{[q]}\), and if \(Q
 The pair evaluation, the tensor bound above and Problem~\ref{pr:cut-weights}, followed by substitution (Problem~\ref{pr:substitute}), give the following theorem.
 
 \begin{theorem}\label{thm:tensor}
-There is \(\cgl\in\C\), depending only on the data, such that for every tame character \(\xi\), with \(q=\Nm Q_\xi\), the tensor \(\ssx\) is a combination of the \(\cgl\,\gl(\mathfrak t)\), over the \(\mathfrak t\in\Tc\) with every \(\bar\pi_M\mathfrak t_j\) integral away from \(q\), with denominator \(\cres^{2m}\) and size \(\cres^m\): there are \(r_{\xi,\mathfrak t}\in\C\), finitely many nonzero, with
+There is \(\cgl\in\C\), depending only on the data, such that for every tame character \(\xi\) there are finitely supported coefficients \(r_{\xi,\mathfrak t}\in\C\) on the \(\mathfrak t\in\Tc\) with every \(\bar\pi_M\mathfrak t_j\) integral away from \(q=\Nm Q_\xi\), satisfying
 \begin{gather*}
   \ssx=\sum_{\mathfrak t}r_{\xi,\mathfrak t}\,\cgl\,\gl(\mathfrak t),\qquad
   \cres^{2m}r_{\xi,\mathfrak t}\in\Oc^{[q]},\\
@@ -209,9 +208,7 @@ Theorem~\ref{s3-thm:proportional}, Theorem~\ref{thm:tensor}, the invariance of \
 For \(\mathfrak t\in\Tc\) let \(\pl_0(\mathfrak t):=1\in\C\) and \(\pl_{i+1}(\mathfrak t):=\bigl(v_{2i}(\mathfrak t)\otimes v_{2i+1}(\mathfrak t)\bigr)\otimes\pl_i(\mathfrak t)\) for \(0\le i\le\varrho\).  Define the \emph{plain vacuum tensor} by \(\pl(\mathfrak t):=\pl_{\varrho+1}(\mathfrak t)\).
 \end{definition}
 
-If every \(\mathfrak t_j\) vanishes at the places above \(N\), then \(\gl(\mathfrak t)\) is the sum of the \(\pl(\mathfrak t+\mathfrak g_y)\) over the residues \(y\) of the gluings, \(\mathfrak g_y\) the tuple of their translations; Chapter~\ref{dl-chap} uses this expansion of the composite lift.
-
-This proves Theorem~\ref{thm:tensor}, and with it the seesaw identity, from the statements taken as given: the Schr\"odinger and lattice models with the multiplier bounds, the zero-term lattice, its lift and the pair evaluation quoted above, the passage from automorphic to algebraic forms on \(Y_m\), and the statements marked ``in the proof''.
+If every \(\mathfrak t_j\) vanishes at the places above \(N\), then \(\gl(\mathfrak t)\) is the sum of the \(\pl(\mathfrak t+\mathfrak g_y)\) over the residues \(y\) of the gluings, where \(\mathfrak g_y\) denotes the tuple of their translations.
 
 \begin{leanremark}
 \raggedright Declaration names omit the prefix \tl{New.}.  Theorem~\ref{thm:tensor} is \tl{Data.exists\_isAdmissibleCombination\_seesawDatum} in the Lean proof \cite{GL}.  Definition~\ref{def:combination} specializes \tl{Seesaw.IsAdmissibleCombination} to \(q=\Nm Q_\xi\), the size condition \(Q_\xi=\varnothing\), positive denominators and nonnegative bounds.  Definition~\ref{def:cres} is \tl{Data.residueMatrixCount}; Definition~\ref{def:plain} and \(\gl(\mathfrak t)\) are \tl{Data.ungluedVacuum} and \tl{Data.gluedVacuum}.  The uniform bound for one evaluated pair is \tl{Data.exists\_isAdmissibleCombination\_evaluatedDatum}, the bound for their tensor \tl{Data.exists\_isAdmissibleCombination\_gluedVacuum}, and joint invariance \tl{Data.isInvariant\_seesawDatum}.  The zero-term lattice equality is \tl{Seesaw.DoubleLiftData.zeroTermLattice\_splitting\_eq}.  Theorem~\ref{ss-thm:seesaw} is \tl{Data.seesaw\_identity}.  The other statements read from the proof are, in \cite{GL} (paths relative to \path{grh/src/}): for the residue operator \path{Lib/Weil/DualPair/Defs.lean} (587, 625) and \path{New/UpperBound/Objects/Rows.lean} (377); for (L1)--(L4) \path{Lib/Weil/Construction/VacuumProjections.lean} (102, 203, 450, 755, 928), with the multiplier bounds in \path{New/UpperBound/Seesaw/AdmissibleCombinations.lean} (451) and \path{Lib/Weil/Construction/FiniteMultiplier.lean} (948, 979).  In \path{New/UpperBound/Seesaw/}: the moved and joined data \path{GoodDatum.lean} (267, 370); the evaluation, the reduced lattice and the equivariance \path{EdgePairEvaluation.lean} (487, 514, 853, 988); the zero term of the vacuum, the lift and the pair evaluation \path{AdmissibleEvaluation.lean} (248, 329, 565, 596); the residue translations and representatives \path{NeighbourLattice.lean} (171, 996); the gluing \path{NeighbourVacuum.lean} (241); the rank bound \path{GoodDatum.lean} (421); the inputs to invariance \path{Cut.lean} (173, 182, 199).  The plain expansion is in \path{New/UpperBound/Divisibility/ChainDatumExpansion.lean} (233).
