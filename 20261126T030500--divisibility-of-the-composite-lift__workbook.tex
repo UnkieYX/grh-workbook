@@ -59,9 +59,11 @@
 
 \paragraph{Prerequisites.}
 Chapter~\ref{da-chap}: the parameters, the field \(E\) and its places (Section~\ref{da-sec:field}), the scales and ranks (Section~\ref{da-sec:data}), the weights \(\kappa\) and the prime sums \(\sfin\) (Section~\ref{da-sec:amounts}), and the source forms, twists and integral vacuum (Chapter~\ref{ob-chap}).  Chapter~\ref{ss-chap}: chain data and the composite lift \(B_{\vartheta,\Psi}\).  The stage bound of one lift, Theorem~\ref{d2-thm:stage}, is used here and proved in Chapter~\ref{d2-chap}, which follows; its shape in the plane is Theorem~\ref{ip-thm:main}.  The colength of Chapter~\ref{sd-chap}, Section~\ref{sd-sec:index}, in the form of Chapter~\ref{hn-chap}, Section~\ref{hn-sec:colength}; the colength estimate at a marked prime (Section~\ref{sec:exceptional}),~\eqref{d4-eq:mark-colength}, is used here and deduced in Chapter~\ref{d4-chap}, which follows, from the theorem on elementary divisors (Theorem~\ref{d4-thm:elementary-divisors}).  The step at a full mark (Section~\ref{sec:exceptional}), Theorem~\ref{d3-thm:full-mark}, and the case of the level prime, Theorem~\ref{d5-thm:level}, are used here and proved in Chapters~\ref{d3-chap} and~\ref{d5-chap}, which follow.  Modules over a valuation ring; \(\C_p\), with \(\lvert p\rvert_p = p^{-1}\).
+A quantity is fixed if it depends only on \(q_0\) and \(d\) and on any additional parameters declared fixed in a statement.  We write \(A \ll B\) or \(A = O(B)\) if \(\lvert A\rvert \le c\lvert B\rvert\) for a fixed \(c>0\), \(A\asymp B\) if \(A\ll B\) and \(B\ll A\), and \(x\ggg 1\) if \(x\) is sufficiently large in terms of the fixed parameters.  For \(B>0\), \(A=o(B)\) means that for every fixed \(\varepsilon>0\), \(\lvert A\rvert\le\varepsilon B\) once \(x\) is sufficiently large in terms of the fixed parameters and \(\varepsilon\).
 
 \medskip
-For the application to Theorem~A, we show that for every prime \(p\) and every ring map \(\eta\colon\C\to\C_p\) there is a submodule of the integral ramified source forms on which \(B_{\vartheta,\Psi}\) has valuation at least \(\gain(p)-\err(p)\), with the gain of Section~\ref{sec:gain}, for every twist \(\vartheta\) with \(p\nmid\Nm Q_\vartheta\) and every chain datum \(\Psi\) for it.  Its colength divides \(p^l\) for an integer \(0\le l\le\err(p)D_X\), where \(D_X=\dim_\C S\).  For every finite set \(A\) of natural numbers, \(\sum_{p\in A}\err(p)\log p\le U=fa\log^3 b\).  We follow the four cases of the proof.
+Take admissible data with \(x\ggg 1\) and write \(L=\log b\), so \(U=faL^3\) (Section~\ref{da-sec:amounts}).
+For the application to Theorem~A, we show that for every prime \(p\) and every ring map \(\eta\colon\C\to\C_p\) there is a submodule of the integral ramified source forms on which \(B_{\vartheta,\Psi}\) has valuation at least \(\gain(p)-\err(p)\), with the gain of Section~\ref{sec:gain}, for every twist \(\vartheta\) with \(p\nmid\Nm Q_\vartheta\) and every chain datum \(\Psi\) for it.  Its colength divides \(p^l\) for an integer \(0\le l\le\err(p)D_X\), where \(D_X=\dim_\C S\).  For every finite set \(A\) of natural numbers, \(\sum_{p\in A}\err(p)\log p\le U\).  We follow the four cases of the proof.
 \begin{itemize}
 \item Read from the proof: the expansion of a chain datum into a weak one (Definition~\ref{def:weak} and Theorem~\ref{thm:plain}) and inputs~(i) and~(ii) of Section~\ref{sec:chain}.
 \item Developed in the chapters that follow: the bound for one lift at a prime \(p < x_1\) with \(\chi_K(p) \ne 1\), input~(iii) of Section~\ref{sec:chain}, is Theorem~\ref{d2-thm:stage}, and Chapter~\ref{d1-chap} treats the count behind it; the primes above an exceptional prime (Section~\ref{sec:collisions}), the existence of a full mark and the valuation bound at a full mark are in Chapter~\ref{d3-chap} (Theorem~\ref{d3-thm:full-mark}); the level prime is Chapter~\ref{d5-chap} (Theorem~\ref{d5-thm:level}); the colength estimate for one marked prime is~\eqref{d4-eq:mark-colength}, which Chapter~\ref{d4-chap} deduces from the theorem on elementary divisors (Theorem~\ref{d4-thm:elementary-divisors}) and its application to the scaled Hecke operator, both read from the proof there.
@@ -106,7 +108,7 @@ In this section \(p\) is a prime.  For a set \(\Phi' \subseteq \Phi\), a \emph{c
 \]
 For \(p \nmid q_1\), let \(o_p\) be the order of the image of \([-p]\) in \((\Z/q_0)^\times\).  Let \(r_p\) be the least integer \(h \ge 0\) with \(m \le p^h\).  An inert prime \(p\) is \emph{exceptional} if \(p \not\equiv \pm 1 \pmod m\) and \(o_p\) is odd with \(o_p \le r_p\).  Define the \emph{local loss allowance} at \(p\) by
 \[
-  L_p = f(\log b)^2\, \frac{a}{p} \cdot \begin{cases} m & \text{if } m \mid p - 1 \text{ or } m \mid p + 1,\\ 1 & \text{otherwise.}\end{cases}
+  L_p = fL^2\, \frac{a}{p} \cdot \begin{cases} m & \text{if } m \mid p - 1 \text{ or } m \mid p + 1,\\ 1 & \text{otherwise.}\end{cases}
 \]
 
 \begin{problem}\label{pr:collision-odd}
@@ -221,28 +223,23 @@ Define the \emph{allowed loss} by
 \[
   \loss(p) = \begin{cases} 2L_p & \text{if } p < x_1 \text{ is prime and } \chi_K(p) \ne 1,\\ 2mfb & \text{if } p = N,\\ 0 & \text{otherwise.} \end{cases}
 \]
+By Problem~\ref{da-pr:MN}, \(\log N\ll mL\).  Since \(m^2\le 4x\) and \(a=xb\), the level prime contributes \(2mfb\log N\ll m^2fbL\ll faL\).  In sums over natural numbers write \(\log 0=0\).
 
 \begin{problem}\label{pr:pm-one}
 Let \(m \ge 2\), \(p \ge 2\), and \(p \equiv \pm 1 \pmod m\).  Then \(p = mc - 1\) or \(p = mc + 1\) for an integer \(c\) with \(1 \le c \le p\) and \(m \le 2p/c\).
 \end{problem}
 
-Let \(T_0 = 4fa(\log b)^2\log x_1\).
-
 \begin{problem}\label{pr:term}
-For a prime \(p < x_1\) with \(\chi_K(p) \ne 1\) there is an integer \(1 \le c \le p\) with \(p \in \{mc - 1, c, mc + 1\}\) and \(\loss(p)\log p \le T_0/c\).
+For a prime \(p < x_1\) with \(\chi_K(p) \ne 1\) there is an integer \(1 \le c \le p\) with \(p \in \{mc - 1, c, mc + 1\}\) and \(\loss(p)\log p \ll faL^2\log x_1/c\).
 \end{problem}
 
-The term of \(N\) is also at most \(T_0\): the scale inequalities of Chapter~\ref{da-chap} give \(2mfb\log N \le T_0\) (they give \(\log N \le 30\, m\log b\) and \(m \le 2\sqrt{x}\), and imply \((\log b)\log x_1 \ge 60\)).  In sums over natural numbers we set \(\log 0 = 0\).
-
 \begin{problem}\label{pr:harmonic}
-For every finite set \(A\) of natural numbers, \(\sum_{p \in A} \loss(p)\log p \le 4T_0(1 + \log x_1)\).
+For every finite set \(A\) of natural numbers, \(\sum_{p \in A} \loss(p)\log p \ll faL^2(1 + \log x_1)^2\).
 \end{problem}
 
 \begin{problem}\label{pr:final}
-If \((\log x_1)^6 \le \log b\) and \(\log x_1 \ge 3\), then \(4T_0(1 + \log x_1) \le U\), where \(U=fa\log^3 b\) as in Section~\ref{da-sec:amounts}.
+For the data of Chapter~\ref{da-chap}, \(faL^2(1+\log x_1)^2=O(UL^{-2/3})=o(U)\).
 \end{problem}
-
-Both hypotheses of Problem~\ref{pr:final} hold for the data of Chapter~\ref{da-chap}.
 
 \section{The theorem}\label{sec:theorem}
 
@@ -252,7 +249,7 @@ The four kinds of primes are: \(p \ne N\) split or at least \(x_1\), with \(S_\e
 Let \(p\) be prime and \(\eta\colon \C \to \C_p\) a ring map.  There are an integer \(l \ge 0\) with \(l \le \loss(p)\, D_X\) and an \(\Oc_\eta\)-submodule \(S' \subseteq S\) whose colength in \(S_\eta\) divides \(p^l\), such that, for every twist \(\vartheta\), every chain datum \(\Psi\) for \(\vartheta\) with \(p \nmid \Nm Q_\vartheta\), and every \(\varphi \in S' \cap S_\ram\), the form \(B_{\vartheta,\Psi}\varphi\) has valuation at least \(\gain(p) - \loss(p)\).
 \end{theorem}
 
-Intersecting \(S'\) with \(S_{\ram,\eta}\) keeps the bound on its colength, now in \(S_{\ram,\eta}\).  The definition of \(\loss\) gives its nonnegativity and vanishing, and Problems~\ref{pr:harmonic} and~\ref{pr:final} bound its weighted sum.  This gives the theorem of this chapter.
+Intersecting \(S'\) with \(S_{\ram,\eta}\) keeps the bound on its colength, now in \(S_{\ram,\eta}\).  The definition of \(\loss\) gives its nonnegativity and vanishing.  By Problems~\ref{pr:harmonic} and~\ref{pr:final}, its weighted sum is \(o(U)\) and hence at most \(U\).  This gives the theorem of this chapter.
 
 \begin{theorem}\label{thm:divisibility}
 There are real numbers \(\err(p)\), \(p \in \mathbb N\), with the following properties.
@@ -310,8 +307,8 @@ In the Lean proof \cite{GL}, Theorem~\ref{thm:divisibility} is \tl{New.Data.exis
 \begin{description}
 \item[\ref{pr:pm-one}] \(mc \le p + 1 \le 2p\).
 \item[\ref{pr:term}] Problem~\ref{pr:pm-one}, or \(c = p\).
-\item[\ref{pr:harmonic}] Each \(c \le x_1\) serves at most the four numbers \(N\), \(mc - 1\), \(c\), \(mc + 1\); give \(N\) the value \(c = 1\).
-\item[\ref{pr:final}] Compare \(16\,t(1 + t)\) with \(t^6\).
+\item[\ref{pr:harmonic}] Sum over the integers \(c\) in Problem~\ref{pr:term}, and add the contribution at \(N\).
+\item[\ref{pr:final}] Use \((\log x_1)^6\le L\) and \(x_1\ge x^{10^6}\).
 \end{description}
 
 \begin{thebibliography}{GL}
