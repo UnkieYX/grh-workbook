@@ -10,6 +10,10 @@ Proved here in general are the deductions: the theorem from A, B and C; Theorem 
 
 ## What changed
 
+### 1 December 2026. Asymptotic notation in The data
+
+*The data* now treats as **fixed** every quantity that depends only on the parameters \(q_0, d\). It writes \(A \ll B\) for \(|A| \le c|B|\) with \(c\) fixed, and assumes \(x \ggg 1\) (larger than every fixed quantity) in place of an explicit constant. The relations between the scales stay explicit. Several exercises become short comparisons, for instance \(\Omega \ll x^{-11} \le 1\). The Overview's *Notation* section defines the conventions, and each chapter that uses them restates them.
+
 ### 1 December 2026. The four new chapters revised
 
 After a read for economy and coherence, the four new chapters now ask the reader to prove their main steps, which were before stated in the text: the row-weighted lattice average (*Lattices of small discriminant*), the weight rule after the average (*An average on polynomials in a matrix*), the circle mean and the estimate at a peak (*Products span*), and the identities at one auxiliary place (*The operator at one auxiliary place*). Calculations repeated from earlier chapters are recalled instead, and unused numerical examples are cut. *The comparison operator* no longer repeats the peak estimate. *Auxiliary primes* recalls the relative trace from *Galois representations of eigenforms II*.
