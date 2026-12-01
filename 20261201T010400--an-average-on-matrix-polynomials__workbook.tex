@@ -212,7 +212,12 @@ Use the Frobenius cycle and the weighted coefficient pairing of Chapter~\ref{d4-
 \]
 Fix an integer \(c\ge0\) and let \(J=(\varpi^c)\).  Take a coefficient vector \(h\) and a test vector \(h'\), both over \(O\), and recall \(D_\varpi=\operatorname{diag}(\varpi^{\mathrm{dp}(\beta)})\).  Require \(\varpi^m h'=D_\varpi h''\) for some integer \(m\ge0\) and coefficient vector \(h''\) over \(O\) such that \(\varpi^m\) divides every entry of \(D_\varpi\rho(g)h''\) for every \(g\in\GL_n(W')\).
 
-The Frobenius substitution is a matrix of polynomials in one generic matrix per letter.  In copy \(j\) use the map \(\iota_j\), the blocks of sizes \(r_0,n-r_0\), weights \((-1,1)\) on the rows \(r_0-1,r_0\) and zero elsewhere, and threshold \(\thr=6ncP^\ell\).  The degree bound in one copy is \(\degD=N_0n\mu(\ell+2)P^\ell\).  The size inequality gives \(\degD+n<q\), so use Theorem~\ref{thm:average} with \(e=\log_p q\) and \(C=p^{n^2e}\).
+The Frobenius substitution is a matrix of polynomials in one generic matrix per letter.  In copy \(j\) use the map \(\iota_j\), the blocks of sizes \(r_0,n-r_0\), weights \((-1,1)\) on the rows \(r_0-1,r_0\) and zero elsewhere, and threshold \(\thr=6ncP^\ell\).  Write \(\degD=N_0n\mu(\ell+2)P^\ell\) for the degree bound in one copy, \(e=\log_p q\) and \(C=p^{n^2e}\).  The size inequality gives
+\[
+  \degD+n\le\bigl(N_0n(\ell+2)\mu+\mu+n\bigr)P^\ell
+  <P^{2\ell}=q=p^e,
+\]
+so both degree hypotheses of Theorem~\ref{thm:average} hold.
 
 For block diagonal \(g\) with these block sizes, let \(X_s\) be the generic matrix in copy \(s\).  The Frobenius factor of index \(u\) in letter \(s\) is
 \[
@@ -228,7 +233,7 @@ Thus in the conjugate of \(\langle F_1(X),h'\rangle\) the coefficient of \(x^\al
 \[
   \sum_\beta [x^\alpha](F_g)_\beta\,\langle\rho(g^{-1})e_\beta,h'\rangle,
 \]
-where \(e_\beta\) is the coordinate vector at \(\beta\).  In the defect estimate each contracted copy contributes a multiple of its row weight minus its column weight, which is zero for monomials surviving the invariant form.  A high coefficient of \((F_g)_\beta\) outside \(J\) forces \(d_{j+\ell}(\beta)>3nc\), where \(d_i\) is the exponent defect of Definition~\ref{d4-def:defect}.  The test-vector condition then puts \(\langle\rho(g^{-1})e_\beta,h'\rangle\) in \(J\).  Thus every block diagonal conjugate of \(\langle F_1(X),h'\rangle\) has its high coefficients in \(J\).  By Theorem~\ref{thm:average}(iii), replacing the scaled evaluation in copy \(j\) by the average preserves the pairing modulo \(J\).  The full contraction uses an average in every copy and gives \(\mathrm{Av}\).  Using \(C\) times evaluation at the identity in every copy gives \(C^{N_0}\mathrm{id}\).
+where \(e_\beta\) is the coordinate vector at \(\beta\).  In the defect estimate each contracted copy contributes a multiple of its row weight minus its column weight, which is zero for monomials surviving the invariant form.  A high coefficient of \((F_g)_\beta\) outside \(J\) forces \(d_{j+\ell}(\beta)>3nc\), where \(d_i\) is the exponent defect of Definition~\ref{d4-def:defect}.  The test-vector condition then puts \(\langle\rho(g^{-1})e_\beta,h'\rangle\) in \(J\).  Thus every block diagonal conjugate of \(\langle F_1(X),h'\rangle\) has its high coefficients in \(J\).  By Theorem~\ref{thm:average}(iii), replacing the scaled evaluation in copy \(j\) by the average preserves the pairing modulo \(J\).  The full contraction uses an average in every copy and gives \(\mathrm{Av}\).  Using \(C\) times evaluation at the identity in every copy gives \(C^{N_0}\mathrm{id}=p^{N_0n^2e}\mathrm{id}\).
 \end{leanremark}
 
 \section{Degree two}\label{sec:examples}
