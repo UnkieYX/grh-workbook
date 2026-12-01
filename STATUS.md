@@ -10,6 +10,42 @@ Proved here in general are the deductions: the theorem from A, B and C; Theorem 
 
 ## What changed
 
+### 1 December 2026. Theorem B
+
+*Theorem B: enough forms* uses a relative moment excess and near-isometry error of \(o(b^{-2})\) to choose the translate allowance. Restriction to the ramified source costs \(O(d_T b^{-8}\log b)\) dimensions. The explicit translate count and spanning threshold remain available to the main inequality.
+
+### 1 December 2026. Good forms and the count of the target
+
+The strip estimate gives a trace error of \(O(b^{-15}D_X)\) in the good-projection bound. The exact target count gives a normalized moment bound with relative excess \(O(b^{-6})\). The translate argument can still use the explicit near-isometry and moment allowances.
+
+### 1 December 2026. The second moment
+
+*Positive type and the bootstrap: the second moment* gives the whole-group estimate with relative excess \(O(b^{-6})\) by tracking the number of singular minors and using the open-cell estimate. The explicit \(9b^{-4}\) allowance remains available for the translate argument.
+
+### 1 December 2026. The open cell
+
+*The open cell: Siegel's formula and Poisson summation* gives the open link second moment with relative excess \(O(b^{-6})\) and retains the explicit \(b^{-4}\) allowance for the bootstrap. Separate exercises normalize the sieve recurrence and collect the errors.
+
+### 1 December 2026. Size, congruence saving and count
+
+*Size, congruence saving and count* states the summed strip error as \(O(b^{-30}D_{\mathrm{id}})\) and derives the explicit strip endpoint used downstream. The pair count, congruence gain and full-amplitude bound retain their explicit factors.
+
+### 1 December 2026. Which terms survive
+
+*Which terms survive* normalizes the link moment in the truncation bound by the squared covolume and derives the stronger strip estimate from the meet norm. The explicit strip and near-isometry bounds remain available to their consumers.
+
+### 1 December 2026. Unfolding twice
+
+*Unfolding twice: Gram operators as sums over rational points* gives the exact relation between the squared error summed over the Bessel subgroup and the squared near-isometry error. The local Bessel bounds and the two second-moment bounds retain their explicit constants and exponents.
+
+### 1 December 2026. The sieve over the entries
+
+*The sieve over the entries* derives the explicit frequency allowance used in the open-cell estimate, retaining the powers contributed by the infinite places.
+
+### 1 December 2026. Lattices of small discriminant
+
+*Lattices of small discriminant* uses the short-vector bound from its minima exercise directly. The height bound and the weighted pair count retain their explicit constants and rank dependence.
+
 ### 1 December 2026. Odd Tate twists and congruence modules
 
 *Odd classes by Gauss sums* gives the reciprocity calculation, the Chebotarev step for the annihilator, and the detecting-set counts in the text. *Odd Tate twists* states Weibel's étale order formula and leaves the residual local calculation to the exercise. *Congruence modules* gives the weight-24 period norm ratio in the interior-coefficient normalization and places the class-group connection beside the Eisenstein congruence. *Denominators and the Stickelberger element* gives the Euclidean covolume calculation.

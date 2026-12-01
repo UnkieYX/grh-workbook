@@ -171,7 +171,7 @@ The relative excess may be bounded by \(9b^{-4}\).
 \end{theorem}
 
 \begin{leanremark}
-\raggedright In \cite{GL}, the data estimate is \tl{Data.sum\_hilbertSchmidtNorm\_scaledPoincare\_sq\_le}.  The bootstrap uses \tl{Filling.sum\_secondMoment\_le}, and the pointwise bound follows from \tl{Filling.HasAmplitudeBlocks.hilbertSchmidtNorm\_adjoint\_comp\_sq\_le}.  For Problems~\ref{pr:det-lemma}, \ref{pr:non-open} and~\ref{pr:open-part} see \tl{card\_mul\_sum\_det\_eq\_zero\_le}, \tl{Filling.sum\_not\_isOpenElement\_le} and \tl{Filling.secondMoment\_fixer\_isOpenElement\_le}.
+\raggedright In \cite{GL}, the bound with factor \(1+9b^{-4}\) is \tl{Data.sum\_hilbertSchmidtNorm\_scaledPoincare\_sq\_le}.  The bootstrap uses \tl{Filling.sum\_secondMoment\_le}, and the pointwise bound follows from \tl{Filling.HasAmplitudeBlocks.hilbertSchmidtNorm\_adjoint\_comp\_sq\_le}.  For Problems~\ref{pr:det-lemma}, \ref{pr:non-open} and~\ref{pr:open-part} see \tl{card\_mul\_sum\_det\_eq\_zero\_le}, \tl{Filling.sum\_not\_isOpenElement\_le} and \tl{Filling.secondMoment\_fixer\_isOpenElement\_le}.
 \end{leanremark}
 
 \section*{Hints}
@@ -201,7 +201,7 @@ The relative excess may be bounded by \(9b^{-4}\).
 \item[\ref{pr:bootstrap-toy}] A nonzero vector of \(\F_2^3\), or a nonzero form, has \(7\) images.
 \item[\ref{pr:bootstrap}] Compare the objective before and after adding one span vector at an unused place.
 \item[\ref{pr:absorb}] \((1-\delta)(1+9\delta)-(1+4\delta)=\delta(4-9\delta)\).
-\item[\ref{pr:whole}] If \(h=f\), use Problem~\ref{pr:terminal}.  Otherwise use Problem~\ref{pr:open-part} and \(3\varrho/p_0\le b^{-4}\).  Compare the maximum with the empty set of places.
+\item[\ref{pr:whole}] Compare the maximizing objective with the empty choice.  For \(h<f\), retain the bound \(3\varrho/p_0\) when absorbing the non-open part.
 \end{description}
 
 \begin{thebibliography}{LN}
