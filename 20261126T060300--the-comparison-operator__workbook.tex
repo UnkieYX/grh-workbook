@@ -138,18 +138,14 @@ First, write \(\mathsf S_{\vt,i}(g)\) for the pairing, conjugate-linear in \(\ph
   \lvert c'_\vt\rvert^2 = C/\Hc_j(\vt)\qquad\text{for every twist }\vt,
 \]
 with one \(C\in\C\) and \(1/0:=0\) in this identity.  The three exchange factors give \(\Hc_j\) of Definition~\ref{l1-def:hecke-product}.  Second, for every good form \(y\) on \(W_j\) and tuple \(\zeta\),
-\[
+\begin{equation}\label{eq:period-pairing}
   c'_\vt\,\langle\zeta, g_\vt^*u_{\vt,j}y\rangle = \sum_i c^\circ_i\int y\,F_i\,\Theta^\circ(\zeta_i),
-\]
+\end{equation}
 integrated over the adelic unitary group of \(W_j\) modulo its rational points.  Here \(c^\circ_i\ne0\) is independent of \(\vt\), and \(\Theta^\circ(\zeta_i)\) pairs the slice \((\zeta_{i,c})_c\) conjugate-linearly with the untwisted theta kernel for \((W_j,V^\circ)\) at principal level \(\pi_M^2\).  \emph{Status}: read from the code \cite[OneExchange, line 93, ThreeExchanges, lines 181, 284, 748 and GluingMaps, lines 293--319, 999--1048]{GL}.  The right side is independent of \(\vt\), so
 \begin{equation}\label{eq:period-lift}
   c'_\vt\, g_\vt^*u_{\vt,j} = \per_j := c'_1\, g_1^*u_{1,j} .
 \end{equation}
-Third, \(\per_j\) is injective on \(H_g(W_j)\) (Theorem~\ref{l6-thm:products-span}).  The proof shows that if a good form \(y\ne0\) had \(\int yF_i\Theta^\circ(\zeta_i)=0\) for all \(i,\zeta_i\), a function \(F_0\) with \(F_0(1)\ne0\) would satisfy \(|F_0(1)|\le 2(4b_*+1)b_*^{-19}|F_0(1)|\), where \(b_*:=b^{2ft^3}>10\).  \emph{Status}: read from the code \cite[ProductsSpan, lines 717, 855--907]{GL}.  For stable-range nonvanishing compare \cite{Li92}.
-
-\begin{problem}\label{pr:peak}
-For \(b_*>10\), \(2(4b_*+1)<b_*^2\le b_*^{19}\).  At \(b_*=2\) the factor \(2(4b_*+1)b_*^{-19}\) is about \(3.4\cdot10^{-5}\).
-\end{problem}
+Third, we use as an input that \(\per_j\) is injective on \(H_g(W_j)\) \cite[GluingMaps, \tl{New.Rows.periodLift\_injective}]{GL}.  For a proof see Chapter~\ref{l6-chap}.  For stable-range nonvanishing compare \cite{Li92}.
 
 \begin{problem}\label{pr:nonzero}
 If \eqref{eq:period-lift} holds for every twist, \(\per_j\) is injective and \(\dim H_g(W_j) = d_T > 0\) (Corollary~\ref{c2-cor:equal}; positivity by \cite[SpanningTheorem, line 307]{GL}), then \(c'_\vt\ne0\) for every twist.
@@ -205,7 +201,7 @@ For the Weyl modules of the proof, \(G\) is the integral Gram matrix and \(H\) t
 For \(\Sym^a(\C^n)\) with \(n\ge2\), let \(H\) be the matrix of Fock pairings of the monomials \(z^\alpha\), and take the basis \(m_\alpha\), \(\lvert\alpha\rvert = a\), with \(m_\alpha\) the sum of the distinct tensors \(e_{w_1}\otimes\dots\otimes e_{w_a}\) of content \(\alpha\) (so \(m_\alpha = (a!/\alpha!)e^\alpha\) in the notation of Chapter~\ref{dt-chap}), and \(F\) the inclusion into tensors.  Then \(G = \operatorname{diag}(a!/\alpha!)\), \(H = \operatorname{diag}(\alpha!)\) and \(h = a!\).  For \(\Sym^2\C^2\) (basis \(11,12,22\)): \(G = \operatorname{diag}(1,2,1)\), \(h = 2\), the frame is \(2e_{11}, e_{12}, e_{12}, 2e_{22}\), with squared \(G\)-norms \(4,2,2,4\), and \(\sum_T\eta_T\eta_T^tG = 4I\).
 \end{problem}
 
-For each class \(c\) fix a rational unitary \(\delta_c\) of \(V^\circ\).  For the representation \(\rho\) on the Weyl module of the minus diagram \(\mu^-\), place \(\overline{\rho(\delta_c^{-1})\eta_T}\) in slot \((i,c)\) of the gluing tuple (Definition~\ref{def:glue}) and zero elsewhere.  The tuples \(f_a\), indexed by \(a=((i,c),T)\) with \(T\) a filling of \(\mu^-\) with strictly increasing columns, satisfy \(\sum_a\langle f_a,\zeta\rangle f_a=h^2\zeta\) for every tuple.  In each slot \(\rho(\delta_c)\overline{f_a(i,c)}\) is integral in the Weyl basis.  \emph{Status}: read from the code \cite[LiftVolumeHeight, line 350]{GL}.
+For each class \(c\) fix a rational unitary \(\delta_c\) of \(V^\circ\).  For the representation \(\rho\) on the Weyl module of the minus diagram \(\mu^-\), place \(\overline{\rho(\delta_c^{-1})\eta_T}\) in slot \((i,c)\) of the gluing tuple (Definition~\ref{def:glue}) and zero elsewhere.  The tuples \(f_a\), indexed by \(a=((i,c),T)\) with \(T\) a filling of \(\mu^-\) with strictly increasing columns, satisfy \(\sum_a\langle f_a,\zeta\rangle f_a=h^2\zeta\) for every tuple.  In each slot \(\rho(\delta_c)\overline{f_a(i,c)}\) is integral in the Weyl basis.  \emph{Status}: read from the code \cite[LiftVolumeHeight, line 350]{GL}.  The frame gives the rank-one expansion \tl{comparisonOp\_eq\_sum} \cite[LiftVolumeHeight, line 390]{GL}.
 
 \begin{problem}\label{pr:rank-one-sum}
 Then \(\Upsilon_\vt\phi = \sum_a\Nc\,\langle g_\vt f_a,\phi\rangle\, g_\vt f_a\).
@@ -254,7 +250,7 @@ Chapter~\ref{l3-chap} treats the factors of the inverse ratio
 \(\Hc_j(1)/\Hc_j(\vt)\).
 
 \begin{leanremark}
-\raggedright In \cite{GL}, \tl{LiftVolumeHeight.lean}, Theorem~\ref{thm:operator} is \tl{New.Data.isComparisonOperator\_comparisonOp}.  Problem~\ref{pr:rank-one-sum} applies \tl{comparisonOp\_eq\_sum} to the frame above.  In \tl{GluingMaps.lean}, Definition~\ref{def:glue} gives \tl{New.Rows.glue}, the period integral is \tl{twistFactor\_mul\_inner\_adjoint\_glue}, and line 1068 gives injectivity.  At the bottom of the tower, \tl{normalizedDescent\_eq\_zero\_of\_mem\_orthogonal} gives vanishing of the normalized descent, \tl{hyperplaneSum\_apply\_eq\_zero} gives annihilation by the hyperplane sums, and \tl{tamePart\_twistPlace\_ne\_one} gives nontriviality of the tame part at each twist place.  The proof of \tl{descentsVanish\_hyperbolicSum} obtains vanishing for all the prescribed Schwartz data at the highest vector by \tl{lift\_polyVector\_blockDatum\_eq\_zero} and \tl{descentsVanish\_of\_hyperplaneSumsAnnihilate}.
+\raggedright In \cite{GL}, \tl{LiftVolumeHeight.lean}, Theorem~\ref{thm:operator} is \tl{New.Data.isComparisonOperator\_comparisonOp}.  In \tl{GluingMaps.lean}, Definition~\ref{def:glue} gives \tl{New.Rows.glue}, and the period integral is \tl{twistFactor\_mul\_inner\_adjoint\_glue}.  At the bottom of the tower, \tl{normalizedDescent\_eq\_zero\_of\_mem\_orthogonal} gives vanishing of the normalized descent, \tl{hyperplaneSum\_apply\_eq\_zero} gives annihilation by the hyperplane sums, and \tl{tamePart\_twistPlace\_ne\_one} gives nontriviality of the tame part at each twist place.  The proof of \tl{descentsVanish\_hyperbolicSum} obtains vanishing for all the prescribed Schwartz data at the highest vector by \tl{lift\_polyVector\_blockDatum\_eq\_zero} and \tl{descentsVanish\_of\_hyperplaneSumsAnnihilate}.
 \end{leanremark}
 
 \section*{Hints}
