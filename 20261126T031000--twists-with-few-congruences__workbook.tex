@@ -12,10 +12,8 @@
 \externaldocument[da-]{20261126T030300--the-data__workbook}
 \externaldocument[col-]{20261126T030800--the-cost-of-one-lift__workbook}
 \externaldocument[dp-]{20261126T030900--denominators-of-projections-to-lifts__workbook}
-\externaldocument[tc-]{20261126T040200--theorem-c__workbook}
 \externaldocument[w1-]{20261126T040300--roots-of-unity-for-many-polynomials__workbook}
 \externaldocument[w2-]{20261126T060600--lengths-as-values-of-polynomials__workbook}
-\externaldocument[n1-]{20261126T060400--congruences-bounded-by-lengths__workbook}
 \externaldocument[ob-]{20261126T040100--spaces-forms-and-twists__workbook}
 \externaldocument[l5-]{20261126T051100--test-forms-and-the-height-of-a-hecke-ratio__workbook}
 
@@ -60,7 +58,7 @@
 Valuations on \(\Ql\) \cite[Ch.~II]{Ne}; roots of unity of prime power order \cite[Ch.~1--2]{Wa}; inertia groups and tame inertia at a finite place.  Chapter~\ref{w1-chap}, \emph{Roots of unity for many polynomials}, which follows this chapter: only the statements of Theorem~\ref{w1-thm:roots}, Corollary~\ref{w1-pr:powers} and Problem~\ref{w1-pr:powers-far}.  Chapter~\ref{w2-chap}, \emph{Lengths as values of polynomials}: Definitions~\ref{w2-def:chi}, \ref{w2-def:selmer-datum}, \ref{w2-def:twisted-length}, \ref{w2-def:torsion-level} and~\ref{w2-def:system}, the evaluation of characters on \(\mathrm{Cl}_Q\) at the beginning of Section~\ref{w2-sec:systems}, and Theorem~\ref{w2-thm:polynomials}.  Chapter~\ref{dp-chap}, \emph{Denominators of projections to lifts}: Section~\ref{dp-sec:statement} with its definitions (coefficient rings and normalized lengths, auxiliary twists, main-summand-like representations, Selmer bounds, the numbers \(\mathrm{tw}_\ell\) and \(\cl_\ell\)) and Theorem~\ref{dp-thm:denominators}.  The data of Chapter~\ref{da-chap}; twists and critical pairs (Chapter~\ref{ob-chap}, Section~\ref{ob-sec:twists} and Definition~\ref{ob-def:pair}); heights of families (Section~\ref{sd-sec:heights}) and the twist at each prime of Chapter~\ref{at-chap}; regular families (Definitions~\ref{l5-def:small-ratios} and~\ref{l5-def:regular}).  For the deduction of the twisting theorem, use Theorem~\ref{w4-thm:pair-system} and the Selmer data of Chapter~\ref{w5-chap}.  As background: Stickelberger elements (Chapter~\ref{ds-chap}) and Selmer classes (Chapter~\ref{ec-chap}).
 
 \medskip
-Chapter~\ref{dp-chap} bounds the denominator of a projection to lifts through the Selmer groups of twisted Galois representations, and the cost of comparing a lift at two twists involves ratios of Hecke \(L\)-values (Chapter~\ref{col-chap}).  For each prime \(\ell\) and each \(\iota \mid \ell\), can one twist bound the Selmer lengths for a prescribed finite family satisfying the hypotheses of Theorem~\ref{thm:twisting} and the valuations of the ratios for every ramified critical pair and both signs?  The proof reduces both to values of polynomials at points \((\zeta_w-1)_w\), with \(\zeta_w\) roots of unity of \(\ell\)-power order.  The lemma that chooses the roots of unity is proved in Chapter~\ref{w1-chap}; Section~\ref{sec:twisting} recalls the polynomial input (Theorem~\ref{w2-thm:polynomials}), deduces the existence of small twists (Theorem~\ref{thm:small}) and states the twisting theorem deduced in Chapter~\ref{w5-chap}; Section~\ref{sec:regular} gives the regular family to which Chapter~\ref{tc-chap} applies the one-lift bound of Chapter~\ref{col-chap}.
+Chapter~\ref{dp-chap} bounds the denominator of a projection to lifts through the Selmer groups of twisted Galois representations.  Comparing a lift at two twists also involves ratios of Hecke \(L\)-values (Chapter~\ref{col-chap}).  Can one twist bound the Selmer lengths for a finite family and the valuations of the ratios for every ramified critical pair and both signs?  The proof reduces both bounds to values of polynomials at points \((\zeta_w-1)_w\), with \(\zeta_w\) roots of unity of \(\ell\)-power order.
 
 Throughout, \(\ell\) is a prime and \(\val\) is the valuation of \(\Ql\) with \(\val(\ell) = 1\) and \(\val(0) = \infty\), as in Chapter~\ref{w1-chap}; \(\val_+ := \max(\val, 0)\), and \(\val_\ell\) is the \(\ell\)-adic valuation of integers.  Coefficient rings \(\Oc\) and normalized lengths are those of Section~\ref{dp-sec:statement}.
 
@@ -70,7 +68,7 @@ Fix a CM field \(E\subseteq\bar{\Q}\), with \(G_E := \mathrm{Gal}(\bar{\Q}/E)\) 
 
 From Chapter~\ref{w2-chap} we use: the rank \(\operatorname{rk}\TS\), the set \(\Sigma(\TS)\), the local relations, the terms \(\mathrm{glob}(\TS)\), \(\mathrm{plc}(\TS)\), \(\mathrm{inr}(\TS)\) and the number \(\bd(\TS)\) of a Selmer datum (Definition~\ref{w2-def:selmer-datum}), with \(e_{\Oc} := \mathrm{ord}_{\Oc}(\ell)\); the bounds \(\mathrm{len}\,\Sel_Q(\TS\chi) \le d\) of Definition~\ref{w2-def:twisted-length}; sets \(Q\) admissible for \(\Sigma_0\) and \emph{characters for \(Q\)} (Definition~\ref{w2-def:chi}), that is, locally constant characters of \(G_E\) coming by \(y \mapsto y/\bar y\) from a finite idele class character of tame level \(Q\) trivial above \(\ell\); the elements \(\St_Q \in \Zl[\mathrm{Cl}_Q]\) and the number \(\bd(\St)\) of a Stickelberger system (Definition~\ref{w2-def:system}), with the value \(\chi(\St_Q)\) of a character \(\chi\) for \(Q\) (Section~\ref{w2-sec:systems}); and torsion levels (Definition~\ref{w2-def:torsion-level}).
 
-The insertion identity of Definition~\ref{w2-def:system} has a classical model over \(\Q\).  For \(u \ge 2\) put \(\theta^{\Q}_u := \sum_{1 \le a < u,\ (a,u)=1}\{a/u\}\,\sigma_a^{-1}\), where \(\sigma_a(\zeta_u) = \zeta_u^a\) (Section~\ref{ds-sec:stickelberger} for prime modulus), so that \(\theta^{\Q}_p\) is the element \(\theta\) of Chapter~\ref{ds-chap}, and evaluate a character \(\chi\) of \((\Z/u)^\times\) on it by \(\chi(\sigma_a) := \chi(a)\); for a prime \(v \nmid u\) we also write \(\chi\) for its pullback to \((\Z/uv)^\times\).
+The insertion identity of Definition~\ref{w2-def:system} has a classical model over \(\Q\).  For \(u \ge 2\) write \(\theta^{\Q}_u := \sum_{1 \le a < u,\ (a,u)=1}\{a/u\}\,\sigma_a^{-1}\), where \(\sigma_a(\zeta_u) = \zeta_u^a\).  For a prime \(p\), \(\theta^{\Q}_p\) is the element \(\theta\) of Section~\ref{ds-sec:stickelberger}.  Evaluate a character \(\chi\) of \((\Z/u)^\times\) by \(\chi(\sigma_a) := \chi(a)\).  For a prime \(v \nmid u\) we also write \(\chi\) for its pullback to \((\Z/uv)^\times\).
 
 \begin{problem}\label{pr:insertion-model}
 For a nontrivial character \(\chi\) of \((\Z/u)^\times\) and a prime \(v \nmid u\), \(\chi(\theta^{\Q}_{uv}) = (1 - \chi(v)^{-1})\,\chi(\theta^{\Q}_u)\): an insertion identity with \(\alpha\) trivial, one sign and \(L = [0]\).  For \(u = 5\), \(\chi(2) = \mathrm i\) and \(v = 3\): \(\chi(\theta^{\Q}_5) = (-3 + \mathrm i)/5\) and \(\chi(\theta^{\Q}_{15}) = (-2 + 4\mathrm i)/5\).
@@ -99,7 +97,7 @@ Let \(\Sigma_0\), \(g_0\), finitely many Selmer data over one coefficient ring \
 \end{enumerate}
 \end{theorem}
 
-Problems~\ref{pr:psi-power}--\ref{pr:twist-from-roots} give Theorem~\ref{thm:small} for \(0 < \varepsilon < 1\).  The proof uses the same reduction to the polynomial input.
+Problems~\ref{pr:psi-power}--\ref{pr:twist-from-roots} give Theorem~\ref{thm:small} for \(0 < \varepsilon < 1\).
 
 For the data of Chapter~\ref{da-chap}, let \(\Sigma_0\) be the set of places dividing \(\ell MN\), and let \(g_0\) be the tame generator at the fixed place above a chosen \(w_0 \nmid \ell\).  The proof applies Theorem~\ref{thm:small}, with \(\varepsilon = 2^{-\ell}\), to Selmer data on lattices in the given representations and to one Stickelberger system for each ramified critical pair and sign.  We use the notation of Chapters~\ref{da-chap} and~\ref{ob-chap} (\(f\), \(r\), \(t\), \(m\), \(b\), \(p_0\), \(p_1\), \(M = p_0p_1\), \(N\), the chosen places \(\mathcal M\), the integer \(\mathcal N\), \(m\)-fold twists \(\vartheta\) with their sets \(Q_\vartheta\)), the critical pairs \(P = (\nu, z)\), their ratios \(R_P(\vartheta, \epsilon)\), \(\epsilon = \pm1\), and ramified pairs of Definition~\ref{ob-def:pair}, and the number of Definition~\ref{dp-def:clearing-bound},
 \[
@@ -126,7 +124,7 @@ The integer \(\mathcal N\) of Chapter~\ref{ob-chap} is the order of a product of
 
 \section{Regular families}\label{sec:regular}
 
-As in Chapter~\ref{at-chap}, the twist may depend on the prime: it is chosen for every \(\iota \mid \ell\), and families \(y = (y_\iota)\) are measured by their heights (Section~\ref{sd-sec:heights}).  Regular families and small ratios are those of Definitions~\ref{l5-def:regular} and~\ref{l5-def:small-ratios}; the denominators are measured against the budget \(B = U/(mk)\), \(U = fa\log^3 b\).
+How do the local twists give a family with small ratios and denominators within the budget?  Use Definitions~\ref{l5-def:small-ratios} and~\ref{l5-def:regular}, with \(B = U/(mk)\) and \(U = fa\log^3 b\) as in Definition~\ref{da-def:budget}.
 
 \begin{problem}\label{pr:height}
 Let \(e_\ell \ge 0\) be reals with \(\sum_{\ell \in P_0} e_\ell\log \ell \le c\) for every finite set \(P_0\) of primes.  If \(\lVert \iota(y_\iota)\rVert \le \ell^{e_\ell}\) for every prime \(\ell\) and every \(\iota \mid \ell\), then \(y\) has height at most \(c\).
@@ -140,25 +138,28 @@ If \(y \in \C\) and \(\val_+(\iota(y)) \le c\) for a real \(c \ge 0\), then \(y 
 If \(Q\) is admissible for a set \(\Sigma_0\) containing the places above \(\ell\), then \(\ell\) does not divide the product of the norms of the places of \(Q\).
 \end{problem}
 
-For every finite set \(P_0\) of primes, \(\sum_{\ell\in P_0}(\cl_\ell+\val_\ell(C_1))\log\ell\le B\) by Problem~\ref{dp-pr:budget-sum}, where \(C_1\) is the class number of \(U(1)\) at the chosen level.
-
-\begin{theorem}\label{thm:regular}
-For every admissible datum \(D\) there is a regular family \(\theta = (\theta_\iota)\) of \(m\)-fold twists.
-\end{theorem}
-
-\emph{Status}: read from the proof \cite{GL}.  The next two problems give the clause on small ratios and one step of the clause on denominators.  Problem~\ref{dp-pr:negligible} bounds \(\sum_{\ell\in P_0}\mathrm{tw}_\ell\log\ell\) by \(x^{999}\le x_1\) for every finite set \(P_0\) of primes.
+For each prime \(\ell\) and each \(\iota\mid\ell\), take one main summand for every lift index and every eigensystem occurring on the good forms of \(W_m\), and one rank-one main summand for the untwisted lift from \(U(1)\) for every main pair at its lift index.  Theorem~\ref{thm:twisting} gives one twist \(\theta_\iota\) for this finite family.  By Problem~\ref{dp-pr:negligible}, for every finite set \(P_0\) of primes,
+\[
+  \sum_{\ell \in P_0} \mathrm{tw}_\ell\log\ell \le x^{999} \le x_1 .
+\]
 
 \begin{problem}\label{pr:assembly}
-Assume \(\sum_{\ell \in P_0} \mathrm{tw}_\ell\log \ell \le x_1\) for every finite set \(P_0\) of primes.  If each \(\theta_\iota\) satisfies the conclusions of Theorem~\ref{thm:twisting} at \(\iota\), then \(\theta\) has small ratios.
+Show that the family \(\theta=(\theta_\iota)\) has small ratios.
 \end{problem}
 
 \begin{problem}\label{pr:class-number}
 Let \(C_1 \ge 1\) be an integer, \(y \in \C\) and \(c\) real.  If \(\lVert\iota(C_1y)\rVert \le e^{c}\), then \(\lVert\iota(y)\rVert \le e^{c + \val_\ell(C_1)\log\ell}\).
 \end{problem}
 
-For the denominator clause of regularity, the proof uses the ramification and Selmer bounds of Theorem~\ref{thm:twisting}.  It takes one main summand for each lift index and each eigensystem occurring on the good forms of \(W_m\), and one rank-one main summand for the untwisted lift from \(U(1)\) for each main pair and its lift index.  At \(\vartheta = \theta_\iota^j\) it applies Theorem~\ref{dp-thm:denominators} to the image of the good-form lift from \(W_j\) and to the line of the twisted lift of the constant function for each main pair for \(j\).  It uses that the \(U(1)\) stabilizers at the chosen level are trivial.  The logarithmic allowance for the pairing of the projections of two test forms onto that line is \((\cl_\ell + \val_\ell(C_1))\log\ell\); the class number enters as in Problem~\ref{pr:class-number}.  This allowance also suffices for clearing the good-form projection.  The preceding finite-prime bound puts the sum of these allowances within \(B\).
+At \(\vartheta = \theta_\iota^j\), the ramification and Selmer bounds of Theorem~\ref{thm:twisting} allow Theorem~\ref{dp-thm:denominators} to be applied both to the image of the good-form lift from \(W_j\) and to the line of the twisted lift of the constant function for each main pair for \(j\).  The first application gives clearing cost \(\cl_\ell\log\ell\).  Write \(C_1\) for the class number of \(U(1)\) at the chosen level and
+\[
+  \cl(\ell) := (\cl_\ell + \val_\ell(C_1))\log\ell.
+\]
+For the second application, the proof \cite{GL} uses the triviality of the \(U(1)\) stabilizers at the chosen level and bounds the \(\iota\)-absolute value of the pairing of any two projected test forms by \(e^{\cl(\ell)}\).  Thus the same \(\cl(\ell)\) suffices for both bounds, for every \(\iota\mid\ell\) and every \(1\le j\le m\).  By Problem~\ref{dp-pr:budget-sum}, \(\sum_{\ell\in P_0}\cl(\ell)\le B\) for every finite set \(P_0\) of primes.
 
-This chapter has deduced the small twists from the polynomial input and the lemma on roots of unity, and the small ratios of a regular family from the twisting theorem, which is deduced in Chapter~\ref{w5-chap}.  We take from the proof the polynomial input (Theorem~\ref{w2-thm:polynomials}, developed in Chapter~\ref{w2-chap}), the existence of the main summands and the estimate for the pairing on the line of the twisted lift; and Theorem~\ref{dp-thm:denominators}, which Chapter~\ref{n1-chap} deduces from the eigenvalue bound of Theorem~\ref{n1-thm:eigenvalues}.  Chapter~\ref{tc-chap} uses Theorem~\ref{thm:regular} to choose a family and applies Theorem~\ref{col-thm:main} to that family.
+\begin{theorem}\label{thm:regular}
+For every admissible datum \(D\) there is a regular family \(\theta = (\theta_\iota)\) of \(m\)-fold twists.
+\end{theorem}
 
 \begin{leanremark}
 \raggedright In the Lean proof \cite{GL} (\nolinkurl{grh/src/}, namespace \texttt{New.Selmer} unless stated), Theorem~\ref{thm:small} is \texttt{exists\_anticyclotomic\_twist}, with conclusions \texttt{IsSmallTwist}.  Theorem~\ref{thm:twisting} is \texttt{exists\_mFoldTwist\_hasDivisibleSelmerLengthLe}; it uses \texttt{exists\_selmerData\_isTorsionLevel} for the common choice of coefficient ring, data and torsion level.  Theorem~\ref{thm:regular} is \texttt{New.exists\_isRegularFamily}; its denominator clause is \texttt{New.Data.IsRegularFamily.exists\_denominator\_bound}.  The proof uses \texttt{exists\_mFoldTwist\_hasDenominatorsLe} at each \(\iota\) and the finite-prime budget bound recalled before Theorem~\ref{thm:regular}.  The two families of main summands come from \texttt{exists\_isMainSummand\_descentPair} and \texttt{exists\_isMainSummand\_mainPair}.  The lemma \texttt{exists\_stickelbergerSystem\_ellVal\_ratio\_le} supplies a system for each ramified critical pair and sign and gives the ratio bound for every eligible twist and every allowance in \([0,+\infty]\).  Problem~\ref{w2-pr:ratio-from-system} deduces the implication for finite allowances from the bound and norm identity of Theorem~\ref{w4-thm:pair-system}.
@@ -170,8 +171,8 @@ This chapter has deduced the small twists from the polynomial input and the lemm
 \begin{description}
 \item[\ref{pr:insertion-model}] Write \(a\) modulo \(uv\) as \(b + ku\) with \(0 \le k < v\), and remove the \(a\) divisible by \(v\).
 \item[\ref{pr:psi-power}] For the last claim, the \(\lg_{w'}\) with \(w' \ne w\) are unramified at \(w\) because \(Q\) is admissible.
-\item[\ref{pr:inertia-sum}] \(\lg_w\) is trivial on wild inertia, and a generator of tame inertia at \(w\) maps to a generator of \(\Z/\ell^{h_1}\); so \(\chi_\zeta(s_w) = \zeta_w^a\) with \(a\) prime to \(\ell\), and \(\zeta_w^{an}\), \(\zeta_w^n\) have the same order.  At \(\bar w\) use \(\lg_w(g^c) = -\lg_w(g)\).  Then Problem~\ref{w1-pr:powers-far}.
-\item[\ref{pr:twist-from-roots}] Fix \(s_0\) from Theorem~\ref{w2-thm:polynomials} and a rational \(\rho>0\) with \(s_0\rho\le\varepsilon/2\).  Fix \(h_0\) by Corollary~\ref{w1-pr:powers} using \(\beta_i=\bd+1\) for each datum or system and allowance \(\varepsilon/2\).  Then take \(h_1\ge h_0\) sufficiently large and choose \(Q\) and the polynomials by Theorem~\ref{w2-thm:polynomials}.  Use its strict cutoff \(\bd(\TS)+1\) for the lengths, and Problems~\ref{pr:psi-power}, \ref{w1-pr:powers-far} and~\ref{pr:inertia-sum} for the ramification, with \(2\,\#Q\le s_0\).
+\item[\ref{pr:inertia-sum}] Compare the orders of \(\chi_\zeta^n(s_{w'})\) and \(\zeta_w^n\) for \(w'\in\{w,\bar w\}\).  Use Problem~\ref{w1-pr:powers-far}.
+\item[\ref{pr:twist-from-roots}] Choose \(\rho\) after \(s_0\) and before \(h_1\).  In Corollary~\ref{w1-pr:powers} use one budget \(\bd+1\) for each polynomial.
 \item[Theorem~\ref{thm:small}] How do the three bounds change when \(\varepsilon\) increases?
 \end{description}
 
