@@ -7,7 +7,6 @@
 \externaldocument[bp-]{20261126T020210--bessel-poincare-series-and-their-gram-operators__workbook}
 \externaldocument[m1-]{20261126T051900--unfolding-twice-gram-operators-as-sums-over-rational-points__workbook}
 \externaldocument[m2-]{20261126T052000--which-terms-survive-characters-minors-and-the-gain-at-the-level__workbook}
-\externaldocument[m9-]{20261201T010500--lattices-of-small-discriminant__workbook}
 
 \newcounter{chap}
 \input{chapters}
@@ -66,7 +65,8 @@
 \refstepcounter{chap}\label{chap}
 
 \paragraph{Prerequisites.}
-Chapter~\ref{m2-chap} in full, in particular the \emph{Bessel tuple} \((v_1,\dots,v_\varrho,v_{\varrho+1})\) with \(v_{\varrho+1}:=z\), the leading minors \(\langle\gamma\rangle_j\), \(\disc\), \(\lk\), the remaining terms \(\Gamma^*\), \(\mt\), the second moments and the link second moment (Definitions~\ref{m2-def:frame}--\ref{m2-def:meet} and~\ref{m2-def:moments}), Theorem~\ref{m2-thm:survivors} and Problems~\ref{m2-pr:columns}, \ref{m2-pr:hua}.  From Chapter~\ref{m1-chap}: amplitude sums (Definition~\ref{m1-def:amplitude}; \(\Amp^\flat\) sums \emph{truncated amplitudes}, formed with the \emph{Bessel truncation} \(W^\flat\) by length as in Definition~\ref{m2-def:moments}), \(\Did\), \(\Dmain\) and, for the data, \(b^{11kf}\Did\le\Dmain\le(M/b^6)^{kf}\Did\).  From Chapter~\ref{bp-chap}: classes \(c\) and representatives \(h_c\), integrality and reduction, \(K_M\), \(\Uc\), \(\nu\) (Definition~\ref{bp-def:scaled}), \(\Kc_s\), \(\Rb\) and \(\rB\) (Definitions~\ref{bp-def:scaled} and~\ref{bp-def:bessel-rep}), admissible fillings (Definition~\ref{bp-def:filling}).  From Definition~\ref{da-def:data}: \(b\ge1000\), \(b^{10}\le p_i\le b^{11}\), \(M=p_0p_1\), and \(\varrho+1=m/2<b\) (Problem~\ref{da-pr:chain} and the definition of \(\varrho\) after Problem~\ref{da-pr:signs}); \(kf\ge40\) since \(k\ge1\) and \(f\ge x^{11}\varphi(q_0)\ge40\) (Problems~\ref{da-pr:m-big} and~\ref{da-pr:T}).  Hermitian forms are linear in the first variable; \(\lVert\cdot\rVert\) is the Euclidean norm of the entries; \(k'\ge1\) is an integer (primed, since \(k\) belongs to the data).
+Chapter~\ref{m2-chap} in full, in particular the \emph{Bessel tuple} \((v_1,\dots,v_\varrho,v_{\varrho+1})\) with \(v_{\varrho+1}:=z\), the leading minors \(\langle\gamma\rangle_j\), \(\disc\), \(\lk\), the remaining terms \(\Gamma^*\), \(\mt\), the second moments and the link second moment (Definitions~\ref{m2-def:frame}--\ref{m2-def:meet} and~\ref{m2-def:moments}), Theorem~\ref{m2-thm:survivors} and Problems~\ref{m2-pr:columns}, \ref{m2-pr:hua}.  From Chapter~\ref{m1-chap}: amplitude sums (Definition~\ref{m1-def:amplitude}; \(\Amp^\flat\) sums \emph{truncated amplitudes}, formed with the \emph{Bessel truncation} \(W^\flat\) by length as in Definition~\ref{m2-def:moments}), \(\Did\), \(\Dmain\) and, for the data, \(b^{11kf}\Did\le\Dmain\le(M/b^6)^{kf}\Did\).  From Chapter~\ref{bp-chap}: classes \(c\) and representatives \(h_c\), integrality and reduction, \(K_M\), \(\Uc\), \(\nu\) (Definition~\ref{bp-def:scaled}), \(\Kc_s\), \(\Rb\) and \(\rB\) (Definitions~\ref{bp-def:scaled} and~\ref{bp-def:bessel-rep}), admissible fillings (Definition~\ref{bp-def:filling}).  From Definition~\ref{da-def:data}: \(b\ge1000\), \(b^{10}\le p_i\le b^{11}\), \(M=p_0p_1\), and \(\varrho+1=m/2<b\) (Problem~\ref{da-pr:chain} and the definition of \(\varrho\) after Problem~\ref{da-pr:signs}).  Also \(kf\ge40\), since \(k\ge1\) and \(f=\varphi(q_0)T(s)\ge\varphi(q_0)x^{11}\) (Problems~\ref{da-pr:m-big}, \ref{da-pr:degree} and~\ref{da-pr:T}).  Hermitian forms are linear in the first variable.  We write \(\lVert\cdot\rVert\) for the Euclidean norm of the entries and use \(k'\ge1\) for the integer in the one-place problems.
+A quantity is fixed if it depends only on \(q_0\) and \(d\) and on any additional parameters declared fixed in a statement.  We write \(A\ll B\) or \(A=O(B)\) if \(\lvert A\rvert\le c\lvert B\rvert\) for a fixed \(c>0\), \(A\asymp B\) if \(A\ll B\) and \(B\ll A\), and \(x\ggg 1\) if \(x\) is sufficiently large in terms of the fixed parameters.
 
 \medskip
 For the remaining terms of Chapter~\ref{m2-chap}, a block of truncated amplitudes is bounded by a sum of sizes of representatives.  Squaring gives a sum over pairs.  Congruences bound their sizes in terms of the discriminant of a common lattice, and a count weighted by inverse powers of that discriminant bounds the pair sum.
@@ -151,20 +151,18 @@ The congruence saving uses the fact that two terms over one block have the same 
 Let \(M'\ge1\) be an integer, \(\zeta_1\in\mathbb Q(\ii)\), \(\zeta_1\bar\zeta_1=1\), \(\zeta_1\ne1\), and let \(D'\ge1\) be an integer with \(D'(1-\zeta_1)\in M'\Z[\ii]\).  Then \(D'\ge M'/2\).  For \(\zeta_1=(-12+5\ii)/13\), \(M'=5\), \(D'=13\): \(13(1-\zeta_1)=5(5-\ii)\), \(\lvert5-\ii\rvert^2=26\), and \(\lvert1-\zeta_1\rvert\approx1.961\le2\).
 \end{problem}
 
-Over \(\Z[\ii]\) let \(h:=\diag(1,-5)\) and \(\gamma:=\left(\begin{smallmatrix}g_1&5g_2\\g_2&g_1\end{smallmatrix}\right)\) with \(g_1+g_2\sqrt5=(9+4\sqrt5)^3\).
+The next example counts the contribution of the two places above \(17\) to the norm of a determinant.  Over \(\Z[\ii]\) write \(h:=\diag(1,-5)\) and \(\gamma:=\left(\begin{smallmatrix}g_1&5g_2\\g_2&g_1\end{smallmatrix}\right)\) with \(g_1+g_2\sqrt5=(9+4\sqrt5)^3\).
 
 \begin{problem}\label{pr:meet}
 \(g_1+g_2\sqrt5=2889+1292\sqrt5\); \(\gamma\) is an isometry of \(h\) and \(\gamma\equiv-1\bmod17\); modulo each of the primes \(4\pm\ii\) above \(17\) it fixes the line of \(e_2\).  The determinant \(\det(e_2,\gamma e_2)=-6460\) lies in both primes; its norm \(6460^2=289\cdot144400\) is divisible by \(17\cdot17\), while \(6460\equiv102\bmod289\).
 \end{problem}
 
-In Problem~\ref{pr:meet} the two places above \(17\) at which the line meets its image contribute \(17\cdot17\) to the norm of the determinant, not to the determinant.
-
 \begin{definition}\label{def:common}
-Let \(\gamma,\gamma'\) lie over one block \((c,s,c')\), and let \(\mathrm{Lat}_c\) be the image under \(h_c\) of the lattice spanned by the lattice basis.  The \emph{common link} \(X_0(\gamma,\gamma')\subseteq X_0\) is the space of the \(x\in X_0\) for which some \(y\in X_0\) has \((x,y)\in\lk\gamma\cap\lk\gamma'\).  Lattices are taken in the finite adelic points \(V(\A_{E,f})\) of \(E\)-spaces \(V\), and products in the lattice coordinates of \(c\).  The \emph{term lattice} \(L_\gamma\) is the set of \(x\in\mathrm{Lat}_c\cap X_0(\A_{E,f})\) whose pairings with the image of the Bessel tuple under \(\tilde\gamma\) are \(M\) times the products of some vector of \(\mathrm{Lat}_c\cap(Ev_1+\dots+Ev_\varrho)(\A_{E,f})\) with that image.  The \emph{common lattice} is \(L_{\gamma\gamma'}:=X_0(\gamma,\gamma')(\A_{E,f})\cap L_\gamma\cap L_{\gamma'}\).  If it is spanned over \(\hat{\Oc}_E\) by the \(\delta_0:=\dim X_0(\gamma,\gamma')\) columns of a matrix \(\mathsf Q=\mathsf x\mathsf u\), where \(\mathsf x\) consists of \(\delta_0\) linearly independent vectors of \(X_0(\gamma,\gamma')\) and \(\mathsf u\) is an invertible \(\delta_0\times\delta_0\) matrix of finite adeles, its \emph{discriminant} \(\dsc(\gamma,\gamma')\) is the square root of the inverse of the factor by which multiplication by \(\det(\mathsf Q^*\mathsf Q)\) scales Haar measure on the finite adeles, in orthonormal coordinates of \(X_0\); otherwise \(\dsc(\gamma,\gamma'):=0\).  The \emph{corank} is \(\crk(\gamma,\gamma'):=k-\dim X_0(\gamma,\gamma')\), and the \emph{link corank} is \(\lcr(\gamma,\gamma'):=k+1-\dim(\lk\gamma\cap\lk\gamma')\), which vanishes if and only if \(\lk\gamma=\lk\gamma'\).  Two terms are in the \emph{same link class} if both discriminants are nonzero and their links are equal.
+Let \(\gamma,\gamma'\) lie over one block \((c,s,c')\), and let \(\mathrm{Lat}_c\) be the image under \(h_c\) of the lattice spanned by the lattice basis.  The \emph{common link} \(X_0(\gamma,\gamma')\subseteq X_0\) is the space of the \(x\in X_0\) for which some \(y\in X_0\) has \((x,y)\in\lk\gamma\cap\lk\gamma'\).  Lattices are taken in the finite adelic points \(V(\A_{E,f})\) of \(E\)-spaces \(V\), and products in the lattice coordinates of \(c\).  The \emph{term lattice} \(L_\gamma\) is the set of \(x\in\mathrm{Lat}_c\cap X_0(\A_{E,f})\) whose pairings with the image of the Bessel tuple under \(\tilde\gamma\) are \(M\) times the products of some vector of \(\mathrm{Lat}_c\cap(Ev_1+\dots+Ev_\varrho)(\A_{E,f})\) with that image.  The \emph{common lattice} is \(L_{\gamma\gamma'}:=X_0(\gamma,\gamma')(\A_{E,f})\cap L_\gamma\cap L_{\gamma'}\).  If it is spanned over \(\hat{\Oc}_E\) by the \(\delta_0:=\dim X_0(\gamma,\gamma')\) columns of a matrix \(\mathsf Q=\mathsf x\mathsf u\), where \(\mathsf x\) consists of \(\delta_0\) linearly independent vectors of \(X_0(\gamma,\gamma')\) and \(\mathsf u\) is an invertible \(\delta_0\times\delta_0\) matrix of finite adeles, its \emph{discriminant} \(\dsc(\gamma,\gamma')\) is the square root of the inverse of the factor by which multiplication by \(\det(\mathsf Q^*\mathsf Q)\) scales Haar measure on the finite adeles, in orthonormal coordinates of \(X_0\); otherwise \(\dsc(\gamma,\gamma'):=0\).  The \emph{corank} is \(\crk(\gamma,\gamma'):=k-\dim X_0(\gamma,\gamma')\), and the \emph{link corank} is \(\lcr(\gamma,\gamma'):=k+1-\dim(\lk\gamma\cap\lk\gamma')\), which vanishes if and only if \(\lk\gamma=\lk\gamma'\).  Two terms are in the \emph{same link class} if \(\disc(\gamma)\ne0\), \(\disc(\gamma')\ne0\) and \(\lk\gamma=\lk\gamma'\).
 \end{definition}
 
 \begin{theorem}[congruence saving]\label{thm:gain}
-Let \(\gamma,\gamma'\) have cell ranks and lie over one block \((c,s,c')\) with \(s\) agreeing; put \(i:=\lcr(\gamma,\gamma')\), \(\ell:=\crk(\gamma,\gamma')\).  Write \(\mt(s)\) for the meet norm of Definition~\ref{m2-def:meet}.
+Let \(\gamma,\gamma'\) have cell ranks and lie over one block \((c,s,c')\) with \(s\) agreeing.  Write \(i:=\lcr(\gamma,\gamma')\), \(\ell:=\crk(\gamma,\gamma')\), and \(\mt(s)\) for the meet norm of Definition~\ref{m2-def:meet}.
 \begin{enumerate}
 \item[(a)] For every integer \(t_0\) with \(0\le t_0\le\mt(s)\), let \(X:=t_0\) if \(i=0\) and \(\cri(\gamma)=\varrho+1\), and \(X:=1\) otherwise.  Then \((\dsc\cdot X)^2\le(2/M)^{2if}\calb(\gamma)\calb(\gamma')\).
 \item[(b)] \(\ell\le i+(\cri(\gamma)-\varrho)_+\).
@@ -177,7 +175,7 @@ Let \(\gamma,\gamma'\) have cell ranks and lie over one block \((c,s,c')\) with 
 For every integer \(0\le\ell\le(\varrho+1)^3\), the sum of \(\dsc(\gamma,\gamma')^{-k}\) over all classes \(c,c'\) and the pairs of near representatives over \(c,c'\) of corank \(\ell\) with \(\dsc\le b^{(\varrho+1)^3f}\) is at most \(\ts^{\ell+2}\pc\).
 \end{theorem}
 
-\noindent\emph{Status}: Theorem~\ref{thm:gain} is read from the proof; not proved here.  Chapter~\ref{m9-chap} proves Theorem~\ref{thm:count} by counting pairs over each common lattice and summing the lattice weights.  Problems~\ref{pr:det-cs}--\ref{pr:meet} show over \(\Z[\ii]\), as Problem~\ref{m2-pr:columns} does over \(\Z\), how a congruence modulo the level and a meeting place make a nonzero determinant large.  For a term \(\gamma\) with a cell rank over a block with \(s\) agreeing, \(\calb(\gamma)\ge1\).
+\noindent We take the congruence saving and the count as inputs.  The count groups pairs by common lattice and sums the lattice weights.  For a term \(\gamma\) with a cell rank over a block with \(s\) agreeing, \(\calb(\gamma)\ge1\).
 
 \section{Pairs}\label{sec:pairs}
 
@@ -227,15 +225,17 @@ For every set \(\Sf\) of terms and every \(\Bc\subseteq\bar G\), the second mome
 
 \noindent\emph{Status}: read from the proof; not proved here.
 
-For \(\Omega\subseteq\bar G\), let \(L(\Omega)\) be the link second moment of the terms of nonzero discriminant over \(\Omega\), divided by \(\nu^2\).  The norm on the array of amplitude blocks is the square root of the sum of the squared block norms divided by \(\nu^2\).
+For \(\Omega\subseteq\bar G\), write \(L(\Omega)\) for the link second moment of the terms of nonzero discriminant over \(\Omega\), divided by \(\nu^2\).  The norm on the array of amplitude blocks is the square root of the sum of the squared block norms divided by \(\nu^2\).
 
 \begin{problem}\label{pr:assemble-amplitudes}
-For the data, the truncated blocks of \(\Gamma^*\) over \(\Omega\) have array norm at most \(\sqrt{L(\Omega)+b^{-kf}\Did}\).  If \(\Omega\) avoids the scalar cosets, the full blocks off the rational Bessel subgroup have array norm at most \(\sqrt{L(\Omega)+b^{-kf}\Did}+b^{-20}\sqrt{\Did}\).
+For the data, the truncated blocks of \(\Gamma^*\) over \(\Omega\) have array norm at most \(\sqrt{L(\Omega)+b^{-kf}\Did}\).  If \(\Omega\) avoids the scalar cosets, the full blocks off the rational Bessel subgroup have array norm at most \(\sqrt{L(\Omega)}+2b^{-20}\sqrt{\Did}\).
 \end{problem}
 
 \begin{problem}\label{pr:meeting-amplitudes}
 For the data, if \(z_0\ge1\) is an integer and \(\mt(s)\ge z_0\) on \(\Omega\), then \(L(\Omega)\le(b^{2f}/z_0)^k\Dmain\).
 \end{problem}
+
+Apply Problem~\ref{pr:assemble-amplitudes} with the block identity of Problem~\ref{m2-pr:hs-blocks} and \(2b^{-20}\le b^{-15}\).
 
 \begin{theorem}[full amplitudes]\label{thm:full-amplitudes}
 For the data let \(\Omega\subseteq\bar G\).  If \(\Omega\) avoids the scalar cosets, then
@@ -246,17 +246,21 @@ For the data let \(\Omega\subseteq\bar G\).  If \(\Omega\) avoids the scalar cos
 If \(z_0\ge1\) is an integer and \(\mt(s)\ge z_0\) on \(\Omega\), then \(L(\Omega)\le(b^{2f}/z_0)^k\Dmain\).
 \end{theorem}
 
-Use the block identity in Problem~\ref{m2-pr:hs-blocks} and \(b^{-kf/2}+b^{-20}\le b^{-15}\) in Problem~\ref{pr:assemble-amplitudes}.
-
 \begin{problem}\label{pr:strip-measure}
 For the strips \(\Bc_j\) of Chapter~\ref{m2-chap}, \(L(\Bc_j)\le b^{-3kf}\Did\).
 \end{problem}
 
 \begin{corollary}[the strip estimate]\label{cor:strip-data}
-For the data and \(j=0,1\), \(\sum_{s\in\Bc_j}\lVert\Kc_s-\rB(s)\rVert_{\mathrm{HS}}^2\le b^{-12}\Did\).
+For the data and \(j=0,1\),
+\[
+ \sum_{s\in\Bc_j}\lVert\Kc_s-\rB(s)\rVert_{\mathrm{HS}}^2\ll b^{-30}\Did.
+\]
+The sum is at most \(b^{-12}\Did\).
 \end{corollary}
 
-By Problem~\ref{m2-pr:strip-meets} the strips avoid the scalar cosets.  Since \(kf\ge40\), Theorem~\ref{thm:full-amplitudes} and Problem~\ref{pr:strip-measure} give the bound \(4b^{-30}\Did\le b^{-12}\Did\).
+\begin{proof}
+The strips avoid the scalar cosets by Problem~\ref{m2-pr:strip-meets}.  By Theorem~\ref{thm:full-amplitudes} and Problem~\ref{pr:strip-measure}, the sum is at most \((b^{-3kf/2}+b^{-15})^2\Did\le 4b^{-30}\Did\le b^{-12}\Did\).
+\end{proof}
 
 \begin{leanremark}
 \raggedright In \cite{GL}, the following declarations are in the namespace \texttt{New.Filling}.
@@ -295,9 +299,9 @@ Theorem~\ref{thm:pairs}(a), (b) specializes \tl{sum\_termSize\_mul\_not\_inSameL
 \subsection*{\S\ref{sec:back}}
 \begin{description}
 \item[\ref{pr:pieces}] Apply Theorem~\ref{thm:size} to the pieces.  Which squares must be kept in the expansion?
-\item[\ref{pr:assemble-amplitudes}] Sum Problem~\ref{pr:pieces} and use Theorem~\ref{thm:pairs}(a).  A term over \(c,c'\) determines its reduction.  Then use Theorem~\ref{m2-thm:survivors}, the triangle inequality and Theorem~\ref{thm:tail}.
+\item[\ref{pr:assemble-amplitudes}] Sum Problem~\ref{pr:pieces} over the blocks.  A term over \(c,c'\) determines its reduction.
 \item[\ref{pr:meeting-amplitudes}] Apply Theorem~\ref{thm:size} for each link, then Theorem~\ref{thm:pairs}(b).
-\item[\ref{pr:strip-measure}] Use Problem~\ref{m2-pr:strip-meets} with \(z_0=p_j^{2f}\ge(M/b)^f\), and \(\Dmain\le(M/b^6)^{kf}\Did\).
+\item[\ref{pr:strip-measure}] Use the meet norm bound in Problem~\ref{m2-pr:strip-meets}.
 \end{description}
 
 \begin{thebibliography}{GL}
