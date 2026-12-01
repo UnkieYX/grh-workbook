@@ -50,11 +50,11 @@
 \refstepcounter{chap}\label{chap}
 
 \paragraph{Prerequisites.}
-From Chapter~\ref{da-chap} we use the scale inequalities of Definition~\ref{da-def:data} and the growth of \(f\) in Problem~\ref{da-pr:T}.  Chapter~\ref{ob-chap}: the spaces \(X_j\) of rank \(n_j\) and the diagram \(\beta\) of the data (Definition~\ref{ob-def:diagram}).  Chapter~\ref{dl-chap}: \(c_p\), \(I_p\), \(\gain(p)\) (Section~\ref{dl-sec:gain}); \(C_p(\Phi')\), \(L_p\) (Section~\ref{dl-sec:collisions}); gauges and valuations (Definition~\ref{ob-def:gauge}), \(S_\eta\), weak chain data, translations \(\mathfrak t\) with translated vacua \(v_j(\mathfrak t)\), and the restricted chain \(R_{\vartheta,\Psi}\) (Section~\ref{dl-sec:chain}); the primes \(v_\sigma\), \(\Phi_{\Mk}\), \(a_v\), \(T_v\), \(Y_v = p^{a_v}T_v\) and \(Y_{\Mk}\), the product of the \(Y_v\) in a fixed order (Section~\ref{dl-sec:exceptional}).  Chapter~\ref{d1-chap}: \(\bl\) (Definition~\ref{d1-def:diagram}), charges (Definition~\ref{d1-def:charges}) and Theorem~\ref{d1-thm:count-charges}.  Hecke operators at a split place (Chapter~\ref{ho-chap}, Section~\ref{ho-sec:split}).  Decomposition groups in abelian extensions \cite[Ch.~I, \S9]{Ne}; elementary divisors over a discrete valuation ring.
-We use the asymptotic conventions of Chapter~\ref{da-chap}, with \(q_0,d\) and any parameters declared fixed held fixed.
+From Chapter~\ref{da-chap} we use the scale comparisons of Problem~\ref{da-pr:chain} and the growth of \(f\) in Problem~\ref{da-pr:T}.  Chapter~\ref{ob-chap}: the spaces \(X_j\) of rank \(n_j\) and the diagram \(\beta\) of the data (Definition~\ref{ob-def:diagram}).  Chapter~\ref{dl-chap}: \(c_p\), \(I_p\), \(\gain(p)\) (Section~\ref{dl-sec:gain}); \(C_p(\Phi')\), \(L_p\) (Section~\ref{dl-sec:collisions}); gauges and valuations (Definition~\ref{ob-def:gauge}), \(S_\eta\), weak chain data, translations \(\mathfrak t\) with translated vacua \(v_j(\mathfrak t)\), and the restricted chain \(R_{\vartheta,\Psi}\) (Section~\ref{dl-sec:chain}); the primes \(v_\sigma\), \(\Phi_{\Mk}\), \(a_v\), \(T_v\), \(Y_v = p^{a_v}T_v\) and \(Y_{\Mk}\), the product of the \(Y_v\) in a fixed order (Section~\ref{dl-sec:exceptional}).  Chapter~\ref{d1-chap}: \(\bl\) (Definition~\ref{d1-def:diagram}), charges (Definition~\ref{d1-def:charges}) and Theorem~\ref{d1-thm:count-charges}.  Hecke operators at a split place (Chapter~\ref{ho-chap}, Section~\ref{ho-sec:split}).  Decomposition groups in abelian extensions \cite[Ch.~I, \S9]{Ne}; elementary divisors over a discrete valuation ring.
+We use the asymptotic conventions of Chapter~\ref{da-chap}.
 
 \medskip
-Take admissible data with \(x\ggg 1\).  An inert prime \(p<x_1\) is exceptional if \(p\not\equiv\pm1\bmod m\) and \(o_p\) is odd with \(o_p\le r_p\), where \(o_p\) is the order of \(-p\bmod q_0\) and \(r_p\) is least with \(p^{r_p}\ge m\) (Section~\ref{dl-sec:collisions}).  When \(o_p=1\), the collision cost \(m C_p(\varnothing)\) exceeds the allowance \(L_p=fa(\log b)^2/p\) if \(m>\#(\Z/q_0)^\times(\log b)^2\) (Problem~\ref{dl-pr:why-mark}).  A full mark \(\Mk\) selects one prime induced by a place of \(\Phi_a\) from each conjugate pair meeting that image (Section~\ref{dl-sec:exceptional}).  How does a Hecke operator at primes above \(p\) remove the collisions, and what does it cost?
+Work along an admissible family with \(x\ggg1\).  An inert prime \(p<x_1\) is exceptional if \(p\not\equiv\pm1\bmod m\) and \(o_p\) is odd with \(o_p\le r_p\), where \(o_p\) is the order of \(-p\bmod q_0\) and \(r_p\) is least with \(p^{r_p}\ge m\) (Section~\ref{dl-sec:collisions}).  When \(o_p=1\), the collision cost \(m C_p(\varnothing)\) exceeds \(L_p\) by Problem~\ref{dl-pr:why-mark}, since \((\log b)^2=o(m)\) by Problem~\ref{da-pr:chain}.  A full mark \(\Mk\) selects one prime induced by a place of \(\Phi_a\) from each conjugate pair meeting that image (Section~\ref{dl-sec:exceptional}).  How does a Hecke operator at primes above \(p\) remove the collisions, and what does it cost?
 
 \section{The primes above an exceptional prime}\label{sec:primes}
 
@@ -160,7 +160,7 @@ For a weak chain datum of level prime to \(p\) and \(v\in\Mk\), each translated 
   \Qc_j(X) := \prod_{l=0}^{t}\bigl(1 - q_v^l\, p^{n_jf_p/2}\chi_{v,j} X\bigr) .
 \]
 
-Following \cite{Liu}, compose the Hecke polynomials along an initial segment.  Let \(\tr := r_p f(n_m + r_p)\), where \(f=\#\Phi\).  Since \(p\ge2\), \(r_p\le m\).  Also \(m/k\ll x^{-9/2}\) by Problem~\ref{da-pr:m-big}, so \(m=o(k)\) and \(m\le k=n_0\).  Let \(C_{j+1}^{\mathfrak t}\) be the first \(j+1\) lifts with the translated vacua for \(\mathfrak t\) in the support of \(\Psi\).
+Following \cite{Liu}, compose the Hecke polynomials along an initial segment.  Let \(\tr := r_p f(n_m + r_p)\), where \(f=\#\Phi\).  Since \(p\ge2\), \(r_p\le m\).  Also \(m=o(k)\) by Problem~\ref{da-pr:m-big}, so \(m\le k=n_0\).  Let \(C_{j+1}^{\mathfrak t}\) be the first \(j+1\) lifts with the translated vacua for \(\mathfrak t\) in the support of \(\Psi\).
 
 \begin{problem}\label{pr:integral-transfer}
 Under (B), for \(0\le j<m\) there are \(c_i\in\Oc_\eta\), common to all \(\mathfrak t\) for the fixed twist, such that on forms spherical at \(v\),
@@ -245,9 +245,9 @@ Input (A) is in HeckeTransfer, line 495.  Input (B), including the local vacuum 
 
 \subsection*{\S\ref{sec:pay}}
 \begin{description}
-\item[\ref{pr:low-columns}] Problems~\ref{d2-pr:diagram} and~\ref{pr:no-b-place}; \(r_p \le s\).  If \(p > m\), then \(r_p = o_p = 1\).
-\item[\ref{pr:transfer-paid}] Use \(\#\Mk \le f\) and compare \(mpf r_p(n_m + r_p)\) with \(a\).
-\item[\ref{pr:stage-cost}] Use Theorem~\ref{d2-thm:stage}(b) and Problem~\ref{pr:transfer-paid}.
+\item[\ref{pr:low-columns}] Use Problems~\ref{d2-pr:diagram}, \ref{pr:no-b-place} and~\ref{da-pr:chain}.  If \(p\le m\), then \(mpr_p=o(x_1)\).  If \(p>m\), then \(r_p=o_p=1\) and Problem~\ref{pr:decomposition} gives \(\Phi_{\Mk}\subseteq\Phi_a\).
+\item[\ref{pr:transfer-paid}] Use \(\#\Mk\le f\) and \(mpf r_p(n_m+r_p)\ll x^{O(1)}x_1=o(a)\) by Problem~\ref{da-pr:chain}.
+\item[\ref{pr:stage-cost}] Use Theorem~\ref{d2-thm:stage}(b) with \(C_p(\Phi_{\Mk})=0\) and Problem~\ref{pr:transfer-paid}.
 \end{description}
 
 \begin{thebibliography}{GL}

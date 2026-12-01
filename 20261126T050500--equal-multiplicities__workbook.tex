@@ -44,7 +44,7 @@
 \refstepcounter{chap}\label{chap}
 
 \paragraph{Prerequisites.}
-Linear algebra over \(\C\): traces, characteristic polynomials and Newton's identities \cite[Ch.~I, \S2]{Mac}.  Modular forms of weight two on \(\Gamma_0(N)\) and their Hecke operators \cite[Ch.~5]{DS}.  From Chapter~\ref{ho-chap}, \emph{Hecke operators and theta lifts}: Section~\ref{ho-sec:brandt}, with Problems~\ref{ho-pr:brandt} and~\ref{ho-pr:basis}.  From Chapter~\ref{ob-chap}, \emph{Spaces, forms and twists}: the chosen places \(\Mcal\), the group \(\bar G\), good families of labels and the idempotent \(e_0\) (Section~\ref{ob-sec:chosen}); the gap \(\Delta\) and the target parameter \(\varsigma_\tau\) (Section~\ref{ob-sec:weights}, Problem~\ref{ob-pr:parameter}); the spaces \(Y_0\), \(W_j\) and their signs (Sections~\ref{ob-sec:spaces} and~\ref{ob-sec:forms}, Problem~\ref{ob-pr:signs-W}); principal and good forms \(H(V) \supseteq H_g(V)\) and the target \(T = H_g(Y_0)\) of dimension \(d_T\); tame characters (Section~\ref{ob-sec:twists}).  We use admissible data (Definition~\ref{da-def:data} of Chapter~\ref{da-chap}), with \(r = 3^{e'}\) odd, \(x^5 \le r\), \(m\) even, and integral weights \(\kappa(\tau)\).  From Chapter~\ref{c1-chap}: the Rallis operators \(\Rc_j(\xi; V)\) (Definition~\ref{c1-def:rallis-operator}).  Inner products are conjugate-linear in the first variable.  Problems marked ``by machine'' use Sage \cite{Sage}.
+Linear algebra over \(\C\): traces, characteristic polynomials and Newton's identities \cite[Ch.~I, \S2]{Mac}.  Modular forms of weight two on \(\Gamma_0(N)\) and their Hecke operators \cite[Ch.~5]{DS}.  From Chapter~\ref{ho-chap}, \emph{Hecke operators and theta lifts}: Section~\ref{ho-sec:brandt}, with Problems~\ref{ho-pr:brandt} and~\ref{ho-pr:basis}.  From Chapter~\ref{ob-chap}, \emph{Spaces, forms and twists}: the chosen places \(\Mcal\), the group \(\bar G\), good families of labels and the idempotent \(e_0\) (Section~\ref{ob-sec:chosen}); the gap \(\Delta\) and the target parameter \(\varsigma_\tau\) (Section~\ref{ob-sec:weights}, Problem~\ref{ob-pr:parameter}); the spaces \(Y_0\), \(W_j\) and their signs (Sections~\ref{ob-sec:spaces} and~\ref{ob-sec:forms}, Problem~\ref{ob-pr:signs-W}); principal and good forms \(H(V) \supseteq H_g(V)\) and the target \(T = H_g(Y_0)\) of dimension \(d_T\); tame characters (Section~\ref{ob-sec:twists}).  We use the data and asymptotic conventions of Chapter~\ref{da-chap}.  From Chapter~\ref{c1-chap}: the Rallis operators \(\Rc_j(\xi; V)\) (Definition~\ref{c1-def:rallis-operator}).  Inner products are conjugate-linear in the first variable.  Problems marked ``by machine'' use Sage \cite{Sage}.
 
 \medskip
 The single lifts of Chapter~\ref{dch-chap}, \emph{The determinant of a chain}, start from the spaces \(W_j\), which have the rank of \(Y_0\) but other signs at the real places.  How can a determinant on \(H_g(W_j)\) be compared with one on \(T = H_g(Y_0)\), when no map between the two spaces is given?  In the proof one Hecke algebra acts on both spaces with equal traces.  The equality implies that the two spaces have the same dimension, that each element of the Hecke algebra has the same characteristic polynomial on both, and that each Hecke eigensystem occurs with the same multiplicity.
@@ -100,6 +100,8 @@ For the five primes of Problem~\ref{pr:level11}, Problems~\ref{pr:level11} and~\
 At level \(37\) the factor of the constants is \(X - 3\), and what remains is the characteristic polynomial of \(T_2\) on cusp forms.
 
 \section{Equal traces}\label{sec:traces}
+
+Work along an admissible family with \(x\ggg1\).
 
 Let \(V\) be a framed space of rank \(r\) over \(E\) with numbered signs \(s = (s(0), \dots, s(r-1))\) (in this sheet \(s\) is a system of signs and, below, \(a\) an element of a group algebra; the numbers \(s\) and \(a\) of the data do not occur), such as \(Y_0\) or \(W_j\) (Sections~\ref{ob-sec:spaces} and~\ref{ob-sec:forms}).  Through the frames, all such \(V\) have the same finite adelic unitary group \(G_f\), that of the identity form; it acts on forms on \(V\) by right translation.  \(H(V)\) and its subspaces carry the Petersson inner product \(\langle y', y\rangle\) of Definition~\ref{ob-def:petersson}, conjugate-linear in the first argument.
 
@@ -195,7 +197,7 @@ The primitive-label test is \path{isCuspidalAt_convIndicator_tupleIdem} in \path
 
 \subsection*{\S\ref{sec:traces}}
 \begin{description}
-\item[\ref{pr:gap-Y-W}] Use \(\kappa(\tau)\ge a/x_1\ge k/2\) from Definition~\ref{da-def:data} at the block boundary.
+\item[\ref{pr:gap-Y-W}] At the block boundary use \(\kappa(\tau)\ge a/x_1\) (Problem~\ref{da-pr:weights}) and \(kx_1=o(a)\) (Problem~\ref{da-pr:chain}).
 \[
   \kappa(\tau)+\Delta+1-k/2\ge\Delta .
 \]

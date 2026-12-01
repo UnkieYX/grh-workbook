@@ -62,7 +62,7 @@
 
 \paragraph{Prerequisites.}
 Complex inner product spaces and Gaussian binomial coefficients \cite[Ch.~1]{St}.  For lifts, norms and Gaussian moments over \(\Z[\ii]\), see Chapters~\ref{dt-chap} and~\ref{tn-chap}.  We use the data and spaces of Chapters~\ref{da-chap} and~\ref{ob-chap}, the descent pair of Definition~\ref{dp-def:descent-pair} and the definitions of Chapter~\ref{l1-chap}.
-A quantity is fixed if it depends only on \(q_0\) and \(d\) and on any additional parameters declared fixed in a statement.  We write \(A\ll B\) or \(A=O(B)\) if \(\lvert A\rvert\le c\lvert B\rvert\) for a fixed \(c>0\), \(A\asymp B\) if \(A\ll B\) and \(B\ll A\), and \(x\ggg 1\) if \(x\) is sufficiently large in terms of the fixed parameters.
+We use the asymptotic conventions of the Prerequisites of Chapter~\ref{da-chap}.
 
 \medskip
 The cost bound in Theorem~\ref{col-thm:main} of Chapter~\ref{col-chap} uses a comparison operator.  How is it constructed?  For an \(m\)-fold twist \(\vt\), the determinant quotient in that bound is given by Problem~\ref{l1-pr:quotient}:
@@ -131,7 +131,7 @@ In the proof, \(X\) consists of matrices modulo \(\pi_M^2\), where \((\pi_M)\) i
 
 \section{The general statement}\label{sec:general}
 
-For the rest of the chapter, take admissible data with \(x\ggg 1\) and fix \(1\le j\le m\).  Recall that \(W_j\) has rank \(r\) and \(V_j\) rank \(r+t\) with \(t=5r\) (Sections~\ref{da-sec:data} and~\ref{ob-sec:spaces}).  Write \(V_j=V''\oplus V^\circ\) with definite summands of ranks \(r+9m+1\) and \(t-9m-1\).  A choice \(i\) specifies a \(3m\times(r+9m+1)\) matrix modulo \(\pi_M^2\), a class of the standard definite space of rank \(6m+1\) at principal level \(\pi_M^2\), and at each infinite place \(r^8-(t+1)/2\) lists of \(2m\) row indices of that space.  Let \(c\) range over the classes of \(V^\circ\) at principal level \(\pi_M^2\).  Write \(\mu^-\) for the minus diagram of the untwisted \(j\)-th descent pair and \(h>0\) for its hook number.  Tuples \(\zeta=(\zeta_{i,c})\) carry one Weyl module of weight \(\mu^-\) per slot \((i,c)\), with the sum of the Gram pairings.
+For the rest of the chapter, work along an admissible family with \(x\ggg 1\) and fix \(1\le j\le m\).  Recall that \(W_j\) has rank \(r\) and \(V_j\) rank \(r+t\) with \(t=5r\) (Sections~\ref{da-sec:data} and~\ref{ob-sec:spaces}).  Write \(V_j=V''\oplus V^\circ\) with definite summands of ranks \(r+9m+1\) and \(t-9m-1\).  A choice \(i\) specifies a \(3m\times(r+9m+1)\) matrix modulo \(\pi_M^2\), a class of the standard definite space of rank \(6m+1\) at principal level \(\pi_M^2\), and at each infinite place \(r^8-(t+1)/2\) lists of \(2m\) row indices of that space.  Let \(c\) range over the classes of \(V^\circ\) at principal level \(\pi_M^2\).  Write \(\mu^-\) for the minus diagram of the untwisted \(j\)-th descent pair and \(h>0\) for its hook number.  Tuples \(\zeta=(\zeta_{i,c})\) carry one Weyl module of weight \(\mu^-\) per slot \((i,c)\), with the sum of the Gram pairings.
 
 In the gluing period, \(V''\) supplies the kernel pairing carrying the twist, and \(V^\circ\) supplies the untwisted kernel paired with the class tests.
 
@@ -246,9 +246,9 @@ for target forms.
 Write \(\lambda := fmb\log^2 b\).  The gluing estimate gives
 \(N_\sigma(g_1\zeta) \le e^{2\lambda}N_\sigma(\zeta)\) for every tuple
 \(\zeta\) and every \(\sigma\).
-The bounds for \(\Nc\) and \(h\) give \(\log(\Nc h^2)\ll x^{999}\)
-(Problem~\ref{ob-pr:group-order}, with the hook bound from the proof).
-Since \(\lambda\ge b\ge x^{10^6}\), we have \(\Nc h^2\le e^\lambda\).
+The group order and hook bounds (Problem~\ref{ob-pr:group-order} and the proof) give
+\(\log(\Nc h^2)=x^{O(1)}=o(b)\) by Problem~\ref{da-pr:chain}.
+Since \(\lambda\ge b\), we have \(\Nc h^2\le e^\lambda\).
 
 \begin{problem}\label{pr:clause5}
 In ambient class coordinates, \(C_S^{-1}\overline{g_1}^{\,t}C_T\)

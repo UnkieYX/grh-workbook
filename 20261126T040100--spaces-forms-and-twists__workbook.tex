@@ -57,7 +57,7 @@
 \paragraph{Prerequisites.}
 Chapter~\ref{da-chap}, \emph{The data}: the parameters, the field \(E\) and its places, the scales, ranks and signs, and the level primes.  From Chapter~\ref{sd-chap} the isomorphisms \(\iota \mid \ell\) and the rings \(\Oc_\iota\); from Chapter~\ref{at-chap} twisted lattices (Section~\ref{at-sec:toy}), their index and covolume (Section~\ref{at-sec:general}).  Finite groups \(\mathrm{GL}_r\) over finite fields and their irreducible characters, at the level of Green's parametrization; unitary groups over CM fields and their adelic points; Witt's and Landherr's theorems \cite{Sch}; algebraic modular forms \cite{Gr}; the Fock model (Section~\ref{fm-sec:fock}).
 
-We use the asymptotic conventions of Chapter~\ref{da-chap}, with \(q_0\) and \(d\) fixed and \(x\ggg 1\) throughout.
+We use the asymptotic conventions of Chapter~\ref{da-chap}.  Assume \(x\ggg1\).
 
 \medskip
 Which spaces, forms and characters does the proof attach to the data?  This chapter fixes them, following \cite{GL}; the later chapters use this notation.  The Poincar\'e map is defined in Chapter~\ref{bp-chap}, the composite lift and the data of each lift of the chain in Chapter~\ref{ss-chap}, and gains and exceptional primes in Chapter~\ref{dl-chap}; the gauge of a form at a prime, which measures its integrality, is defined below (Definition~\ref{def:gauge}).  Critical pairs and the target lattice are defined at the end of this chapter.
@@ -71,7 +71,7 @@ A finite place \(w\) of \(E\) is \emph{chosen} if it divides \(\pi_M\); let \(\m
 Each \(p_i\) splits completely in \(E\) since \(p_i\equiv1\pmod{q_1d}\) (Problem~\ref{da-pr:rd}), and \([E:K]=f=T(s)\varphi(q_0)\) (Problem~\ref{da-pr:degree}).  The larger finite group \(\prod_{w \in \mathcal M} \mathrm{GL}_{rt}(k_w)\), with matrices of size \(rt = 5r^2\), has order \(\mathcal N := \prod_{w \in \mathcal M} \#\mathrm{GL}_{rt}(k_w)\).
 
 \begin{problem}\label{pr:group-order}
-For \(i = 0, 1\) there are exactly \(f\) chosen places above \(p_i\), and \(\#k_w = p_i\) for \(w \in \mathcal M_i\).  Moreover \(\log \mathcal N \le (rt)^2 f \log M \le x^{32}\).
+For \(i = 0, 1\) there are exactly \(f\) chosen places above \(p_i\), and \(\#k_w = p_i\) for \(w \in \mathcal M_i\).  Moreover \(\log \mathcal N \le (rt)^2 f \log M=x^{O(1)}\).
 \end{problem}
 
 \section{The gap and the weights of the lifts}\label{sec:weights}
@@ -96,7 +96,7 @@ Let \(\Phi_a\) be the set of places of class \(1\) modulo \(q_0\) from Section~\
 \end{itemize}
 \end{definition}
 
-The first two cases are disjoint since \(k\asymp x^5\) (Problem~\ref{da-pr:m-big}).  Both differences are positive for the data of Chapter~\ref{da-chap}.  For the algebraic forms on \(X_j\) (Section~\ref{sec:spaces}), define entry \(p\) of the highest weight at \(\tau\), for \(0 \le p < n_j\), to be \(\sum_{p < h < n_j} \beta(\tau, h)\) plus the last entry, which is \(0\) for \(j = 0\) and \(\lfloor n_{j-1}/2 \rfloor - \kappa_j(\tau)\) for \(j \ge 1\).
+The first two cases are disjoint since \(k\asymp x^5\) (Problem~\ref{da-pr:m-big}).  Both differences are positive by \(k+t=o(a/x_1)\) (Problem~\ref{da-pr:chain}) and \(\Delta=2r^8\).  For the algebraic forms on \(X_j\) (Section~\ref{sec:spaces}), define entry \(p\) of the highest weight at \(\tau\), for \(0 \le p < n_j\), to be \(\sum_{p < h < n_j} \beta(\tau, h)\) plus the last entry, which is \(0\) for \(j = 0\) and \(\lfloor n_{j-1}/2 \rfloor - \kappa_j(\tau)\) for \(j \ge 1\).
 
 \begin{problem}\label{pr:diagram}
 At \(\tau \in \Phi_a\) the columns of height below \(k\) are precisely the \(a\) columns of height one, and at \(\tau \notin \Phi_a\) there are no columns of height below \(k\).  The corresponding highest weights on \(X_0\) are \((a, 0, \dots, 0)\) and \(0\), respectively, and their Weyl modules are the modules \(A_\tau\) of Section~\ref{sec:source}.  Formally, for \(k = 4\), \(t = 5\), \(\Delta = 8\), \(a = 3\) and \(\kappa_j(\tau) = 12 + 8j\) at a place \(\tau \in \Phi_a\) (values that no data have), the weight on \(X_1\) at \(\tau\) is \((0, -3, -3, -3)\) followed by six entries \(-18\), and that on \(X_2\) is \((-3, -6, -6, -6)\) followed by six entries \(-21\) and six entries \(-23\).
@@ -268,7 +268,7 @@ The action and kernel of Subsection~\ref{sec:theta-lift} are \texttt{pairWeil} a
 
 \subsection*{\S\ref{sec:chosen}}
 \begin{description}
-\item[\ref{pr:group-order}] \(p_i \equiv 1 \pmod{q_1 d}\) splits completely in \(E\) (Problem~\ref{da-pr:rd}), and the ideal \((\pi_M)\) of \(\Oc_K\) is the product of one prime above \(p_0\) and one above \(p_1\); \([E : K] = f\).  Use \(\#\mathrm{GL}_n(\mathbb F_q) < q^{n^2}\) for \(n \ge 1\), \(r \le 3x^5\), Problems~\ref{da-pr:degree}, \ref{da-pr:T}, \ref{da-pr:M} and~\ref{da-pr:MN}, and \((\log b)^{100} \le x\).  The factor \(\varphi(q_0)\) is fixed.
+\item[\ref{pr:group-order}] Factor \((\pi_M)\) over \(K\) and use complete splitting in \(E\).  Use \(\#\mathrm{GL}_n(\mathbb F_q)<q^{n^2}\) and Problems~\ref{da-pr:chain}, \ref{da-pr:T} and~\ref{da-pr:M}.
 \end{description}
 
 \subsection*{\S\ref{sec:weights}}

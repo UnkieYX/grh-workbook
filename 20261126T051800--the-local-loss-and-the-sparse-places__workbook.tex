@@ -51,14 +51,14 @@
 
 \paragraph{Prerequisites.}
 Local fields: decomposition groups, the degree \([E_v : \Q_\ell] = e_vf_v\) \cite[Ch.~II, \S2, Cor.~1 to Prop.~3]{SLF}, and Frobenius elements \cite[Ch.~IV]{SLF}; Legendre's formula \(\val_\ell(n!) = \sum_{i \ge 1}\lfloor n/\ell^i\rfloor\).  From Chapter~\ref{da-chap}: Definition~\ref{da-def:data} (the sparse set \(\Phi_b\)), Section~\ref{da-sec:field} (\(l_0(s)\)), Problems~\ref{da-pr:class}, \ref{da-pr:split}, \ref{da-pr:l0} and~\ref{da-pr:M}, and the budget \(B\) of Definition~\ref{da-def:budget}; the construction of \(\Phi_b\) in Chapter~\ref{sp-chap}.  Theorem~\ref{pc-thm:graph}.  From Chapter~\ref{dp-chap}: coefficient rings \(\Oc\) and normalized lengths (Section~\ref{dp-sec:statement}), Definitions~\ref{dp-def:jumps}, \ref{dp-def:main-summand-like} and~\ref{dp-def:clearing-bound}.  Chapter~\ref{bk-chap} defines crystalline cocycles and gives their rank (Theorem~\ref{bk-thm:rank}) and finite index bound (Problem~\ref{bk-pr:crystalline-index}).
-A quantity is fixed if it depends only on \(q_0\) and \(d\) and on any additional parameters declared fixed in a statement.  We write \(A \ll B\) or \(A = O(B)\) if \(\lvert A\rvert \le c\lvert B\rvert\) for a fixed \(c>0\), \(A\asymp B\) if \(A\ll B\) and \(B\ll A\), and \(x\ggg 1\) if \(x\) is sufficiently large in terms of the fixed parameters.
+We use the asymptotic conventions of the Prerequisites of Chapter~\ref{da-chap}.
 
 \medskip
 The clearing bound \(\cl_\ell\) of Definition~\ref{dp-def:clearing-bound} allows \(r'\loc_\ell\) for imposing crystalline relations on torsion cocycles of a main summand of rank \(r'\).  We use the local estimate at each place above \(\ell\) to bound the cost over the places, then sum \(\loc_\ell\log\ell\) over the primes.  For a positive integer \(n\), write \(\val_\ell(n)\) for the exponent of \(\ell\) in \(n\).
 
 \section{The loss at one place}\label{sec:loss}
 
-We use the data and the notation of Chapter~\ref{da-chap}: the field \(E\) with \(f\) infinite places, the scales, \(m\), \(r\), \(k = r + 1 - m\), \(t = 5r\), \(M = p_0p_1\), the gap \(\Delta = 2r^8\), so \(\Delta/2 = r^8\).
+We work along an admissible family with \(x\ggg 1\), using the notation of Chapter~\ref{da-chap}.  We use the field \(E\) with \(f\) infinite places, the scales, \(m\), \(r\), \(k = r + 1 - m\), \(t = 5r\), \(M = p_0p_1\), the gap \(\Delta = 2r^8\), so \(\Delta/2 = r^8\).
 
 \begin{definition}\label{def:loss}
 Let \(\Int_b\) be the product of the integers \(i\) with \(\max(0,b-30\half^3)<i\le b+30\half^3\), and let
@@ -113,7 +113,7 @@ The bound~\eqref{eq:dual-defect} is proved by cases, which we only describe.  If
 
 In the crystalline case write \(H=\Delta/2\), \(u=\crys_\ell\), \(G=\lfloor a/x_1\rfloor\), and \(K_0=\lfloor2u/(kt)\rfloor\).  For the index \(0\le j\le m\) of the main weights, recall \(\kappa_j(\tau)=\kappa(\tau)+(j+\tfrac12)\Delta\) (Section~\ref{ob-sec:weights}) and put \(\delta=j\Delta+H-2t\).  The \emph{low window}, the interval of jumps centered at \(0\), has radius \(H^2+1\).  The two sides have \emph{far windows} of opposite signs and width \(4t\), with unsigned start \(b+\delta\) at \emph{thick} embeddings (those whose place is in \(\Phi_b\)) and \(G+\delta\) elsewhere.
 
-For \(\ell\le kt\), the chart estimate uses sparsity, widens the low window to radius \(2G\), and gives the annihilating power \(\ell^{10^4 K_0(\lfloor\log_\ell H^3\rfloor+1)}\).  For \(\ell>kt\) and \(u\ge H^3\), the power \(\ell^{10^4 K_0m}\) suffices.  In both cases Theorem~\ref{bk-thm:rank} bounds the number of generators of the quotient.  For \(\ell>kt\) and \(u<H^3\), the interval part of Problem~\ref{pr:crys} excludes multiples of \(\ell\) near \(b\).  Use \(\lambda=2(u+1)\), \(\lambda_0=H^2+1\) and \(\lambda_1=4t\) in the estimate below.  Since \(0\le\delta<\lambda_0\) and \(u+1\le H^3\), the scales give \(\delta+6(\lambda+\lambda_0+\lambda_1)<30H^3\).  The whole neighborhood of \(b+\delta\) is therefore in the interval defining \(\Int_b\).  The exclusions at zero and around the small starts follow from \(G+\delta+6(\lambda+\lambda_0+\lambda_1)<\ell\), using \(2b<\ell(u+1)\) and \(GH^3=o(b)\).  The negative starts follow by symmetry.
+For \(\ell\le kt\), the chart estimate uses sparsity, widens the low window to radius \(2G\), and gives the annihilating power \(\ell^{10^4 K_0(\lfloor\log_\ell H^3\rfloor+1)}\).  For \(\ell>kt\) and \(u\ge H^3\), the power \(\ell^{10^4 K_0m}\) suffices.  In both cases Theorem~\ref{bk-thm:rank} bounds the number of generators of the quotient.  For \(\ell>kt\) and \(u<H^3\), the interval part of Problem~\ref{pr:crys} excludes multiples of \(\ell\) near \(b\).  Use \(\lambda=2(u+1)\), \(\lambda_0=H^2+1\) and \(\lambda_1=4t\) in the estimate below.  Since \(0\le\delta<\lambda_0\) and \(u+1\le H^3\), the scales give \(\delta+6(\lambda+\lambda_0+\lambda_1)<30H^3\).  The whole neighborhood of \(b+\delta\) is therefore in the interval defining \(\Int_b\).  The exclusions at zero and around the small starts follow from \(G+\delta+6(\lambda+\lambda_0+\lambda_1)<\ell\), since \(2b<\ell(u+1)\) and \(GH^3+H^6=o(b)\) by Problem~\ref{da-pr:chain} (\(xH^3=o(x_1)\)).  The negative starts follow by symmetry.
 
 We use the following local window estimate.  Let \(\ell\ge5\), let the completion \(E_v\) be unramified, and use an unramified Kummer chart of residue degree \(f_v\) for \(\Gamma_v\).  Choose \(\xi\in\Oc\) with \(\xi^{\ell^{f_v}-1}=1\).  The letters \(i\) are the elements of \(\mathbb F_{\ell^{f_v}}^\times\).  A coefficient embedding \(\gamma\colon\Oc\to\C_\ell\) lies above \(i\) if \(\gamma(\xi)\) is the Teichmüller root of \(i\).  Take integers \(\lambda,\lambda_1\ge0\) and \(\lambda_0\ge1\).  For every letter \(i\) choose a nonnegative integer \(\mathrm{fs}_i\) and a sign \(\mathrm{sg}_i=\pm1\), with \(\mathrm{fs}_i+\lambda_1+\lambda_0\le(\ell-3)\lambda\) and \(6(\lambda+\lambda_0+\lambda_1)<\mathrm{fs}_i\).  Require that \(\ell\) divide no nonzero integer within distance \(6(\lambda+\lambda_0+\lambda_1)\) of \(0\), \(\mathrm{fs}_i\) or \(-\mathrm{fs}_i\), for every \(i\).
 
@@ -162,11 +162,9 @@ If \(\ell \mid q_1\), then \(s_{\sigma_g} = s_{\sigma_{g'}}\) for all \(g, g' \i
 How much of the denominator budget \(B\) do the local losses use?  Factor \(D_b\) over the primes.  Use \(\log M\le22\log b\) (Problem~\ref{da-pr:M}) and \(B=fxb(\log b)^3/(mk)\) (Definition~\ref{da-def:budget}).
 
 \begin{problem}\label{pr:log-loss}
-Show that \(\log D_b\le26b\log b\).  Deduce that for every finite
-set \(P_0\) of primes,
+Show that \(\log D_b=O(b\log b)\).  Deduce that for every finite set \(P_0\) of primes,
 \[
-  \sum_{\ell\in P_0}\loc_\ell\log\ell
-    \le104\cdot10^6 f(m/k)b\log b .
+  \sum_{\ell\in P_0}\loc_\ell\log\ell\ll f(m/k)b\log b .
 \]
 \end{problem}
 
@@ -181,7 +179,6 @@ For every finite set \(P_0\) of primes,
   \ll f\,\frac mk\, b\log b
   \ll \frac{B}{(\log b)^2}.
 \]
-The first implied constant may be taken to be \(104\cdot10^6\).
 \end{theorem}
 
 \begin{leanremark}
@@ -216,7 +213,7 @@ The symmetry of the starts uses \texttt{CrystallineSizes.noMultipleNear} in \tex
 
 \subsection*{\S\ref{sec:sum}}
 \begin{description}
-\item[\ref{pr:log-loss}] Use Problem~\ref{da-pr:M} for \(M\), and count the factors in \(\Int_b\).
+\item[\ref{pr:log-loss}] Count the factors in \(\Int_b\) and use \((\Delta/2)^6=o(b)\) by Problem~\ref{da-pr:chain}.
 \item[\ref{pr:vs-budget}] Expand \(B\) using \(a=xb\).
 \end{description}
 

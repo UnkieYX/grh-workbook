@@ -67,7 +67,7 @@
 \paragraph{Prerequisites.}
 Characters of finite groups, central idempotents, induced representations and Mackey's formula \cite[\S\S2, 6, 7]{Se}; the characters of \(\GL_2(\F_q)\) \cite[\S5.2]{FH}.  From Chapter~\ref{ob-chap}, \emph{Spaces, forms and twists}: the chosen places \(\Mcal = \Mcal_0 \cup \Mcal_1\), the groups \(\Gb = \Gb_0 \times \Gb_1\), labels, the characters \(\Xi_c\), the idempotents \(e_c\), good families and the idempotent \(e_0\) (Section~\ref{ob-sec:chosen}), with the integer \(q_2\) of the data; the space \(W_m\) and the standard lattice stabilizer \(K^\circ(V)\) (Section~\ref{ob-sec:spaces}); principal forms \(H(V)\), good forms \(H_g(V)\), the target \(T\) of dimension \(d_T\) (Section~\ref{ob-sec:forms}); \(D_X\) (Section~\ref{ob-sec:source}).  From Chapter~\ref{bp-chap}: the unipotent group \(\Uc\) (Section~\ref{bp-sec:subgroup}) and the character \(\psi_{\Uc}\) that the proof fixes on its points (Section~\ref{bp-sec:poincare}), the scaled Poincar\'e map \(\Po\) and the Gram operators \(\Kc_s\) (Definition~\ref{bp-def:scaled}), the group \(\Rb\) and its representation \(\rB\) (Definition~\ref{bp-def:bessel-rep}), the product \(\deg\) of the degrees of the Bessel systems, the mass \(\mass\).  From Chapter~\ref{m1-chap}: the block identity (Theorem~\ref{m1-thm:blocks}), the sizes \(\Did\), \(\Dmain\) (Definition~\ref{m1-def:two-sizes}) and Problems~\ref{m1-pr:bessel-translate} and~\ref{m1-pr:near-one}.  From Chapter~\ref{m2-chap}: Problems~\ref{m2-pr:agree}, \ref{m2-pr:near-one-data}, \ref{m2-pr:gl2-cells} and~\ref{m2-pr:gl3-cells}.  From Chapter~\ref{m8-chap}: Corollary~\ref{m8-cor:strip-data}.  From Chapter~\ref{rl-chap}: Hilbert--Schmidt norms \(\lVert L\rVert^2 = \tr L^*L\), near isometries, Problem~\ref{rl-pr:near-isom} and Theorem~\ref{rl-thm:spread}.  From Chapter~\ref{dt-chap}: class sets, masses, forms and Weyl's formula~\eqref{dt-eq:weyl} (Section~\ref{dt-sec:forms}).  From Chapter~\ref{c2-chap}: Corollary~\ref{c2-cor:equal}.
 
-We use the admissible data of Definition~\ref{da-def:data} with \(x\ggg 1\).  A quantity is fixed if it depends only on \(q_0\) and \(d\) and on any additional parameters declared fixed in a statement.  We write \(A \ll B\) or \(A = O(B)\) if \(\lvert A\rvert \le c\lvert B\rvert\) for a fixed \(c>0\), \(A\asymp B\) if \(A\ll B\) and \(B\ll A\), and \(x\ggg 1\) if \(x\) is sufficiently large in terms of the fixed parameters.
+We use the asymptotic conventions of Chapter~\ref{da-chap}.  For estimates with the data, assume \(x\ggg1\) along an admissible family with admissible fillings (Section~\ref{bp-sec:gram}).
 
 \medskip
 Theorem~B (Chapter~\ref{bp-chap}) is deduced from three estimates for the scaled Poincar\'e map: a second moment over \(\Gb\), the near isometry of \(e_0\Po\), and an upper bound for \(d_T\).  This sheet proves the last two from Chapters~\ref{m1-chap} and~\ref{m2-chap} and from equal multiplicities.  Why does cutting \(\Po\) down to the good forms lose so little, and why is the target no larger than \(\#\Gb\cdot\deg\cdot\mass\)?  The first answer is a trace against the Bessel representation, small because the conjugacy average of \(\psi_{\Uc}\) is small; the second is a count of classes on the definite space \(W_m\), where the level is free.
@@ -180,12 +180,7 @@ Recall from Chapter~\ref{rl-chap} that \(L\colon\mathcal X\to\mathcal Y\) is a n
 If \(L\) is a near isometry with error \(\varepsilon\), \(p\) is an orthogonal projection and \(\lVert(1-p)L\rVert^2\le\varepsilon'\dim\mathcal X\), then \(pL\) is a near isometry with error \(\varepsilon+\varepsilon'\).
 \end{problem}
 
-\paragraph{The bad shares.}  For the idempotents of Section~\ref{sec:shares}, write \(\varepsilon'=(1+q_2+2r)/p_i\).  Recall \(q_2\le(q_0d)^{32\log x+6}\), \(r\le3x^5\), and \((10^6\log x)^6\le\log b\le x^{1/100}\) from Section~\ref{da-sec:field} and Definition~\ref{da-def:data}, and \(f\asymp x^{11}\log x\) from Problem~\ref{da-pr:T}.  The factor \(f(1+q_2+2r)\) is polynomially bounded in \(x\), while \(b\) exceeds every fixed power of \(x\).  Since \(p_i\ge b^{10}\), we have \(1<r<p_i\), \(\varepsilon'\le1\) and \(f\varepsilon'\ll b^{-9}\).  Also
-\[
- 2r(2r\log p_i+1)\cdot9\log b\ll x^{10+1/50},
- \qquad f\gg x^{11},
-\]
-so \(\eta^f\le b^{-9}\).  By Problem~\ref{pr:bernoulli}, \((1-g_i)(1)\ll b^{-9}\) and hence \((1-g_i)(1)\le b^{-8}/2\).
+\paragraph{The bad shares.}  Write \(\varepsilon'=(1+q_2+2r)/p_i\).  By Problem~\ref{da-pr:chain}, \(f(1+q_2+2r)=o(b)\), since \(s=O(\log x)\) and \(f\asymp x^{11}\log x\) (Problem~\ref{da-pr:T}).  Thus \(1<r<p_i\), \(\varepsilon'\le1\) and \(f\varepsilon'=o(b^{-8})\) since \(p_i\ge b^{10}\).  Also \(2r(2r\log p_i+1)L=o(f)\) by \(r^2L^2=o(f)\) (Problems~\ref{da-pr:chain} and~\ref{da-pr:T}), so \(\eta^f=o(b^{-8})\).  Problem~\ref{pr:bernoulli} gives \((1-g_i)(1)\le b^{-8}/2\) for \(x\ggg1\).
 
 For central idempotents \(g_0 \in \C[\Gb_0]\), \(g_1 \in \C[\Gb_1]\), the element \(g_0 \otimes g_1 \in \C[\Gb]\) has coefficient \(g_0(s_0)g_1(s_1)\) at \((s_0, s_1)\), and \(\rho(g_0 \otimes g_1) = \rho(g_0)\rho(g_1)\), a product of two commuting orthogonal projections.  Problems~\ref{pr:central-proj}, \ref{pr:two-proj} and~\ref{pr:one-prime} bound the norm removed by this product.  The bound \(\lVert\Po{}^*\Po-1\rVert^2\le b^{-12}D_X\) of Problem~\ref{m2-pr:near-one-data} gives the near-isometry error \(b^{-6}\) before projection.
 
@@ -230,7 +225,7 @@ Hence \(\dim H(W_m) = \#\Gb\cdot\mass\cdot\deg\) and \(d_T \le \#\Gb\cdot\deg\cd
 Problems~\ref{pr:class-count} and~\ref{pr:count-toy}, with Corollary~\ref{c2-cor:equal} and the degree formula, prove the following.
 
 \begin{theorem}[the count]\label{thm:count}
-For all data, \(d_T \le \#\Gb\cdot\deg\cdot\mass\).
+For the data, \(d_T \le \#\Gb\cdot\deg\cdot\mass\).
 \end{theorem}
 
 By Theorem~\ref{m4-thm:second-moment}, the sum of \(\lVert\Kc_s\rVert^2\) over \(\Gb\) is at most \((1+O(b^{-6}))\Dmain\), where \(\Dmain=D_X^2/(\deg\cdot\mass)\) (Definition~\ref{m1-def:two-sizes}).  The relative excess is at most \(9b^{-4}\).

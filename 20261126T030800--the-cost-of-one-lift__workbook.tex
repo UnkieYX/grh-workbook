@@ -54,14 +54,14 @@
 
 \paragraph{Prerequisites.}
 From Chapter~\ref{sd-chap} we use heights of families (Section~\ref{sd-sec:heights}, Problem~\ref{sd-pr:height-mul}), and from Chapter~\ref{at-chap} we use sizes read at the trivial twist and valuations at a twist that depends on the prime.  We use the data of Chapter~\ref{da-chap}, the objects of Chapter~\ref{ob-chap} and the factorization of Chapter~\ref{dch-chap}.  We recall the needed statements from Chapters~\ref{l1-chap}, \ref{l2-chap}, \ref{l3-chap} and~\ref{l5-chap}.
-A quantity is fixed if it depends only on \(q_0\) and \(d\) and on any additional parameters declared fixed in a statement.  We write \(A \ll B\) or \(A = O(B)\) if \(\lvert A\rvert \le c\lvert B\rvert\) for a fixed \(c>0\), \(A\asymp B\) if \(A\ll B\) and \(B\ll A\), and \(x\ggg 1\) if \(x\) is sufficiently large in terms of the fixed parameters.  We write \(A=o(B)\) if \(\lvert A\rvert\le \varepsilon\lvert B\rvert\) for every fixed \(\varepsilon>0\) once \(x\) is sufficiently large in terms of \(\varepsilon\) as well.
+We use the asymptotic conventions of Chapter~\ref{da-chap}.
 
 \medskip
 Chapter~\ref{dch-chap} factors the ratio of chain Gram determinants into single-lift ratios and a correction factor.  How large is the height of one inverse ratio when the twist varies with the prime \(\ell\) and the field isomorphism \(\iota\colon\C\to\bar{\Q}_\ell\) (Section~\ref{sd-sec:heights})?  The height bound supplies the single-lift term in the volume estimate of Problem~\ref{tc-pr:volume}.
 
 \section{The inputs}\label{sec:general}
 
-We use admissible data with \(x\ggg 1\) from Chapter~\ref{da-chap}.  Write \(L=\log b\) and \(B=faL^3/(mk)\) for the denominator budget (Definition~\ref{da-def:budget}).  Thus \(f\) is the number of infinite places, \(a=xb\), \(m\) is the number of lifts, \(r\) and \(k\) are the ranks, and \(\hdir\) is the direction amount.  From Chapter~\ref{ob-chap} we use twists and \(m\)-fold twists with modulus \(Q_\vartheta\) of norm \(\Nm Q_\vartheta\), the target dimension \(d_T\), the single lifts \(u_{\vartheta,j}\), and \(Z_j(\vartheta) = \det(u_{\vartheta^j,j}^*u_{\vartheta^j,j})\) for an \(m\)-fold twist \(\vartheta\) (Section~\ref{ob-sec:chain}).  Each \(\vartheta^j\), \(1\le j\le m\), has the same modulus as \(\vartheta\) and is a twist because all its residue characters at the modulus are nontrivial (Section~\ref{ob-sec:twists}).
+Work along an admissible family with \(x\ggg1\).  Write \(L=\log b\) and \(B=faL^3/(mk)\) for the denominator budget (Definition~\ref{da-def:budget}).  Thus \(f\) is the number of infinite places, \(a=xb\), \(m\) is the number of lifts, \(r\) and \(k\) are the ranks, and \(\hdir\) is the direction amount.  From Chapter~\ref{ob-chap} we use twists and \(m\)-fold twists with modulus \(Q_\vartheta\) of norm \(\Nm Q_\vartheta\), the target dimension \(d_T\), the single lifts \(u_{\vartheta,j}\), and \(Z_j(\vartheta) = \det(u_{\vartheta^j,j}^*u_{\vartheta^j,j})\) for an \(m\)-fold twist \(\vartheta\) (Section~\ref{ob-sec:chain}).  Each \(\vartheta^j\), \(1\le j\le m\), has the same modulus as \(\vartheta\) and is a twist because all its residue characters at the modulus are nontrivial (Section~\ref{ob-sec:twists}).
 
 For \(1 \le j \le m\), the Hecke value product \(\Hc_j(\vartheta)\) of lift \(j\) at a twist \(\vartheta\) is that of Definition~\ref{l1-def:hecke-product}.  Comparison operators \((\Upsilon_\vartheta)\), one operator on the target space of \(u_{\vartheta,j}\) for every twist \(\vartheta\), are defined in Definition~\ref{l1-def:comparison}, their compression determinants \(D_\vartheta\) in~\eqref{l1-eq:D}, and the statement that a real \(\mathrm{cl}(\ell)\) clears the projection at \((\iota, \vartheta, j)\) in Definition~\ref{l1-def:clears}.  By Problem~\ref{l1-pr:quotient}, for every \(m\)-fold twist \(\vartheta\),
 \[
@@ -98,8 +98,6 @@ The modulus power contributes height at most zero by Problem~\ref{dch-pr:norm-he
 The inverse Hecke product ratio \(\iota \mapsto \bigl(\Hc_j(\vartheta_\iota)/\Hc_j(1)\bigr)^{-1}\) has height at most \(10mx_1 + k(6B - \hdir)\).
 \end{problem}
 
-The data give \(m^2\le4x\), \(r\le2k\) and \(x_1\le b\) (Definition~\ref{da-def:data} and Problem~\ref{da-pr:m-big}).
-
 \begin{problem}\label{pr:budget}
 Show that the positive costs satisfy
 \[
@@ -132,7 +130,7 @@ has height at most \(-d_Tk\hdir + O(d_TkB)\) and in particular at most \(d_Tk(BL
 \begin{description}
 \item[\ref{pr:delta-height}] Apply Problem~\ref{sd-pr:height-easy}(a) to \(D_{\vartheta_\iota}\) with the clearing bounds of clause~(iii) of Definition~\ref{l5-def:regular}, and (b) to the constant \(D_1^{-1}\).
 \item[\ref{pr:hecke-height}] Use Theorem~\ref{l5-thm:main-pair} for the \(k/2\) main pairs and Definition~\ref{l5-def:small-ratios}(ii) for the \(5m\) ramified pairs in Problem~\ref{l3-pr:hecke-product}.
-\item[\ref{pr:budget}] Divide by \(kB\) and use \(a=xb\).
+\item[\ref{pr:budget}] Divide by \(kB=faL^3/m\).  Use \(m^2\ll x\), \(r\asymp k\) and \(a=xb\), with \(x_1=o(b)\) and \(L\to\infty\) by Problem~\ref{da-pr:chain}.
 \item[\ref{pr:negative}] Compare \(mkBL\) with \(mk\hdir\) using Problem~\ref{da-pr:main}.
 \end{description}
 

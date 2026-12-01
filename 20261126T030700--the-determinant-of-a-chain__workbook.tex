@@ -52,10 +52,10 @@
 \paragraph{Prerequisites.}
 Linear algebra over \(\C\): adjoints and determinants.  From Chapter~\ref{tn-chap}: the real Gaussian moments \(c_a\) of Section~\ref{tn-sec:smallest}, and Problems~\ref{tn-pr:ca}, \ref{tn-pr:U1U1} and~\ref{tn-pr:rallis}.  From Chapter~\ref{ob-chap}: the chosen places \(\mathcal M\), the spaces \(Y_j\), \(W_j\), \(V_j\), the principal and good forms \(H(V) \supseteq H_g(V)\) with the Petersson product (Definition~\ref{ob-def:petersson}), the target forms \(T = H_g(Y_0)\) of dimension \(d_T\), tame characters \(\xi\) with their sets \(Q_\xi\), twists and \(m\)-fold twists \(\vartheta\), the characters \(\mu_j^0\) of the lifts, the lower chain \(\Theta_\xi\), the single lifts \(\hat u_{\xi,j}\) and \(u_{\xi,j}\), the determinants \(Z(\vartheta)\), \(Z_j(\vartheta)\), and the partial Hecke values \(L^S(z,\nu)\) and critical pairs, with their ratios \(R_P(\vartheta, \epsilon)\) (Definition~\ref{ob-def:pair}).  The lift, determinant and height inputs are stated where used.  From Chapter~\ref{sd-chap}: heights of families (Problems~\ref{sd-pr:height-mul} and~\ref{sd-pr:height-easy}).  Chapter~\ref{cs-chap} explains why a chain of \(m\) maps is used; it is not needed for the problems.
 
-A quantity is fixed if it depends only on \(q_0\) and \(d\) and on any additional parameters declared fixed in a statement.  We write \(A \ll B\) or \(A = O(B)\) if \(\lvert A\rvert \le c\lvert B\rvert\) for a fixed \(c>0\), \(A\asymp B\) if \(A\ll B\) and \(B\ll A\), and \(x\ggg 1\) if \(x\) is sufficiently large in terms of the fixed parameters.  We write \(A=o(B)\) if \(\lvert A\rvert\le\varepsilon\lvert B\rvert\) for all sufficiently large \(x\) in terms of the fixed parameters and any fixed \(\varepsilon>0\).
+We use the asymptotic conventions of Chapter~\ref{da-chap}.
 
 \medskip
-For the lower chain and the single lifts, use admissible data of Chapter~\ref{da-chap} with \(x\ggg 1\).  Write \(m\) for the number of lifts, \(r\) for the rank of \(Y_0\), \(t=5r\), and \(x_1,b\) for the larger scales.
+For the lower chain and the single lifts, work along an admissible family with \(x\ggg1\).  Write \(m\) for the number of lifts, \(r\) for the rank of \(Y_0\), \(t=5r\), and \(x_1,b\) for the larger scales.
 
 How does the determinant \(Z(\vartheta)\) of the chain change with the
 \(m\)-fold twist \(\vartheta\)?  The Gram identity of the chain and the
@@ -255,7 +255,7 @@ The height bound \(m^2tx_1\) of Theorem~\ref{thm:small-ratios} is stated in \tex
 \subsection*{\S\ref{sec:aux}}
 \begin{description}
 \item[\ref{pr:count-ratios}] Count the pairs in each index set and use
-Problem~\ref{sd-pr:height-mul}.  Use \(m^2t\le60x^6\) and \(x_1^{10^6}\le b\) (Definition~\ref{da-def:data}).
+Problem~\ref{sd-pr:height-mul}.  Use \(m^2t=x^{O(1)}\) and Problem~\ref{da-pr:chain}.
 \item[\ref{pr:norm-height}] Take the \(\iota\)-absolute value of
 \(\bigl((\Nm Q_{\theta_\iota})^{-e/2}\bigr)^2\) and use
 Problem~\ref{sd-pr:height-easy}(a).

@@ -62,10 +62,10 @@
 
 \paragraph{Prerequisites.}
 Characters of finite abelian groups; \(\C_\ell\), \(\lvert\ell\rvert_\ell = 1/\ell\).  Chapter~\ref{sd-chap}, Section~\ref{sd-sec:heights}: isomorphisms \(\iota \mid \ell\), \(\lvert x\rvert_\iota := \lvert\iota(x)\rvert_\ell\), families and the height \(\mathrm{ht}\), Problems~\ref{sd-pr:height-mul} and~\ref{sd-pr:height-easy}, and the Fock norm of Problem~\ref{sd-pr:fock}.  Chapter~\ref{cg-chap}: congruence modules.  Chapter~\ref{da-chap}: the data, \(\sfin\), \(s_\infty\), \(\hdir\) and the budget \(B = U/(mk)\) (Definition~\ref{da-def:budget}).  Chapter~\ref{ob-chap}: twists, \(\mathcal M\), \(\chi_M\), \(\upsilon\), \(\cvac\), critical pairs \(P = (\nu, z)\) with their ratios \(R_P(\xi, \epsilon)\) (Definition~\ref{ob-def:pair}), and forms integral at \(\eta\) (Definition~\ref{ob-def:gauge}).  Chapter~\ref{dl-chap}: local prime sums.  Chapter~\ref{l1-chap}: false lifts and clearing.  Chapter~\ref{l3-chap}: rows \(\lambda_P\) (Definition~\ref{l3-def:row}), main pairs and empty rows (Definition~\ref{l3-def:main}), \(\phi_{P,\xi}\), \(\alg_P(\xi)\) (Definition~\ref{l3-def:alg}) and Theorem~\ref{l3-thm:pair}.  Chapter~\ref{l4-chap}: the twelve copies, Theorem~\ref{l4-thm:attained}.
-A quantity is fixed if it depends only on \(q_0\) and \(d\) and on any additional parameters declared fixed in a statement.  We write \(A \ll B\) or \(A = O(B)\) if \(\lvert A\rvert \le c\lvert B\rvert\) for a fixed \(c>0\), \(A\asymp B\) if \(A\ll B\) and \(B\ll A\), and \(x\ggg 1\) if \(x\) is sufficiently large in terms of the fixed parameters.  We write \(A=o(B)\) if \(\lvert A\rvert\le \varepsilon\lvert B\rvert\) for every fixed \(\varepsilon>0\) once \(x\) is sufficiently large in terms of \(\varepsilon\) as well.
+We use the asymptotic conventions of the Prerequisites of Chapter~\ref{da-chap}.
 
 \medskip
-We use admissible data with \(x\ggg 1\).  The cost of one lift (Chapter~\ref{col-chap}) uses a height bound for the inverse Hecke ratios of the pairs \(P = (\nu,z)\) main for \(j\).  The untwisted squared norm has a height bound.  The algebraic part \(\alg_P(\vartheta)\) is the conductor-normalized squared norm times the fixed factor \(\mathcal N d_P^2\) of Definition~\ref{l3-def:alg}, and is integral at \(\ell\nmid\Nm Q_\vartheta\).  How does the proof bound \(\lvert\lVert\phi_{P,\vartheta}\rVert^2\rvert_\iota\) from below?  It pairs \(\phi_{P,\vartheta}\) with test forms built from the sharp jet of Chapter~\ref{l4-chap} and an auxiliary Hecke ratio.
+We work along an admissible family with \(x\ggg 1\).  The cost of one lift (Chapter~\ref{col-chap}) uses a height bound for the inverse Hecke ratios of the pairs \(P = (\nu,z)\) main for \(j\).  The untwisted squared norm has a height bound.  The algebraic part \(\alg_P(\vartheta)\) is the conductor-normalized squared norm times the fixed factor \(\mathcal N d_P^2\) of Definition~\ref{l3-def:alg}, and is integral at \(\ell\nmid\Nm Q_\vartheta\).  How does the proof bound \(\lvert\lVert\phi_{P,\vartheta}\rVert^2\rvert_\iota\) from below?  It pairs \(\phi_{P,\vartheta}\) with test forms built from the sharp jet of Chapter~\ref{l4-chap} and an auxiliary Hecke ratio.
 
 \section{Two tests and a line}\label{sec:line}
 
@@ -148,7 +148,7 @@ Now the objects read from the proof.  In this sheet \(\Gm\) is the finite group 
 \[
   L_*^{\#\Gm} = \prod_{\psi \in \Gm}\alg_{P^{(4)}_\psi}(1)\,\alg_{P^{(2z-20)}_\psi}(1) .
 \]
-For a pair \(P_0\) with empty row, \(\alg_{P_0}(1)\) is positive (Chapter~\ref{l3-chap}).  The proof gives \(\log\lvert\sigma(\alg_{P_0}(1))\rvert \le O(x^{34})\) for every \(\sigma \in \Aut(\C)\).  Taking the \(\#\Gm\)-th root gives \(L_* \ne 0\) and \(\log\lvert\sigma(L_*)\rvert \le O(x^{34})\).  The classes of the finite adelic points of \(U(1)\) modulo the rational points and the principal level at the chosen places form a finite abelian group \(\Cl\), of order \(N_c\); every character of \(\Cl\) has the form \(g \mapsto \psi(g)\) for some \(\psi \in \Gm\).  Fix representatives \(g_c\) of the classes \(c \in \Cl\).
+For a pair \(P_0\) with empty row, \(\alg_{P_0}(1)\) is positive (Chapter~\ref{l3-chap}).  The proof bounds \(\log\lvert\sigma(\alg_{P_0}(1))\rvert\) above by a fixed power of \(x\) for every \(\sigma \in \Aut(\C)\).  Taking the \(\#\Gm\)-th root gives \(L_* \ne 0\) and a polynomial upper bound for \(\log\lvert\sigma(L_*)\rvert\).  The classes of the finite adelic points of \(U(1)\) modulo the rational points and the principal level at the chosen places form a finite abelian group \(\Cl\), of order \(N_c\); every character of \(\Cl\) has the form \(g \mapsto \psi(g)\) for some \(\psi \in \Gm\).  Fix representatives \(g_c\) of the classes \(c \in \Cl\).
 
 The exact pairing.  Let \(P\) be main for \(j\), \(P'\) a critical pair with empty row of rank four, \(\ell\) a prime, \(\eta\colon\C\to\C_\ell\) a ring homomorphism and \(\vartheta\) a twist with \(\ell \nmid \Nm Q_\vartheta\).  Let \(\hb\) and \(y_0\) be given by Theorem~\ref{l4-thm:attained} for \(\lambda = \lambda_P\), \((\ell, \eta)\) and the modulus \((\pi_M)\).  Write \(\nu_{P'}\) for the character of \(P'\) and put \(\chi_0 := (\nu_P/\nu_{P'})\,\upsilon^{z-2}\).  Let \(\mathrm{kn}(g)\) be the scalar theta kernel on the twelve-block, with characters \(1\) and \(\chi_0\), polynomial \(X^\hb\) and the indicator of \(y_0\), evaluated at the point of \(U(1)\) with finite part \(g\) and trivial archimedean part, and at the identity of \(U(12)\).  There is a number \(c_{\mathrm{kn}} \ne 0\) such that \(c_{\mathrm{kn}}\,\mathrm{kn}(1) = \cvac^{12}\catt^{-1}\prod_\tau\lambda_P(\tau)!\cdot[z^\hb]\Jet_{y_0}\), so that \(\lvert\eta(c_{\mathrm{kn}}\,\mathrm{kn}(1))\rvert \ge \ell^{-\stot\ell}\); and for every \(\psi \in \Gm\), every factorization \(\psi = \psi_3\psi_1\) in \(\Gm\) and every finite adelic point \(g_0\) of \(U(1)\) there is a test form \(\Xi\) for \(\ell\) for \(P\) and \(\vartheta\) with
 \[
@@ -160,7 +160,7 @@ The exact pairing.  Let \(P\) be main for \(j\), \(P'\) a critical pair with emp
 where \(\alg_{\psi_3,\psi_1} := \alg_{P^{(4)}_{\psi_3}}(1)\,\alg_{P^{(2z-20)}_{\psi_1}}(1)\).  Here \(\Xi\) is a class sum, against the lift of \(P'\) at \(\vartheta\) and the untwisted lifts of the two auxiliary pairs, of a point form with the integer vector above.  We take the pointwise kernel identity as an input and sum it over translated classes.  The point fixes the integer vector on the first block, so its transported coordinates are integral in the gauge of Definition~\ref{ob-def:gauge} at every embedding.  The vanishing identity \tl{stdClassSum\_period\_eq\_zero} gives orthogonality of the innermost class sum to false lifts, and the two outer class sums preserve both conditions.
 
 \begin{problem}\label{pr:test-pairing}
-Let \(P\) be main for \(j\) and \(P'\) a critical pair with empty row of rank four.  Write \(\ctest := \catt\,\alg_{P'}(1)\,L_*\).  Then \(\ctest \ne 0\) and \(\log\lvert\sigma(\ctest)\rvert \le fmb/k + O(x^{34})\) for every \(\sigma\in\Aut(\C)\).  For every prime \(\ell\), every ring homomorphism \(\eta\colon\C\to\C_\ell\) and every twist \(\vartheta\) with \(\ell\nmid\Nm Q_\vartheta\) there is a test form \(\Xi\) for \(\ell\) for \(P\) and \(\vartheta\) with
+Let \(P\) be main for \(j\) and \(P'\) a critical pair with empty row of rank four.  Write \(\ctest := \catt\,\alg_{P'}(1)\,L_*\).  Then \(\ctest \ne 0\) and \(\log\lvert\sigma(\ctest)\rvert \le fmb/k + O(x^c)\) for some fixed \(c\) and every \(\sigma\in\Aut(\C)\).  For every prime \(\ell\), every ring homomorphism \(\eta\colon\C\to\C_\ell\) and every twist \(\vartheta\) with \(\ell\nmid\Nm Q_\vartheta\) there is a test form \(\Xi\) for \(\ell\) for \(P\) and \(\vartheta\) with
 \begin{equation}\label{eq:test-pairing}
   \lvert\eta(\ctest\,R_{P'}(\vartheta))\rvert\cdot\ell^{-\stot\ell} \le \lvert\eta\langle\Xi, \phi_{P,\vartheta}\rangle\rvert .
 \end{equation}
@@ -179,10 +179,10 @@ For every finite set \(P_0\) of primes,
 \]
 \end{problem}
 
-The budget is \(B=fxb(\log b)^3/(mk)\), with \(m^2\le4x\), \(k\le3x^5\) and \(x_1^{10^6}\le b\) (Definitions~\ref{da-def:budget} and~\ref{da-def:data}).
+The budget is \(B=fxb(\log b)^3/(mk)\) (Definition~\ref{da-def:budget}).
 
 \begin{problem}\label{pr:sizes}
-For the data, \(fmb/k + x^{34} + x_1 = o(B)\).
+For every fixed \(c\), \(fmb/k + x^c + x_1 = o(B)\).
 \end{problem}
 
 Write \(\bar\iota=\iota\circ(\text{complex conjugation})\), so \(\lvert\bar u\rvert_\iota=\lvert u\rvert_{\bar\iota}\) (Section~\ref{sd-sec:heights}).
@@ -244,7 +244,7 @@ The class sums preserve the test conditions by \tl{isTestForm\_trivialLiftClassS
 \subsection*{\S\ref{sec:height}}
 \begin{description}
 \item[\ref{pr:prime-sums}] Problems~\ref{dl-pr:part-at-p} and~\ref{da-pr:sfin}; all terms are nonnegative.
-\item[\ref{pr:sizes}] Compare each term with \(B\), using \(x_1\ge x^{10^6}\).
+\item[\ref{pr:sizes}] Use \(m^2\le 4x\), \(mk=o(x_1)\) and \(x_1^2=o(b)\) (Problem~\ref{da-pr:chain}).
 \item[\ref{pr:two-tests}] Keep the twist fixed.  Which two maps \(\C \to \C_\ell\) account for the two orders of the arguments of the inner product?
 \item[\ref{pr:multiplier}] Apply the line identity of Problem~\ref{pr:line} to the two tests.
 \item[\ref{pr:negative}] Use \(B\log b=o(\hdir)\) from Problem~\ref{col-pr:negative}.

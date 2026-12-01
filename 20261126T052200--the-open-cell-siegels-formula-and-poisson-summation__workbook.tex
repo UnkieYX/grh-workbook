@@ -63,7 +63,7 @@
 
 \paragraph{Prerequisites.}
 We use the data of Chapter~\ref{da-chap}.  From Chapter~\ref{bp-chap}: the hermitian space \(Y_0=\bigoplus_aEv_a\oplus X_0\oplus Ez\oplus\bigoplus_aEv'_a\) with \(h(z,z)=-N\), the unipotent group \(\Uc\) (Section~\ref{bp-sec:subgroup}), and the covolume \(\nu\) (Definition~\ref{bp-def:scaled}).  From Chapter~\ref{m1-chap}: the degrees \(d_\tau\) of Theorem~\ref{m1-thm:bessel-system}, \(\deg=\prod_\tau d_\tau\), and the sizes \(\Di\), \(\Dm=D_X^2/(\deg\cdot\mathrm{mass}_r)\) of Definition~\ref{m1-def:two-sizes}.  From Chapter~\ref{m2-chap}: the \emph{Bessel tuple} \((v_1,\dots,v_\varrho,z)\) and the leading minors \(\langle\gamma\rangle_j\) (Definition~\ref{m2-def:frame}), \(\disc\) (Definition~\ref{m2-def:disc}), links, open reductions, fixers and link second moments (Definitions~\ref{m2-def:link}, \ref{m2-def:open}, \ref{m2-def:fixer}, \ref{m2-def:moments}).  From Chapter~\ref{b1-chap}: Problem~\ref{b1-pr:coefficient}.  Fourier analysis on finite abelian groups.  Hermitian forms are linear in the first variable, and \(\lvert\cdot\rvert^2\) is the product with the complex conjugate.  In this sheet \(y\) is a vector, \(\omega\) is an isometry, \(\mathrm e(\cdot):=e^{2\pi\ii\,\cdot}\) on \(\R\), and \(K'\) is a level (not the field \(K\)).  In the finite examples \(p\) denotes a prime.
-A quantity is fixed if it depends only on \(q_0\) and \(d\) and on any additional parameters declared fixed in a statement.  We write \(A \ll B\) or \(A = O(B)\) if \(\lvert A\rvert \le c\lvert B\rvert\) for a fixed \(c>0\), \(A\asymp B\) if \(A\ll B\) and \(B\ll A\), and \(x\ggg 1\) if \(x\) is sufficiently large in terms of the fixed parameters.
+We use the asymptotic conventions of Chapter~\ref{da-chap}.  For estimates with the data, assume \(x\ggg1\) along an admissible family with admissible fillings (Section~\ref{bp-sec:gram}).
 
 \medskip
 How much of the link second moment comes from terms with \(\disc\ne0\) over open reductions in a given fixer?  We describe the terms above an open reduction, then use Siegel's formula to sum over classes and vectors of a prescribed norm.  Poisson summation separates the integral from the nonzero frequencies.
@@ -220,11 +220,11 @@ Write \(Y:=b^{-6k\#\Dc}\Dm\nu^2\).  The matching of the constants in the proof g
  Cc_{\mathrm{bot}}\le (1+b^{-9})^2(1+b^{-6})Y,
  \qquad 2(\varrho+1)C c_{\mathrm{wt}}c_{\mathrm{fr}}\le b^{-10}Y .
 \]
-The first bound uses \((1+b^{-10})^f\le 1+b^{-9}\), since \(f\le b/1000\).  For the second, the decay input gives \(C c_{\mathrm{dec}}\le b^{n^9f}d_B\Di\,\nu^2\) with \(d_B\le b^{2kf}\).  Since \(2n c_{\mathrm{wt}}c_{\mathrm{fr}}\le b^{2403n^9f}c_{\mathrm{dec}}\), use
+The first bound uses \((1+b^{-10})^f=1+o(b^{-9})\) since \(f=o(b)\) (Problems~\ref{da-pr:chain} and~\ref{da-pr:T}).  For the second, the decay input gives \(C c_{\mathrm{dec}}\le b^{n^9f}d_B\Di\,\nu^2\) with \(d_B\le b^{2kf}\).  Since \(2n c_{\mathrm{wt}}c_{\mathrm{fr}}\le b^{2403n^9f}c_{\mathrm{dec}}\), use
 \[
   2404n^9f+2kf+10+6k\#\Dc\le 11kf
 \]
-from \(512000n^9\le k\) and \(\#\Dc\le f\), then \(b^{11kf}\Di\le\Dm\) following Definition~\ref{m1-def:two-sizes}.
+from \(512000n^9\le k\) (since \(n^9=o(k)\) by Problem~\ref{da-pr:m-big}) and \(\#\Dc\le f\), then \(b^{11kf}\Di\le\Dm\) following Definition~\ref{m1-def:two-sizes}.
 
 \begin{problem}\label{pr:induction}
 Under Theorem~\ref{thm:sieve}, show that \(\Sigma_i/P_i\le c_{\mathrm{bot}}+2i c_{\mathrm{wt}}c_{\mathrm{fr}}\) for \(0\le i\le\varrho+1\).
