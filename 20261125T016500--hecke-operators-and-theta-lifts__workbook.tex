@@ -52,10 +52,10 @@ How does one move from a lattice to the other lattices of its genus?  Kneser's a
 
 Let \(L\) be a positive definite even unimodular lattice of positive rank \(n = 2k\), with \(8 \mid n\), and let \(p\) be a prime.  A \emph{\(p\)-neighbour} of \(L\) is an even unimodular lattice \(M \subset L \otimes \Q\) with \([L : L \cap M] = [M : L \cap M] = p\).  Let \(\Nb_p(L)\) be the set of \(p\)-neighbours.
 
-Write \(Q(x)=x\cdot x/2\) on \(L\).  Its reduction on \(L/pL\) has polar form \(x\cdot y\bmod p\), including at \(p=2\).  Section~\ref{sw-sec:densities} recalls that this quadratic space is split at every prime.
+The reduction of \(x\cdot x/2\) to \(L/pL\) is a quadratic form with polar form \(x\cdot y\bmod p\), including at \(p=2\).  Section~\ref{sw-sec:densities} recalls that this quadratic space is split at every prime.  For \(v \in L \setminus pL\) with \(v\cdot v/2 \equiv 0 \pmod{p^2}\), write \(L_v := \{x \in L : x \cdot v \equiv 0 \pmod p\}\) and \(M_v := L_v + \Z\, v/p\).
 
 \begin{problem}\label{pr:nb-line}
-For \(v \in L \setminus pL\) with \(Q(v) \equiv 0 \pmod{p^2}\), let \(L_v := \{x \in L : x \cdot v \equiv 0 \pmod p\}\).  Then \(M_v := L_v + \Z\, v/p\) is a \(p\)-neighbour of \(L\), and \(M_v\) depends only on the line \(\F_p \bar v \subset L/pL\).  Every \(p\)-neighbour arises in this way, from exactly one isotropic line of \(L/pL\).
+Every isotropic line of \(L/pL\) is \(\F_p\bar v\) for such a \(v\), and \(\F_p \bar v\mapsto M_v\) is a well-defined bijection from the isotropic lines of \(L/pL\) to \(\Nb_p(L)\).
 \end{problem}
 
 In the split model \(\F_p^k \oplus \F_p^k\), there are \(p^{2k-1} + p^k - p^{k-1}\) pairs \((a,b)\) with \(a\cdot b = 0\), including \((0,0)\), by Problem~\ref{sw-pr:count-Fp}.
@@ -68,7 +68,7 @@ For every prime \(p\),
 For \(L=E_8\) and \(p=2,3,5\) this is \(135,1120,19656\), respectively.
 \end{problem}
 
-Since \(E_8\) is the only even unimodular lattice of rank \(8\), all its neighbours are copies of \(E_8\).  In each even unimodular genus considered here, the graph on isometry classes defined by \(p\)-neighbours is connected for every prime \(p\), by Kneser's theorem \cite{Kn}, \cite{CL}.
+In each even unimodular genus considered here, the graph on isometry classes defined by \(p\)-neighbours is connected for every prime \(p\), by Kneser's theorem \cite{Kn}, \cite{CL}.
 
 Let \(\Cl\) be the set of isometry classes in the genus of \(L\), and let \(\Gamma_L:=\mathrm{O}(L)\).  Define the \emph{neighbour operator} on functions \(\varphi \colon \Cl \to \C\) by \((T_p\varphi)(L) := \sum_{M \in \Nb_p(L)} \varphi(M)\), and call its matrix \(N_p(L, M) := \#\{M' \in \Nb_p(L) : M' \cong M\}\) the \emph{Brandt matrix} of the class set at \(p\).  Let \(\langle \varphi, \psi \rangle := \sum_{L \in \Cl} \varphi(L)\overline{\psi(L)}/\lvert\Gamma_L\rvert\), as in Chapter~\ref{dt-chap}.
 
@@ -111,17 +111,21 @@ For every prime \(p\),
 \(\displaystyle \sum_{M \in \Nb_p(L)} \theta_M = T_{p^2}\theta_L + \frac{p^{2k-2} - p}{p - 1}\,\theta_L\).
 \end{theorem}
 
+Since \(E_8\) is the only even unimodular lattice of rank \(8\), all its neighbours are copies of \(E_8\).  By Problem~\ref{sw-pr:E8}, \(r_{E_8}(j)=240\,\sigma_3(j)\) for \(j\ge1\).
+
 \begin{problem}\label{pr:eichler-check}
 For \(L=E_8\), the constant terms in Theorem~\ref{thm:eichler} give \(1120=757+363\) at \(p=3\) and \(135=73+62\) at \(p=2\).  At \(p=2\) the coefficients of \(q\) give \(135\cdot240=17520+62\cdot240\).
 \end{problem}
 
 Let \(\theta(\varphi) := \sum_{L \in \Cl} \varphi(L)\, \theta_L / \lvert\Gamma_L\rvert\) be the \emph{theta lift} of a function on the class set.  It is the analogue for these lattices of the lift of Chapter~\ref{dn-chap} to rank one in weight zero, with the vectors sorted by norm into a \(q\)-series instead of weighted by a Gaussian.
 
+On a Hecke eigenform of weight \(k\), \(T_{p^2}=T_p^2-p^{k-1}\).
+
 \begin{problem}\label{pr:commute}
 For every prime \(p\), the neighbour sum \(T_p\) satisfies \(\theta(T_p\varphi) = \bigl(T_{p^2} + \frac{p^{2k-2} - p}{p-1}\bigr)\theta(\varphi)\).  If \(\theta(\varphi) \ne 0\) and \(T_p\varphi = \mu\varphi\), and \(\theta(\varphi)\) has modular Hecke eigenvalue \(\lambda\) at \(p\), then \(\mu = \lambda^2 - p^{k-1} + (p^{2k-2} - p)/(p-1)\).
 \end{problem}
 
-In rank \(16\), \(\theta_{E_8 \perp E_8} = \theta_{D_{16}^+}\) by Problem~\ref{sw-pr:rank16} of Chapter~\ref{sw-chap}.
+In rank \(16\), \(\theta_{E_8 \perp E_8} = \theta_{D_{16}^+}\) by Problem~\ref{sw-pr:rank16} of Chapter~\ref{sw-chap}.  The space \(M_8(\mathrm{SL}_2(\Z))\) is spanned by \(E_4^2\), and \(T_2 E_4^2 = (1 + 2^7)E_4^2\).
 
 \begin{problem}\label{pr:kernel16}
 The eigenvector of Problem~\ref{pr:rank16} with eigenvalue \(1800\) lies in the kernel of \(\theta\).  For the constant function, Problem~\ref{pr:commute} gives \(129^2-2^7+(2^{14}-2)=32895\) at \(p=2\).
@@ -252,19 +256,17 @@ where \(h_l\) is the complete symmetric polynomial.
 
 \subsection*{\S\ref{sec:neighbours}}
 \begin{description}
-\item[\ref{pr:nb-line}] For the lifting step use \(Q(v+pw)\equiv Q(v)+p(v\cdot w)\bmod p^2\) and unimodularity.  Compare two such lifts of the same line.  For the converse consider \(v\in pM\setminus pL\).
-\item[\ref{pr:nb-count}] Remove the zero vector from the split-model count and divide by the number of generators of a line.
+\item[\ref{pr:nb-line}] For the lifting step use \((v+pw)\cdot(v+pw)/2\equiv v\cdot v/2+p(v\cdot w)\bmod p^2\) and unimodularity.  Compare two such lifts of the same line.  For the converse consider \(v\in pM\setminus pL\).
 \item[\ref{pr:nb-adjoint}] Count the orbits of pairs \((L,M)\) with \(M\in\Nb_p(L)\) under the rational orthogonal group of \(L\otimes\Q\), weighted by the inverse order of the stabilizer of the pair, in two ways.  The relation is symmetric because \(L \in \Nb_p(M)\).
 \item[\ref{pr:rank16}] The two orbits returning to the class of \(E_8\perp E_8\) have sizes \(270\) and \(14400\) \cite[Sect.~3.3.1]{CL}.  The row sums are \(32895\).  Use Problem~\ref{pr:nb-adjoint} for the second row.
 \end{description}
 
 \subsection*{\S\ref{sec:eichler}}
 \begin{description}
-\item[\ref{pr:count-in}] Count isotropic lines in \(\bar x^\perp\).  For isotropic \(\bar x\), split off a hyperbolic plane containing it and use \(\bar x^\perp/\F_p\bar x\).  For anisotropic \(\bar x\) and odd \(p\), count zeros of \(a\cdot b+cz^2\) with \(c\ne0\).  At \(p=2\) pair \(y\in\bar x^\perp\) with \(y+\bar x\) and compare their quadratic values.
+\item[\ref{pr:count-in}] Count isotropic lines in \(\bar x^\perp\).  For anisotropic \(\bar x\) at \(p=2\), consider translation by \(\bar x\).
 \item[\ref{pr:count-out}] Use the description of \(M_v\) in Problem~\ref{pr:nb-line}.  In the theta sum, separate \(x\in pL\), \(x\in L\setminus pL\), and \(x\notin L\).
-\item[\ref{pr:eichler-check}] Use \(\sigma_3(9)=757\), \(\sigma_3(4)=73\) and \(\theta_{E_8}=E_4\).
-\item[\ref{pr:commute}] Exchange the sums by Problem~\ref{pr:nb-adjoint}, then use Theorem~\ref{thm:eichler}.  On an eigenform, \(T_{p^2} = T_p^2 - p^{k-1}\).
-\item[\ref{pr:kernel16}] \(M_8(\mathrm{SL}_2(\Z))\) is spanned by \(E_4^2\), and \(T_2 E_4^2 = (1 + 2^7)E_4^2\).  The eigenvector is orthogonal to the constants.
+\item[\ref{pr:commute}] Exchange the sums by Problem~\ref{pr:nb-adjoint}, then use Theorem~\ref{thm:eichler}.
+\item[\ref{pr:kernel16}] The eigenvector is orthogonal to the constants.
 \end{description}
 
 \subsection*{\S\ref{sec:hermitian}}
