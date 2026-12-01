@@ -13,8 +13,6 @@
 \externaldocument[d2-]{20261126T050200--one-lift-at-a-small-non-split-prime__workbook}
 \externaldocument[c3-]{20261126T050600--the-exchange-identity__workbook}
 \externaldocument[col-]{20261126T030800--the-cost-of-one-lift__workbook}
-\externaldocument[l3-]{20261126T050900--hecke-values-as-norms-of-lifts__workbook}
-\externaldocument[l5-]{20261126T051100--test-forms-and-the-height-of-a-hecke-ratio__workbook}
 
 \newcounter{chap}
 \input{chapters}
@@ -66,9 +64,10 @@
 
 \paragraph{Prerequisites.}
 Chapter~\ref{ba-chap}: the least valuation \(\mu(n)\) on the lemniscate, Theorems~\ref{ba-thm:rate} and~\ref{ba-thm:katz} with the series \(y(z)\) and the ring \(\oo[[y]]\) of Section~\ref{ba-sec:general}, and Problems~\ref{ba-pr:monomial}, \ref{ba-pr:gamma-cases}, \ref{ba-pr:many-variables}, \ref{ba-pr:prime-sum-rate}, \ref{ba-pr:product} and~\ref{ba-pr:near-pairs}.  The moments \(t(a,w)\) of Section~\ref{st-sec:moments} and Theorem~\ref{ip-thm:main}.  The data (Definition~\ref{da-def:data}, the constant \(v_0\) of Section~\ref{da-sec:data}), the integral vacuum (Section~\ref{ob-sec:vacuum}), the local prime sums \(\sfp\), the numbers \(c_p\) and the sets \(I_p\) (Section~\ref{dl-sec:gain}), and the jet series of a datum with its scale \(\cjet\) (Definition~\ref{d2-def:jet-series}).  Lagrange's four-square theorem; the ultrametric inequality in \(\C_p\), whose valuation \(\val\) has \(\val(p) = 1\).
+A quantity is fixed if it depends only on \(q_0\) and \(d\) and on any additional parameters declared fixed in a statement.  We write \(A \ll B\) or \(A = O(B)\) if \(\lvert A\rvert \le c\lvert B\rvert\) for a fixed \(c>0\), \(A\asymp B\) if \(A\ll B\) and \(B\ll A\), and \(x\ggg 1\) if \(x\) is sufficiently large in terms of the fixed parameters.
 
 \medskip
-Chapter~\ref{col-chap} bounds the cost of one lift using the test forms of Chapter~\ref{l5-chap}.  At a prime \(p\) prime to the norm of the twist, a test form uses a Taylor coefficient on twelve copies of the variables; multiplied by \(\cvac^{12}\prod_\tau\lambda(\tau)!\) and divided by a normalizing scalar \(\catt\) independent of \(p\), it must have valuation at most the divisibility \(\stot\) predicted by the prime sum.  How can one normalization serve all primes, when the partners \([-p^e]\tau\) of a place (Chapter~\ref{da-chap}) lower the prediction?
+The bound for the cost of one lift (Chapter~\ref{col-chap}) uses test forms.  At a prime \(p\) prime to the norm of the twist, a test form uses a Taylor coefficient on twelve copies of the variables.  Multiplied by \(\cvac^{12}\prod_\tau\lambda(\tau)!\) and divided by a normalizing scalar \(\catt\) independent of \(p\), the coefficient must have valuation at most the divisibility predicted by the prime sum.  How can one normalization serve all primes, when the partners \([-p^e]\tau\) of a place (Chapter~\ref{da-chap}) lower the prediction?
 
 \section{One curve, one partner}\label{sec:lemniscate}
 
@@ -100,7 +99,7 @@ So a fixed theta function can miss.  For each \(p\) and \(\eta\) the proof choos
 
 \section{What the partners take away}\label{sec:partners}
 
-From now on we use the data (Definition~\ref{da-def:data}).  Fix a prime \(p\) and a ring homomorphism \(\eta\colon\C\to\C_p\).  Then \(c_p\), \(I_p\) and the local prime sum \(\sfp(y,\sigma) = c_p \sum_{e \in I_p} (y/p^e - \kappa([-p^e]\sigma))_+\) are those of Section~\ref{dl-sec:gain}.  Let \(\gamma_p := c_p\sum_{e \in I_p} p^{-e}\) (values in Problem~\ref{ba-pr:gamma-cases}).  The \emph{total local prime sum} is
+From now on we use admissible data with \(x\ggg 1\) (Definition~\ref{da-def:data}).  Fix a prime \(p\) and a ring homomorphism \(\eta\colon\C\to\C_p\).  Then \(c_p\), \(I_p\) and the local prime sum \(\sfp(y,\sigma) = c_p \sum_{e \in I_p} (y/p^e - \kappa([-p^e]\sigma))_+\) are those of Section~\ref{dl-sec:gain}.  Let \(\gamma_p := c_p\sum_{e \in I_p} p^{-e}\) (values in Problem~\ref{ba-pr:gamma-cases}).  The \emph{total local prime sum} is
 \begin{equation}\label{eq:stot}
   \stot := \sum_{\tau \in \Phi} \sfp(\kappa(\tau), \tau) .
 \end{equation}
@@ -116,12 +115,6 @@ At an inert prime the partners enter the theta function through couplings.  The 
 \]
 We read its Taylor series in \(\C_p\) through \(\eta\).  For linear forms \(\mu_i\) on \(\C_p^{\Phi}\) and integers \(c_i \ge 0\) (\(i\) in a finite set) put \(\thfr(z) := \prod_i \tth(\mu_i z)^{c_i}\), and at an inert prime let \(\Gamma_e := \sum_{\tau} z_\tau^{p^e} z_{[-p^e]\tau}\) be the coupling of each place with its partner for odd \(e\).
 
-\paragraph{Normal form.}  Let \(p\) be inert in \(K\), and let \((w_i,c_i)_i\) be a tight frame of length \(M\) with forms \(\mu_i\) (Definition~\ref{def:twelve} below), so that \(\thfr\) is formed with the frame's own integers \(c_i\).  The proof shows that there are \(\varpi \in \C_p\) with \(\val\varpi = 1/(p^2-1)\), integral \(\mathfrak l_{e,j}\) (\(e\) odd, \(j \ge 0\)) with \(\mathfrak l_{e,0}\) a unit, and an integral series \(W\) in the \(z_\tau\), such that
-\[
-  \thfr(\varpi z) = W(z) \exp\Bigl(\frac{\varpi^{p+1}}{p} \sum_{e\ \mathrm{odd}} \sum_{j \ge 0} \mathfrak l_{e,j}\, \Gamma_e^{\,p^j}\Bigr) .
-\]
-\emph{Status}: read from the proof.
-
 \begin{problem}\label{pr:coupled-pair}
 A two-variable model: \(K = \Q(\sqrt{-7})\), \(p = 13\), variables \(z_1, z_2\), \(\val\varpi = 1/168\) and \(\mathfrak l_{1,0}\) a unit.  Then \(13\) is inert in \(K\), \(\val(\varpi^{14}/13) = -11/12\), and the coefficient of \(z_1^{13}z_2\) in \((\varpi^{14}/13)\mathfrak l_{1,0}(z_1/\varpi)^{13}(z_2/\varpi)\) is \(\mathfrak l_{1,0}/13\), of valuation \(-1\); times \(13!\,1!\) it has valuation \(0\), whereas the rate of one variable in degree \(14\) is \(\gamma_{13}\cdot 14 = 13/12\).
 \end{problem}
@@ -131,6 +124,12 @@ A two-variable model: \(K = \Q(\sqrt{-7})\), \(p = 13\), variables \(z_1, z_2\),
 \begin{definition}\label{def:twelve}
 We define a \emph{tight frame} of length \(M\) to consist of elements \(w_i \in E\) and integers \(c_i \ge 0\), \(i\) in a finite set, with \(\sum_i c_i\,\tau'(w_i)\overline{\tau(w_i)} = M\delta_{\tau'\tau}\) for \(\tau, \tau' \in \Phi\), each \(w_i\) lying in the lattice \(\mathfrak a_0 := E \cap \alpha_0\hat\Oc_E\), \(\alpha_0\) the finite idele of the \emph{Weil data} fixed with \(E\) in the proof.  At \(\eta\) its forms are \(\mu_i(z) := \sum_{\tau\in\Phi}\eta\bigl(\cper\overline{\tau(w_i)}\bigr)z_\tau\), where \(\cper\) is the period factor of Definition~\ref{d2-def:jet-series} (not the \(\Omega\) of Chapter~\ref{da-chap}).  The \emph{twelve copies} are the variables \(z_{\tau,i}\), \(\tau \in \Phi\), \(1 \le i \le 12\), one coordinate of \(\Hom(E, E^{12})\) at each infinite place and each of the twelve basis vectors; a multi-index on them is written \(\hb = (h_{\tau,i})\), and \(n\) copies are the variables \(z_{\tau,i}\) with \(i \le n\).
 \end{definition}
+
+\paragraph{Normal form.}  Let \(p\) be inert in \(K\), and let \((w_i,c_i)_i\) be a tight frame of length \(M\) with forms \(\mu_i\).  The proof shows that there are \(\varpi \in \C_p\) with \(\val\varpi = 1/(p^2-1)\), integral \(\mathfrak l_{e,j}\) (\(e\) odd, \(j \ge 0\)) with \(\mathfrak l_{e,0}\) a unit, and an integral series \(W\) in the \(z_\tau\), such that
+\[
+  \thfr(\varpi z) = W(z) \exp\Bigl(\frac{\varpi^{p+1}}{p} \sum_{e\ \mathrm{odd}} \sum_{j \ge 0} \mathfrak l_{e,j}\, \Gamma_e^{\,p^j}\Bigr) .
+\]
+\emph{Status}: read from the proof.
 
 \paragraph{Tight frames.}  There is a tight frame of length \(M\) with \(c_i \ge 6fb\) for every frame index \(i\) such that for every prime \(p\) and every \(\eta\colon\C\to\C_p\) some form \(\mu_{i_0}\) has all its coefficients units.  \emph{Status}: read from the proof.  Fix one; write \(\oo\) for the valuation ring of \(\C_p\), and \(\oo[[y_{\mathrm{fr}}]]\) for the ring of series \(G\bigl((y(\mu_i z))_i\bigr)\), \(G\) a power series over \(\oo\) in one variable for each \(i\).
 
@@ -246,11 +245,12 @@ Write \(\catt := M^{12f}\,c_*\prod_\tau \Pi_\tau^2\).  If \(\lambda(\tau) \le \k
 \begin{problem}\label{pr:c-att}
 If \(\lambda(\tau) \le \kappa(\tau) + x^{42}\) for every \(\tau\), then for every \(\sigma \in \Aut(\C)\)
 \[
-  \log\lvert\sigma(\catt)\rvert \le 12f\log M + 2fu\log(2b + u) + 12v_0q_1^2 \le \frac{fmb}{k} .
+  \log\lvert\sigma(\catt)\rvert \le O(fb\log b/k) .
 \]
+Deduce \(\lvert\sigma(\catt)\rvert \le \exp(fmb/k)\).
 \end{problem}
 
-Apply Problem~\ref{pr:one-column} with the bound on twelve copies.  With \(\catt\) as above, Problem~\ref{pr:c-att} gives the size bound in the following theorem.
+Apply Problem~\ref{pr:one-column} with the twelve-copy bound.
 
 \begin{theorem}\label{thm:attained}
 Let \(\lambda\colon\Phi\to\N\) satisfy \(\kappa(\tau) \le \lambda(\tau) \le \kappa(\tau) + x^{42}\) for every \(\tau\).  There is \(\catt \in \C\), \(\catt \ne 0\), with \(\lvert\sigma(\catt)\rvert \le \exp(fmb/k)\) for every \(\sigma \in \Aut(\C)\), such that for every modulus \(\mathfrak m\) of \(E\) (Definition~\ref{c3-def:modulus}) with underlying ideal \((\pi_M)\), every prime \(p\), and every ring homomorphism \(\eta\colon\C\to\C_p\), there are a multi-index \(\hb = (h_{\tau,i})\) on the twelve copies with \(\sum_{i} h_{\tau,i} = \lambda(\tau)\) for every \(\tau\), and a class \(y_0 \in (\Oc_E/\mathfrak m)^{12}\), with
@@ -259,9 +259,9 @@ Let \(\lambda\colon\Phi\to\N\) satisfy \(\kappa(\tau) \le \lambda(\tau) \le \kap
 \]
 \end{theorem}
 
-For fixed \(\lambda\) the same multiplier \(\catt\) works for all the indicated \(\mathfrak m\), \(p\) and \(\eta\).  The witnesses \(\hb\) and \(y_0\) may depend on all three.  Chapter~\ref{l5-chap} applies the theorem with \(\lambda\) the row \(\lambda_P\) of a critical pair main for \(j\) (Definitions~\ref{l3-def:row} and~\ref{l3-def:main}), which satisfies the hypothesis by Problem~\ref{l3-pr:row-range}.
+For a given \(\lambda\) the same multiplier \(\catt\) works for all the indicated \(\mathfrak m\), \(p\) and \(\eta\).  The witnesses \(\hb\) and \(y_0\) may depend on all three.
 
-Taken as given: the normal form, the isotropic scalings, the tight frame, the six-copy span and coupling bounds, the twelve-copy bound, the vacuum bound, the theta realization of the product of series and~\eqref{eq:cell-coefficients}.  The next sheet needs Theorem~\ref{thm:attained} and \eqref{eq:stot}.
+Taken as given: the normal form, the isotropic scalings, the tight frame, the six-copy span and coupling bounds, the twelve-copy bound, the vacuum bound, the theta realization of the product of series and~\eqref{eq:cell-coefficients}.
 
 \begin{leanremark}
 \raggedright In the Lean proof \cite{GL} (\tl{BoundAttained.lean}), Theorem~\ref{thm:attained} is \tl{Data.exists\_rpow\_neg\_localPrimeSumTotal\_le\_norm\_coeff}, stated with norms, \(\Jet_{y_0}\) being \tl{twelveTaylor} of \tl{indicatorDatum} and \(\stot\) \tl{Data.localPrimeSumTotal}.  Definitions~\ref{def:lv}, \ref{def:near}, normal form, isotropic scalings, tight frame, span and coupling bounds, twelve copies, vacuum bound: \tl{CMLattice.LeastValLE}, \tl{Data.IsNearPair}, \tl{Data.exists\_hasNormalForm\_resolutionForms}, \tl{CMLattice.expSubst\_sub\_rescale\_mem}, \tl{Data.exists\_isTightFrame}, \tl{Data.leastValLE\_six\_zero\_of\_inert}, \tl{CMLattice.leastValLE\_partnerDegree\_of\_isCouplingFamily}, \tl{Data.leastValLE\_twelve}, \tl{Parameters.norm\_ringEquiv\_intVacuum\_le}.  The theta realization is \tl{Data.exists\_integral\_isThetaFunction\_twelveTaylor\_eq}.  The Fourier expansion used in~\eqref{eq:cell-coefficients} is \tl{Space.exists\_fourier\_coefficients}, applied in \tl{Data.exists\_norm\_le\_norm\_indicatorDatum}.  The valuation bound of Problem~\ref{pr:one-column} is given by \tl{Data.exists\_le\_norm\_coeff\_indicatorDatum}; it and Theorem~\ref{thm:attained} are stated for every modulus with underlying ideal \((\pi_M)\).  In the theorem this quantifier follows the choice of \(\catt\) and precedes the choice of \(p\) and \(\eta\).
@@ -299,7 +299,7 @@ Taken as given: the normal form, the isotropic scalings, the tight frame, the si
 \begin{description}
 \item[\ref{pr:monomial-witness}] As in Problem~\ref{ba-pr:monomial}: truncate, and use the ultrametric inequality.
 \item[\ref{pr:one-column}] For the integrality in~\eqref{eq:cell-coefficients}, evaluate the unnormalized Fourier projection onto the vacuum line at the coordinate defining \(c_*\), then expand the vacuum translates into cells.  Both sums have root-of-unity coefficients.  Use Problem~\ref{pr:monomial-witness} to choose the coefficient on the left, and take the minimum valuation on the right.
-\item[\ref{pr:c-att}] Bound each factor of \(\Pi_\tau\) by \(2b + u\), and \(\lvert\sigma(c_*)\rvert\) by the bound stated before Problem~\ref{pr:one-column}; for the last inequality use \(M \le b^{22}\), \(k \le r\) and the size conditions of Definition~\ref{da-def:data}.
+\item[\ref{pr:c-att}] Take logarithms in the formula for \(\catt\) and use the scale inequalities of Definition~\ref{da-def:data}.
 \end{description}
 
 \begin{thebibliography}{GL}
