@@ -142,14 +142,32 @@ Show that some inertia element at a place dividing \(M\) prime to \(\ell\) acts 
 
 At \(w\mid\ell\) choose a local datum \(e\) identifying the fixed decomposition group \(G_w\) with \(G_K\), where \(K=e(E_w)\).  Put \(P=\operatorname{Frac}\Oc\), \(V=L\otimes_{\Oc}P\), and \(\mathcal Z_w=Z_f(L|_{G_w})\) as in Definition~\ref{bk-def:Zf}.  Write \(h^-_\sigma\) for the number of negative entries of \(\mathrm{HT}_\sigma\), counted with multiplicity.  By the Tate--Sen theorem, for every finite \(F/\Q_\ell\), the \(G_F\)-invariants of \(\C_\ell(j)\) are \(F\) for \(j=0\) and zero otherwise \cite[Thm.~2.2.7]{BC}.
 
-\begin{problem}\label{pr:rank}
-Let \(n^-\) count the negative jumps after forgetting the \(P\)-action on \(V\).  Show that
+\begin{problem}\label{pr:local-periods}
+Show that \(L\), regarded as a \(\Z_\ell\)-lattice, is potentially crystalline over \(K\) and that \(\mathcal Z_w\) is stable under \(\Oc\).
+\end{problem}
+
+The underlying lattice is therefore Hodge--Tate (Definition~\ref{bk-def:jump} and the statement following it).  Choose a finite Galois extension \(D/\Q_\ell\) containing \(K\) and \(P\).  For \(\tau:P\hookrightarrow D\), write \(b_\tau\) for the number of negative jumps of \(\C_\ell\otimes_{P,\tau} V\) on \(G_D\), and write \(n^-\) for the number after forgetting the \(P\)-action on \(V\).
+
+\begin{problem}\label{pr:coefficient-jumps}
+Show that \(n^-=\sum_\tau b_\tau\).  For \(g\in\operatorname{Gal}(D/\Q_\ell)\), use a lift to \(G_{\Q_\ell}\) and the semilinear maps of Section~\ref{bk-sec:limits} to identify \(b_{g|_P}\) with \(h^-_{\iota^{-1}g^{-1}e|_E}\).
+\end{problem}
+
+\begin{problem}\label{pr:count-labels}
+As \(g\) ranges over \(\operatorname{Gal}(D/\Q_\ell)\), each \(\tau\) occurs \([D:P]\) times as \(g|_P\), and each \(\sigma:E\hookrightarrow\C\) inducing \(w\) through \(\iota\) occurs \([D:K]\) times as \(\iota^{-1}g^{-1}e|_E\).  Deduce
 \[
-  [K:\Q_\ell]n^-=[P:\Q_\ell]\sum_{\sigma\mapsto w}h^-_\sigma,
-  \qquad
-  \rk_{\Oc}\mathcal Z_w=r'+\sum_{\sigma\mapsto w}h^-_\sigma ,
+  [K:\Q_\ell]n^-=[P:\Q_\ell]\sum_{\sigma\mapsto w}h^-_\sigma .
 \]
-where \(\sigma:E\hookrightarrow\C\) induces \(w\) through \(\iota\).  Deduce that \(\sum_{w\mid\ell}(\rk_{\Oc}\mathcal Z_w-r')\le fr'\).  With \(\mathcal Z_w\) as the modules of local cocycles, check the conditions of Definition~\ref{w2-def:selmer-datum} for \(L\).
+\end{problem}
+
+\begin{problem}\label{pr:local-cocycle-rank}
+Apply Theorem~\ref{bk-thm:rank} over \(K\) to deduce
+\[
+  \rk_{\Oc}\mathcal Z_w=r'+\sum_{\sigma\mapsto w}h^-_\sigma .
+\]
+\end{problem}
+
+\begin{problem}\label{pr:rank}
+Show that \(\sum_{w\mid\ell}(\rk_{\Oc}\mathcal Z_w-r')\le fr'\).  With \(\mathcal Z_w\) as the modules of local cocycles, check the conditions of Definition~\ref{w2-def:selmer-datum} for \(L\).
 \end{problem}
 
 Problems~\ref{pr:global-budget}--\ref{pr:rank} applied to these lattices give the following.
@@ -170,8 +188,18 @@ For a finite family of main-summand-like representations, choose one coefficient
 
 The character for \(Q\) supplied by Theorem~\ref{tw-thm:small} comes with a character \(\chi_0\) of the finite ideles (Definition~\ref{w2-def:chi}).
 
+Fix an admissible \(Q\) for \(\Sigma_0\) and a character \(\chi\) for \(Q\) with witness \(\chi_0\).  On a norm-one idele \(u\) with finite part \(u_f\), put \(\vartheta(u)=\iota^{-1}(\chi_0(u_f)^{-1})\).
+
+\begin{problem}\label{pr:tame-class-character}
+Show that \(\vartheta\) factors through the finite group \(\mathrm{Cl}_Q\) of Section~\ref{w2-sec:systems} and is a continuous unitary character trivial on the norm-one principal ideles.
+\end{problem}
+
+\begin{problem}\label{pr:tame-residues}
+For \(w\in Q\) and \(a\in k_w^\times\), evaluate \(\iota^{-1}\circ\chi_0^{-1}\) on the finite idele of a local unit lifting \(a\) at \(w\) and \(1\) elsewhere.  Show that this defines a character \(\psi_w\) of \(k_w^\times\), and that \(\vartheta(u)=\prod_{w\in Q}\psi_w(u_w\bmod w)\) for every norm-one \(u\) with integral finite part.
+\end{problem}
+
 \begin{problem}\label{pr:tame-avatar}
-Let \(Q\) be admissible for \(\Sigma_0\), and let \(\chi\) be a character for \(Q\) with witness \(\chi_0\).  On a norm-one idele \(u\) with finite part \(u_f\), put \(\vartheta(u)=\iota^{-1}(\chi_0(u_f)^{-1})\).  Construct residue characters supported on \(Q\) making \(\vartheta\) a weight-zero tame character of modulus \(Q\) (Section~\ref{ob-sec:twists}).  Show that its inverse avatar is \(\chi\).
+Extend the tame part by \(\psi_w=1\) for \(w\notin Q\).  Show that \(\vartheta\) is a weight-zero tame character of modulus \(Q\) in Section~\ref{ob-sec:twists}, with inverse avatar \(\chi\).
 \end{problem}
 
 \begin{problem}\label{pr:crystalline-base-change}
@@ -216,11 +244,23 @@ See also \nolinkurl{exists_stickelbergerSystem_ellVal_ratio_le}.
 \item[\ref{pr:glob}] Use the matrix units and the additivity of length.
 \item[\ref{pr:global-budget}] Test the scalar identity against \(L(h)\) in the trace pairing.
 \item[\ref{pr:scalar}] Use clause~(f) and the cyclotomic character on inertia away from \(\ell\).
-\item[\ref{pr:rank}] Take \(D/\Q_\ell\) finite Galois containing \(K,P\).  Over \(G_D\) the space \(\C_\ell\otimes_{\Q_\ell}V\) splits into stable factors \(\C_\ell\otimes_{P,\tau}V\) indexed by embeddings \(\tau:P\hookrightarrow D\).  By the Tate--Sen theorem, the \(\overline{\Q}_\ell\)-dimension of the \(\C_\ell\)-linear maps to \(\C_\ell(-u)\) equivariant on some open subgroup counts copies of that twist.  For \(g\in\operatorname{Gal}(D/\Q_\ell)\), lift \(g\) to \(G_{\Q_\ell}\).  On the factor for \(\tau=g|_P\), the maps give the semilinear functionals of Section~\ref{bk-sec:limits}.  Intersect the open subgroups for a basis, then shrink again to fix the images of the algebraic coefficients of a given vector.  In this count each \(\tau\) occurs \([D:P]\) times and each label \(\iota^{-1}g^{-1}e|_E\) from clause~(b) of Definition~\ref{dp-def:main-summand-like} occurs \([D:K]\) times.
+\item[\ref{pr:local-periods}] Retract \(\overline{\Q}_\ell\to P\) \(P\)-linearly on the coefficient factor of the periods and multiply cocycle witnesses by \(\Oc\).
 
-Apply Theorem~\ref{bk-thm:rank} over \(K\).  Potential crystallinity descends from the algebraic coefficient field by applying a \(P\)-linear retraction \(\overline{\Q}_\ell\to P\) to the coefficient factor in the period spanning condition.  Multiplying a cocycle witness on its lattice factor gives \(\Oc\)-stability, and the underlying \(\Z_\ell\)-rank is \([P:\Q_\ell]\) times the \(\Oc\)-rank.  For the final bound, pair conjugate embeddings using clause~(c) and Definition~\ref{dp-def:jumps}.
+\item[\ref{pr:coefficient-jumps}] Split the coefficient factors over \(G_D\), intersect the open subgroups for a \(P\)-basis, then shrink for the algebraic coefficients of each vector.
+
+\item[\ref{pr:count-labels}] Restrict \(g\) to \(P\) and \(g^{-1}\) to the completion \(K\) of \(e(E)\).
+
+\item[\ref{pr:local-cocycle-rank}] Restriction of scalars multiplies the rank of a finite free \(\Oc\)-module by \([P:\Q_\ell]\).
+
+\item[\ref{pr:rank}] Pair conjugate embeddings in Definition~\ref{dp-def:jumps} and use \(1\otimes y\) as the witness for the coboundary of \(y\).
+
 \item[\ref{pr:torsion}] Take unramified extensions of a ring large enough for the finite family.
-\item[\ref{pr:tame-avatar}] On norm-one finite ideles \(\chi_0\) factors through the finite group \(\mathrm{Cl}_Q\) of Section~\ref{w2-sec:systems}, with open kernel, so \(\vartheta\) is locally constant with values in roots of unity.  At \(w\in Q\), evaluate \(\iota^{-1}\circ\chi_0^{-1}\) on an idele supported at \(w\) lifting a residue unit.  Two lifts differ by a principal local unit.  For integral \(u_f\), divide by one such lift at each \(w\in Q\) and use Definition~\ref{w2-def:chi}.  Compare the two characters on the dense Artin image using Definition~\ref{dp-def:aux-twist}.
+\item[\ref{pr:tame-class-character}] Compare the open subgroup of integral ideles congruent to \(1\) on \(Q\) with the kernel of \(\chi_0\).
+
+\item[\ref{pr:tame-residues}] Divide \(u_f\) by the chosen lifts and apply the kernel condition of Definition~\ref{w2-def:chi}.
+
+\item[\ref{pr:tame-avatar}] Use admissibility for the modulus and compare the two continuous characters on the dense Artin image.
+
 \item[\ref{pr:crystalline-base-change}] In an \(\Oc\)-basis of \(\Oc'\), apply Definition~\ref{bk-def:Zf} to each coordinate of the cocycle and of its witness in \(B_{\max}\otimes_{\Z_\ell} L'\).
 \item[\ref{pr:assemble}] Use Problem~\ref{pr:tame-avatar}.  For the local conditions use the Artin formula on local units and on ideles supported above \(\ell\).  Use \(r'\le r\) in Theorem~\ref{thm:datum}.
 \item[\ref{pr:twisting}] Use the implication of Problem~\ref{w2-pr:ratio-from-system}.  For the ramification bound, restrict the sum in the small-twists theorem to \(Q\).

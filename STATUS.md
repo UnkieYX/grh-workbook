@@ -12,7 +12,7 @@ Proved here in general are the deductions: the theorem from A, B and C; Theorem 
 
 ### 2 December 2026. Local cocycles and characters in the Selmer datum
 
-*From a representation to a Selmer datum* now cites a stable-lattice theorem and derives the rank over the coefficient ring by counting the coefficient embeddings above each Hodge–Tate label.  Two exercises construct the weight-zero tame character from its finite-idele witness and prove that extending coefficients preserves the crystalline cocycles under a locally trivial twist.  The Overview updates its list of inputs accordingly.
+*From a representation to a Selmer datum* now cites a stable-lattice theorem and derives the rank over the coefficient ring by counting the coefficient embeddings above each Hodge–Tate label.  The exercises separate the two embedding counts, the local rank, and the global bound.  They construct the tame character from a ray class character and its residue characters, identify its inverse avatar, and prove that extending coefficients preserves the crystalline cocycles under a locally trivial twist.  The Overview updates its list of inputs accordingly.
 
 ### 1 December 2026. Valuations of the single theta function
 
