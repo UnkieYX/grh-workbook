@@ -65,7 +65,7 @@
 
 \paragraph{Prerequisites.}
 Chapter~\ref{ba-chap}: the least valuation \(\mu(n)\) on the lemniscate, Theorems~\ref{ba-thm:rate} and~\ref{ba-thm:katz} with the series \(y(z)\) and the ring \(\oo[[y]]\) of Section~\ref{ba-sec:general}, and Problems~\ref{ba-pr:monomial}, \ref{ba-pr:gamma-cases}, \ref{ba-pr:many-variables}, \ref{ba-pr:prime-sum-rate}, \ref{ba-pr:product} and~\ref{ba-pr:near-pairs}.  The moments \(t(a,w)\) of Section~\ref{st-sec:moments} and Theorem~\ref{ip-thm:main}.  The data (Definition~\ref{da-def:data}), the integral vacuum and its constant \(v_0\) (Section~\ref{ob-sec:vacuum}), the local prime sums \(\sfp\), the numbers \(c_p\) and the sets \(I_p\) (Section~\ref{dl-sec:gain}), and the jet series of a datum with its scale \(\cjet\) (Definition~\ref{d2-def:jet-series}).  Lagrange's four-square theorem; the ultrametric inequality in \(\C_p\), whose valuation \(\val\) has \(\val(p) = 1\).
-A quantity is fixed if it depends only on \(q_0\) and \(d\) and on any additional parameters declared fixed in a statement.  We write \(A \ll B\) or \(A = O(B)\) if \(\lvert A\rvert \le c\lvert B\rvert\) for a fixed \(c>0\), \(A\asymp B\) if \(A\ll B\) and \(B\ll A\), and \(x\ggg 1\) if \(x\) is sufficiently large in terms of the fixed parameters.
+We use the asymptotic conventions of the Prerequisites of Chapter~\ref{da-chap}.
 
 \medskip
 The bound for the cost of one lift (Chapter~\ref{col-chap}) uses test forms.  At a prime \(p\) prime to the norm of the twist, a test form uses a Taylor coefficient on twelve copies of the variables.  Multiplied by \(\cvac^{12}\prod_\tau\lambda(\tau)!\) and divided by a normalizing scalar \(\catt\) independent of \(p\), the coefficient must have valuation at most the divisibility predicted by the prime sum.  How can one normalization serve all primes, when the partners \([-p^e]\tau\) of a place (Chapter~\ref{da-chap}) lower the prediction?
@@ -100,7 +100,7 @@ So a fixed theta function can miss.  For each \(p\) and \(\eta\) the proof choos
 
 \section{What the partners take away}\label{sec:partners}
 
-From now on we use admissible data with \(x\ggg 1\) (Definition~\ref{da-def:data}).  Fix a prime \(p\) and a ring homomorphism \(\eta\colon\C\to\C_p\).  Then \(c_p\), \(I_p\) and the local prime sum \(\sfp(y,\sigma) = c_p \sum_{e \in I_p} (y/p^e - \kappa([-p^e]\sigma))_+\) are those of Section~\ref{dl-sec:gain}.  Let \(\gamma_p := c_p\sum_{e \in I_p} p^{-e}\) (values in Problem~\ref{ba-pr:gamma-cases}).  The \emph{total local prime sum} is
+From now on take \(x\ggg 1\).  Fix a prime \(p\) and a ring homomorphism \(\eta\colon\C\to\C_p\).  Then \(c_p\), \(I_p\) and the local prime sum \(\sfp(y,\sigma) = c_p \sum_{e \in I_p} (y/p^e - \kappa([-p^e]\sigma))_+\) are those of Section~\ref{dl-sec:gain}.  Let \(\gamma_p := c_p\sum_{e \in I_p} p^{-e}\) (values in Problem~\ref{ba-pr:gamma-cases}).  The \emph{total local prime sum} is
 \begin{equation}\label{eq:stot}
   \stot := \sum_{\tau \in \Phi} \sfp(\kappa(\tau), \tau) .
 \end{equation}
@@ -115,6 +115,8 @@ At an inert prime the partners enter the theta function through couplings.  The 
   \tth(z) := e^{-\pi z\bar t_0/\operatorname{area}(\Lambda)}\, \frac{\sigma_\Lambda(z + t_0)}{\sigma_\Lambda(t_0)} ,
 \]
 We read its Taylor series in \(\C_p\) through \(\eta\).  For linear forms \(\mu_i\) on \(\C_p^{\Phi}\) and integers \(c_i \ge 0\) (\(i\) in a finite set) put \(\thfr(z) := \prod_i \tth(\mu_i z)^{c_i}\), and at an inert prime let \(\Gamma_e := \sum_{\tau} z_\tau^{p^e} z_{[-p^e]\tau}\) be the coupling of each place with its partner for odd \(e\).
+
+In the scaled variables the inert-prime normal form has the coupling term \((\varpi^{p+1}/p)\mathfrak l_{1,0}\Gamma_1\) in its exponent, with \(\val\varpi=1/(p^2-1)\) and \(\mathfrak l_{1,0}\) a unit.  The following model isolates one monomial of that term.
 
 \begin{problem}\label{pr:coupled-pair}
 A two-variable model: \(K = \Q(\sqrt{-7})\), \(p = 13\), variables \(z_1, z_2\), \(\val\varpi = 1/168\) and \(\mathfrak l_{1,0}\) a unit.  Then \(13\) is inert in \(K\), \(\val(\varpi^{14}/13) = -11/12\), and the coefficient of \(z_1^{13}z_2\) in \((\varpi^{14}/13)\mathfrak l_{1,0}(z_1/\varpi)^{13}(z_2/\varpi)\) is \(\mathfrak l_{1,0}/13\), of valuation \(-1\); times \(13!\,1!\) it has valuation \(0\), whereas the rate of one variable in degree \(14\) is \(\gamma_{13}\cdot 14 = 13/12\).
@@ -251,10 +253,10 @@ If \(\lv_{12}(\lambda) \le \rho\) and \(c_i \ge 3\lvert\lambda\rvert\) for all \
 \]
 \end{problem}
 
-Write \(\catt := M^{12f}\,c_*\prod_\tau \Pi_\tau^2\).  If \(\lambda(\tau) \le \kappa(\tau) + x^{42}\) for every \(\tau\), then \(\lvert\lambda\rvert \le f(b + x^{42}) \le 2fb\), so \(c_i \ge 6fb \ge 3\lvert\lambda\rvert\).
+Write \(\catt := M^{12f}\,c_*\prod_\tau \Pi_\tau^2\).  Problems~\ref{da-pr:weights} and~\ref{da-pr:chain} give \(\kappa\le b\) and \(x^{42}=o(b)\).  Thus if \(\lambda(\tau)\le\kappa(\tau)+x^{42}\) for every \(\tau\), then \(\lvert\lambda\rvert\le 2fb\) and \(c_i\ge 3\lvert\lambda\rvert\).
 
 \begin{problem}\label{pr:c-att}
-If \(\lambda(\tau) \le \kappa(\tau) + x^{42}\) for every \(\tau\), then for every \(\sigma \in \Aut(\C)\)
+If \(\lambda(\tau)\le 2b\) for every \(\tau\), then for every \(\sigma \in \Aut(\C)\)
 \[
   \log\lvert\sigma(\catt)\rvert \le O(fb\log b/k) .
 \]
@@ -310,7 +312,7 @@ Taken as given: the normal form, the isotropic scalings, the tight frame, the si
 \begin{description}
 \item[\ref{pr:monomial-witness}] As in Problem~\ref{ba-pr:monomial}: truncate, and use the ultrametric inequality.
 \item[\ref{pr:one-column}] Use Problem~\ref{pr:monomial-witness} to choose the coefficient on the left, and take the minimum valuation on the right.
-\item[\ref{pr:c-att}] Take logarithms in the formula for \(\catt\).  Use \(\log M\le22\log b\) (Problem~\ref{da-pr:M}), \(q_1\asymp f\) (Problem~\ref{da-pr:T}), and the bounds \(k\asymp x^5\), \(\log b\le x^{1/100}\) (Problem~\ref{da-pr:m-big} and Definition~\ref{da-def:data}).
+\item[\ref{pr:c-att}] Use \(u=O(b/k)\), Problem~\ref{da-pr:M} and the bound on \(c_*\).  By Problem~\ref{da-pr:chain}, \(kq_1^2=o(b)\) and \(\log b=o(m)\).
 \end{description}
 
 \begin{thebibliography}{GL}

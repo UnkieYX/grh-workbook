@@ -51,17 +51,17 @@
 
 \paragraph{Prerequisites.}
 Hadamard's inequality for positive definite Hermitian matrices \cite[\S7.8]{HJ}.  For Dirichlet \(L\)-functions we use induction of characters, \(L(1,\chi)\ne 0\) for nonprincipal \(\chi\), and the primitive functional equation \cite[Ch.~4, Ch.~5, Ch.~8, Ch.~9]{Dav}.  We use the prime-sum remainders and the one-sided criterion of Chapter~\ref{zr-chap}, the total remainder identity of Chapter~\ref{gf-chap}, the data of Chapter~\ref{da-chap}, and the target lattice of Chapter~\ref{ob-chap}.  We take Theorems~A, B and~C of Chapters~\ref{ta-chap}, \ref{bp-chap} and~\ref{tc-chap} as black boxes.  Apart from the stated bounds, we use only the complex linearity of the normalized translates.
-A quantity is fixed if it depends only on \(q_0\) and \(d\) and on any additional parameters declared fixed in a statement.  We write \(A \ll B\) or \(A = O(B)\) if \(\lvert A\rvert \le c\lvert B\rvert\) for a fixed \(c>0\), \(A\asymp B\) if \(A\ll B\) and \(B\ll A\), and \(x\ggg 1\) if \(x\) is sufficiently large in terms of the fixed parameters.
+We use the asymptotic conventions of Chapter~\ref{da-chap}.
 
 \medskip
 How does a determinant comparison bound the prime-sum remainder?  Theorems~A and~B supply independent forms with short lifts and a bounded index.  Theorem~C supplies a lower bound for their covolume plus twice the index.  We compare the bounds for one family, as in the proof of \cite[Prop.~5.3]{Liu}.
 
 \section{The main inequality}\label{sec:main}
 
-For admissible data with \(x\ggg 1\), write \(L=\log b\), \(H=\main\), \(U=faL^3\) and \(F=UL\), where \(\main\) and \(\rem\) are the main amount and total remainder of Section~\ref{da-sec:amounts}.  Write \(D=\dim T\) and \(s_R=\dim S_{\mathrm{ram}}\) for the target and ramified source dimensions.
+Write \(L=\log b\), \(H=\main\), \(U=faL^3\) and \(F=UL\), where \(\main\) and \(\rem\) are the main amount and total remainder of Section~\ref{da-sec:amounts}.  Write \(D=\dim T\) and \(s_R=\dim S_{\mathrm{ram}}\) for the target and ramified source dimensions.
 For \(g\) in the finite group \(\bar G\), write \(A_g\colon S_{\mathrm{ram}}\to T\) for the normalized translate of the Poincar\'e map of Chapter~\ref{ta-chap}.  For \(z\in T\) and \(\sigma\in\operatorname{Aut}(\C)\), write \(\lVert z\rVert_\sigma^2\) for the squared length of its untwisted lift at the conjugate \(\sigma\) (Definition~\ref{ob-def:target-lattice}).
 
-We use the following bounds from Theorems~A, B and~C.
+For the choices at each \(x\), Section~\ref{bp-sec:gram} supplies an admissible filling with a Bessel system at each infinite place, as required by Theorem~B.  We use the following bounds from Theorems~A, B and~C.
 \begin{itemize}
 \item[(A1)] The set \(S_{\mathrm{short}}\) of integral forms \(\varphi\in S_{\mathrm{ram}}^{\mathrm{int}}\) with \(\lVert A_g\varphi\rVert_\sigma^2\le \exp(H-m\,\rem+F)\) for every \(g\) and \(\sigma\) spans \(S_{\mathrm{ram}}\) (Theorem~\ref{ta-thm:A}(a)).
 \item[(A2)] For finite \(J\subseteq\bar G\), every finite family drawn from \(\bigcup_{g\in J} A_g(S_{\mathrm{ram}}^{\mathrm{int}})\) has index at most \(2\,\#J\,s_R U\) (Theorem~\ref{ta-thm:A}(b)).
@@ -90,7 +90,7 @@ Problem~\ref{da-pr:main} gives \(H/F\to+\infty\), so \(H>0\) in this setting.  W
 \end{problem}
 
 \begin{theorem}[Main inequality]\label{thm:main}
-For admissible data with \(x\ggg 1\), \((m\,\rem)_+\ll faL^4\).  In particular \(m\,\rem\le faL^5\).
+For the data, \((m\,\rem)_+\ll faL^4\).  In particular \(m\,\rem\le faL^5\) for \(x\ggg1\).
 \end{theorem}
 
 \section{From the main inequality to the theorem}\label{sec:end}
@@ -102,7 +102,7 @@ How does the bound for \(\rem\) control the prime sum at the first scale?  Fix p
 \]
 where \(\Lambda\) is the von Mangoldt function, \((n/d)\) is the Legendre symbol, \(\varphi\) is Euler's totient, and \(c_{d,q}\) is the constant for which \(R_q(y)\to0\) (Problem~\ref{zr-pr:R-limit}).
 
-For admissible data, write \(u=\#\Phi_a\) and \(v=\#\Phi_b\).  The fibre count of Problem~\ref{gf-pr:fibres} gives \(f=\varphi(q_0)u\).  By Problem~\ref{da-pr:degree} and Definition~\ref{da-def:data}, \(0<u\le vL\).  Theorem~\ref{gf-thm:remainder} gives
+Write \(u=\#\Phi_a\) and \(v=\#\Phi_b\).  The fibre count of Problem~\ref{gf-pr:fibres} gives \(f=\varphi(q_0)u\).  By Problem~\ref{da-pr:degree} and Definition~\ref{da-def:data}, \(0<u\le vL\).  Theorem~\ref{gf-thm:remainder} gives
 \[
   \frac{\rem}{a} = v\bigl(R_{q_0}(x)-R_{q_0}(x_1)\bigr) + u R_1(x_1).
 \]
@@ -112,35 +112,36 @@ The main inequality gives
 \[
   R_{q_0}(x) \le O(L^5/m)+\lvert R_{q_0}(x_1)\rvert+L\,\lvert R_1(x_1)\rvert .
 \]
-Since \(L\ge 10^6\log x_1\to\infty\) by Definition~\ref{da-def:data}(1), the first term may also be taken to be \(\varphi(q_0)L^6/m\).
+The first term may also be taken to be \(\varphi(q_0)L^6/m\) for \(x\ggg1\).
 \end{problem}
 
 The construction of the data chooses the level prime \(N\) using a prime window (Chapter~\ref{da-chap}, Problem~\ref{da-pr:window}).
-Fix \(0<\eta<1/100\).  By Theorem~\ref{da-thm:existence}, for each integer \(x\ggg 1\) there are data with this first scale and with \(L\le 2x^\eta\), \(m\ge \sqrt{x}\) and \(\log x_1\ge x^{\eta/12}\).  For \(q\in\{1,q_0\}\) and every fixed \(A>0\), Problem~\ref{zr-pr:R-limit}(ii) gives \(R_q(y)=O((\log y)^{-A})\) as \(y\to\infty\).
+For each \(0<\eta<1/100\), let \(x_0(\eta)\) be the threshold in Theorem~\ref{da-thm:existence}(i).  Its choices satisfy \(\log x_1\ge x^{\eta/14}\) and, by Definition~\ref{da-def:data}(2), \(m\ge\sqrt x\).  For \(q=1,q_0\), the prime number theorem in progressions gives \(R_q(y)=O((\log y)^{-A})\) for every fixed \(A>0\) (Problem~\ref{zr-pr:R-limit}(ii)).
 
 \begin{problem}\label{pr:PNT}
-For these data, \(\lvert R_q(x_1)\rvert\le x^{-2}\) for \(q\in\{1,q_0\}\).
+(i) For fixed \(\eta\) there is a threshold \(x_0'(\eta)\ge x_0(\eta)\) such that, for every integer \(x\ge x_0'(\eta)\) and real \(y\) with \(\log y\ge x^{\eta/14}\), one has \(\lvert R_q(y)\rvert\le x^{-2}\) for \(q\in\{1,q_0\}\).
+(ii) Apply Theorem~\ref{da-thm:existence}(ii) with the thresholds \(x_0'(\eta)\) from item~(i).  This gives data for all large integers \(x\) with \(\lvert R_q(x_1)\rvert\le x^{-2}\) for both moduli and \(m\ge\sqrt x\).
 \end{problem}
 
 \begin{problem}\label{pr:integers}
-At these integers, \((R_{q_0}(x))_+\ll x^{-1/2+5\eta}\).
+For these data, \((R_{q_0}(x))_+\ll L^5/m+(1+L)x^{-2}=x^{-1/2+o(1)}\).
 \end{problem}
 
 \begin{problem}\label{pr:floor}
-For real \(y\ge 2\), \(R_{q_0}(y)-R_{q_0}(\lfloor y\rfloor)=O(1/y)\).
+For \(q\ge1\) prime to \(d\) and real \(y\ge2\), \(R_q(y)-R_q(\lfloor y\rfloor)=O_{q,d}(1/y)\).
 \end{problem}
 
 For \(y\ge 2\) and \(-1\le\alpha\le0\), \(\lfloor y\rfloor^\alpha\le 2y^\alpha\) by \(\lfloor y\rfloor\ge y/2\).
 
 \begin{problem}\label{pr:reals}
-For fixed \(\varepsilon>0\) and real \(y\ggg 1\), \(R_{q_0}(y)\le y^{-1/2+\varepsilon}\).
+For fixed \(\varepsilon>0\), \(R_{q_0}(y)\le y^{-1/2+\varepsilon}\) for all sufficiently large real \(y\).
 \end{problem}
 
 \begin{theorem}[One-sided bound]\label{thm:one-sided}
-Let \(q_0\ge 1\) be a multiple of \(18480\), let \(d\equiv q_0/2-1\pmod{q_0}\) be prime, and fix \(\varepsilon>0\).  Then \(R_{q_0}(y)\le y^{-1/2+\varepsilon}\) for real \(y\ggg 1\).
+Let \(q_0\ge 1\) be a multiple of \(18480\), let \(d\equiv q_0/2-1\pmod{q_0}\) be prime, and fix \(\varepsilon>0\).  Then \(R_{q_0}(y)\le y^{-1/2+\varepsilon}\) for all sufficiently large real \(y\), with threshold depending on \(q_0,d,\varepsilon\).
 \end{theorem}
 
-The one-sided criterion (Theorem~\ref{zr-thm:dirichlet}) applies for a positive multiple \(q_0\) of \(8\), a nonnegative integer \(d_0\equiv 7\pmod 8\) prime to \(q_0\), and fixed \(\beta>1/2\).  If \(R_{d,q_0}(y)\le y^{\beta-1}\) for \(y\ggg 1\) for each prime \(d\equiv d_0\pmod{q_0}\), then \(L(s,\nu)\ne 0\) for every character \(\nu\) modulo \(q_0\) and every \(s\ne 1\) with \(\operatorname{Re}s>\beta\).  The threshold for \(y\) may depend on \(d\).
+The one-sided criterion (Theorem~\ref{zr-thm:dirichlet}) applies for a positive multiple \(q_0\) of \(8\), a nonnegative integer \(d_0\equiv 7\pmod 8\) prime to \(q_0\), and fixed \(\beta>1/2\).  If \(R_{d,q_0}(y)\le y^{\beta-1}\) for all sufficiently large real \(y\) for each prime \(d\equiv d_0\pmod{q_0}\), then \(L(s,\nu)\ne 0\) for every character \(\nu\) modulo \(q_0\) and every \(s\ne 1\) with \(\operatorname{Re}s>\beta\).  The threshold for \(y\) may depend on \(d\).
 
 For \(q \ge 1\), take \(q_0 = 18480q\) and \(d_0 = q_0/2 - 1\).  Since \(8 \mid q_0/2\), we have \(d_0 \equiv 7 \pmod 8\) and \(\gcd(d_0,q_0)=1\) by \(q_0 - 2d_0 = 2\).
 
@@ -159,7 +160,7 @@ Every zero \(s\) of a Dirichlet \(L\)-function with \(0 < \operatorname{Re} s < 
 \end{problem}
 
 \begin{leanremark}
-\raggedright In the Lean proof~\cite{GL}, the explicit bounds in Theorem~\ref{thm:main} and Problem~\ref{pr:Rx} are \path{New.star_inequality} and \path{New.Data.primeRemainder_le}, respectively.  Theorems~\ref{thm:one-sided} and~\ref{thm:grh} are \path{New.eventually_primeRemainder_le_rpow} and \path{New.grh}.  Hadamard's inequality for the covolume is \path{New.TwistedLattice.covolumeLe_of_normSqAt_le}.  The estimates at \(x_1\) and at integers have counterparts in \path{New.eventually_abs_primeRemainder_exp_le} and \path{New.eventually_primeRemainder_natCast_le}.  The floor estimates have counterparts in \path{New.primeRemainder_sub_primeRemainder_floor_le} and \path{New.natFloor_rpow_le_two_mul_rpow}.  Problem~\ref{pr:line} is \path{New.zeros_on_line}, in \path{grh/src/New/Main.lean}, applied to \path{New.grh}.
+\raggedright In the Lean proof~\cite{GL}, the explicit bounds in Theorem~\ref{thm:main} and Problem~\ref{pr:Rx} are \path{New.star_inequality} and \path{New.Data.primeRemainder_le}, respectively.  Theorems~\ref{thm:one-sided} and~\ref{thm:grh} are \path{New.eventually_primeRemainder_le_rpow} and \path{New.grh}.  The declaration \path{New.star_inequality} is in \path{grh/src/New/Reduction/MainInequality.lean}.  The other three are in \path{grh/src/New/Reduction/OneSidedBound.lean}.  Hadamard's inequality for the covolume is \path{New.TwistedLattice.covolumeLe_of_normSqAt_le}.  The estimates at \(x_1\) and at integers have counterparts in \path{New.eventually_abs_primeRemainder_exp_le} and \path{New.eventually_primeRemainder_natCast_le}.  The floor estimates have counterparts in \path{New.primeRemainder_sub_primeRemainder_floor_le} and \path{New.natFloor_rpow_le_two_mul_rpow}.  Problem~\ref{pr:line} is \path{New.zeros_on_line}, in \path{grh/src/New/Main.lean}, applied to \path{New.grh}.
 A form of the fixed-modulus estimate used in Problem~\ref{pr:PNT} is \path{New.eventually_abs_primeRemainder_le} in \path{grh/src/New/Reduction/Zeros/PrimeNumberTheorem.lean}.  The data \path{New.Data}, including the level field \path{New.Data.N}, are defined in \path{New/Reduction/Data/AdmissibleData.lean}.  The construction \path{New.eventually_exists_data} in \path{New/Reduction/Data/Existence.lean} uses \path{New.exists_prime_modEq_one_log_mem} in \path{Lib/Analytic/Primes.lean}.
 \end{leanremark}
 
@@ -175,11 +176,11 @@ A form of the fixed-modulus estimate used in Problem~\ref{pr:PNT} is \path{New.e
 
 \subsection*{\S\ref{sec:end}}
 \begin{description}
-\item[\ref{pr:Rx}] Use Problem~\ref{gf-pr:dense} and bound \(f/v\) by \(\varphi(q_0)L\).
-\item[\ref{pr:PNT}] Take \(A>24/\eta\).
-\item[\ref{pr:integers}] Apply Problem~\ref{pr:Rx} with \(L\le 2x^\eta\) and the estimates of Problem~\ref{pr:PNT}.
-\item[\ref{pr:floor}] Subtract the integrals in Problem~\ref{zr-pr:R-limit}(i), using \(E_{d,q_0}(t)=O(t)\).
-\item[\ref{pr:reals}] Choose \(0<\eta<\min(1/100,\varepsilon/5)\) and use Problems~\ref{pr:integers} and~\ref{pr:floor} with the bound on \(\lfloor y\rfloor^\alpha\).
+\item[\ref{pr:Rx}] Use Problem~\ref{gf-pr:dense} and \(f/v\le\varphi(q_0)L\).  Use \((m\,\rem)_+\ll faL^4\) for the \(O(L^5/m)\) term and \(m\,\rem\le faL^5\) for the explicit term.
+\item[\ref{pr:PNT}] Use Problem~\ref{zr-pr:R-limit}(ii) with \(A>28/\eta\).
+\item[\ref{pr:integers}] Apply Problem~\ref{pr:Rx} with the estimates of Problem~\ref{pr:PNT} and use \(L=x^{o(1)}\) from Definition~\ref{da-def:data}(7).
+\item[\ref{pr:floor}] Subtract the integrals in Problem~\ref{zr-pr:R-limit}(i), using \(E_{d,q}(t)=O_{q,d}(t)\).
+\item[\ref{pr:reals}] Bound the \(o(1)\) of Problem~\ref{pr:integers} by \(0<\varepsilon'<\min(\varepsilon,1/2)\), then use Problem~\ref{pr:floor} and the bound on \(\lfloor y\rfloor^\alpha\).
 \item[\ref{pr:induced}] Compare Euler products for \(\operatorname{Re} s > 1\), then continue analytically.
 \item[\ref{pr:line}] The extra Euler factors are nonzero for \(\operatorname{Re}s>0\).  Use the primitive functional equation and Theorem~\ref{thm:grh}.
 \end{description}

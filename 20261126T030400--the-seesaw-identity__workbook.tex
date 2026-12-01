@@ -8,6 +8,7 @@
 \externaldocument[da-]{20261126T030300--the-data__workbook}
 \externaldocument[bp-]{20261126T020210--bessel-poincare-series-and-their-gram-operators__workbook}
 \externaldocument[ob-]{20261126T040100--spaces-forms-and-twists__workbook}
+\externaldocument[ta-]{20261126T030600--theorem-a-short-forms__workbook}
 \externaldocument[d2-]{20261126T050200--one-lift-at-a-small-non-split-prime__workbook}
 \externaldocument[s1-]{20261126T051200--transferring-a-bessel-period-through-a-theta-lift__workbook}
 \externaldocument[s2-]{20261126T051300--two-lifts-at-a-time__workbook}
@@ -56,7 +57,7 @@
 From Chapter~\ref{dt-chap}: the lattices \(I_n\) over \(\Oc = \Z[\ii]\), the groups \(\Gamma_L\), forms of weight \((a)\) and their norm (Sections~\ref{dt-sec:lattices} and~\ref{dt-sec:forms}), and Problems~\ref{dt-pr:aut} and~\ref{dt-pr:class-one}.  From Chapter~\ref{tn-chap}: the lifts \(\Theta_{(a)}\), the moments \(c_a\), and Problems~\ref{tn-pr:equiv}, \ref{tn-pr:adjoint}, \ref{tn-pr:ca}, \ref{tn-pr:U1U1}, \ref{tn-pr:U1U2}, \ref{tn-pr:U2U1}, \ref{tn-pr:seesaw} and~\ref{tn-pr:compose}.  From Chapter~\ref{bp-chap}: the finite Poincar\'e map of Section~\ref{bp-sec:smallest}, the Poincar\'e maps \(\Pc_{g,\lambda}\) and \(\Pc\) (Definition~\ref{bp-def:poincare}), and Theorem~\ref{bp-thm:B}.  From Chapters~\ref{da-chap} and~\ref{ob-chap}: the data, and the spaces, forms and twists, in the notation fixed there.  Inner products of forms on definite lattices are linear in the first variable.
 
 \medskip
-Theorem~A concerns lifts of the normalized translates \(A_s\) along \(Y_0 \to \dots \to Y_m\), whose first space is indefinite.  The estimates of size and divisibility are proved along the definite chain \(X_0 \to \dots \to X_m\).  How does the proof pass between the chains?  The seesaw identity expresses the lift of the Poincar\'e image of a ramified form as a nonzero scalar times a combination of definite lifts restricted to \(Y_m\).  We first study one lift between lattices of ranks one and two.
+Theorem~A concerns lifts of the normalized translates \(A_s\) (Definition~\ref{ta-def:normalized}) along \(Y_0 \to \dots \to Y_m\), whose first space is indefinite.  The estimates of size and divisibility are proved along the definite chain \(X_0 \to \dots \to X_m\).  How does the proof pass between the chains?  The seesaw identity expresses the lift of the Poincar\'e image of a ramified form as a nonzero scalar times a combination of definite lifts restricted to \(Y_m\).  We first study one lift between lattices of ranks one and two.
 
 
 \section{A Poincar\'e map between definite lattices}\label{sec:toy}
@@ -201,7 +202,7 @@ If \(c'c_{\mathrm{gl}}\ne0\), take \(c=c'c_{\mathrm{gl}}/c_{\mathrm{res}}^{2m}\)
 \end{enumerate}
 
 \begin{theorem}[the seesaw identity]\label{thm:seesaw}
-Let \(D\) be admissible data, \(\lambda\) a linear form on the values of the source forms, and \(g\) a point of the archimedean unitary group of \(Y_0\).  There is \(c \in \C^\times\) such that for every twist \(\vartheta\) there is a finitely supported \(\Psi \colon \Tc \to \C\) which is a chain datum for \(\vartheta\) and satisfies
+Fix a sufficiently large \(x\) in the data of Definition~\ref{da-def:data}.  Let \(\lambda\) be a linear form on the values of the source forms and \(g\) a point of the archimedean unitary group of \(Y_0\).  There is \(c \in \C^\times\) such that for every twist \(\vartheta\) there is a finitely supported \(\Psi \colon \Tc \to \C\) which is a chain datum for \(\vartheta\) and satisfies
 \[
   \Theta_\vartheta\bigl(\Pc_{g,\lambda}\varphi\bigr) = c\, B_{\vartheta,\Psi}(\varphi) \qquad\text{for every } \varphi \in S_{\ram} .
 \]

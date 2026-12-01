@@ -31,6 +31,9 @@ Each sheet treats one ingredient of the argument, in its simplest setting, in th
 - Introduce notation with "denote" or "write": "We denote by \(\Lambda\) the von Mangoldt function", "write \(u_+\) for \(\max(u,0)\)".  Reserve "let … be" for choices and hypotheses.
 - A sheet that uses asymptotic notation says in its Prerequisites what is *fixed*.  \(A \ll B\) means \(\lvert A\rvert \le c\lvert B\rvert\) with \(c\) fixed, and \(x \ggg 1\) means that \(x\) is large in terms of the fixed quantities.  State \(x \ggg 1\) once per setting (a definition, a section, a theorem), not in every problem.  Once these conventions are set, words like "uniformly" are not needed.
 
+**Source formatting.**
+- In the `.tex` and `.md` sources, end each sentence with two spaces before the next one (as in Emacs's `sentence-end-double-space`).  A single space follows an abbreviation that does not end a sentence, such as "Thm." or "Ch.".
+
 **Sources.**
 - Prefer published sources.  The expositions listed in the index's *Sources* section may also be cited.
 - `STATUS.md` records what is proved where and lists what changed, newest first.  Each update that changes the site adds an entry.  The index takes its update date from the source commit.
