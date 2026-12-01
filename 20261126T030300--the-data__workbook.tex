@@ -195,6 +195,8 @@ For \(0\le y\le a\), \(0\le\sfin(y,\sigma)\ll y\log x_1\), with support on \(n<x
 \(\log(1/\Omega)\sim11\log x\) and \(\log(M/\Omega)\asymp L\).
 \end{problem}
 
+For each integer \(n \ge 1\), write \(\log(n!) = (n+\tfrac12)\log n - n + \tfrac12\log(2\pi) + r_n\).  Robbins gives \(1/(12n+1) < r_n < 1/(12n)\) \cite[(1)--(2)]{Rob}.
+
 \begin{problem}\label{pr:jet}
 \(s_\infty(y)\asymp yL\) for integers \(1\le y\le a\), and for every integer \(y\ge1\) there is a real \(\lambda_y\) such that
 \[
@@ -310,7 +312,7 @@ The interval \([10L,11L]\) contains \(h_K+1\) disjoint intervals of length \(\lo
 \begin{description}
 \item[\ref{pr:sfin}] Use the least weight and apply partial summation to \(\sum_{n\le z}\Lambda(n)\).
 \item[\ref{pr:omega}] Take logarithms in Problems~\ref{pr:rd} and~\ref{pr:rd-lower}.  For \(M/\Omega\), use Problems~\ref{pr:chain} and~\ref{pr:M}.
-\item[\ref{pr:jet}] Use Problem~\ref{pr:omega} and Robbins's form of Stirling's formula \cite[(1)--(2)]{Rob}.
+\item[\ref{pr:jet}] Use Problem~\ref{pr:omega} and Robbins's bound for \(r_y\).
 \item[\ref{pr:hdir}] Use Problems~\ref{pr:sfin} and~\ref{pr:omega} with \(\log x_1=o(L)\).  For the lower bound use \(T(s)\le\#\Phi_b L\).
 \item[\ref{pr:main}] Use \(\#\Phi_a=f/\varphi(q_0)\) and compare \(mk\) with \(xL^4\).
 \item[\ref{pr:smain}] Average \(\log(a/\kappa)\) over the two weights.  How large can \(\#\Phi_b/f\) be?
