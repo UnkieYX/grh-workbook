@@ -6,7 +6,6 @@
 \externaldocument[da-]{20261126T030300--the-data__workbook}
 \externaldocument[ob-]{20261126T040100--spaces-forms-and-twists__workbook}
 \externaldocument[bp-]{20261126T020210--bessel-poincare-series-and-their-gram-operators__workbook}
-\externaldocument[d6-]{20261126T050300--the-size-of-the-composite-lift__workbook}
 \externaldocument[ta-]{20261126T030600--theorem-a-short-forms__workbook}
 \externaldocument[a1-]{20261126T080100--free-levels-and-short-bases__workbook}
 
@@ -48,10 +47,11 @@
 \refstepcounter{chap}\label{chap}
 
 \paragraph{Prerequisites.}
-Characters of finite groups: orthogonality, the central idempotents of the group algebra and integrality of character values \cite{Se}.  From Chapter~\ref{da-chap}: the data (Definition~\ref{da-def:data}) and Problems~\ref{da-pr:degree}, \ref{da-pr:T}, \ref{da-pr:m-big} and~\ref{da-pr:MN}.  From Chapter~\ref{ob-chap}: the chosen places \(\mathcal M\), the group \(\Gb\), the idempotent \(e_0\) and the order \(\Nc\) (Section~\ref{ob-sec:chosen}); the action \(\rho\) of \(\Gb\) on the principal forms \(H(Y_0)\) and the target \(T = e_0H(Y_0)\) (Section~\ref{ob-sec:forms}); framed spaces (Section~\ref{ob-sec:spaces}); the gauge (Definition~\ref{ob-def:gauge}); the source forms \(S\), \(D_X = \dim S\), the operators \(T_w\), the scalars \(z_w\) and \(\Sram\) (Section~\ref{ob-sec:source}); tame characters and the lower chain \(\Theta_\xi\) (Sections~\ref{ob-sec:twists} and~\ref{ob-sec:chain}, Definition~\ref{ob-def:final-level}).  From Chapter~\ref{ta-chap}: the norm \(\lVert\cdot\rVert_\sigma\) and the inputs listed in Section~\ref{ta-sec:theorem-a}.  From Chapter~\ref{d6-chap}: the class count.  From Chapter~\ref{a1-chap}: free levels and their forms.
+Characters of finite groups: orthogonality, the central idempotents of the group algebra and integrality of character values \cite{Se}.  From Chapter~\ref{da-chap}: the data (Definition~\ref{da-def:data}) and Problems~\ref{da-pr:degree}, \ref{da-pr:T}, \ref{da-pr:m-big} and~\ref{da-pr:MN}.  From Chapter~\ref{ob-chap}: the chosen places \(\mathcal M\), the group \(\Gb\), the idempotent \(e_0\) and the order \(\Nc\) (Section~\ref{ob-sec:chosen}); the action \(\rho\) of \(\Gb\) on the principal forms \(H(Y_0)\) and the target \(T = e_0H(Y_0)\) (Section~\ref{ob-sec:forms}); framed spaces (Section~\ref{ob-sec:spaces}); the gauge (Definition~\ref{ob-def:gauge}); the source forms \(S\), \(D_X = \dim S\), the operators \(T_w\), the scalars \(z_w\) and \(\Sram\) (Section~\ref{ob-sec:source}); tame characters and the lower chain \(\Theta_\xi\) (Sections~\ref{ob-sec:twists} and~\ref{ob-sec:chain}, Definition~\ref{ob-def:final-level}).  From Chapter~\ref{ta-chap}: the norm \(\lVert\cdot\rVert_\sigma\) and the inputs listed in Section~\ref{ta-sec:theorem-a}.  From Chapter~\ref{a1-chap}: free levels and their forms.
+A quantity is fixed if it depends only on \(q_0\) and \(d\) and on any additional parameters declared fixed in a statement.  We write \(A \ll B\) or \(A = O(B)\) if \(\lvert A\rvert \le c\lvert B\rvert\) for a fixed \(c>0\), \(A\asymp B\) if \(A\ll B\) and \(B\ll A\), and \(x\ggg 1\) if \(x\) is sufficiently large in terms of the fixed parameters.
 
 \medskip
-Theorem~\ref{ta-thm:A} of Chapter~\ref{ta-chap} uses two inputs that this chapter proves.  The normalized translates of Theorem~A apply \(\#\Gb\,\rho(e_0)\rho(s)\) to principal forms.  Why does the factor \(\#\Gb\) suffice for integrality, and how much can the operator enlarge norms?  And the ramified source forms are cut out by \(f\) conditions, one at each prime \(w \mid \pi_N\): how large is \(\Sram\)?  The answers are input~3 (Theorem~\ref{thm:good-part}) and input~5 (Theorem~\ref{thm:ramified-dim}).  For the first we use the compatibility of the lower chain with translations, read from the proof, and the class count of Chapter~\ref{d6-chap}; for the second, free levels.
+For data with \(x\ggg 1\), write \(U = fa\log^3 b\) as in Section~\ref{da-sec:amounts}.  The normalized translates of Theorem~\ref{ta-thm:A} apply \(\#\Gb\,\rho(e_0)\rho(s)\) to principal forms.  Why does the factor \(\#\Gb\) suffice for integrality, and how much can the operator enlarge norms?  How much does imposing the \(f\) ramification conditions, one at each \(w\mid\pi_N\), reduce the dimension of \(S\)?
 
 \section{Central idempotents}\label{sec:idempotents}
 
@@ -72,7 +72,7 @@ Let \(e\) be a central idempotent of \(\C[G]\) and \(u \in G\).  Then \(\lvert\e
 \section{The good translate}\label{sec:good}
 
 \begin{definition}\label{def:good-translate}
-For \(s \in \Gb\) define the \emph{good translate} to be the linear map \(\ps := \#\Gb\,\rho(e_0)\rho(s)\colon H(Y_0) \to T\).
+For \(s \in \Gb\), write \(\ps := \#\Gb\,\rho(e_0)\rho(s)\colon H(Y_0) \to T\) for the \emph{good translate}.
 \end{definition}
 
 By Definition~\ref{ta-def:normalized}, the normalized translate satisfies \(A_s\varphi = c_B\,c_{\mathrm{ss}}^{-1}\,\ps(\mathcal P\varphi)\) for every \(\varphi \in \Sram\).  The proof relates the lower chain of \(\ps z\) to that of \(z\) through the action of \(\Gb\).  For a tame character \(\xi\) and \(s \in \Gb\) it fixes an element \(\tilde s_\xi\) of \(K^\circ(Y_m)\) that reduces to \(\diag(s_w, 1)\) at each chosen place \(w\), where \(s = (s_w)_{w \in \mathcal M}\), and to \(1\) at every \(w \in Q_\xi\), and shows that for all \(y \in H(Y_0)\) and \(g \in G_f(Y_m)\)
@@ -104,24 +104,26 @@ In Problem~\ref{pr:s3} the denominator \(3\) of \(e\) is cleared by \(\#G = 6\):
 Let \(z \in H(Y_0)\), \(s \in \Gb\), \(\sigma \in \Aut(\C)\) and \(c \in \R\).  If \(\lvert\sigma(\Theta_1 z)(g)\rvert^2 \le e^c\) for every \(g \in G_f(Y_m)\), then \(\lvert\sigma(\Theta_1\,\ps z)(g)\rvert^2 \le (\#\Gb)^4e^c\) for every \(g\).  In the model of Problem~\ref{pr:s3}, with the identity in place of \(\Theta_1\), \(z = (1, 0, 0)\) and \(c = 0\), for every \(s \in S_3\) the coordinates of \(6e\,s(1, 0, 0)\) have absolute value at most \(\sum_u \lvert 6e(u)\rvert = 8 \le (\#G)^2 = 36\), and the largest is \(4\).
 \end{problem}
 
-Recall from Chapter~\ref{d6-chap} the class count, read from the proof: for the data, let \(G_f\) be the finite adelic unitary group of the standard definite hermitian space of rank at most \(n_m\) and \(\Gamma\) its rational points; if a level \(K\) contains the principal congruence subgroup of \(\pi_M\pi_N\), then \(\#(\Gamma\backslash G_f/K) \le e^{x^{30}}\).
+The proof gives the following class count \cite{GL}.  Let \(G_f\) be the finite adelic unitary group of a standard definite Hermitian space of rank at most \(n_m\), and \(\Gamma\) its group of rational points.  If a level \(K\) contains the principal congruence subgroup of \(\pi_M\pi_N\), then \(\#(\Gamma\backslash G_f/K) \le e^{x^{30}}\).
 
 \begin{problem}\label{pr:count}
-The final level \(K_{\mathrm{last}}(1)\) of Definition~\ref{ob-def:final-level} contains the principal congruence subgroup of \(\pi_M\pi_N\) in \(K^\circ(Y_m)\), and \(Y_m\) has rank at most \(n_m\).  Hence, for \(y \in H(Y_0)\), \(\sigma \in \Aut(\C)\) and \(c \in \R\): if \(\lvert\sigma(\Theta_1 y)(g)\rvert^2 \le e^c\) for all \(g \in G_f(Y_m)\), then \(\lVert\Theta_1 y\rVert_\sigma^2 \le e^{x^{30} + c}\).
+The final level \(K_{\mathrm{last}}(1)\) contains the principal congruence subgroup of \(\pi_M\pi_N\) in \(K^\circ(Y_m)\) (Definition~\ref{ob-def:final-level}).  Thus there are at most \(e^{x^{30}}\) classes at this level.
 \end{problem}
 
 \begin{problem}\label{pr:group-size}
-\(\#\Gb\) divides \(\Nc\), the order of \(\prod_{w\in\mathcal M}\mathrm{GL}_{rt}(k_w)\) in Section~\ref{ob-sec:chosen}, and \(x^{30} + 4\log\Nc \le x^{99}\).
+\(\#\Gb\) divides \(\Nc\), and \(x^{30} + 4\log\Nc \le x^{99} = o(U)\).
 \end{problem}
 
-Problems~\ref{pr:pointwise}--\ref{pr:group-size} give the first estimate and Problems~\ref{pr:expansion}--\ref{pr:good-integral} the second.  This is input~3 of Section~\ref{ta-sec:theorem-a}, word for word (\(\#\Gb\,\rho(e_0)\rho(s)z = \ps z\)).
+Each class has weight at most \(1\) in the squared norm.  Combining Problems~\ref{pr:pointwise}--\ref{pr:group-size} with Problem~\ref{pr:good-integral} gives input~3 of Section~\ref{ta-sec:theorem-a}.
 
 \begin{theorem}[the good part]\label{thm:good-part}
-Let \(z \in H(Y_0)\) and \(s \in \Gb\).  If \(\lvert\sigma(\Theta_1 z)(g)\rvert^2 \le e^c\) for all \(g \in G_f(Y_m)\), with \(c \in \R\) and a fixed \(\sigma \in \Aut(\C)\), then
+Let \(z \in H(Y_0)\), \(s \in \Gb\), \(c \in \R\) and \(\sigma \in \Aut(\C)\).  If \(\lvert\sigma(\Theta_1 z)(g)\rvert^2 \le e^c\) for all \(g \in G_f(Y_m)\), then
 \[
-  \lVert\Theta_1(\#\Gb\,\rho(e_0)\rho(s)z)\rVert_\sigma^2 \le e^{x^{99} + c}.
+  \lVert\Theta_1\,\ps z\rVert_\sigma^2
+  \le \exp\bigl(c + x^{30} + 4\log\#\Gb\bigr) = \exp\bigl(c + o(U)\bigr).
 \]
-For every prime \(p\), every ring homomorphism \(\eta\colon \C \to \C_p\), every tame character \(\xi\) and every \(\lambda \in \C\), if \(\lambda\,\Theta_\xi z\) is integral at \(\eta\), so is \(\lambda\,\Theta_\xi(\#\Gb\,\rho(e_0)\rho(s)z)\).
+In particular, the squared norm is at most \(e^{c+x^{99}}\).
+For every prime \(p\), every ring homomorphism \(\eta\colon \C \to \C_p\), every tame character \(\xi\) and every \(\lambda \in \C\), if \(\lambda\,\Theta_\xi z\) is integral at \(\eta\), so is \(\lambda\,\Theta_\xi\,\ps z\).
 \end{theorem}
 
 \section{The ramified forms}\label{sec:ramified}
@@ -151,10 +153,10 @@ Apply Bernoulli's inequality to Problem~\ref{pr:ramified-characters} and use Pro
 
 In the proof of Theorem~\ref{bp-thm:B}, the chosen finite set \(J \subseteq \Gb\) satisfies \(\#J\,D_X \le 5d_T\log(1 + 2b^2)\), where \(d_T = \dim_\C T\); for this \(J\), Theorem~\ref{thm:ramified-dim} and Problem~\ref{bp-pr:loss} give \(\#J\,(D_X - \dim\Sram) \le 2b^{-2}d_T\).
 
-We have proved Theorem~A's inputs~3 and~5.  Taken as given: the compatibility of the lower chain with the action of \(\Gb\) (read from the proof), the integral Weyl modules (classical), the class count of Chapter~\ref{d6-chap} (read from the proof), and the freeness of the levels and the dimension of forms at free levels (Chapter~\ref{a1-chap}).  Input~1 of Theorem~A, that the \(e^U\)-short forms in \(\Sram\) span \(\Sram\), is deduced in Problem~\ref{ta-pr:ramify-short} from the statement that the \(4^{-f}e^U\)-short forms in \(S\) span \(S\), which Chapter~\ref{a1-chap} proves (Theorem~\ref{a1-thm:short-span}).
+Taken as given are the compatibility of the lower chain with translations and the class count (read from the proof), integral Weyl modules (classical), and the results on free levels of Chapter~\ref{a1-chap}.  For input~1 of Theorem~A, Problem~\ref{ta-pr:ramify-short} obtains spanning by \(e^U\)-short forms in \(\Sram\) from spanning by \(4^{-f}e^U\)-short forms in \(S\) (Theorem~\ref{a1-thm:short-span}).
 
 \begin{leanremark}
-\raggedright In the Lean proof \cite{GL} (prefix \tl{New.Data.} omitted): Definition~\ref{def:good-translate} is \tl{goodProjTranslate}; the statement read in Section~\ref{sec:good} is \tl{lowerChain\_principalRep}; the coordinates used in the gauge are indexed by \tl{New.WeylIndexFamily}.  For the entries of the Weyl action matrix, see \tl{New.weylRep\_entry\_mem}.  The class count recalled from Chapter~\ref{d6-chap} is the level case of \tl{card\_stdClasses\_le\_exp}, which allows any subgroup containing the specified principal congruence subgroup.  Theorem~\ref{thm:good-part} is \tl{normSqAt\_goodProjTranslate\_le} with \tl{goodProjTranslate\_mem\_integralForms}.  Theorem~\ref{thm:ramified-dim} is \tl{le\_finrank\_ramifiedSourceForms} with \tl{f\_div\_N\_sub\_one\_le}.
+\raggedright In the Lean proof \cite{GL} (prefix \tl{New.Data.} omitted): Definition~\ref{def:good-translate} is \tl{goodProjTranslate}; the statement read in Section~\ref{sec:good} is \tl{lowerChain\_principalRep}; the coordinates used in the gauge are indexed by \tl{New.WeylIndexFamily}.  For the entries of the Weyl action matrix, see \tl{New.weylRep\_entry\_mem}.  The class count is \tl{card\_stdClasses\_le\_exp}.  The explicit bound \(e^{c+x^{99}}\) in Theorem~\ref{thm:good-part} is \tl{normSqAt\_goodProjTranslate\_le}, and its integrality statement is \tl{goodProjTranslate\_mem\_integralForms}.  Theorem~\ref{thm:ramified-dim} is \tl{le\_finrank\_ramifiedSourceForms} with \tl{f\_div\_N\_sub\_one\_le}.
 \end{leanremark}
 
 \section*{Hints}
@@ -172,15 +174,15 @@ We have proved Theorem~A's inputs~3 and~5.  Taken as given: the compatibility of
 \item[\ref{pr:gauge}] \((gh)^{-1} = h^{-1}g^{-1}\), and \(h\), \(h^{-1}\) are integral at every finite place; use the integral Weyl modules.
 \item[\ref{pr:good-integral}] Problems~\ref{pr:expansion}, \ref{pr:coeff-bounds} and~\ref{pr:gauge} at the points \(g\) and \(g\,\widetilde{us}_\xi\).
 \item[\ref{pr:pointwise}] The triangle inequality for the Weyl norm, and Problem~\ref{pr:coeff-bounds} for \(\sigma(e_0(u))\).
-\item[\ref{pr:count}] At \(w \in \mathcal M\), \(w\) divides \(\pi_M\); \(Q_1 = \varnothing\).  Each class has weight at most \(1\).
-\item[\ref{pr:group-size}] \(g \mapsto \diag(g, 1)\) embeds \(\mathrm{GL}_r(k_w)\) in \(\mathrm{GL}_{rt}(k_w)\).  Problem~\ref{ob-pr:group-order}, and \(x \ge 2\).
+\item[\ref{pr:count}] At \(w \in \mathcal M\), \(w\) divides \(\pi_M\); \(Q_1 = \varnothing\).  Recall the rank of \(Y_m\) from Section~\ref{da-sec:data}.
+\item[\ref{pr:group-size}] Embed each \(\mathrm{GL}_r(k_w)\) in \(\mathrm{GL}_{rt}(k_w)\) and use Problem~\ref{ob-pr:group-order}.  Compare \(x^{99}\) with \(a = xb\) using the scale inequalities.
 \end{description}
 
 \subsection*{\S\ref{sec:ramified}}
 \begin{description}
 \item[\ref{pr:scalar-quotient}] The scalar \(z_w\) is \(1\) off \(w,\bar w\), and \(N>M\), so use Problem~\ref{a1-pr:free} at a chosen place.  Test a product of powers of the \(z_w\) against the last-row congruence at each \(w\mid\pi_N\).
 \item[\ref{pr:ramified-characters}] Choose a representative \(g\) of a \(K^+\)-class and evaluate at \(gz\) for lifts \(z\) of \(C_N\), using freeness as in Problem~\ref{a1-pr:dim-free}.  On a character of \(C_N\), when does \(\sum_{i=0}^{N-2}T_w^i\) vanish?
-\item[\ref{pr:f-N}] Compare \(f = T(s)\varphi(q_0)\), with \(\varphi(q_0)\) fixed, to \(x^{10^{12}} \le b\) for \(x\ggg 1\).  For \(N\), use Problems~\ref{da-pr:MN} and~\ref{da-pr:m-big}.
+\item[\ref{pr:f-N}] Compare the bound for \(f\) in Problem~\ref{da-pr:T} with the lower bound for \(b\).  For \(N\), use Problems~\ref{da-pr:MN} and~\ref{da-pr:m-big}.
 \end{description}
 
 \begin{thebibliography}{DEP}
