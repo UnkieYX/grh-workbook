@@ -12,7 +12,6 @@
 \externaldocument[ss-]{20261126T030400--the-seesaw-identity__workbook}
 \externaldocument[dl-]{20261126T030500--divisibility-of-the-composite-lift__workbook}
 \externaldocument[ob-]{20261126T040100--spaces-forms-and-twists__workbook}
-\externaldocument[mi-]{20261126T031100--theorem-c-and-the-main-inequality__workbook}
 \externaldocument[d6-]{20261126T050300--the-size-of-the-composite-lift__workbook}
 \externaldocument[d5-]{20261126T051600--the-level-prime-and-the-ramified-forms__workbook}
 
@@ -57,7 +56,10 @@
 \paragraph{Prerequisites.}
 Modules over a discrete valuation ring: a submodule of finite index in \(\Zp^n\) is free of rank \(n\), and a matrix over \(\Q\) can be brought to diagonal form by invertible matrices over \(\Zp\) \cite[Ch.~III, \S7]{La}.  From Chapter~\ref{sd-chap}, the principle that size is compared with divisibility.  From Chapter~\ref{da-chap}: the data (scales \(x < x_1 < b\), \(a = xb\); the CM field \(E\) with its set \(\Phi\) of \(f\) infinite places; \(m\), \(k\), the weights \(\kappa\), the principal level \(M = p_0p_1\), with \(p_0 \ne p_1\) primes, and the prime level \(N\)), the amounts \(\hm\) and \(\rem\) and the unit \(U = fa\log^3 b\).  From Chapter~\ref{ob-chap}: the gauge and integrality at a ring homomorphism \(\eta\colon \C \to \C_p\) (Definition~\ref{ob-def:gauge}), the source forms, the group \(\Gb\), the idempotent \(e_0\), the target \(T\), tame characters, twists and the lower chain.  From Chapter~\ref{bp-chap}: the Poincar\'e map.  From Chapter~\ref{ss-chap}: the composite lift and the seesaw identity.  From Chapter~\ref{dl-chap}: the gain \(\gain(p)\), the error \(\err(p)\) of Theorem~\ref{dl-thm:divisibility}, the modules \(S_\eta\) and \(S_{\mathrm{ram},\eta}\) (Section~\ref{dl-sec:chain}), the set \(\Pi\) of primes \(p < x_1\) with \(\chi_K(p) \ne 1\), and the divisibility of the composite lift.  From Chapter~\ref{d6-chap}: the size of the composite lift.  Chapter~\ref{tn-chap} treats small-rank examples of single definite lifts and their norms.
 
-Theorem~A says that the ramified source is spanned by integral forms whose normalized translates have untwisted lifts of uniformly bounded squared class norm at every complex conjugate.  It also bounds the index of every finite family of translated images of integral ramified forms in terms of the number of translates used.  Chapter~\ref{mi-chap} uses both bounds.  The normalization multiplies by a positive rational number \(c_B\), with exponent \(-\lfloor\gain(p)-\err(p)\rfloor\) at each prime \(p\) in the product, including the level prime \(N\); the price of the shortness is paid in index.  We first do this with rational vectors, and then follow the exponents in the proof; the size of the composite lift is the subject of Chapter~\ref{d6-chap}.
+A quantity is fixed if it depends only on \(q_0\) and \(d\) and on any additional parameters declared fixed in a statement.  We write \(A \ll B\) or \(A = O(B)\) if \(\lvert A\rvert \le c\lvert B\rvert\) for a fixed \(c>0\), \(A\asymp B\) if \(A\ll B\) and \(B\ll A\), and \(x\ggg 1\) if \(x\) is sufficiently large in terms of the fixed parameters.
+
+\medskip
+Theorem~A says that the ramified source is spanned by integral forms whose normalized translates have short untwisted lifts at every conjugate.  It also bounds the index of families of translated images in terms of the number of translates used.  The normalization divides out the local divisibility gains.  We first model both bounds with rational vectors.
 
 \section{Index and colength over \texorpdfstring{\(\Z\)}{Z}}\label{sec:index}
 
@@ -85,7 +87,7 @@ Let \(A\colon \Q^k \to \Q^n\) be linear.  Suppose that for every prime \(p\) the
 
 \section{A model of Theorem A}\label{sec:model}
 
-Let \(B\colon \Q^k \to \Q^n\) be linear; it stands for the chain of lifts.  Let \(\Pi_0\) be a finite set of primes, and suppose that for each \(p \in \Pi_0\) we are given a real number \(\gamma_p\) and a submodule \(W_p \subseteq \Zp^k\) of index \(p^{j_p}\) on which \(B\) is divisible: \(v_p(B\varphi) \ge \gamma_p\) coordinatewise for \(\varphi \in W_p\).  For \(p \notin \Pi_0\) put \(\gamma_p = j_p = 0\) and \(W_p = \Zp^k\), and suppose \(B(\Zp^k) \subseteq \Zp^n\) for these \(p\).  Put
+Let \(B\colon \Q^k \to \Q^n\) be linear.  Let \(\Pi_0\) be a finite set of primes, and suppose that for each \(p \in \Pi_0\) we are given a real number \(\gamma_p\) and a submodule \(W_p \subseteq \Zp^k\) of index \(p^{j_p}\) with \(v_p(B\varphi) \ge \gamma_p\) coordinatewise for \(\varphi \in W_p\).  For \(p \notin \Pi_0\) write \(\gamma_p = j_p = 0\) and \(W_p = \Zp^k\), and suppose \(B(\Zp^k) \subseteq \Zp^n\) for these \(p\).  Write
 \[
   g_p = \lfloor \gamma_p \rfloor, \qquad c_B = \prod_{p \in \Pi_0} p^{-g_p}, \qquad A = c_B B .
 \]
@@ -109,23 +111,20 @@ Let \(k = n = 2\), \(\Pi_0 = \{2, 3\}\) and \(B(\varphi_1, \varphi_2) = (4\varph
 The vectors of \(\Z^k\) with all coordinates in \(\{0, \pm1\}\) span \(\C^k\).  If \(T_1, \dots, T_f\) are commuting complex-linear isometries of \(\C^k\) preserving \(\Z^k\), the image of \(\prod_i(1 - T_i)\) is spanned by integral vectors of squared norm at most \(4^f k\).
 \end{problem}
 
-In Problem~\ref{pr:model}, increasing \(\gamma_2\) by one halves \(c_B\), shortens the image, and increases the index of the family by \(\log 2\).  For each prime \(p\) and each ring homomorphism \(\C \to \C_p\), the divisibility theorem of Chapter~\ref{dl-chap} gives a submodule of the integral ramified source forms of colength exponent at most \(\err(p)\) times the dimension of the full source.  On this submodule the composite lift has valuation at least \(\gain(p) - \err(p)\) for every twist of level prime to \(p\) and every chain datum for that twist.
-
 \section{Theorem A}\label{sec:theorem-a}
 
-For \(\Pi\) the set of primes \(p<x_1\) with \(\chi_K(p)\ne 1\), put \(\Sigma := \sum_{p \in \Pi}\gain(p)\log p\) as in Chapter~\ref{d6-chap}.  The composite lift \(B_{\vartheta,\Psi}\) of Chapter~\ref{ss-chap} is defined on all source forms; for a twist \(\vartheta\) it depends on a chain datum \(\Psi\) for \(\vartheta\), a finitely supported function on the translations.  Write \(G_f(V)\) for the group of finite adelic points of the unitary group of a space \(V\).  For a form \(F\) on \(X_0\) or on \(Y_m\) and \(\sigma \in \Aut(\C)\), \(\lvert\sigma F(g)\rvert^2\) denotes the Weyl squared norm of the conjugate value.  By Theorem~\ref{d6-thm:size}, if \(\Psi\) is a chain datum for the trivial twist, \(\sigma \in \Aut(\C)\), \(\varphi \in S\), \(c \in \R\), and \(\lvert\sigma\varphi(g)\rvert^2 \le e^c\) for every \(g \in G_f(X_0)\), then for every \(y \in G_f(Y_m)\)
+For data with \(x\ggg 1\), write \(\Sigma := \sum_{p \in \Pi}\gain(p)\log p\), where \(\Pi\) consists of the primes \(p<x_1\) with \(\chi_K(p)\ne 1\).  The composite lift \(B_{\vartheta,\Psi}\) of Chapter~\ref{ss-chap} is defined on all source forms.  For a twist \(\vartheta\) it depends on a chain datum \(\Psi\) for \(\vartheta\), a finitely supported function on the translations.  Write \(G_f(V)\) for the group of finite adelic points of the unitary group of a space \(V\).  For a form \(F\) on \(X_0\) or on \(Y_m\) and \(\sigma \in \Aut(\C)\), \(\lvert\sigma F(g)\rvert^2\) denotes the Weyl squared norm of the conjugate value.  By Theorem~\ref{d6-thm:size}, if \(\Psi\) is a chain datum for the trivial twist, \(\sigma \in \Aut(\C)\), \(\varphi \in S\), \(c \in \R\), and \(\lvert\sigma\varphi(g)\rvert^2 \le e^c\) for every \(g \in G_f(X_0)\), then for every \(y \in G_f(Y_m)\)
 \[
-  \lvert\sigma(B_{1,\Psi}\varphi)(y)\rvert^2 \le \exp\bigl(c + \hm - m\,\rem + 2\Sigma + U\bigr) .
+  \lvert\sigma(B_{1,\Psi}\varphi)(y)\rvert^2 \le \exp\bigl(c + \hm - m\,\rem + 2\Sigma + O(fa\log b)\bigr) .
 \]
-This is a statement at the trivial twist only.
 
 The spaces \(S \supseteq \Sram\) of source forms and ramified source forms, the set \(\Sram^{\mathrm{int}}\) of ramified forms integral at every field isomorphism \(\iota\colon\C\to\overline{\Q}_p\) for every prime \(p\) (Section~\ref{sd-sec:heights}), the dimension \(D_X = \dim S\), the group \(\Gb\) and its action \(\rho\) on the principal forms \(H(Y_0)\), the target \(T\), tame characters \(\xi\), twists and \(m\)-fold twists \(\vartheta\) with their moduli \(Q_\vartheta\), and the lower chain \(\Theta_\xi\) are as in Chapter~\ref{ob-chap}; the Poincar\'e map \(\mathcal{P}\colon S \to H(Y_0)\) is that of Chapter~\ref{bp-chap}.  A form is integral at a ring homomorphism \(\eta\colon \C \to \C_p\) if all its values have gauge at most \(1\) at \(\eta\) (Definition~\ref{ob-def:gauge}); integrality at \(\iota\) is integrality at the homomorphism induced by \(\iota\), and \(\Oc_\iota\) is the ring of \(z \in \C\) with \(\lvert\iota(z)\rvert_p \le 1\).  For \(Z > 0\) a form \(\varphi\) is \emph{\(Z\)-short} if it is integral at every \(\eta\colon \C \to \C_p\), for every prime \(p\), and \(\lvert\sigma\varphi(g)\rvert^2 \le Z\) for all \(\sigma \in \Aut(\C)\) and all \(g\).  For a form \(F\) on \(Y_m\) of specified level \(K\) and character, \(\lVert F\rVert_\sigma^2\) is the sum over the double classes at level \(K\) of \(\lvert\sigma F(g)\rvert^2\) at the chosen representatives \(g\), each weighted by the reciprocal of the order of its stabilizer.  For \(\lambda \in \C\) the squared norm of \(\sigma(\lambda F(g))\) is \(\lvert\sigma(\lambda)\rvert^2\) times that of \(\sigma F(g)\), and the gauge of \(\lambda F(g)\) at \(\eta\) is \(\lvert\eta(\lambda)\rvert_p\) times that of \(F(g)\).
 
 In addition to the pointwise size bound of Theorem~\ref{d6-thm:size}, we use the following five inputs.
 \begin{enumerate}
-\item The \(e^U\)-short forms in \(\Sram\) span \(\Sram\).  Problems~\ref{pr:translate-short} and~\ref{pr:ramify-short} derive this from the statement before them.
+\item The \(e^U\)-short forms in \(\Sram\) span \(\Sram\).
 \item \emph{Seesaw.}  With the seesaw constant \(c_{\mathrm{ss}} \in \C^\times\) of Chapter~\ref{ss-chap}: for every twist \(\vartheta\) there is a chain datum \(\Psi\) for \(\vartheta\) with \(\Theta_\vartheta(\mathcal{P}\varphi) = c_{\mathrm{ss}}B_{\vartheta,\Psi}\varphi\) for all \(\varphi \in \Sram\) (Theorem~\ref{ss-thm:seesaw}, at the point and the linear form that define \(\mathcal P\)).
-\item \emph{Good part.}  Let \(z \in H(Y_0)\) and \(s \in \Gb\).  If \(\lvert\sigma(\Theta_1 z)(g)\rvert^2 \le e^c\) for all \(g \in G_f(Y_m)\), with \(c \in \R\) and a fixed \(\sigma \in \Aut(\C)\), then \(\lVert\Theta_1(\#\Gb\,\rho(e_0)\rho(s)z)\rVert_\sigma^2 \le e^{x^{99} + c}\).  For every prime \(p\), every ring homomorphism \(\eta\colon \C \to \C_p\), every tame character \(\xi\) and every \(\lambda \in \C\), if \(\lambda\,\Theta_\xi z\) is integral at \(\eta\), so is \(\lambda\,\Theta_\xi(\#\Gb\,\rho(e_0)\rho(s)z)\).  Both estimates are proved in Theorem~\ref{a2-thm:good-part}.
+\item \emph{Good part.}  Let \(z \in H(Y_0)\), \(s \in \Gb\), \(c \in \R\) and \(\sigma \in \Aut(\C)\).  If \(\lvert\sigma(\Theta_1 z)(g)\rvert^2 \le e^c\) for all \(g \in G_f(Y_m)\), then \(\lVert\Theta_1(\#\Gb\,\rho(e_0)\rho(s)z)\rVert_\sigma^2 \le e^{x^{99} + c}\).  For every prime \(p\), every ring homomorphism \(\eta\colon \C \to \C_p\), every tame character \(\xi\) and every \(\lambda \in \C\), if \(\lambda\,\Theta_\xi z\) is integral at \(\eta\), so is \(\lambda\,\Theta_\xi(\#\Gb\,\rho(e_0)\rho(s)z)\).  Both statements are proved in Theorem~\ref{a2-thm:good-part}.
 \item \emph{Divisibility.}  Theorem~\ref{dl-thm:divisibility}.  Its module \(S_{\mathrm{ram},\eta}\) consists of the forms in \(\Sram\) integral at \(\eta\).  We write \(j_{p,\eta}\) and \(S'_{p,\eta}\) for the integer \(l\) and the module \(S'\) of its part~(d) at \((p, \eta)\).  That the colength of \(S'_{p,\eta}\) in \(S_{\mathrm{ram},\eta}\) divides \(p^{j_{p,\eta}}\) means, by the definition of colength divisibility, that every finite family in \(S_{\mathrm{ram},\eta}\) is carried into \(S'_{p,\eta}\) by a square matrix over \(\Oc_\eta\), the ring of \(z \in \C\) with \(\lvert\eta(z)\rvert_p \le 1\), whose determinant divides \(p^{j_{p,\eta}}\).
 \item \(\dim \Sram \ge (1 - f/(N - 1))D_X\), and \(f/(N - 1) \le b^{-8}\) (Theorem~\ref{a2-thm:ramified-dim}).
 \end{enumerate}
@@ -142,20 +141,29 @@ There are \(f\) primes \(w \mid \pi_N\) of \(E\).  By Problems~\ref{pr:translate
 \end{problem}
 
 \begin{definition}\label{def:normalized}
-Fix \(\err\) as in input~4 and \(c_{\mathrm{ss}}\) as in input~2.  Following \cite{Liu}, apply the normalization of Section~\ref{sec:model} with \(\gamma_p=\gain(p)-\err(p)\).  Set \(g_p = \lfloor\gain(p) - \err(p)\rfloor\) and \(c_B := \prod_{p \in \Pi \cup \{N\}}p^{-g_p}\).  Each factor is a positive rational number.  For \(s \in \Gb\) define the \emph{normalized translate} \(A_s\colon \Sram \to T\) by
+Choose \(\err\) as in input~4 and \(c_{\mathrm{ss}}\) as in input~2.  Following \cite{Liu}, apply the normalization of Section~\ref{sec:model} with \(\gamma_p=\gain(p)-\err(p)\).  Write \(g_p = \lfloor\gain(p) - \err(p)\rfloor\) and \(c_B := \prod_{p \in \Pi \cup \{N\}}p^{-g_p}\).  For \(s \in \Gb\) define the \emph{normalized translate} \(A_s\colon \Sram \to T\) by
 \[
   A_s\varphi = c_B\,c_{\mathrm{ss}}^{-1}\,\#\Gb\,\rho(e_0)\rho(s)\,\mathcal{P}\varphi .
 \]
 \end{definition}
 
-\begin{problem}\label{pr:scales}
-For data, \(\sum_{p \in \Pi \cup \{N\}}\log p \le b\) and \(x^{99} + 4U + 2b \le fa\log^4 b\).
-\end{problem}
-
+Write \(\epsilon_p = \gain(p)-\err(p)-g_p\) for \(p\in\Pi\cup\{N\}\).  Since \(N\ge x_1\), Problem~\ref{dl-pr:gain-zero} gives \(\gain(N)=0\).  The logarithmic identity of Problem~\ref{pr:cB-local} becomes
+\[
+  2\log c_B + 2\Sigma = 2\sum_{p\in\Pi\cup\{N\}}\bigl(\err(p)+\epsilon_p\bigr)\log p,
+  \qquad 0\le \epsilon_p<1.
+\]
 By Theorem~\ref{dl-thm:divisibility}(c), \(\sum_{p\in A}\err(p)\log p\le U\) for every finite set \(A\) of primes.
 
+\begin{problem}\label{pr:scales}
+\(\sum_{p \in \Pi \cup \{N\}}\log p \le b\) and \(x^{99}+b=o(U)\).
+\end{problem}
+
 \begin{problem}\label{pr:short-lifts}
-Every \(e^U\)-short \(\varphi \in \Sram\) lies in \(\Sram^{\mathrm{int}}\) and satisfies \(\lVert\Theta_1 A_s\varphi\rVert_\sigma^2 \le \exp(\hm - m\,\rem + fa\log^4 b)\) for all \(s \in \Gb\) and \(\sigma \in \Aut(\C)\).
+Every \(e^U\)-short \(\varphi \in \Sram\) lies in \(\Sram^{\mathrm{int}}\) and satisfies
+\[
+  \lVert\Theta_1 A_s\varphi\rVert_\sigma^2 \le \exp\bigl(\hm - m\,\rem + O(U)\bigr)
+\]
+for all \(s \in \Gb\) and \(\sigma \in \Aut(\C)\).
 \end{problem}
 
 \begin{problem}\label{pr:dim-ramified}
@@ -172,23 +180,22 @@ Let \(\iota\) lie above \(p\), and let \(\eta\) be the homomorphism induced by \
 For each \(s \in \Gb\), every finite family in \(A_s(\Sram^{\mathrm{int}})\) has index at most \(\dim \Sram \cdot 2U\).
 \end{problem}
 
-Problems~\ref{pr:ramify-short} and~\ref{pr:short-lifts} give part~(a) of the following theorem using the five inputs, Theorem~\ref{d6-thm:size} and the bounds on the data.  For the target lattice, if every finite family in each of \(h\) subsets of \(T\) has index at most \(\delta\), then every finite family in their union has index at most \(h\delta\); this is the form, for the target lattice, of the bound modeled in Problem~\ref{pr:indices-add}, and with Problem~\ref{pr:index-one-translate} it gives part~(b).
+Problems~\ref{pr:ramify-short} and~\ref{pr:short-lifts} give the spanning bound.  For the index, partition the family by its translates and apply the block diagonal construction of Problem~\ref{pr:indices-add} to the bounds in Problem~\ref{pr:index-one-translate}.
 
 \begin{theorem}[Theorem A]\label{thm:A}
 \begin{enumerate}
-\item[(a)] The complex span of the set of \(\varphi \in \Sram^{\mathrm{int}}\) such that
+\item[(a)] The space \(\Sram\) is spanned by forms \(\varphi \in \Sram^{\mathrm{int}}\) satisfying
 \[
-  \lVert\Theta_1 A_s\varphi\rVert_\sigma^2 \le \exp\bigl(\hm - m\,\rem + fa\log^4 b\bigr) \quad\text{for all } s \in \Gb \text{ and } \sigma \in \Aut(\C)
+  \lVert\Theta_1 A_s\varphi\rVert_\sigma^2 \le \exp\bigl(\hm - m\,\rem + O(U)\bigr)
+  \quad\text{for all } s \in \Gb \text{ and } \sigma \in \Aut(\C),
 \]
-is \(\Sram\).
-\item[(b)] Let \(J \subseteq \Gb\) be finite, \(n \in \mathbb{N}\), and \(y_1, \dots, y_n \in T\).  If each \(y_i\) lies in \(A_s(\Sram^{\mathrm{int}})\) for some \(s \in J\), then \((y_1, \dots, y_n)\) has index at most \(\#J\cdot\dim \Sram\cdot 2fa\log^3 b\).
+with one implied constant for all these forms.  In particular the spanning bound holds with \(U\log b=fa\log^4 b\) in place of \(O(U)\).
+\item[(b)] Let \(J \subseteq \Gb\) be finite.  Every finite family in \(\bigcup_{s\in J}A_s(\Sram^{\mathrm{int}})\) has index at most \(2\,\#J\cdot\dim \Sram\cdot U\).
 \end{enumerate}
 \end{theorem}
 
-Neither part asks the forms to be independent or the images to span; Theorem~B of Chapter~\ref{bp-chap} supplies few translates whose images span almost all of \(T\).  In the exponent of~(a) the gains have disappeared and the remainder appears with the factor \(m\).  For the independent family obtained using Theorem~B, Chapter~\ref{mi-chap} uses~(a) to bound the logarithmic covolume and~(b) to bound the index.  Theorem~C bounds the logarithmic covolume plus twice the index from below, with main term \((\dim T)\hm\) and no remainder term.
-
 \begin{leanremark}
-\raggedright In the Lean proof \cite{GL}, Theorem~\ref{thm:A} is \texttt{span\_short\_integralRamified\_eq\_top} (a) and \texttt{indexLe\_normalizedPoincare} (b), the union bound for~(b) being \texttt{TwistedLattice.indexLe\_card\_mul}, with \(c_B\), \(A_s\) and \(\Sram^{\mathrm{int}}\) the definitions \texttt{Data.invGainFactor}, \texttt{Data.normalizedPoincare} and \texttt{Data.integralRamified}.  Input~1 is \texttt{Data.span\_isShort\_ramifiedSourceForms\_eq\_top}, and Problem~\ref{pr:translate-short} applies \texttt{IsShort.sub\_translate} to a source form and the scalar matrix of \(z_w\); input~3 is \texttt{normSqAt\_goodProjTranslate\_le} with \texttt{goodProjTranslate\_mem\_integralForms}, input~5 is \texttt{le\_finrank\_ramifiedSourceForms} with \texttt{f\_div\_N\_sub\_one\_le}.  The definitions of \(c_B\) and \(A_s\) use the witnesses \texttt{Data.divisibilityError} for \(\err\) and \texttt{Data.seesawConst} for \(c_{\mathrm{ss}}\).
+\raggedright In the Lean proof \cite{GL}, Theorem~\ref{thm:A}(a) with \(U\log b\) is \texttt{span\_short\_integralRamified\_eq\_top}.  Part~(b) is \texttt{indexLe\_normalizedPoincare}, using \texttt{TwistedLattice.indexLe\_card\_mul} to sum over translates.  The definitions of \(c_B\), \(A_s\) and \(\Sram^{\mathrm{int}}\) are \texttt{Data.invGainFactor}, \texttt{Data.normalizedPoincare} and \texttt{Data.integralRamified}.  Input~1 is \texttt{Data.span\_isShort\_ramifiedSourceForms\_eq\_top}.  Problem~\ref{pr:translate-short} applies \texttt{IsShort.sub\_translate} to a source form and the scalar matrix of \(z_w\).  Input~3 is \texttt{normSqAt\_goodProjTranslate\_le} with \texttt{goodProjTranslate\_mem\_integralForms}, and input~5 is \texttt{le\_finrank\_ramifiedSourceForms} with \texttt{f\_div\_N\_sub\_one\_le}.  The definitions of \(c_B\) and \(A_s\) use the witnesses \texttt{Data.divisibilityError} for \(\err\) and \texttt{Data.seesawConst} for \(c_{\mathrm{ss}}\).
 \end{leanremark}
 
 \section*{Hints}
@@ -213,8 +220,8 @@ Neither part asks the forms to be independent or the images to span; Theorem~B o
 \begin{description}
 \item[\ref{pr:translate-short}] Compare the gauge of a fixed value vector at \(g\) and at \(gz_w\).  What does the triangle inequality give for the norm before squaring?
 \item[\ref{pr:ramify-short}] Use the splitting of \(N\) in \(E\) and \(\pi_N\bar\pi_N=N\) to count the places above \(\pi_N\).  Compare Problems~\ref{ss-pr:ram-image} and~\ref{pr:short-span}.
-\item[\ref{pr:scales}] There are fewer than \(x_1\) primes \(p < x_1\), each with \(\log p < x_1\); \(\log N \le 30m\log b\) (Problem~\ref{da-pr:MN}), \(m \le 2\sqrt x\) and \(x_1^{10^6} \le b\) (Definition~\ref{da-def:data}).  For the second inequality, \(U = fa\log^3 b\) with \(\log b \ge 6\), and \(2a = 2xb \ge x^{99} + 2b\), as \(b \ge x^{98}\).
-\item[\ref{pr:short-lifts}] Use the seesaw at the trivial twist, Theorem~\ref{d6-thm:size} with \(c=U\), and the good-part estimate.  Bound the correction from Problem~\ref{pr:cB-local} using \(\gain(N)=0\), the error budget and Problem~\ref{pr:scales}.
+\item[\ref{pr:scales}] Bound the number of primes below \(x_1\) by \(x_1\) and use Problem~\ref{da-pr:MN} for \(\log N\).  Compare \(x^{99}\) with \(b\) using the scale inequalities.
+\item[\ref{pr:short-lifts}] Use the seesaw at the trivial twist and start with \(z=c_{\mathrm{ss}}^{-1}\mathcal P\varphi\) in the good-part estimate.
 \item[\ref{pr:dim-ramified}] Input~5.
 \item[\ref{pr:integral-image}] Apply the valuation identity of Problem~\ref{pr:cB-local} to the seesaw and divisibility bounds for each twist of level prime to \(p\), then use the good-part input.
 \item[\ref{pr:index-one-translate}] Use input~4 on the tuple of preimages and Problem~\ref{pr:integral-image} on its cleared entries.  Take \(\delta_p=D_X\err(p)\) and use Problem~\ref{pr:dim-ramified}.
