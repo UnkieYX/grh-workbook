@@ -50,9 +50,10 @@
 
 \paragraph{Prerequisites.}
 Chapter~\ref{da-chap}: the data and the scale inequalities (Definition~\ref{da-def:data}, Problem~\ref{da-pr:T}).  Chapter~\ref{ob-chap}: the spaces \(X_j\) of rank \(n_j\) and the diagram \(\beta\) of the data (Definition~\ref{ob-def:diagram}).  Chapter~\ref{dl-chap}: \(c_p\), \(I_p\), \(\gain(p)\) (Section~\ref{dl-sec:gain}); \(C_p(\Phi')\), \(o_p\), \(r_p\), exceptional primes, \(L_p\) (Section~\ref{dl-sec:collisions}); gauges and valuations (Definition~\ref{ob-def:gauge}), \(S_\eta\), weak chain data, translations \(\mathfrak t\) with translated vacua \(v_j(\mathfrak t)\), and the restricted chain \(R_{\vartheta,\Psi}\) (Section~\ref{dl-sec:chain}); the primes \(v_\sigma\), marks, full marks, \(\Phi_{\Mk}\), \(a_v\), \(T_v\), \(Y_v = p^{a_v}T_v\) and \(Y_{\Mk}\), the product of the \(Y_v\) in a fixed order (Section~\ref{dl-sec:exceptional}).  Chapter~\ref{d1-chap}: \(\bl\) (Definition~\ref{d1-def:diagram}), charges (Definition~\ref{d1-def:charges}) and Theorem~\ref{d1-thm:count-charges}.  Chapter~\ref{d2-chap}: standard data (Definition~\ref{d2-def:standard}), ``multiplies gauges by at most'' (Definition~\ref{d2-def:raises}), the stage bound \(\Dc_j(\Phi')\) (Definition~\ref{d2-def:stage}), Theorem~\ref{d2-thm:stage}, statements (III) and (IV) of Section~\ref{d2-sec:kernel}, Problems~\ref{d2-pr:diagram}, \ref{d2-pr:fits}, \ref{d2-pr:kernel-bound} and~\ref{d2-pr:two-places}.  Hecke operators at a split place (Chapter~\ref{ho-chap}, Section~\ref{ho-sec:split}).  Decomposition groups in abelian extensions \cite[Ch.~I, \S9]{Ne}; elementary divisors over a discrete valuation ring.
+A quantity is fixed if it depends only on \(q_0\) and \(d\) and on any additional parameters declared fixed in a statement.  We write \(A \ll B\) or \(A = O(B)\) if \(\lvert A\rvert \le c\lvert B\rvert\) for a fixed \(c>0\) (whose value need not be specified), \(A\asymp B\) if \(A\ll B\) and \(B\ll A\), and \(x\ggg 1\) if \(x\) is sufficiently large in terms of the fixed parameters.
 
 \medskip
-At an exceptional prime \(p < x_1\) the total collision cost \(m C_p(\varnothing)\) can exceed the \emph{local loss allowance} \(L_p\) (Problem~\ref{dl-pr:why-mark}).  Chapter~\ref{dl-chap} therefore applies \(Y_{\Mk}^m\) for a full mark \(\Mk\) before the chain and uses Theorem~\ref{thm:full-mark} below.  How does a Hecke operator at primes above \(p\) remove the collisions, and what does it cost?
+Take admissible data with \(x\ggg 1\).  At an exceptional prime \(p < x_1\) the total collision cost \(m C_p(\varnothing)\) can exceed the \emph{local loss allowance} \(L_p\) (Problem~\ref{dl-pr:why-mark}).  Chapter~\ref{dl-chap} therefore applies \(Y_{\Mk}^m\) for a full mark \(\Mk\) before the chain.  How does a Hecke operator at primes above \(p\) remove the collisions, and what does it cost?
 
 \section{The primes above an exceptional prime}\label{sec:primes}
 
@@ -88,15 +89,15 @@ For a full mark, \(C_p(\Phi_{\Mk}) = 0\) (Problem~\ref{dl-pr:full-mark}).  Let \
 Let \(\Mk\) be a mark.  No \(\sigma \in \Phi_{\Mk} \cup \Phi_{\Mb}\) is among the places \(\Phi_b\) of weight \(b\), so \(\kappa(\sigma) = a/x_1\) there (Definition~\ref{da-def:data}).  For \(v \in \Mk\), \(\sigma \mapsto [-p]\sigma\) maps \(\{\sigma : v_\sigma = v\}\) bijectively onto \(\{\sigma : v_\sigma = \bar v\}\) and preserves \(\kappa\).
 \end{problem}
 
-The \emph{model} is that of Problem~\ref{d2-pr:two-places}: \(\Phi = (\Z/4)^\times = \{1, 3\}\), both places are \(a\)-places, \(a = 24\), and \(p = 5\) is treated as inert, so that \([-5^e]\) exchanges \(1\) and \(3\) for every \(e \in I_5\), the odd \(e \ge 1\).  Think of \(1\) as inducing \(v\) and \(3\) as inducing \(\bar v\), and put \(\Phi_{\Mk} := \{1\}\).  There are two rows, \(0\) and \(1\), and \(\beta\) has \(24\) columns of height one at each place and no others.  The model is bookkeeping, not data.
+The \emph{model} is that of Problem~\ref{d2-pr:two-places}: \(\Phi = (\Z/4)^\times = \{1, 3\}\), both places are \(a\)-places, \(a = 24\), and \(p = 5\) is treated as inert, so that \([-5^e]\) exchanges \(1\) and \(3\) for every \(e \in I_5\), the odd \(e \ge 1\).  Think of \(1\) as inducing \(v\) and \(3\) as inducing \(\bar v\), and write \(\Phi_{\Mk} := \{1\}\).  There are two rows, \(0\) and \(1\), and \(\beta\) has \(24\) columns of height one at each place and no others.  The model isolates the collision and the credit recovered by erasing the columns at \(1\).
 
 \begin{problem}\label{pr:model-mark}
 In the model, with predicted divisibility \(\Dc\) (Definition~\ref{d1-def:predicted}) and \(\beta \smallsetminus \{1\}\) obtained by erasing the height-one columns at \(1\) (Definition~\ref{d1-def:erase}), \(C_5(\varnothing) = 10\) and \(C_5(\{1\}) = 0\); \(\Dc(\beta) = 0\), while \(\Dc(\beta \smallsetminus \{1\}) + \gamma_5 \cdot 24 = 10 = 48\gamma_5\), with \(\gamma_5 = 5/24\).
 \end{problem}
 
-Without the mark the collision takes the whole credit \(48\gamma_5\); with it, nothing is lost.  The erasure is not free: at a neighbour the charges and the diagonal cost \(a_v\) (Section~\ref{sec:neighbour}), and \(Y_v\) carries the factor \(p^{a_v}\) that pays for them.
-
 \section{One lift at a neighbour}\label{sec:neighbour}
+
+The factor \(p^{a_v}\) in \(Y_v\) pays for erasing the height-one columns at the places inducing \(v\).
 
 Let \(\Mk\) be a mark and \(j \ge 0\).  For \(v \in \Mk\) the pair \(\{v, \bar v\}\) is split (Problem~\ref{pr:orbit}), and the unitary group of \(X_{j+1}\) at it is \(\mathrm{GL}_{n_{j+1}}(E_v)\): \(g\) at \(v\) and \((\bar g^{\,t})^{-1}\) at \(\bar v\).  As \(p\) is unramified, it is a uniformizer of \(E_v\).
 
@@ -130,13 +131,13 @@ Let \(\phi\) be a standard datum of denominator \(1\) on \(\mathrm{Hom}(X_j, X_{
 with \(\beta\) read at heights below \(n_{j+1}\).
 \end{problem}
 
-In the model, with \(\Ic = \{0\}\) and one input coordinate, let \(F := \exp\bigl(\sum_{i=0,1}(z_{1i}^5 z_{3i} + z_{3i}^5 z_{1i})/5\bigr)\), which has the normal form with \(W = 1\).  A filling puts \(a_i\) boxes in row \(i\) at place \(1\) and \(a'_i\) at place \(3\) (in this sheet), \(a_0 + a_1 = a'_0 + a'_1 = 24\); its jet is \(\partial_{z_{10}}^{a_0}\partial_{z_{11}}^{a_1}\partial_{z_{30}}^{a'_0}\partial_{z_{31}}^{a'_1}F(0)\), its charges total \(a_1 + a'_0\), and the diagonal weights it by \(5^{a_0 - a'_0}\) in absolute value.
+In the model take \(\Ic = \{0\}\) and one input coordinate.  Write \(F := \exp\bigl(\sum_{i=0,1}(z_{1i}^5 z_{3i} + z_{3i}^5 z_{1i})/5\bigr)\), which has the normal form with \(W = 1\).  A filling puts \(a_i\) boxes in row \(i\) at place \(1\) and \(a'_i\) at place \(3\) (in this sheet), \(a_0 + a_1 = a'_0 + a'_1 = 24\); its jet is \(\partial_{z_{10}}^{a_0}\partial_{z_{11}}^{a_1}\partial_{z_{30}}^{a'_0}\partial_{z_{31}}^{a'_1}F(0)\), its charges total \(a_1 + a'_0\), and the diagonal weights it by \(5^{a_0 - a'_0}\) in absolute value.
+
+Compare the plain jets with the weighted jets multiplied by \(5^{24}\), whose minimum valuations are \(0\) and \(8\), respectively.  The shortfall from the predicted credit \(10\) is the factorial digit loss \(2\).  In this model the error expression of Theorem~\ref{d1-thm:count-charges} evaluates to \(16(1+\log_5 48)\), about \(54\).
 
 \begin{problem}\label{pr:model-jets}
 (m) By machine: of the \(625\) pairs \((a_0,a'_0)\) with \(0\le a_0,a'_0\le24\), \(25\) have a nonzero jet; every nonzero jet has valuation \(0\); and \(\val(\text{jet}) + a_1 + a'_0 \ge 8\), with equality only at \((a_0, a'_0) = (20, 4)\).
 \end{problem}
-
-The weighted jets multiplied by \(5^{24}\) have minimum valuation \(8\).  The plain jets have minimum valuation \(0\).  The shortfall from the predicted credit \(10\) is the factorial digit loss \(2\).  In this model the error expression of Theorem~\ref{d1-thm:count-charges} evaluates to \(16(1+\log_5 48)\), about \(54\).
 
 \section{Moving the Hecke operators into the data}\label{sec:transfer}
 
@@ -184,14 +185,19 @@ For \(\sigma \in \Phi_{\Mk}\), \(r_p\bl(\sigma) \le a/(pm) + \mathbf 1_{\Phi_a}(
 \end{problem}
 
 \begin{problem}\label{pr:transfer-paid}
-\(\#\Mk \cdot \tr + r_p \sum_{\sigma \in \Phi_{\Mk}} \bl(\sigma) \le L_p/m + \#(\Phi_a \cap \Phi_{\Mk})\, a/x_1\).
+\[
+  \#\Mk \cdot \tr + r_p \sum_{\sigma \in \Phi_{\Mk}} \bl(\sigma)
+  \le \#(\Phi_a \cap \Phi_{\Mk})\,\frac{a}{x_1} + O\!\left(\frac{fa}{mp}\right).
+\]
 \end{problem}
+
+In the model of Problem~\ref{d2-pr:model-ineq} at \(p = 7\), the set \(\{1, 9\}\) plays the part of \(\Phi_{\Mk}\): \(C_7(\{1, 9\}) = 0\), and the left side there is \(46865/48\), against \(\gain(7)/m = 1022\) (Problems~\ref{d2-pr:toy-values} and~\ref{d2-pr:toy-gain}).
 
 \begin{problem}\label{pr:stage-cost}
 If \(\Mk\) is full, then \(\#\Mk\cdot\tr + r_p\sum_{\sigma \in \Phi_{\Mk}}\bl(\sigma) - \Dc_j(\Phi_{\Mk}) \le (2L_p - \gain(p))/m\).
 \end{problem}
 
-In the model of Problem~\ref{d2-pr:model-ineq} at \(p = 7\), the set \(\{1, 9\}\) plays the part of \(\Phi_{\Mk}\): \(C_7(\{1, 9\}) = 0\), and the left side there is \(46865/48\), against \(\gain(7)/m = 1022\) (Problems~\ref{d2-pr:toy-values} and~\ref{d2-pr:toy-gain}).  Summing Problem~\ref{pr:stage-cost} over \(j < m\) in (\(\star\)) gives the following theorem; (\(\star\)) is read from the proof.
+Sum the stage costs over \(j < m\) in (\(\star\)).
 
 \begin{theorem}\label{thm:full-mark}
 Let \(p\) be a prime, \(\eta\colon \C \to \C_p\) a ring map, \(\vartheta\) a twist, \(\Psi\) a weak chain datum for \(\vartheta\) with \(p \nmid \mathrm{Nm}\,Q_\vartheta\), and \(\Mk\) a full mark at \((p, \eta)\) (so \(p < x_1\) is exceptional).  For every \(\varphi \in S_\eta\), \(R_{\vartheta,\Psi}(Y_{\Mk}^m\varphi)\) has valuation at least \(\gain(p) - 2L_p\).
@@ -201,7 +207,7 @@ Problem~\ref{pr:full-mark-exists} gives a full mark, and Problem~\ref{dl-pr:two-
 
 \begin{leanremark}
 \begin{sloppypar}
-In the Lean proof \cite{GL} (paths relative to \tl{grh/src/}; the namespace \tl{New.} is omitted from names), Theorem~\ref{thm:full-mark} is \tl{Data.IsWeakChainDatum.\allowbreak gaugeLe\_\allowbreak restrictedChain\_\allowbreak of\_\allowbreak isFullMark} (\tl{New/\allowbreak UpperBound/\allowbreak Divisibility/\allowbreak LocalDivisibility.lean}); (\(\star\)) is \tl{Data.IsWeakChainDatum.\allowbreak gaugeLe\_\allowbreak scaledHeckeOperator\_\allowbreak pow} and Problem~\ref{pr:neighbour} is \tl{Data.IsMarked.\allowbreak \(\omega\)\_\allowbreak ofSplitPlaces\_\allowbreak mem\_\allowbreak raises} (\tl{New/\allowbreak UpperBound/\allowbreak Divisibility/\allowbreak ValuationAtNonSplitPrimes.lean}); Problems~\ref{pr:full-mark-exists} and~\ref{pr:transfer-paid} are \tl{Data.exists\_\allowbreak isFullMark} and \tl{Data.IsMarked.\allowbreak card\_\allowbreak mul\_\allowbreak transferExponent\_\allowbreak add\_\allowbreak sum\_\allowbreak lowColumns\_\allowbreak le} (\tl{New/\allowbreak UpperBound/\allowbreak Divisibility/\allowbreak MarkedPrimes.lean}).  Statement (A) is \tl{SiegelWeil.\allowbreak hecke\_\allowbreak transfer\_\allowbreak of\_\allowbreak pairing}, with \(F_w\) \tl{AutChar.frobValue}, (B) is \tl{Data.IsWeakChainDatum.\allowbreak exists\_\allowbreak heckePolyOp\_\allowbreak lift}, which states the existence of a polynomial with integral coefficients and constant term \(1\) (\(\Qc_j\) is the one its proof constructs), and (C) is \tl{Parameters.\allowbreak omega\_\allowbreak mem\_\allowbreak raises\_\allowbreak of\_\allowbreak schurJet\_\allowbreak le}.  The integral transfer of Problem~\ref{pr:integral-transfer} corresponds to \tl{Data.IsWeakChainDatum.\allowbreak exists\_\allowbreak hecke\_\allowbreak transfer}; the Hecke operator on the datum is \tl{Data.liftKernel\_\allowbreak lift\_\allowbreak heckeSplit} and \tl{Data.IsMarked.\allowbreak \(\omega\)\_\allowbreak heckeSplit\_\allowbreak mem\_\allowbreak raises}; the new data are \tl{Data.IsWeakChainDatum.\allowbreak exists\_\allowbreak lift\_\allowbreak eq\_\allowbreak chain\_\allowbreak scaledHeckeOperator}; the addition of the exponents and the restriction to \(Y_m\) are \tl{Data.IsWeakChainDatum.\allowbreak gaugeLe\_\allowbreak chain} and \tl{Data.GaugeLe.\allowbreak restrictToY} (\tl{New/\allowbreak UpperBound/\allowbreak Divisibility/\allowbreak ChainValuation.lean}).  The double coset of Definition~\ref{def:neighbour} is \tl{basicDoubleCoset}, with \tl{ofSplitPlaces}; \(f_p\) occurs in \tl{Parameters.\allowbreak q\_\allowbreak eq\_\allowbreak pow\_\allowbreak lcm\_\allowbreak of\_\allowbreak inert}.
+In the Lean proof \cite{GL} (paths relative to \tl{grh/src/}; the namespace \tl{New.} is omitted from names), Theorem~\ref{thm:full-mark} is \tl{Data.IsWeakChainDatum.\allowbreak gaugeLe\_\allowbreak restrictedChain\_\allowbreak of\_\allowbreak isFullMark} (\tl{New/\allowbreak UpperBound/\allowbreak Divisibility/\allowbreak LocalDivisibility.lean}); (\(\star\)) is \tl{Data.IsWeakChainDatum.\allowbreak gaugeLe\_\allowbreak scaledHeckeOperator\_\allowbreak pow} and Problem~\ref{pr:neighbour} is \tl{Data.IsMarked.\allowbreak \(\omega\)\_\allowbreak ofSplitPlaces\_\allowbreak mem\_\allowbreak raises} (\tl{New/\allowbreak UpperBound/\allowbreak Divisibility/\allowbreak ValuationAtNonSplitPrimes.lean}); Problem~\ref{pr:full-mark-exists} is \tl{Data.exists\_\allowbreak isFullMark}.  The explicit form of Problem~\ref{pr:transfer-paid} with error \(L_p/m\) is \tl{Data.IsMarked.\allowbreak card\_\allowbreak mul\_\allowbreak transferExponent\_\allowbreak add\_\allowbreak sum\_\allowbreak lowColumns\_\allowbreak le} (\tl{New/\allowbreak UpperBound/\allowbreak Divisibility/\allowbreak MarkedPrimes.lean}).  Statement (A) is \tl{SiegelWeil.\allowbreak hecke\_\allowbreak transfer\_\allowbreak of\_\allowbreak pairing}, with \(F_w\) \tl{AutChar.frobValue}, (B) is \tl{Data.IsWeakChainDatum.\allowbreak exists\_\allowbreak heckePolyOp\_\allowbreak lift}, which states the existence of a polynomial with integral coefficients and constant term \(1\) (\(\Qc_j\) is the one its proof constructs), and (C) is \tl{Parameters.\allowbreak omega\_\allowbreak mem\_\allowbreak raises\_\allowbreak of\_\allowbreak schurJet\_\allowbreak le}.  The integral transfer of Problem~\ref{pr:integral-transfer} corresponds to \tl{Data.IsWeakChainDatum.\allowbreak exists\_\allowbreak hecke\_\allowbreak transfer}; the Hecke operator on the datum is \tl{Data.liftKernel\_\allowbreak lift\_\allowbreak heckeSplit} and \tl{Data.IsMarked.\allowbreak \(\omega\)\_\allowbreak heckeSplit\_\allowbreak mem\_\allowbreak raises}; the new data are \tl{Data.IsWeakChainDatum.\allowbreak exists\_\allowbreak lift\_\allowbreak eq\_\allowbreak chain\_\allowbreak scaledHeckeOperator}; the addition of the exponents and the restriction to \(Y_m\) are \tl{Data.IsWeakChainDatum.\allowbreak gaugeLe\_\allowbreak chain} and \tl{Data.GaugeLe.\allowbreak restrictToY} (\tl{New/\allowbreak UpperBound/\allowbreak Divisibility/\allowbreak ChainValuation.lean}).  The double coset of Definition~\ref{def:neighbour} is \tl{basicDoubleCoset}, with \tl{ofSplitPlaces}; \(f_p\) occurs in \tl{Parameters.\allowbreak q\_\allowbreak eq\_\allowbreak pow\_\allowbreak lcm\_\allowbreak of\_\allowbreak inert}.
 \end{sloppypar}
 \end{leanremark}
 
@@ -235,8 +241,8 @@ In the Lean proof \cite{GL} (paths relative to \tl{grh/src/}; the namespace \tl{
 \subsection*{\S\ref{sec:pay}}
 \begin{description}
 \item[\ref{pr:low-columns}] Problems~\ref{d2-pr:diagram} and~\ref{pr:no-b-place}; \(r_p \le s\).  If \(p > m\), then \(r_p = o_p = 1\).
-\item[\ref{pr:transfer-paid}] \(\#\Mk \le f\); the scale inequalities make \(f^2 r_p(n_m + r_p)p + fa/m \le fa(\log b)^2/m\).
-\item[\ref{pr:stage-cost}] Theorem~\ref{d2-thm:stage}(b) and Problem~\ref{pr:transfer-paid}.
+\item[\ref{pr:transfer-paid}] Use \(\#\Mk \le f\) and compare \(mpf r_p(n_m + r_p)\) with \(a\).
+\item[\ref{pr:stage-cost}] Bound the transfer error by \(L_p/m\) as \(\log b\) grows, then apply Theorem~\ref{d2-thm:stage}(b).
 \end{description}
 
 \begin{thebibliography}{GL}
