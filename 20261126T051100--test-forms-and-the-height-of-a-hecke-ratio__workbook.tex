@@ -120,7 +120,7 @@ Let \(\Cl\) be a finite abelian group of order \(N_c\), \(\mathrm{kn}\colon \Cl 
 Let \(G\) be a finite group, \(\mathcal A_3, \mathcal A_1\colon G \to \C\), and \(L_* \in \C\) with \(L_*^{\#G} = \prod_{\chi \in G} \mathcal A_3(\chi)\mathcal A_1(\chi)\).  Let \(\eta\colon\C\to F_0\) be a ring homomorphism into a field with an absolute value.  Then for every \(\psi \in G\) there are \(\chi_3, \chi_1 \in G\) with \(\chi_3\chi_1 = \psi\) and \(\lvert\eta(\mathcal A_3(\chi_3)\mathcal A_1(\chi_1))\rvert \ge \lvert\eta(L_*)\rvert\).  For \(G = \{1, \psi\}\), \(\mathcal A_3 = (1, 9)\), \(\mathcal A_1 = (9, 1)\) and \(L_* = 9\), exactly one factorization of \(\psi\) satisfies the inequality for \(\lvert\cdot\rvert_3\).
 \end{problem}
 
-For a main pair, \(10000 \le m < z \le r\) and \(t = 5r\) give \(4 \le 2z - 20 \le t\) (Problem~\ref{da-pr:m-big}).  Split the \(2z\) coordinates into blocks of sizes \(12\), \(4\), \(4\) and \(2z - 20\).  The jet lives on the first block, the twist on the second, and the last two carry auxiliary lifts.
+For a main pair, \(m<z\le r\), \(m\asymp\sqrt x\) and \(t=5r\) give \(4 \le 2z - 20 \le t\) (Problem~\ref{da-pr:m-big}).  Split the \(2z\) coordinates into blocks of sizes \(12\), \(4\), \(4\) and \(2z - 20\).  The jet lives on the first block, the twist on the second, and the last two carry auxiliary lifts.
 
 Let \(P\) be main for \(j\), \(\lambda := \lambda_P\) its row, and \(\hb = (h_{\tau,i})\) a multi-index on the twelve copies with \(\sum_i h_{\tau,i} = \lambda(\tau)\) for every \(\tau\) (Chapter~\ref{l4-chap}).  For the twelve coordinates of the first block the proof uses an integer vector in the Weyl representation of the lift; over every field of characteristic zero it is fixed by every family of invertible matrices fixing those twelve basis vectors at each \(\tau\), and its Fock polynomial in these coordinates is \(T_\hb X^\hb\), with
 \[
@@ -229,7 +229,7 @@ For the data, \(B = o(\hdir)\).  Deduce that the bound of Theorem~\ref{thm:main-
 \subsection*{\S\ref{sec:height}}
 \begin{description}
 \item[\ref{pr:prime-sums}] Problems~\ref{dl-pr:part-at-p} and~\ref{da-pr:sfin}; all terms are nonnegative.
-\item[\ref{pr:sizes}] \(B = fxb\log^3 b/(mk)\).  Use Definition~\ref{da-def:data} and Problem~\ref{da-pr:m-big}: \(m^2 \le 4x\), \(k \le r \le 3x^5\), \(x^{10^6} \le x_1\) and \(x_1^{10^6} \le b\).
+\item[\ref{pr:sizes}] \(B = fxb\log^3 b/(mk)\).  Use \(k=r+1-m\) and Definition~\ref{da-def:data}: \(m^2 \le 4x\), \(k \le r \le 3x^5\), \(x^{10^6} \le x_1\) and \(x_1^{10^6} \le b\).
 \item[\ref{pr:two-tests}] Keep the twist fixed.  Which two maps \(\C \to \C_\ell\) account for the two orders of the arguments of the inner product?
 \item[\ref{pr:multiplier}] Use Problem~\ref{pr:line} and Theorem~\ref{l3-thm:pair}(i), then apply Problem~\ref{pr:two-tests} and the local bounds in Definition~\ref{def:regular}.  Bound both \(\ctest\) and \(\bar\ctest\) using Problems~\ref{pr:test-pairing} and~\ref{pr:sizes}.  Use the height witness for \(\rho_\iota^{-1}\) twice, and sum the prime costs using Problem~\ref{pr:prime-sums}.
 \item[\ref{pr:negative}] \(\hdir \ge b\,\#\Phi_a\) (Problem~\ref{da-pr:hdir}), \(f = \#\Phi_a\,\varphi(q_0)\) (Problem~\ref{da-pr:degree}), and compare \(x\log^3 b\) with \(mk\).

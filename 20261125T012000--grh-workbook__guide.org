@@ -149,7 +149,7 @@ Each chapter of Parts VI–IX states its results in the form of the Lean proof, 
 - [[file:20261126T050200--one-lift-at-a-small-non-split-prime__workbook.html][60. One lift at a small non-split prime]] \\
   The kernel of one lift is divisible by the stage bound of its diagram, which falls short of $\mathrm{gain}(p)/m$ only by the collision sum and a uniform error.
 - [[file:20261126T070800--the-normal-form-of-theta-derivatives-at-a-non-split-prime__workbook.html][61. The normal form of theta derivatives at a non-split prime]] \\
-  The theta function of one CM curve gives a two-place model at 5. Its normal form and derivative count illustrate the theorem for general jet series.
+  One-curve theta factorization and the inert unit calculation used in /Frames and couplings: the normal form at all places/.
 - [[file:20261126T080600--frames-and-couplings-the-normal-form-at-all-places__workbook.html][62. Frames and couplings: the normal form at all places]] \\
   Powers of the linear forms of a frame give the couplings at all infinite places. The one-curve expansion then gives the normal form for jet series of standard data.
 - [[file:20261126T051700--exceptional-primes-a-full-mark__workbook.html][63. Exceptional primes: a full mark]] \\

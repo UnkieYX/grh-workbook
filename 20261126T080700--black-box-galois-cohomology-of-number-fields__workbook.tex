@@ -136,6 +136,8 @@ gives a uniformizer value \(1\).
 \emph{Status.} Classical \cite[Ch.~VIII, Thm.~4.2]{CFT},
 \cite[(7.2.13)]{NSW}.
 
+If a closed normal subgroup \(G'\triangleleft G_F\) acts trivially on the finite Tate dual \(M^*\), inflation--restriction reduces injectivity of restriction on the dual Selmer group to vanishing of \(H^1(G_F/G',M^*)\).
+
 \begin{problem}[Sah's lemma]\label{pr:sah}
 Let \(\sigma\) be central in a group \(\Delta\) and act on a
 \(\Delta\)-module \(N\) with \(\sigma-1\) invertible.  For every
@@ -212,12 +214,15 @@ residue field of the chosen place.
 \emph{Status.} The existence statement follows from the classical density
 theorem \cite[Ch.~V, Thm.~3.23]{CFT}.
 
-The density problem uses the Frobenius data of Section~\ref{gr-sec:spherical}.
+Recall from Section~\ref{gr-sec:spherical} that in a Frobenius datum
+\((v,A,s)\), \(q_v\) is prime and \(s=\Fr_{\mathrm{arith}}^{-1}\) at \(A\).
+A set contains most data if every nonempty open subset of \(G_F\)
+contains a nonempty open subset on which the set contains all data
+except possibly for finitely many places \(v\).
 
 \begin{problem}\label{pr:most}
 Let \(F\) be a CM field.  If a property of \(s\in G_F\) holds for
-most Frobenius data \((v,A,s)\) in the sense of
-Section~\ref{gr-sec:spherical}, then the set of elements satisfying
+most Frobenius data \((v,A,s)\), then the set of elements satisfying
 the property is dense in \(G_F\).
 \end{problem}
 
@@ -243,6 +248,7 @@ Problem~\ref{pr:most} is the CM case of \nolinkurl{New.dense_of_mostFrobenii}.
 \section*{Hints}
 \begin{description}
 \item[\ref{pr:sah}] Compare the cocycle at \(\sigma g\) and \(g\sigma\).
+\item[\ref{pr:cubic-unramified}] Use Theorem~\ref{thm:reciprocity}, including at \(v=3\).
 \item[\ref{pr:cubic-conductor}] Use Kronecker--Weber and the
 prime-power factors of a cyclotomic conductor.
 \item[\ref{pr:most}] Keep track of which Frobenius convention is used.

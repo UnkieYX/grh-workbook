@@ -56,6 +56,8 @@ What Galois representation does an automorphic representation determine, and at 
 
 In this chapter \(F\) is any CM field (not the field \(E\) of Chapter~\ref{p1-chap}), with maximal totally real subfield \(F^+\) and complex conjugation \(x \mapsto \bar x\); \(\ell\) is a prime and \(\iota \colon \C \cong \Qlb\) a ring isomorphism (\cite{BLGGT} use its inverse).  Let \(\epsilon_\ell\) be the \(\ell\)-adic cyclotomic character.  A cuspidal automorphic representation \(\pi\) of \(\GL_a(\A_F)\) is \emph{polarizable} if \(\pi^c \cong \pi^\vee \otimes (\chi \circ N_{F/F^+} \circ \det)\) for a continuous character \(\chi \colon \A_{F^+}^\times/(F^+)^\times \to \C^\times\) with \(\chi_v(-1) = (-1)^a\) at every real place \(v\), and \emph{regular algebraic} if \(\pi_\infty\) has the infinitesimal character of an irreducible algebraic representation of \(\mathrm{Res}_{F/\Q}\GL_a\); see \cite[\S2.1]{BLGGT}; the pair \((\pi, \chi)\) is then called polarized.  For a finite place \(w\) with residue field of order \(q_w\) and uniformizer \(\varpi_w\), an irreducible representation \(\pi_w\) of \(\GL_a(F_w)\) is \emph{unramified} if it has a nonzero vector fixed by \(\GL_a(\Oc_{F_w})\); it is then a subquotient of the normalized induction of the character \(b \mapsto \prod_{i=1}^a \chi_i(b_{ii})\) of the upper triangular Borel subgroup, where the \(\chi_i\) are unramified characters of \(F_w^\times\), and its \emph{Satake parameters} are \(\chi_1(\varpi_w), \dots, \chi_a(\varpi_w)\).
 
+We use the following attachment theorem as an input \cite[Thm.~2.1.1]{BLGGT}.
+
 \begin{theorem}\label{thm:galois}
 Let \((\pi, \chi)\) be a regular algebraic polarized cuspidal pair as above.  There is a continuous semisimple \(r = r_{\ell,\iota}(\pi) \colon G_F \to \GL_a(\Qlb)\) such that:
 \textup{(i)} \(r^c \cong r^\vee \otimes \epsilon_\ell^{1-a} r_{\ell,\iota}(\chi)|_{G_F}\), where \(r_{\ell,\iota}(\chi)\) is the \(\ell\)-adic character of \(G_{F^+}\) attached to \(\chi\) by class field theory;
@@ -92,7 +94,7 @@ Every ideal \(\mathfrak{a}\) of \(\Oc\) prime to \(1 + \ii\) has exactly one gen
 For \(p \equiv 1 \pmod 4\) and \(\mathfrak{p} \mid p\), one has \(p + 1 - \#E(\F_p) = \psi(\mathfrak{p}) + \psi(\mathfrak{p}^c)\) \cite[Ch.~18, \S4]{IR}.
 
 \begin{problem}\label{pr:psi-values}
-\(\psi((1 + 2\ii)) = -1 - 2\ii\) and \(\psi((3 + 2\ii)) = 3 + 2\ii\), and \(\#E(\F_5) = \#E(\F_{13}) = 8\).
+\(\psi((1 + 2\ii)) = -1 - 2\ii\) and \(\psi((3 + 2\ii)) = 3 + 2\ii\).  Use these character values to recover the counts \(\#E(\F_5) = \#E(\F_{13}) = 8\) of Problem~\ref{cm-pr:ap-split}.
 \end{problem}
 
 \begin{problem}\label{pr:ray}
@@ -105,19 +107,20 @@ Combining Problem~\ref{pr:ray} with Artin reciprocity for the ray class fields m
 There is a continuous character \(\psi_\ell \colon G_K \to (\Oc \otimes \Z_\ell)^\times\), unramified outside \(2\ell\), with \(\psi_\ell(\Frob_\mathfrak{p}) = \psi(\mathfrak{p})\) for every prime \(\mathfrak{p} \nmid 2\ell\), where \(\Frob_\mathfrak{p}\) is an arithmetic Frobenius.
 \end{theorem}
 
-By Problem~\ref{pr:primary}, \(\psi\psi^c\) is the norm.  For a \(\Z_\ell\)-algebra map \(\tau \colon \Oc \otimes \Z_\ell \to \Qlb\), the character \(\tau \circ \psi_\ell\) takes a geometric Frobenius at \(\mathfrak{p} \nmid 2\ell\) to \(\tau(\psi(\mathfrak{p}))^{-1}\); in Theorem~\ref{thm:galois}(ii) the corresponding unramified local character takes \(\varpi_\mathfrak{p}\) to \(\iota^{-1}(\tau(\psi(\mathfrak{p}))^{-1})\).  At the places not above \(\ell\) the theorem is then class field theory; the next problem looks at the places above \(\ell\).
+By Problem~\ref{pr:primary}, \(\psi\psi^c\) is the norm.  Choose the \(\Z_\ell\)-algebra map \(\tau \colon \Oc \otimes \Z_\ell \to \Qlb\) with \(\iota^{-1}\tau\) equal to the given embedding on \(\Oc\).  The character \(\tau\circ\psi_\ell\) takes geometric Frobenius at \(\mathfrak p\nmid 2\ell\) to \(\tau(\psi(\mathfrak p))^{-1}\).  Thus the corresponding rank-one input to Theorem~\ref{thm:galois} is the idele class character of \(\psi^{-1}\), with finite value \(\psi(\mathfrak p)^{-1}\) on a uniformizer at \(\mathfrak p\nmid2\) and infinite component \(z\mapsto z\).  The other choice of \(\tau\) gives the conjugate character with infinite component \(z\mapsto\bar z\).  The next problem looks at the places above \(\ell\).
 
 \begin{problem}\label{pr:HT}
 Let \(\ell \equiv 1 \pmod 4\), \(\ell = \lambda\bar\lambda\), and let \(\psi_\lambda \colon G_K \to \Z_\ell^\times\) be \(\psi_\ell\) followed by \(\Oc \otimes \Z_\ell \to \Oc_\lambda = \Z_\ell\).  Then \(\psi_\lambda = \epsilon_\ell\) on a subgroup containing a neighborhood of the identity in the inertia group at \(\lambda\), and \(\psi_\lambda\) has finite image on the inertia group at \(\bar\lambda\).
+Hence \(\psi_\lambda\) has Hodge--Tate weights \(1\) at \(\lambda\) and \(0\) at \(\bar\lambda\) in the convention where \(\epsilon_\ell\) has weight \(1\).  For either embedding \(\tau\colon K\to\Qlb\) and complex conjugation \(c\) on \(K\), the weights satisfy \(\mathrm{HT}_{\tau c} = 1 - \mathrm{HT}_\tau\).
 \end{problem}
-
-So \(\psi_\lambda\) has Hodge--Tate weights \(1\) and \(0\) at the two places above \(\ell\) (in the convention where \(\epsilon_\ell\) has weight \(1\)), and the polarization appears as \(\mathrm{HT}_{\tau c} = 1 - \mathrm{HT}_\tau\).
 
 The automorphism \([\ii](x, y) = (-x, \ii y)\) of \(E\) is defined over \(K\), so \(V_\ell(E) := T_\ell(E) \otimes \Q\) is free of rank one over \(K \otimes \Q_\ell\), and \(G_K\) acts on it through a character \(G_K \to (K \otimes \Q_\ell)^\times\).
 
 Since \(E\) has good reduction at \(\mathfrak{p} \nmid 2\), \(V_\ell(E)\) is unramified at \(\mathfrak{p} \nmid 2\ell\) \cite[\S VII.4]{Si1}, and an element \(\beta \in \Oc\) acts on \(V_\ell(E)\) through \([\beta]\).
 
 Over an algebraic closure of the residue field at \(\mathfrak p \nmid 2\), the rational endomorphism algebra of the reduction of \(E\) is imaginary quadratic or quaternionic \cite[Thm.~V.3.1]{Si1}, so the reduced copy of \(K\) is its own centralizer.
+
+The endomorphism \([\alpha]\) acts on the invariant differential by \(\alpha\) (Section~\ref{cm-sec:formal}), and at an inert \(p\) the \(p\)-power Frobenius of the reduction satisfies \(\operatorname{Fr}_p^2=[-p]\) (Problem~\ref{cm-pr:frob}).
 
 \begin{problem}\label{pr:frob-cm}
 Let \(\mathfrak{p} \nmid 2\ell\), and let \(\Frob_\mathfrak{p}\) denote an arithmetic Frobenius.  If \(N\mathfrak{p} = p \equiv 1 \pmod 4\), then \(\Frob_\mathfrak{p}\) acts on \(V_\ell(E)\) as \(\psi(\mathfrak{p})\).  If \(\mathfrak{p} = (p)\) with \(p \equiv 3 \pmod 4\), it acts as \(-p = \psi((p))\).
@@ -237,6 +240,8 @@ In this chapter a \emph{weight} \(\kappa = (c, e)\) is the weight of a form (not
 
 We define a \emph{Frobenius datum} \((v, A, s)\) to consist of a finite place \(v\) of \(F\) with \(q_v\) prime, a valuation ring \(A\) of \(\overline{\Q}\) lying over \(v\) (an \(x \in \Oc_F\) is in the maximal ideal of \(A\) exactly when \(x \in v\)), and \(s \in G_F\) such that \(s^{-1}\) stabilizes \(A\) and induces \(x \mapsto x^{q_v}\) on its residue field.  A set \(Y\) of Frobenius data contains \emph{most Frobenius data} if each nonempty member \(\Uc\) of the topology of \(G_F\) contains a nonempty member \(\Uc'\) of that topology such that, for all but finitely many \(v\), \(Y\) contains every datum \((v, A, s)\) with \(s \in \Uc'\).  A homomorphism \(r \colon G_F \to \GL_n(\Qlb)\) is \emph{attached to} \(P\) if it is continuous and trace-nondegenerate, and for every real \(\eta > 0\) the set of Frobenius data \((v, A, s)\) for which every coefficient of \(\det(X - r(s)) - \iota P_v\) has \(\ell\)-adic absolute value at most \(\eta\) contains most Frobenius data; here \(\iota P_v\) is \(P_v\) with \(\iota\) applied to its coefficients.
 
+The theorem adds an exact local equation at split spherical places \(w\nmid\ell\) to the approximate characteristic-polynomial agreement in the definition of attachment.
+
 \begin{theorem}\label{thm:spherical}
 Let \(F\) have Weil data, let \(n \ge 1\), and let \(w\) be a finite place of \(F\) with \(w \nmid \ell\).  For every family \(P\), every weight \(\kappa\) and every form \(f\) of weight \(\kappa\) that is an eigenform for \(P\):
 \begin{enumerate}
@@ -249,10 +254,12 @@ Let \(F\) have Weil data, let \(n \ge 1\), and let \(w\) be a finite place of \(
 \end{enumerate}
 \end{theorem}
 
-The full theorem gives (a) for every finite place \(w\).  At \(w \mid \ell\), if \(f\) is fixed by \(\Kc_w\), then for each attached \(r\), each \(A\) over \(w\), and every local datum at \(A\), the restriction of \(r\) to the decomposition group of \(A\) is crystalline and has the labelled Hodge--Tate jumps determined by \(\kappa\) in rank \(n\).  If \(w\) is also split, then for every Hecke polynomial \(Q\) of \(f\) at \(w\), the polynomial \(\iota Q\) annihilates the crystalline Frobenius operator for each geometric Frobenius lift at \(A\) and each corresponding Weil pair along that datum.  Theorem~\ref{bh-thm:at-ell} gives the local data, jump formula and Frobenius operator for this comparison.  In (b)(ii), \(\iota Q\) kills \(r(s)\).  This alone does not determine the multiplicities in the characteristic polynomial (compare \(\mathrm{diag}(\alpha,\alpha,\beta)\) in Section~\ref{sec:es}).
+The full theorem gives (a) for every finite place \(w\).  At \(w \mid \ell\), if \(f\) is fixed by \(\Kc_w\), then for each attached \(r\), each \(A\) over \(w\), and every local datum at \(A\), the restriction of \(r\) to the decomposition group of \(A\) is crystalline and has the labelled Hodge--Tate jumps determined by \(\kappa\) in rank \(n\).  If \(w\) is also split, then for every Hecke polynomial \(Q\) of \(f\) at \(w\), the polynomial \(\iota Q\) annihilates the crystalline Frobenius operator for each geometric Frobenius lift at \(A\) and each corresponding Weil pair along that datum.  Theorem~\ref{bh-thm:at-ell} gives the local data, jump formula and Frobenius operator for this comparison.  The annihilation in (b)(ii) leaves the multiplicities in the characteristic polynomial undetermined (compare \(\mathrm{diag}(\alpha,\alpha,\beta)\) in Section~\ref{sec:es}).
+
+The proof obtains the theorem by lifting \(f\) along two characters to rank \(2n+1\), attaching a representation to each lift, twisting each, and cancelling the \(n+1\) extra characters on each side.
 
 \begin{leanremark}
-\raggedright Theorem~\ref{thm:spherical} is the case \(w \nmid \ell\) of \texttt{GaloisRep.sphericalCompat\_std} of the Lean proof \cite{GL} (names omit the namespace \texttt{New}), with conclusion \texttt{GaloisRep.SphericalCompat}; its local conclusion at each \(A\) over \(w\) is \texttt{GaloisRep.IsCompatibleAt}, which at \(w \nmid \ell\) reduces to (i) and (ii).  The Lean proof obtains the theorem by lifting \(f\) along two characters to rank \(2n+1\), attaching a representation to each lift, twisting each, and cancelling the \(n+1\) extra characters on each side.
+\raggedright Theorem~\ref{thm:spherical} is the case \(w \nmid \ell\) of \texttt{GaloisRep.sphericalCompat\_std} in \nolinkurl{Lib/GaloisRep/Main/AllRanks.lean} \cite{GL} (names omit the namespace \texttt{New}), with conclusion \texttt{GaloisRep.SphericalCompat}; its local conclusion at each \(A\) over \(w\) is \texttt{GaloisRep.IsCompatibleAt}, which at \(w \nmid \ell\) reduces to (i) and (ii).
 \end{leanremark}
 
 \begin{problem}\label{pr:trivial-instance}
@@ -278,7 +285,7 @@ Thus \((\iota P_v)(r(s)) = 0\) for most Frobenius data \((v, A, s)\): the Hecke 
 \begin{description}
 \item[\ref{pr:primary}] The units \(\pm 1, \pm\ii\) map bijectively onto \((\Oc/\mathfrak{f})^\times\), which has order \(4\); and \(\mathfrak{f}^c = \mathfrak{f}\).
 \item[\ref{pr:ray}] Write \(\mathfrak{a} = \mathfrak{b}(\beta)\) with \(\beta \equiv 1 \pmod{^\times \mathfrak{f}\ell^n}\); compare \(\beta\,\psi(\mathfrak{b})\) with the primary generator of \(\mathfrak{a}\).
-\item[\ref{pr:HT}] Approximate \(u \in 1 + \ell^m\Z_\ell\) at \(\lambda\) by Gaussian integers \(\equiv 1\) at \(\bar\lambda\) and modulo a high power of \(1 + \ii\); local reciprocity, normalized as in Theorem~\ref{thm:psi-l}.
+\item[\ref{pr:HT}] Approximate the unit idele supported at \(\lambda\) by a Gaussian integer \(\beta\) there, with \(\beta\) close to \(1\) at \(\bar\lambda\) and at \(1+\ii\).  Dividing the idele by the principal idele \(\beta\) leaves the away-from-\(\ell\) ideal \((\beta)^{-1}\).  Use the arithmetic reciprocity convention of Theorem~\ref{thm:psi-l}.
 \item[\ref{pr:frob-cm}] In the split case use the action on the invariant differential to distinguish the two primes over \(p\), and the trace to distinguish unit multiples.  In the inert case compare Frobenius over \(\F_{p^2}\) with Frobenius over \(\F_p\).
 \item[\ref{pr:induced}] Complex conjugation acts on \(V_\ell(E)\) and anticommutes with \([\ii]\).
 \end{description}

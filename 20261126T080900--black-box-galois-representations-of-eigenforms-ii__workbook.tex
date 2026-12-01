@@ -6,6 +6,7 @@
 \usepackage[hidelinks]{hyperref}
 \externaldocument[gr-]{20261125T011000--galois-representations-black-box__workbook}
 \externaldocument[bk-]{20261126T080800--black-box-crystalline-lattices-and-the-condition-above-l__workbook}
+\externaldocument[ec-]{20261125T014500--eisenstein-congruences-and-selmer-classes__workbook}
 \externaldocument[dp-]{20261126T030900--denominators-of-projections-to-lifts__workbook}
 
 \newcounter{chap}
@@ -42,7 +43,7 @@
 \maketitle
 \refstepcounter{chap}\label{chap}
 
-To study denominators of projections in Chapter~\ref{dp-chap}, we need local conditions on the Galois representations of definite eigenforms.  Chapter~\ref{gr-chap} gives attachment and the spherical comparison away from \(\ell\).  Here we give the comparison above \(\ell\), tame conditions and auxiliary-level inputs.  The literature gives analogous local comparisons for automorphic representations of \(\GL_n\).  For definite eigenforms the statements below use polynomials that kill Frobenius.
+To study denominators of projections in Chapter~\ref{dp-chap}, we need local conditions on the Galois representations of definite eigenforms.  Chapter~\ref{gr-chap} gives attachment and the spherical comparison away from \(\ell\).  Here we give the comparison above \(\ell\), tame conditions and auxiliary-level inputs.  For the comparison on \(\GL_n\), see \cite[Thm.~2.1.1]{BLGGT}, \cite{BLGGT2,HT,TY,Car}.  Zhang gives the above-\(\ell\) statement in these Frobenius and jump conventions \cite[Thm.~4.1]{Zh}.  For definite eigenforms the statements below use polynomials that kill Frobenius.
 
 \paragraph{Prerequisites.}
 Section~\ref{gr-sec:spherical} for weights and Hecke polynomials, and Sections~\ref{gr-sec:cm} and~\ref{gr-sec:es} for the Gaussian CM character and \(X_0(11)\).  Use Definitions~\ref{bk-def:crystalline} and~\ref{bk-def:jump} for periods and jumps.  A uniformizer gives the geometric Frobenius class under local reciprocity into the topological abelianization.
@@ -51,7 +52,7 @@ Section~\ref{gr-sec:spherical} for weights and Hecke polynomials, and Sections~\
 
 What do crystalline periods recover from the weight and Hecke polynomial?
 
-Keep the notation of Section~\ref{gr-sec:spherical}.  Thus \(F\) is CM, \(\Phi\) is its CM type, \(n\) is the rank, \(\kappa=(c,e)\) is the weight of a form, and \(\iota:\C\simeq\Qlbar\) for the prime \(\ell\).  The cyclotomic character has jump \(-1\) in the convention of Definition~\ref{bk-def:jump}.
+Keep the notation of Section~\ref{gr-sec:spherical}.  Thus \(F\) is CM, \(\Phi\) is its CM type, \(n\) is the rank, \(\kappa=(c,e)\) is the weight of a form, and \(\iota:\C\simeq\Qlbar\) for the prime \(\ell\).  Write \(\C_\ell=\widehat{\Qlbar}\).  A summand \(\C_\ell(e)\) contributes jump \(-e\), so the cyclotomic character has jump \(-1\) (Definition~\ref{bk-def:jump}).
 
 \begin{definition}\label{def:jumps-of-weight}
 For \(\sigma:F\hookrightarrow\C\) inducing the infinite place \(v\), set
@@ -76,7 +77,7 @@ For \(n=1\) the weight has jump \(-e_v\) at \(\Phi_v\) and \(+e_v\) at its conju
 \end{problem}
 
 \begin{problem}\label{pr:cm-sign}
-Use \(F=\Q(\ii)\), \(\ell=\lambda\bar\lambda\) split, and the character \(\psi_\lambda\) of Problem~\ref{gr-pr:HT}.  Write \(\psi_\lambda^c\) for the character obtained by conjugating the argument by the nontrivial automorphism of \(F/\Q\).  The ratio \(\psi_\lambda/\psi_\lambda^c\) has jumps \(-1\) at \(\lambda\) and \(+1\) at \(\bar\lambda\).  With \(\Phi_v\) chosen so \(\iota\Phi_v\) induces \(\lambda\), the jumps agree with \(e_v=1\).  The ratio of the corresponding complex Hecke characters descends to \(U(1)\).
+Use \(F=\Q(\ii)\), \(\ell=\lambda\bar\lambda\) split, and the character \(\psi_\lambda\), which is cyclotomic on an open subgroup of inertia at \(\lambda\) and has finite inertia image at \(\bar\lambda\) (Problem~\ref{gr-pr:HT}).  Write \(\psi_\lambda^c\) for the character obtained by conjugating the argument by the nontrivial automorphism of \(F/\Q\).  The ratio \(\psi_\lambda/\psi_\lambda^c\) has jumps \(-1\) at \(\lambda\) and \(+1\) at \(\bar\lambda\).  With \(\Phi_v\) chosen so \(\iota\Phi_v\) induces \(\lambda\), the jumps agree with \(e_v=1\).  The ratio of the corresponding complex Hecke characters is trivial on the rational ideles and hence descends to \(U(1)\) by Problem~\ref{gr-pr:U1-descent}.
 \end{problem}
 
 In this section \(\Delta=q\prod_{j\ge1}(1-q^j)^{24}=\sum_{j\ge1}\tau(j)q^j\) denotes Ramanujan’s level-one weight-twelve cusp form.  In the cohomological normalization, the local representation at \(\ell\) is crystalline with jumps \(0,11\) and crystalline Frobenius polynomial \(X^2-\tau(\ell)X+\ell^{11}\).  Use Scholl's good-reduction model and Frobenius comparison \cite{Sch}, with Tsuji's crystalline comparison \cite{Ts}.
@@ -96,10 +97,10 @@ For each prime \(\ell\), the polygon starting at the origin with the root valuat
 \end{problem}
 
 \begin{problem}\label{pr:691}
-By machine, \(\tau(691)\equiv1\pmod{691}\).
+At the Eisenstein congruence prime \(691\), where \(\tau(n)\equiv\sigma_{11}(n)\pmod{691}\) (Problem~\ref{ec-pr:691}), check ordinarity by machine: \(\tau(691)\equiv1\pmod{691}\).
 \end{problem}
 
-For the general comparison, let \(A\) be a valuation ring of \(\overline{\Q}\) over a place \(w\mid\ell\).  Write \(G_F=\Gal(\overline{\Q}/F)\) and let \(D_A\) be the stabilizer of \(A\) in \(G_F\).  A local datum consists of an embedding \(\varepsilon:\overline{\Q}\to\Qlbar\) pulling the valuation ring back to \(A\), and a topological isomorphism \(j_A\) from \(D_A\) onto the subgroup of \(\Gal(\Qlbar/\Q_\ell)\) fixing \(\varepsilon(F)\).  The maps satisfy \(j_A(s)(\varepsilon(x))=\varepsilon(sx)\) for \(s\in D_A\) and \(x\in\overline{\Q}\).  An automorphism \(g\in\Gal(\Qlbar/\Q_\ell)\) gives a coefficient embedding by composition with \(\Qlbar\hookrightarrow\C_\ell\), where \(\C_\ell\) is the completion.  Write \(\sigma=\iota^{-1}g^{-1}\varepsilon|_F\).
+For the general comparison, use local data as in Section~\ref{bk-sec:limits}.  Let \(A\) be a valuation ring of \(\overline{\Q}\) over a place \(w\mid\ell\).  Write \(G_F=\Gal(\overline{\Q}/F)\) and let \(D_A\) be the stabilizer of \(A\) in \(G_F\).  A local datum consists of an embedding \(\varepsilon:\overline{\Q}\to\Qlbar\) pulling the valuation ring back to \(A\), and a topological isomorphism \(j_A\) from \(D_A\) onto the subgroup of \(\Gal(\Qlbar/\Q_\ell)\) fixing \(\varepsilon(F)\).  The maps satisfy \(j_A(s)(\varepsilon(x))=\varepsilon(sx)\) for \(s\in D_A\) and \(x\in\overline{\Q}\).  An automorphism \(g\in\Gal(\Qlbar/\Q_\ell)\) gives a coefficient embedding by composition with \(\Qlbar\hookrightarrow\C_\ell\).  Write \(\sigma=\iota^{-1}g^{-1}\varepsilon|_F\).
 
 For a representation \(r\) on \(V_r=\Qlbar^n\), let \(\gamma:\Qlbar\to\C_\ell\) be the coefficient embedding given by \(g\).  The multiplicity of a jump \(u\in\Z\) at \(\gamma\) is the dimension over \(\Qlbar\) of the space of \(\gamma\)-semilinear maps \(a:V_r\to\C_\ell\) such that for each \(v\in V_r\) and all \(h\in D_A\) sufficiently close to the identity for that vector,
 \[
@@ -107,9 +108,11 @@ For a representation \(r\) on \(V_r=\Qlbar^n\), let \(\gamma:\Qlbar\to\C_\ell\) 
 \]
 Here \(\chi_{\mathrm{cyc}}\) is cyclotomic and \(j_A(h)\) acts by continuity on \(\C_\ell\).  Infinite dimension counts as zero.
 
-For \(s\in D_A\) and a nonnegative integer \(k\), \((j_A(s),k)\) is a \emph{Weil pair} if \(j_A(s)^{-1}\) acts on the residue field of \(\Qlbar\) by the \(\ell^k\)-power map.  Use \(B_{\max}\) as in Definition~\ref{bk-def:crystalline}.  The restriction is crystalline along the datum if the periods fixed by all \(j_A(h)\otimes r(h)\), \(h\in D_A\), span \(B_{\max}\otimes_{\Z_\ell}V_r\) over \(B_{\max}\).  Potential crystallinity uses periods fixed for \(h\) in a neighborhood of the identity which may depend on the period.
+For \(s\in D_A\) and a nonnegative integer \(k\), \((j_A(s),k)\) is a \emph{Weil pair} if \(j_A(s)^{-1}\) acts on the residue field of \(\Qlbar\) by the \(\ell^k\)-power map.  By the span condition of Definition~\ref{bk-def:crystalline}, the restriction is crystalline along the datum if the periods fixed by all \(j_A(h)\otimes r(h)\), \(h\in D_A\), span \(B_{\max}\otimes_{\Z_\ell}V_r\) over \(B_{\max}\).  Potential crystallinity uses periods fixed for \(h\) in a neighborhood of the identity which may depend on the period.
 
 For a Weil pair and a potentially crystalline restriction, \(\Fr^{\mathrm{cris}}_{s,k}\) is the unique \(B_{\max}\)-linear endomorphism extending \((\varphi^k j_A(s))\otimes r(s)\) on those potentially crystalline periods.  Here \(\varphi\) is the Frobenius of the period ring, and coefficients over \(\Qlbar\) act on the factor \(V_r\).
+
+On crystalline periods the diagonal action \(j_A(s)\otimes r(s)\) is trivial, so the operator in clause (c) acts there as \(\varphi^k\otimes 1\), as in the example of \(\Delta\).
 
 \begin{theorem}[Comparison above \(\ell\)]\label{thm:at-ell}
 Let \(F\) have Weil data, let \(n\ge1\), let \(f\) be an eigenform of weight \(\kappa\) for \(P\) on the standard definite group, and let \(r\) be attached to \(P\), as in Theorem~\ref{gr-thm:spherical}.  If \(f\) is fixed by \(\mathcal K_w\) at \(w\mid\ell\), then at every \(A\) over \(w\) and for every local datum:
@@ -119,11 +122,7 @@ Let \(F\) have Weil data, let \(n\ge1\), let \(f\) be an eigenform of weight \(\
 \item[(c)] If \(w\) is split, each Hecke polynomial \(Q\) of \(f\) at \(w\) gives \((\iota Q)(\Fr^{\mathrm{cris}}_{s,k})=0\) for every \(s\in D_A\) whose inverse induces the \(q_w\)-power map and every \(k\) giving a Weil pair.  Here \(q_w\) is the residue-field size.
 \end{enumerate}
 \end{theorem}
-The comparison is read from the rewritten Lean proof \cite{GL}.  For regular algebraic polarized cuspidal representations of \(\GL_n\), see \cite[Theorem~2.1.1]{BLGGT} and \cite{BLGGT2}.  Zhang gives the literature statement in these Frobenius and jump conventions \cite[Theorem~4.1]{Zh}.
-
-The rewritten Lean proof uses Hecke eigensystems in Shimura variety cohomology, the congruence relation and crystalline comparison \cite{GL}.  In odd rank it glues restricted representations from quadratic weak base changes.  To treat general rank, two theta lifts to rank \(2n+1\) then give representations whose twists have disjoint lists of \(n+1\) extra characters to cancel.  At split places the extra factors are coprime \cite{GL}.
-
-Let \(E_{11}=X_0(11)\) with equation \(y^2+y=x^3-x^2-10x-20\), as in Section~\ref{gr-sec:es}.  For \(p\notin\{11,\ell\}\), write \(a_p=p+1-\#E_{11}(\F_p)\).  The next model restricts the Tate-module representation to \(\Q(\ii)\) and compares split and inert primes.  Use arithmetic Frobenius on the Tate module, or geometric Frobenius on its dual as in Problem~\ref{gr-pr:geometric}.
+Let \(E_{11}=X_0(11)\) with equation \(y^2+y=x^3-x^2-10x-20\), as in Section~\ref{gr-sec:es}.  For \(p\notin\{11,\ell\}\), arithmetic Frobenius on its Tate module has characteristic polynomial \(X^2-a_pX+p\), with \(a_p=p+1-\#E_{11}(\F_p)\) (Problem~\ref{gr-pr:charpoly}).  The next model restricts the Tate-module representation to \(\Q(\ii)\) and compares split and inert primes.  Use arithmetic Frobenius on the Tate module, or geometric Frobenius on its dual as in Problem~\ref{gr-pr:geometric}.
 
 \begin{problem}\label{pr:split-base}
 At either place above a split \(p\notin\{11,\ell\}\), the characteristic polynomial stays \(X^2-a_pX+p\).  For \(p=5,13\) with \(\ell\ne p\), the respective traces are \(1\) and \(4\).
@@ -148,7 +147,7 @@ At a split place \(w\), the local group is \(\GL_n(F_w)\), acting by translation
 \]
 Use \(D_A\) for the stabilizer of \(A\) at any finite place \(w\), and \(\rec_w:F_w^\times\to D_A^{\mathrm{ab}}\) for the local Artin map.  A representation is of \emph{finite type} at \(A\) if inertia acts trivially in some neighborhood of the identity when \(w\nmid\ell\), or if the restriction is potentially crystalline along every local datum when \(w\mid\ell\).  For a continuous representation the inertia condition means finite inertia image.  For \(s\in G_F\), a polynomial \(Q'\in\Qlbar[X]\) kills \(s\) at \(A\) if it satisfies the following tests.  Away from \(\ell\), \(Q'(r(s))=0\).  Above \(\ell\), if \(s\in D_A\), then for each local datum and each Weil pair \((j_A(s),k)\) the restriction \(r|_{D_A}\) is potentially crystalline along the datum and \(Q'(\Fr^{\mathrm{cris}}_{s,k})=0\).
 
-Two inertia tests distinguish finite tame image from unipotent inertia.
+Two inertia tests distinguish finite tame image from unipotent inertia.  Recall that for \(\ell\ne11\), inertia at \(11\) acts on the Tate module of \(E_{11}\) by a nontrivial group of unipotent matrices (Problem~\ref{gr-pr:tate}).
 
 \begin{problem}\label{pr:tate}
 For \(\ell\ne11\), the Tate-module representation of \(E_{11}\) is not of finite type at \(11\).  No positive power of an inertia element acting by a nonidentity unipotent matrix acts trivially.
@@ -175,8 +174,10 @@ for all dominant \(t\) and all forms \(z\) of that weight.  Here \(\xi_\theta\) 
  \prod_i\bigl(X-\iota(\theta_i(\varpi)d_i^b)\bigr)
  \quad\text{kills}\quad r(s)r(s')^b.
 \]
+With slot labels \((0,1)\) and inertia scalars \((1,-1)\), for instance,
+the mixed polynomial has roots \(\iota(\theta_1(\varpi))\) and
+\((-1)^b\iota(\theta_2(\varpi))\), in the respective slots.
 \end{theorem}
-Both comparisons are read from the rewritten Lean proof \cite{GL}.  For the corresponding local--global results for \(\GL_n\), see \cite{HT,TY,Car,BLGGT2}.
 
 \section{Auxiliary places and root chains}\label{sec:auxiliary}
 
@@ -193,6 +194,8 @@ For a subgroup \(D\) of \(\prod_j\GL_n(k_{w_j})\), the stabilizer of \(x=\Gamma 
 \]
 \end{problem}
 
+In Tadi\'c's spherical unitary classification \cite[Thm.~3.2]{Tad}, each Satake string has exponents spaced by \(1\), symmetric about a center of absolute value less than \(1/2\), so after the Hecke rescaling by \(q_w^{(n-1)/2}\) a terminal root has modulus at least \(q_w^{(n-2)/2}\).
+
 \begin{theorem}[Chains of Hecke roots]\label{thm:chain}
 Let \(n\ge1\) and let \(x\ne0\) be fixed by \(\GL_n(\mathcal O_w)\)
 in a smooth unitary complex representation of \(\GL_n(F_w)\).  For each nonnegative integer \(j\), assume the \(j\)-th spherical Hecke operator acts on \(x\) by \(t_j\), and write \(P=H(q_w,n,t)\) as in Section~\ref{gr-sec:spherical}.
@@ -201,9 +204,7 @@ in a smooth unitary complex representation of \(\GL_n(F_w)\).  For each nonnegat
 \item[(b)] If \(P(c)=0\) and \(|c|^2q_w^k=q_w^n\) for an integer \(k\ge0\), then \(P(cq_w^i)=0\) for each integer \(0\le i<k\).
 \end{enumerate}
 \end{theorem}
-The chain bounds are read from the rewritten Lean proof \cite{GL}.  For the classification of the unitary representations underlying the bounds, see \cite{Tad}.
-
-The constant spherical vector gives a chain with two distinct roots.
+In rank two the middle spherical operator sums over the \(q_w+1\) elements of \(D_1/\GL_2(\mathcal O_w)\) (Problem~\ref{gr-pr:cosets}, with \(D_1\) the double coset of \(\operatorname{diag}(\varpi_w,1)\)).  Its eigenvalue \(t_1\) enters \(H(q_w,2,t)=X^2-t_1X+q_wt_2\) (Section~\ref{gr-sec:spherical}).
 
 \begin{problem}\label{pr:chain}
 For the trivial representation of \(\GL_2(F_w)\) with \(q_w=3\), the middle Hecke eigenvalue is \(4\) and \(P=(X-1)(X-3)\).  The root \(1\) starts a chain of length two, and the terminal root satisfies the lower bound of Theorem~\ref{thm:chain}(a).
@@ -224,21 +225,31 @@ Here \(x\) is a finite idele, \(s\in G_F\), and \(\rec_F\) is geometric reciproc
 The formula follows from class field theory \cite{Ser}.  Above \(\ell\), the restriction of the avatar to \(G_{F_w}\) is potentially crystalline.  It is crystalline if \(\chi_f\) is trivial on the units at \(w\).  The classical rank-one criterion is \cite[Proposition~B.4]{Con}, in arithmetic reciprocity.
 
 \begin{leanremark}
-\raggedright In \cite{GL}, omitting the outer namespace \nolinkurl{New}, Theorem~\ref{thm:at-ell} is the above-\(\ell\) clause of \nolinkurl{GaloisRep.sphericalCompat_std}, with jump formula \nolinkurl{jumps} and period operator \nolinkurl{Period.linearFrob}.
-The tame inputs are \nolinkurl{GaloisRep.Attached.local_global_of_eigencharacter} and
-\nolinkurl{Patching.isParahoricCompatible_galRep}.  The chain bounds are
-\nolinkurl{Patching.le_norm_sq_of_isRoot_of_not_isRoot_mul} and
-\nolinkurl{Patching.isRoot_chain_of_norm}.  The avatar formula is
-\nolinkurl{AlgHeckeChar.avatar_apply_of_artinMap_eq}.
+\raggedright
+In \cite{GL}, omitting the outer namespace \nolinkurl{New},
+Theorem~\ref{thm:at-ell} is the above-\(\ell\) clause of
+\leansrc{Lib/GaloisRep/Main/AllRanks.lean}{465}{\nolinkurl{GaloisRep.sphericalCompat_std}}.
+The weight gives jumps by \nolinkurl{jumps}.
+Their multiplicities, the Weil pair and the period operator are
+\leansrc{Lib/PadicHodge/Crystalline/Basic.lean}{210}{\nolinkurl{Period.jump}}, \leansrc{Lib/PadicHodge/Crystalline/Basic.lean}{134}{\nolinkurl{Period.IsWeilPair}} and
+\leansrc{Lib/PadicHodge/Crystalline/Basic.lean}{224}{\nolinkurl{Period.linearFrob}}.
+The local datum, finite type and polynomial test are
+\leansrc{Lib/GaloisRep/Main/LocalConditions.lean}{63}{\nolinkurl{GaloisRep.PadicPlaceEmbedding}}, \leansrc{Lib/GaloisRep/Main/LocalConditions.lean}{96}{\nolinkurl{GaloisRep.IsFiniteTypeAt}}
+and \leansrc{Lib/GaloisRep/Main/LocalConditions.lean}{108}{\nolinkurl{GaloisRep.PolyKillsAt}}.
+
+The two parts of Theorem~\ref{thm:tame} are
+\leansrc{Lib/GaloisRep/LocalGlobal/IwahoriCompatibility.lean}{452}{\nolinkurl{GaloisRep.Attached.local_global_of_eigencharacter}} and
+\leansrc{Lib/GaloisRep/LocalGlobal/IwahoriCompatibility.lean}{537}{\nolinkurl{Patching.isParahoricCompatible_galRep}}.
+Theorem~\ref{thm:chain} uses
+\leansrc{Lib/LocalGL/SphericalChainLemma.lean}{523}{\nolinkurl{Patching.le_norm_sq_of_isRoot_of_not_isRoot_mul}} and
+\leansrc{Lib/LocalGL/SphericalChainLemma.lean}{537}{\nolinkurl{Patching.isRoot_chain_of_norm}}.
+The formula in Theorem~\ref{thm:avatar} is
+\leansrc{Lib/PadicHodge/Characters.lean}{150}{\nolinkurl{AlgHeckeChar.avatar_apply_of_artinMap_eq}}.
 For spherical and product-label conditions on representations in the
 denominator argument, see the
 \leansrc{New/Congruences/GaloisRepresentations/AttachedRepresentations.lean}{641}{representation type of a product-labelled eigenform}.
 
-See the definitions of
-\leansrc{Lib/GaloisRep/Main/LocalConditions.lean}{63}{local datum},
-\leansrc{Lib/PadicHodge/Crystalline/Basic.lean}{196}{jump multiplicity},
-\leansrc{Lib/PadicHodge/Crystalline/Basic.lean}{134}{Weil pair},
-\leansrc{Lib/GaloisRep/Main/LocalConditions.lean}{96}{finite type and polynomial test},
+See also the definitions of
 \leansrc{Lib/LocalGL/Iwahori/ParahoricStructure.lean}{135}{Iwahori conventions},
 \leansrc{Lib/ClassField/GaloisCohomology/ContinuousCocycles.lean}{435}{local Artin map},
 \leansrc{Lib/Adelic/Unitary/Defs.lean}{498}{adelic basis},
@@ -277,10 +288,10 @@ For the construction of the comparison see the
 \bibitem[Liu]{Liu} B.~Liu, \emph{On a complete written proof of the Generalized Riemann Hypothesis for Dirichlet \(L\)-functions}, Hexagon preprint 2611.01218v1, 2026, \url{https://hexagonmath.org/2611.01218v1}.
 \bibitem[Sch]{Sch} A.~J.~Scholl, \emph{Motives for modular forms}, 1990.
 \bibitem[Ser]{Ser} J.-P.~Serre, \emph{Abelian \(\ell\)-adic Representations and Elliptic Curves}, 1968.
-\bibitem[Tad]{Tad} M.~Tadi\'c, \emph{Classification of unitary representations in irreducible representations of general linear group (non-Archimedean case)}, 1986.
+\bibitem[Tad]{Tad} M.~Tadi\'c, \emph{Spherical unitary dual of general linear group over non-Archimedean local field}, Ann. Inst. Fourier \textbf{36} (1986), no.~2, 47--55.
 \bibitem[Ts]{Ts} T.~Tsuji, \emph{\(p\)-adic \'etale cohomology and crystalline cohomology in the semi-stable reduction case}, 1999.
 \bibitem[TY]{TY} R.~Taylor and T.~Yoshida, \emph{Compatibility of local and global Langlands correspondences}, 2007.
-\bibitem[Zh]{Zh} R.~Zhang, \emph{A preliminary note on Alp\"oge's proposed proof of the generalized Riemann hypothesis}, Hexagon v1, \url{https://hexagonmath.org/pdf/2611.00809v1}.
+\bibitem[Zh]{Zh} R.~Zhang, \emph{A preliminary note on Alp\"oge's proposed proof of the generalized Riemann hypothesis}, Hexagon preprint 2611.00809v1, 2026, \url{https://hexagonmath.org/pdf/2611.00809v1}.
 \end{thebibliography}
 
 \end{document}

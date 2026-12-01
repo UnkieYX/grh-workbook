@@ -67,6 +67,9 @@ This chapter is optional.  It outlines the proof in a few pages and
 points to the chapters where each step is carried out or stated.
 Nothing later depends on it.
 
+\paragraph{Prerequisites.} In estimates for the data, the fixed quantities
+are \(q_0,d\) and any auxiliary parameters explicitly declared fixed.
+
 \section{The proof in one paragraph}\label{sec:proof}
 
 An upper bound for one sum over primes excludes the zeros of
@@ -183,7 +186,7 @@ is, on a logarithmic scale and up to smaller losses,
   \sum_{(n,q_1)=1} \Lambda(n) (1 - \chi_K(n))
   \Bigl( \frac{u}{n} - \kappa([-n]\tau) \Bigr)_+ ,
 \]
-where \(t_+ := \max(t, 0)\).  The condition \((n,q_1)=1\) makes
+where \(u_+ := \max(u, 0)\).  The condition \((n,q_1)=1\) makes
 \([-n]\tau\) defined and loses nothing (Problem~\ref{ovh-pr:coef}(ii)).  The term \(u/n\) is the gain at \(n\),
 as for \(u!\).  Frobenius
 couples \(n\) degrees at \(\tau\) with one degree at the partner,
@@ -230,9 +233,9 @@ on two unitary groups whose kernel is a theta function.  The lifts
 of the proof pass through unitary groups of increasing rank, the
 last of them definite, and the proof takes Gram determinants of
 the images of a family of forms.  Each lift contributes the
-divisibility above.  The outcome is
+divisibility above.  Write \(L=\log b\).  For \(x\ggg 1\) the outcome is
 \begin{equation}\label{eq:main}
-  m \cdot \rem \le f a (\log b)^5 ,
+  (m\,\rem)_+ \ll faL^4 ,
 \end{equation}
 with the following notation.  The scales are \(x < x_1 < b\), and
 \(a = xb\).  The field \(E\) is cyclotomic over \(K\), with \(f\)
@@ -310,12 +313,13 @@ groups followed by a restriction.  The kernels of the definite
 lifts are derivatives of CM theta functions, whose size and
 divisibility can be computed.  See Chapter~\ref{ovl-chap} (\emph{Theorem A: short forms}).
 
-\emph{Theorem B: enough forms.}  The images of \(S_{\mathrm{ram}}\)
+\emph{Theorem B: enough forms.}  Write \(S\) for the full source of
+Section~\ref{ovk-sec:source}.  The images of \(S_{\mathrm{ram}}\)
 under a few translates span a subspace of \(T\) of codimension at
-most \(4 d_T/b^2\).  The proof is a second moment estimate for the
-Poincar\'e series: on average the translates are nearly
-orthogonal, so, as long as much of \(T\) is missing, some translate
-reduces the missing dimension by a fixed proportion.  The proof
+most \(4 d_T/b^2\).  While the missing dimension exceeds \(2d_T/b^2\),
+the second moment estimate gives a translate of the full source \(S\)
+that reduces the missing dimension by at least the fraction
+\(2\dim S/(5d_T)\) (Problem~\ref{ovm-pr:greedy-step}).  The proof
 also shows that \(d_T > 0\) and bounds \(d_T\) from above; the
 bound uses the equal multiplicities of Part~IX.  See
 Chapter~\ref{ovm-chap} (\emph{Few translates span}) and
@@ -342,8 +346,10 @@ The twist may vary because the untwisted and twisted Gram determinants
 of this basis differ by a scalar, the ratio of the determinants of
 the two chains.  This ratio is the
 product of the ratios for the single lifts, with a correction from
-the conductor of the twist and Hecke \(L\)-values.  The
-\(L\)-value product has one factor for each pair of lifts.  The
+the conductor of the twist and Hecke \(L\)-values.  Write \(t=5r\), where
+\(r\) is the target rank (Chapter~\ref{ovg-chap}).  Each pair of lifts
+contributes a product of \(t\) Hecke ratios, and the conductor and pair
+correction is raised to the power \(d_T\) in the determinant.  The
 ratio for one lift is bounded using forms for
 which the divisibility is attained.  These forms also account for
 \(H\).  Besides the derivatives of large order, each lift has
@@ -358,55 +364,42 @@ Chapter~\ref{ovq-chap} (\emph{The determinant of a chain}),
 Chapter~\ref{ovr-chap} (\emph{The cost of one lift}) and
 Chapter~\ref{ovs-chap} (\emph{Twists with few congruences}).
 
-By B and A there are \(n \ge d_T/2\) independent vectors in \(T\),
-images of integral forms with short lifts, spanning a subspace of
-codimension at most \(4 d_T/b^2\).  Let
-\(F' := f a (\log b)^3 \log(1 + 2b^2)\).  By Hadamard's inequality
-(Theorem~\ref{ovsd-thm:hadamard}), A gives the bound
-\(c := n (H - m \cdot \rem + F)\) for the logarithm of the Gram
-determinant of the lifts, at every conjugate.  A bounds the index for each translate
-and B the number of translates; together they bound the logarithm
-of the index by \(\delta := 10 d_T F'\).  The index enters twice,
+By B and A there are \((1-4b^{-2})d_T\le n\le d_T\) independent
+vectors in \(T\) drawn from the translates of integral forms with short
+lifts.  By Hadamard's inequality (Theorem~\ref{ovsd-thm:hadamard}),
+their logarithmic covolume is at most \(c=n(H-m\,\rem+F)\).
+For the set \(J\) of translates, B gives \(\#J\dim S_{\mathrm{ram}}\ll d_T L\).
+The index bound \(2\#J\dim S_{\mathrm{ram}}\,U\) from A is thus
+\(\delta=O(d_T F)\), where \(U=faL^3\).  The index enters twice,
 once for each side of the Gram pairing
 (Problems~\ref{ovo-pr:val} and~\ref{ovo-pr:complete}).
 
-Since \(H \ge 0\) (Problem~\ref{ovg-pr:main}), \(F \ge 0\) and
-\(n \le d_T\), we may replace \(n(H+F)\) by \(d_T(H+F)\); in the
-other direction, C uses \(n \ge (1 - 4/b^2)d_T\), and
-\(n \ge d_T/2\) suffices for Problem~\ref{pr:compare}.  We obtain
+The dimension bound lets us apply C.  With the bounds from A and B,
+we obtain
 \begin{equation}\label{eq:compare}
-  \begin{aligned}
-  d_T (H - 3F)
-  &\overset{\mathrm{C}}{\le} c + 2\delta \\
-  &\overset{\mathrm{A, B}}{\le}
-  d_T (H + F) - n m \, \rem + 20 \, d_T F' .
-  \end{aligned}
+  d_T H - 3d_T F \le c+2\delta
+  \le n(H-m\,\rem)+O(d_T F).
 \end{equation}
-Subtracting \(d_T H\) leaves \eqref{eq:main}
-(Problem~\ref{pr:compare}), and \eqref{eq:main} gives the target at
-integers (Problem~\ref{pr:final}).  The passage from integers to
-real \(y\) is in Chapter~\ref{ovi-chap} (\emph{The main inequality}).
+The difference of the main terms is \(-(d_T-n)H\le 0\) since
+\(H\ge 0\) (Problem~\ref{ovg-pr:main}).
 
 \begin{problem}\label{pr:compare}
-  Let \(d_T > 0\), \(d_T/2 \le n \le d_T\) and \(F, F' \ge 0\).  Then
-  \eqref{eq:compare} gives \(m \cdot \rem \le 8F + 40F'\).  If
-  \(F = f a (\log b)^4\), \(F' \le 3F\) and \(\log b \ge 128\), this
-  gives \eqref{eq:main}.
+  Since \(n\ge d_T/2>0\) for \(b\ge 3\), \eqref{eq:compare} gives
+  \eqref{eq:main}.
 \end{problem}
 
+Fix \(0<\eta<1/100\).  At every sufficiently large integer \(x\),
+Theorem~\ref{ovg-thm:existence} supplies data with \(m\ge\sqrt{x}\),
+\(L\le2x^\eta\) and \(\log x_1\ge x^{\eta/12}\).
+Problem~\ref{ova-pr:R-limit}(ii) then gives \(\lvert R_q(x_1)\rvert\le x^{-2}\)
+for \(q=1,q_0\).
+
 \begin{problem}\label{pr:final}
-  Suppose \eqref{eq:main} and \eqref{eq:rem}, with
-  \(f \le \varphi(q_0) \lvert \Phi_b \rvert \log b\),
-  \(\lvert \Phi_a \rvert \le \lvert \Phi_b \rvert \log b\),
-  \(m \ge \sqrt{x}\) and \(\log b \le x^{\eta} + 1\), and suppose
-  that \(\lvert R_{q_0}(x_1) \rvert\) and
-  \(\lvert R_1(x_1) \rvert \log b\) are at most \(1/x\).  Then
-  \[
-    R_{q_0}(x) \le \varphi(q_0) (x^{\eta} + 1)^6 x^{-1/2} + 2/x .
-  \]
-  If this holds for every large integer \(x\), with
-  \(6\eta < \varepsilon\), then \eqref{eq:target} holds at the large
-  integers.
+  With \(f=\varphi(q_0)\lvert\Phi_a\rvert\) and
+  \(\lvert\Phi_a\rvert\le L\lvert\Phi_b\rvert\),
+  \eqref{eq:main} and \eqref{eq:rem} give
+  \((R_{q_0}(x))_+\ll x^{-1/2+5\eta}\).
+  Deduce \eqref{eq:target} at integers by choosing \(5\eta<\varepsilon\).
 \end{problem}
 
 \section{How the Parts fit together}\label{sec:parts}
@@ -448,7 +441,7 @@ The chapters are ordered so that each ingredient appears first in a simple setti
 \begin{enumerate}
 \item Chapters~\ref{ova-chap}--\ref{ovh-chap}: the zero criterion, the choice of \(d\), the places, the weights and the total remainder \(\rem\).
 \item Chapter~\ref{ovg-chap} (\emph{The data}): the parameters, scales, ranks and levels.
-\item Chapter~\ref{ovi-chap}: the main inequality \(m\cdot\rem \le fa\log^5 b\) from Theorems A, B and C, and the final bound from it.
+\item Chapter~\ref{ovi-chap}: the main inequality \((m\,\rem)_+\ll faL^4\) from Theorems A, B and C, and \(R_{q_0}(y)\le y^{-1/2+\varepsilon}\) for fixed \(\varepsilon>0\) and real \(y\ggg 1\).
 \item The statements of the three theorems and their deductions from their inputs: Theorem~A in Chapter~\ref{ovl-chap}, Theorem~B in Chapter~\ref{ovn-chap}, Theorem~C in Chapter~\ref{ovp-chap}.  Chapter~\ref{ovk-chap} (\emph{Spaces, forms and twists}) serves as the reference for the objects.
 \item The inputs, as needed: for Theorem~A, the size and the divisibility of the composite lift (Chapters~\ref{ovsize-chap} and~\ref{ovweak-chap}); for Theorem~C, the determinant of a chain and the norm of one lift by the Rallis inner product formula (Chapters~\ref{ovq-chap} and~\ref{ovnorm-chap}).
 \end{enumerate}
@@ -492,19 +485,20 @@ twist.
   corner is a scalar times that through the other.  The scalar may vanish.
   & \ref{ovex-chap}, \ref{ovturn-chap} \\
   Triangle & Lifting and then descending is a nonzero scalar times
-  descending and then lifting, and likewise for the adjoints.  The first
-  scalar has the modulus of a Hecke ratio.
+  descending and then lifting, and likewise for the adjoints.  The modulus
+  of the first scalar contains \(t\) Hecke ratios.
   & \ref{ovtri-chap} \\
-  Period transfer & Moving a period from the last path to the first
-  through two grids divides it by a nonzero scalar, a product of \(m^2\)
-  Hecke ratios, one for each grid square.
+  Period transfer & The period comparison divides by a nonzero scalar.
+  Up to a constant and a conductor power, its modulus is a product of
+  \(m^2t\) Hecke ratios, \(t\) for each square.
   & \ref{ovturn-chap} \\
   Gram, one lift & The adjoint of a lift composed with the lift is a nonzero
   scalar times a Hecke operator on the source.
   & \ref{ovnorm-chap} \\
   Gram, chain & The adjoint of the chain composed with the chain is, on
-  \(T\), a nonzero scalar times a product of \(m\) such operators.  The
-  scalar is a product of \(m(m-1)/2\) Hecke ratios, one for each pair of lifts.
+  \(T\), a nonzero scalar times a product of \(m\) such operators.  After
+  the common twist factor is removed, the modulus of the scalar contains
+  \(t\) Hecke ratios for each of the \(m(m-1)/2\) pairs of lifts.
   & \ref{ovtri-chap}
 \end{tabular}
 \end{center}
@@ -513,13 +507,13 @@ twist.
 
 The sheets prove the deductions (the theorem from Theorems A, B and C, and
   each of these from its inputs) and, for most inputs, a simplest instance
-  or a model.  The following are stated from the Lean proof and not proved;
-  classical results are cited in each sheet.
+  or a model.  The sheets state the following inputs as given and cite
+  classical results where they are used.
 \begin{description}
 \item[Part I] the prime number theorem in progressions with every power of
   the logarithm saved (classical).
-\item[Part VI] the existence of the data; the finite dimension of the spaces
-  of forms under the gap hypothesis (Definition~\ref{ovk-def:petersson}).
+\item[Part VI] finite-dimensionality of the spaces of forms under the gap
+  hypothesis (Chapter~\ref{ovk-chap}, Section~\ref{ovk-sec:forms}).
 \item[Part VII] the block identity (Theorem~\ref{ovcut-thm:blocks}); the lower bound for the Bessel period at
   a real place and the phase and cone estimates used for it; the absolute
   convergence of the Bessel average for the data, the decay majorant and the
@@ -645,9 +639,8 @@ The numbers are defined in
 \item[\ref{pr:sqrt}] Apply the inequality of the arithmetic and
   geometric means to \(1/m\) and \(m/x\).
 \item[\ref{pr:compare}] Subtract \(d_T H\), then divide by \(n\).
-\item[\ref{pr:final}] Divide \eqref{eq:main} by
-  \(m a \lvert \Phi_b \rvert\) and solve \eqref{eq:rem} for
-  \(R_{q_0}(x)\).
+\item[\ref{pr:final}] Solve \eqref{eq:rem} for \(R_{q_0}(x)\) and
+  apply \eqref{eq:main} to its \(\rem\)-term.
 \end{description}
 
 \end{document}

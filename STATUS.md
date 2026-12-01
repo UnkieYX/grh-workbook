@@ -97,6 +97,25 @@ The check of the trace-comparison hypotheses now refers to the admissible data a
 ### 1 December 2026. The norm of one lift
 
 The polynomial majorant for the doubled Eisenstein series specifies its dependence on the spaces, Weil data, tests and levels. The single-lift Gram identity and the twist factor used in the chain determinant are exact.
+### 1 December 2026. Part VIII in asymptotic form
+
+The chapters on short forms (Part VIII, ending with Theorem A) now state their error terms asymptotically, in the conventions of *The data*. Theorem A gives an \(O(U)\) error in the squared-norm exponent after the exact gain cancellation, with \(U=fa(\log b)^3\); the bound \(U\log b\) and the explicit index bound still serve the main inequality. The composite lift costs \(O(fa\log b)\) in size, the total divisibility loss is \(o(U)\), and the level prime, the marked primes and the small non-split primes each have their losses in \(O\)-form, while the exact gain identities, colength exponents and stage bounds stay explicit. A card audit corrected the split-place congruence in *The seesaw tensor*, completed the Schur-entry reduction at a small non-split prime, restricted the exceptional-prime predicate, corrected the target of the Frobenius-cycle maps, and stated the hypotheses of the direct-lift identities at the level prime. Inputs are named where the problems use them, and Lean source locators are collected in the formalization remarks.
+
+### 1 December 2026. Part VII in asymptotic form
+
+The chapters on enough forms (Part VII, ending with Theorem B) now state their error terms asymptotically, in the conventions of *The data*: the moment excess is \(O(b^{-6})\), the near-isometry error \(O(b^{-4})\), and the restriction loss \(o(d_Tb^{-2})\). The normalizations, the moment window, the factors per real place and the endpoint \(n\ge(1-4b^{-2})d_T\) of Theorem B stay exact. After a reader's pass, each sheet states the inputs it uses where they are used.
+
+### 1 December 2026. The sizes of the data
+
+*The data* now gives the sizes of the ranks, jets and level prime in asymptotic form. It compares the direction amount with the sum of the actual weights and the main amount with the error. The exact Stirling term, the centering identity and the window for the level prime are retained. The sheet records \(M<N\), checks the sparsity hypotheses in the existence argument and gives the worked parameter example and its least inert prime.
+
+### 1 December 2026. Selmer classes, local comparison and the data
+
+The exercises on Eisenstein congruences, strict Selmer classes and local Galois comparison now put their conclusions and hints where they are used. *The data* specifies the range for the existence construction and gives the centering identity. *Spaces, forms and twists* states the weight, level and character of the single lift in the text.
+
+### 1 December 2026. The main inequality and the Overview
+
+*The main inequality* is now asymptotic, in the conventions of *The data*: \((m\,\mathrm{rem})_+\ll fa(\log b)^4\), with the main terms exact and the errors absorbed, and then \(R_{q_0}(y)\le y^{-1/2+\varepsilon}\) for real \(y\ggg1\). It states the determinant and index bounds for the same family, recalls the positivity of the main amount, and gives the explicit bounds for the total remainder and the prime sum at the first scale.  The Overview gives the fraction supplied by the greedy step, counts the Hecke ratios in the period and determinant comparisons, and uses the existence theorem for the data to obtain the bound at integers.
 
 ### 1 December 2026. Odd Tate twists and congruence modules
 

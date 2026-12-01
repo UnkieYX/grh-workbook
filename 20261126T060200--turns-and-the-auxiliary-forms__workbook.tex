@@ -6,6 +6,7 @@
 \externaldocument[sd-]{20261125T000000--slope-method__workbook}
 \externaldocument[da-]{20261126T030300--the-data__workbook}
 \externaldocument[ob-]{20261126T040100--spaces-forms-and-twists__workbook}
+\externaldocument[a2-]{20261126T080200--the-good-part-and-the-ramified-forms__workbook}
 \externaldocument[ta-]{20261126T030600--theorem-a-short-forms__workbook}
 \externaldocument[dch-]{20261126T030700--the-determinant-of-a-chain__workbook}
 \externaldocument[c3-]{20261126T050600--the-exchange-identity__workbook}
@@ -56,7 +57,7 @@
 \refstepcounter{chap}\label{chap}
 
 \paragraph{Prerequisites.}
-From Chapter~\ref{da-chap}: the data (Definition~\ref{da-def:data}).  From Chapter~\ref{ob-chap}: the chosen places \(\cM\), the group \(\Gb\), its action \(\rho\) on \(H(Y_0)\) and the idempotent \(e_0\), the target \(T = H_g(Y_0)\), the weights \(\kappa_j\) and the gap \(\Delta\), \(m\)-fold twists \(\vartheta\) with their moduli \(Q_\vartheta\) (we write \(\Tw\) for the set of \(m\)-fold twists), the characters \(\mu_j^0\), \((\omega_w)\) and \(\upsilon\), the lower chain \(\Theta_\vartheta\), partial Hecke values and critical pairs (Definition~\ref{ob-def:pair}), and the target lattice (Definition~\ref{ob-def:target-lattice}).  From Chapter~\ref{ta-chap}, Section~\ref{ta-sec:theorem-a}: integrality of forms at a ring homomorphism \(\eta\colon\C\to\C_p\), the squared norms \(\lvert\sigma F(g)\rvert^2\) and \(\lVert F\rVert_\sigma^2\), and input~3 (the good part).  From Chapter~\ref{c3-chap}: matched functions (Definition~\ref{c3-def:matched}), Theorem~\ref{c3-thm:exchange}, and the nonvanishing of \(L^S(z,\nu)\) for real \(z \ge 1\), finite \(S\) and a character \(\nu\) with a tame part and a weight not identically zero, stated in Section~\ref{c3-sec:integrals}.  From Chapter~\ref{c4-chap}: the relation \(\doteq\) (Definition~\ref{c4-def:doteq}).  From Chapter~\ref{dch-chap}: Problem~\ref{dch-pr:abs-ratio}.  Finite Fourier analysis on a finite commutative ring.
+From Chapter~\ref{da-chap}: the data (Definition~\ref{da-def:data}).  From Chapter~\ref{ob-chap}: the chosen places \(\cM\), the group \(\Gb\), its action \(\rho\) on \(H(Y_0)\) and the idempotent \(e_0\), the target \(T = H_g(Y_0)\), the weights \(\kappa_j\) and the gap \(\Delta\), \(m\)-fold twists \(\vartheta\) with their moduli \(Q_\vartheta\) (we write \(\Tw\) for the set of \(m\)-fold twists), the characters \(\mu_j^0\), \((\omega_w)\) and \(\upsilon\), the lower chain \(\Theta_\vartheta\), partial Hecke values and critical pairs (Definition~\ref{ob-def:pair}), and the target lattice (Definition~\ref{ob-def:target-lattice}).  From Chapter~\ref{ta-chap}, Section~\ref{ta-sec:theorem-a}: integrality of forms at a ring homomorphism \(\eta\colon\C\to\C_p\), the squared norms \(\lvert\sigma F(g)\rvert^2\) and \(\lVert F\rVert_\sigma^2\).  From Theorem~\ref{a2-thm:good-part}: the good-part input.  From Chapter~\ref{c3-chap}: matched functions (Definition~\ref{c3-def:matched}), Theorem~\ref{c3-thm:exchange}, and the nonvanishing of \(L^S(z,\nu)\) for real \(z \ge 1\), finite \(S\) and a character \(\nu\) with a tame part and a weight not identically zero, stated in Section~\ref{c3-sec:integrals}.  From Chapter~\ref{c4-chap}: the relation \(\doteq\) (Definition~\ref{c4-def:doteq}).  From Chapter~\ref{dch-chap}: Problem~\ref{dch-pr:abs-ratio}.  Finite Fourier analysis on a finite commutative ring.
 A quantity is fixed if it depends only on \(q_0\) and \(d\) and on any additional parameters declared fixed in a statement.  We write \(A \ll B\) or \(A = O(B)\) if \(\lvert A\rvert \le c\lvert B\rvert\) for a fixed \(c>0\), \(A\asymp B\) if \(A\ll B\) and \(B\ll A\), and \(x\ggg 1\) if \(x\) is sufficiently large in terms of the fixed parameters.  We write \(A=o(B)\) if for every fixed \(\varepsilon>0\) we have \(\lvert A\rvert\le\varepsilon\lvert B\rvert\) for \(x\ggg 1\).
 
 \medskip
@@ -188,7 +189,7 @@ with \(\prod_{i,j<m}c_{ij}\doteq\prod_{i,j<m}\rho'_{ij}\).
 \begin{enumerate}
 \item[(a)] For every \(\vartheta \in \Tw\), every prime \(p \nmid \Nm Q_\vartheta\) and every ring homomorphism \(\eta\colon\C\to\C_p\), the form \((c(\vartheta)/c(1))\,\Theta_\vartheta z\) is integral at \(\eta\).
 \item[(b)] For every \(\sigma \in \operatorname{Aut}(\C)\) and every \(g \in G_f(Y_m)\),
-  \(\lvert\sigma(\Theta_1z)(g)\rvert^2 \le \exp(o(x_1^2b^2))\).
+  \(\lvert\sigma(\Theta_1z)(g)\rvert^2 \le \exp(x^{202}b^2)\).
 \end{enumerate}
 
 \section{Auxiliary forms}\label{sec:aux}
@@ -209,13 +210,17 @@ For \(c\) from the short-lift statement, write \(\gamma := c/c(1)\).
 The map \(z \mapsto \#\Gb\,\rho(e_0)z\) sends \(H(Y_0)\) onto \(T\), with \(\rho\) the action of the chosen-place group \(\Gb\) and \(\rho(e_0)\) its projection onto good forms (Sections~\ref{ob-sec:chosen} and~\ref{ob-sec:forms}).  The image of a spanning set of \(H(Y_0)\) spans \(T\).
 \end{problem}
 
-For \(z\in H(Y_0)\), input~3 of Section~\ref{ta-sec:theorem-a} gives that if \(\lambda\Theta_\vartheta z\) is integral at \(\eta\), then so is \(\lambda\Theta_\vartheta(\#\Gb\,\rho(e_0)z)\).  If \(\lvert\sigma(\Theta_1z)(g)\rvert^2\le e^{B_0}\) for every \(g\in G_f(Y_m)\), then \(\lVert\#\Gb\,\rho(e_0)z\rVert_\sigma^2\le \exp(B_0+o(x_1^2b^2))\).
+For \(z\in H(Y_0)\), the good-part input (Theorem~\ref{a2-thm:good-part}) gives that if \(\lambda\Theta_\vartheta z\) is integral at \(\eta\), then so is \(\lambda\Theta_\vartheta(\#\Gb\,\rho(e_0)z)\).  If \(\lvert\sigma(\Theta_1z)(g)\rvert^2\le e^{B_0}\) for every \(g\in G_f(Y_m)\), then \(\lVert\Theta_1(\#\Gb\,\rho(e_0)z)\rVert_\sigma^2\le e^{x^{99}+B_0}\).
 
-\begin{problem}\label{pr:aux-forms}\label{pr:exponent}
+\begin{problem}\label{pr:exponent}
+\(x^{99}+x^{202}b^2=o(x_1^2b^2)\).  In particular, \(x^{99}+x^{202}b^2\le 2x_1^2b^2\).
+\end{problem}
+
+\begin{problem}\label{pr:aux-forms}
 If \(z\) satisfies (a) and (b) of the statement on short lifts, then \(\#\Gb\,\rho(e_0)z\) is auxiliary for \(\gamma\).
 \end{problem}
 
-Problems~\ref{pr:gamma}--\ref{pr:aux-forms}, the statement on short lifts and input~3 of Section~\ref{ta-sec:theorem-a} prove the following.
+Problems~\ref{pr:gamma}--\ref{pr:aux-forms}, the statement on short lifts and the good-part input (Theorem~\ref{a2-thm:good-part}) prove the following.
 
 \begin{theorem}\label{thm:aux}
 There are an integer \(e_\gamma\) and a function \(\gamma\colon\Tw\to\C\), with \(\gamma(\vartheta) \ne 0\) for every \(\vartheta\), \(\gamma(1) = 1\) and
@@ -249,7 +254,8 @@ the \(L\)-steps and their order from right to left across the grid.
 dimensions at the diagonal turns.
 \item[\ref{pr:gamma}] Problems~\ref{dch-pr:abs-ratio} and~\ref{pr:turn-pair}, with \(\nu(\vartheta)=\Nm Q_\vartheta\).
 \item[\ref{pr:onto}] \(T = e_0H(Y_0)\) and \(e_0\) is an idempotent.
-\item[\ref{pr:aux-forms}] An \(\iota \mid \ell\) induces a ring homomorphism \(\C \to \C_\ell\).  Add the exponents in (b) and in the bound for the good part.
+\item[\ref{pr:exponent}] \(x^{10^6} \le x_1 \le b\).
+\item[\ref{pr:aux-forms}] Theorem~\ref{a2-thm:good-part} with \(s = 1\), \(\xi = \vartheta\) and \(\lambda = \gamma(\vartheta)\), then Problem~\ref{pr:exponent}.  An \(\iota \mid \ell\) induces a ring homomorphism \(\C \to \C_\ell\).  By the remark after Definition~\ref{ob-def:target-lattice}, \(\lVert y\rVert_\sigma^2\) is the weighted sum \(\lVert\Theta_1 y\rVert_\sigma^2\) of Section~\ref{ta-sec:theorem-a}.
 \end{description}
 
 \begin{thebibliography}{GL}

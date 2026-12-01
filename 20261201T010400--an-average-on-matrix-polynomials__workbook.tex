@@ -119,7 +119,7 @@ In particular \(A\in\schur_{\degd}\) is determined by \(\tr(AZ^{\otimes\degd})\)
 \end{problem}
 
 Let \(p\) be a prime that is a nonunit in \(O\).  Fix nonnegative integers \(\degD,e\) with \(\degD<p^e\) and \(\degD+n\le q\), and write \(C=p^{n^2e}\).
-For \(0<\degd\le\degD\), the factorial bound in Problem~\ref{d1-pr:legendre} gives \(v_p(\prod_{a,b}\alpha_{ab}!)\ge\degd/(p-1)-n^2e\) for \(|\alpha|=\degd\), since \(1+\lfloor\log_p\degd\rfloor\le e\).  With \(v_p(\degd!)\le\degd/(p-1)\) this gives \(v_p\binom{\degd}{\alpha}\le n^2e\), also true in degree zero.  Integers prime to \(p\) are units in \(O\), so \(C/\binom{\degd}{\alpha}\in O\).
+Legendre's formula is \(v_p(a!)=(a-s_p(a))/(p-1)\) for \(a\ge0\), where \(s_p(a)\) is the sum of the base-\(p\) digits.  For \(0<\degd\le\degD\) it gives \(v_p(\prod_{a,b}\alpha_{ab}!)\ge\degd/(p-1)-n^2e\) for \(|\alpha|=\degd\) (Problem~\ref{d1-pr:legendre}), since \(1+\lfloor\log_p\degd\rfloor\le e\).  With \(v_p(\degd!)\le\degd/(p-1)\) this gives \(v_p\binom{\degd}{\alpha}\le n^2e\), also true in degree zero.  Integers prime to \(p\) are units in \(O\), so \(C/\binom{\degd}{\alpha}\in O\).
 
 Transposing \(E_\alpha\) exchanges the row and column indices in \(\alpha\), so \(E_\alpha^{\mathsf T}\) belongs to \(\schur_{\degd}\).
 
@@ -200,19 +200,18 @@ With the above rings, blocks and weights, suppose \(\degD<p^e\) and \(\degD+n\le
 \end{enumerate}
 \end{theorem}
 
-\begin{leanremark}
-\begin{sloppypar}
-\raggedright
-In \cite{GL}, \path{InvariantAverage.lean}, Theorem~\ref{thm:span} is the operator form of \path{New.Average.eq_top_of_schurMap_eq_leviMonomialValues}, and Theorem~\ref{thm:average} is \path{New.Average.exists_isAverage} with the conditions \path{New.Average.IsAverage}.  The diagonal weight rule is \path{New.Average.apply_monomial_eq_zero_of_weight_ne}.  In \path{AveragingMap.lean}, the namespace \path{New.FrobeniusCycle} contains \path{pow_dvd_pairing_partialAverage_insert_sub} for the one-copy replacement and \path{exists_average_mem_defectConditions_and_dvd_sub} for the construction of \(\mathrm{Av}\).
-\end{sloppypar}
-
-Use the Frobenius cycle and the weighted coefficient pairing of Chapter~\ref{d4-chap}.  Suppose \(p\) is a nonunit in \(O\), \(0<r_0<n\), and, with \(\ell=N_0/2\),
+For the pairing congruence of Section~\ref{d4-sec:middle}, recall the Frobenius cycle of length \(N_0\) with \(q=P^{N_0}\) and degree \(\mu\) in each letter, the depth \(\mathrm{dp}\) counting total exponents in rows \(i\ge r_0\) in even letters and \(i<r_0\) in odd letters (Definition~\ref{d4-def:cycle}), and the weighted coefficient pairing~\eqref{d4-eq:coefficient-pairing}.  Suppose \(p\) is a nonunit in \(O\), \(0<r_0<n\), and, with \(\ell=N_0/2\),
 \[
   N_0n(\ell+2)\mu+\mu+n<P^\ell .
 \]
 Fix an integer \(c\ge0\) and let \(J=(\varpi^c)\).  Take a coefficient vector \(h\) and a test vector \(h'\), both over \(O\), and recall \(D_\varpi=\operatorname{diag}(\varpi^{\mathrm{dp}(\beta)})\).  Require \(\varpi^m h'=D_\varpi h''\) for some integer \(m\ge0\) and coefficient vector \(h''\) over \(O\) such that \(\varpi^m\) divides every entry of \(D_\varpi\rho(g)h''\) for every \(g\in\GL_n(W')\).
 
-The Frobenius substitution is a matrix of polynomials in one generic matrix per letter.  In copy \(j\) use the map \(\iota_j\), the blocks of sizes \(r_0,n-r_0\), weights \((-1,1)\) on the rows \(r_0-1,r_0\) and zero elsewhere, and threshold \(\thr=6ncP^\ell\).  The degree bound in one copy is \(\degD=N_0n\mu(\ell+2)P^\ell\).  The size inequality gives \(\degD+n<q\), so use Theorem~\ref{thm:average} with \(e=\log_p q\) and \(C=p^{n^2e}\).
+The Frobenius substitution is a matrix of polynomials in one generic matrix per letter.  In copy \(j\) use the map \(\iota_j\), the blocks of sizes \(r_0,n-r_0\), weights \((-1,1)\) on the rows \(r_0-1,r_0\) and zero elsewhere, and threshold \(\thr=6ncP^\ell\).  Write \(\degD=N_0n\mu(\ell+2)P^\ell\) for the degree bound in one copy, \(e=\log_p q\) and \(C=p^{n^2e}\).  The size inequality gives
+\[
+  \degD+n\le\bigl(N_0n(\ell+2)\mu+\mu+n\bigr)P^\ell
+  <P^{2\ell}=q=p^e,
+\]
+so both degree hypotheses of Theorem~\ref{thm:average} hold.
 
 For block diagonal \(g\) with these block sizes, let \(X_s\) be the generic matrix in copy \(s\).  The Frobenius factor of index \(u\) in letter \(s\) is
 \[
@@ -220,7 +219,7 @@ For block diagonal \(g\) with these block sizes, let \(X_s\) be the generic matr
 \]
 where the bracketed power is entrywise.  To form each row of the letter matrix, multiply the factors in decreasing index order, using \(0\le u\le\ell\) for deep rows and \(0\le u<\ell\) for the other rows.  In an odd letter take the transpose of the adjugate of the product before selecting the row.  Use these letter matrices in the coefficient formula for \(\rho\) and apply the resulting operator to \(\rho(g)h\).  Contract all copies but \(j\), using in each a fixed choice of an average or \(C\) times evaluation at the identity.  Let \(F_g(X)\) be the resulting vector of polynomials in \(X=X_j\).
 
-Both forms used for contraction are invariant under conjugation, so \path{conjSubst_contractOtherCopies_one} gives
+Both forms used for contraction are invariant under conjugation.  The resulting covariance is an input \cite{GL}:
 \[
   F_1(\iota_j(g)^{-1}X\iota_j(g))=\rho(g^{-1})F_g(X).
 \]
@@ -228,7 +227,18 @@ Thus in the conjugate of \(\langle F_1(X),h'\rangle\) the coefficient of \(x^\al
 \[
   \sum_\beta [x^\alpha](F_g)_\beta\,\langle\rho(g^{-1})e_\beta,h'\rangle,
 \]
-where \(e_\beta\) is the coordinate vector at \(\beta\).  In the defect estimate each contracted copy contributes a multiple of its row weight minus its column weight, which is zero for monomials surviving the invariant form.  A high coefficient of \((F_g)_\beta\) outside \(J\) forces \(d_{j+\ell}(\beta)>3nc\), where \(d_i\) is the exponent defect of Definition~\ref{d4-def:defect}.  The test-vector condition then puts \(\langle\rho(g^{-1})e_\beta,h'\rangle\) in \(J\).  Thus every block diagonal conjugate of \(\langle F_1(X),h'\rangle\) has its high coefficients in \(J\).  By Theorem~\ref{thm:average}(iii), replacing the scaled evaluation in copy \(j\) by the average preserves the pairing modulo \(J\).  The full contraction uses an average in every copy and gives \(\mathrm{Av}\).  Using \(C\) times evaluation at the identity in every copy gives \(C^{N_0}\mathrm{id}\).
+where \(e_\beta\) is the coordinate vector at \(\beta\).  The weight estimate we use is the following \cite{GL}.  If \([x^\alpha](F_g)_\beta\notin J\), then
+\[
+  \left|P^{-\ell}\sum_{a,b}\wt_a\alpha_{ab}-d_{j+\ell}(\beta)\right|\le 3nc .
+\]
+Here \(d_i\) is given by~\eqref{d4-eq:defect}.  The other copies contribute only row minus column weights, which vanish on monomials surviving contraction by Problem~\ref{pr:weight-balance}.  Thus a high coefficient of \((F_g)_\beta\) outside \(J\) forces \(d_{j+\ell}(\beta)>3nc\).  The edge test-vector lemma puts \(\langle\rho(g^{-1})e_\beta,h'\rangle\) in \(J\).  Thus every block diagonal conjugate of \(\langle F_1(X),h'\rangle\) has its high coefficients in \(J\).  By Theorem~\ref{thm:average}(iii), replacing the scaled evaluation in copy \(j\) by the average preserves the pairing modulo \(J\).  The full contraction uses an average in every copy and gives \(\mathrm{Av}\).  Using \(C\) times evaluation at the identity in every copy gives \(C^{N_0}\mathrm{id}=p^{N_0n^2e}\mathrm{id}\).
+\begin{leanremark}
+\begin{sloppypar}
+\raggedright
+In \cite{GL}, \path{InvariantAverage.lean}, Theorem~\ref{thm:span} is the operator form of \path{New.Average.eq_top_of_schurMap_eq_leviMonomialValues}, and Theorem~\ref{thm:average} is \path{New.Average.exists_isAverage} with the conditions \path{New.Average.IsAverage}.  The diagonal weight rule is \path{New.Average.apply_monomial_eq_zero_of_weight_ne}.  In \path{AveragingMap.lean}, the namespace \path{New.FrobeniusCycle} contains \path{pow_dvd_pairing_partialAverage_insert_sub} for the one-copy replacement and \path{exists_average_mem_defectConditions_and_dvd_sub} for the construction of \(\mathrm{Av}\).
+The edge test-vector lemma is \path{IsEdgePairing.pow_dvd_pairing_letterRep} in \path{Edges.lean}.
+The contracted polynomial and weight estimate are in \path{AveragingMap.lean}, line 333 and lines 381--390, respectively.
+\end{sloppypar}
 \end{leanremark}
 
 \section{Degree two}\label{sec:examples}
@@ -278,7 +288,7 @@ and \(\av\) is zero on the other eight monomials of degree two.
 \subsection*{\S\ref{sec:average}}
 \begin{description}
 \item[\ref{pr:high-submodule}] Use Theorem~\ref{thm:span} and the finiteness of the set of words.
-\item[\ref{pr:high-trace}] In a nonzero entry, read the row weight of \(x^\alpha\) from the input word.  Use the inclusion \(\ten_{\degd}^+\hookrightarrow\ten_{\degd}\).
+\item[\ref{pr:high-trace}] Read the input and output words of \(E_\alpha^{\mathsf T}\).
 \item[\ref{pr:high-word-ideal}] Apply the expansion of \(\pol^\sharp\) to \(e_{\mathbf j}\), keeping the unscaled vectors \(E_\alpha^{\mathsf T}e_{\mathbf j}\) separate from their coefficients.
 \item[\ref{pr:ideal}] Move \(P_g\) to the left of the operator using Problem~\ref{pr:equivariance}.
 \item[\ref{pr:weight-balance}] Try diagonal conjugation.

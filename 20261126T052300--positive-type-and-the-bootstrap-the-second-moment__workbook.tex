@@ -4,12 +4,13 @@
 \usepackage{xr-hyper}
 \usepackage[hidelinks]{hyperref}
 \externaldocument[rl-]{20261125T010000--rank-lemma-and-zero-estimate__workbook}
+\externaldocument[da-]{20261126T030300--the-data__workbook}
+\externaldocument[ob-]{20261126T040100--spaces-forms-and-twists__workbook}
 \externaldocument[bp-]{20261126T020210--bessel-poincare-series-and-their-gram-operators__workbook}
 \externaldocument[m1-]{20261126T051900--unfolding-twice-gram-operators-as-sums-over-rational-points__workbook}
 \externaldocument[m2-]{20261126T052000--which-terms-survive-characters-minors-and-the-gain-at-the-level__workbook}
 \externaldocument[m8-]{20261126T080300--size-gain-and-count-the-remaining-terms__workbook}
 \externaldocument[m3-]{20261126T052200--the-open-cell-siegels-formula-and-poisson-summation__workbook}
-\externaldocument[m5-]{20261126T052100--good-forms-and-the-count-of-the-target__workbook}
 
 % Chapter number; \ref{chap} gives it.
 \newcounter{chap}
@@ -55,10 +56,13 @@
 \refstepcounter{chap}\label{chap}
 
 \paragraph{Prerequisites.}
+We use the data of Definition~\ref{da-def:data}.
 Hermitian forms and inner products are linear in the first variable; norms of operators are Hilbert--Schmidt norms.  Additive characters of a finite field and their orthogonality \cite[Ch.~5, \S1]{LN}.  From Chapter~\ref{rl-chap}: Problem~\ref{rl-pr:translate-gram}.  From Chapter~\ref{bp-chap}: the Bessel subgroup and the vectors \(v_1,\dots,v_\varrho\), \(z\) (Section~\ref{bp-sec:subgroup}; they belong to the lattice basis of Definition~\ref{bp-def:scaled}), the scaled Poincar\'e map \(\Pco\), the Gram operators \(\Kc_s\) (Definition~\ref{bp-def:scaled}), the group \(\Rb\) and \(\rBes\) (Definition~\ref{bp-def:bessel-rep}).  From Chapter~\ref{m1-chap}: Theorem~\ref{m1-thm:blocks}, the sizes \(\Did=\#\Rb\cdot D_X\) and \(\Dmain\) (Definition~\ref{m1-def:two-sizes}), Problems~\ref{m1-pr:near-one}, \ref{m1-pr:P-one} and~\ref{m1-pr:positive-type}.  From Chapter~\ref{m2-chap}: the \emph{Bessel tuple} \((v_1,\dots,v_\varrho,z)\), the \emph{Bessel pairings} of the image of the reduced tuple under \(s\) with the reduced tuple itself, the leading minors \(\langle s\rangle_j\) of their \emph{pairing matrix} (Definition~\ref{m2-def:frame}), meeting and the meet norm \(\mt\) (Definition~\ref{m2-def:meet}), open reductions (Definition~\ref{m2-def:open}), fixers (Definition~\ref{m2-def:fixer}), scalar cosets (Definition~\ref{m2-def:scalar-coset}), and Problem~\ref{m2-pr:fixer-meets}.  From Chapter~\ref{m8-chap}: the normalized link moment \(L(\Omega)\), Theorem~\ref{m8-thm:full-amplitudes} and Corollary~\ref{m8-cor:strip-data}.  From Chapter~\ref{m3-chap}: Theorem~\ref{m3-thm:open}.  At a chosen place \(w\) above \(p_0\), the \emph{reduced Bessel span} is the span of the Bessel tuple modulo \(w\).  A \emph{span vector} is a nonzero vector in this span with a choice of side \(w\) or \(\bar w\) as in Definition~\ref{m2-def:fixer}.
 
+A quantity is fixed if it depends only on \(q_0\) and \(d\) and on any additional parameters declared fixed in a statement.  We write \(A\ll B\) or \(A=O(B)\) if \(\lvert A\rvert\le c\lvert B\rvert\) for a fixed \(c>0\), \(A\asymp B\) if \(A\ll B\) and \(B\ll A\), and \(x\ggg 1\) if \(x\) is sufficiently large in terms of the fixed parameters.
+
 \medskip
-Chapter~\ref{bp-chap} deduces Theorem~B from three estimates for the Gram operators \(\Kc_s=\Pco{}^*\rho(s)\Pco\), \(s\in\Gb\).  This sheet proves the second-moment estimate \(\sum_{s\in\Gb}\lVert\Kc_s\rVert^2\le(1+9b^{-4})\Dmain\).  Chapter~\ref{m3-chap} bounds the open reductions that fix given span vectors; the others, where a leading minor of the pairing matrix vanishes, are many (three sevenths of \(\GL_3(\F_2)\) in the toy below).  How can one show that they carry little of \(s\mapsto\lVert\Kc_s\rVert^2\) without knowing that this function is spread evenly over \(\Gb\)?
+Chapter~\ref{bp-chap} deduces Theorem~B using the second moment of the Gram operators \(\Kc_s=\Pco{}^*\rho(s)\Pco\), \(s\in\Gb\).  Chapter~\ref{m3-chap} bounds the contribution from open reductions fixing given span vectors.  How can we bound the contribution from the other reductions, where leading minors of the pairing matrix vanish?
 
 \section{Positive type and singular minors}\label{sec:positive}
 
@@ -80,7 +84,7 @@ For a \(j\times j\) matrix \(Z\) over \(\F_q\), \(\#\{y\in\F_q^j:y^tZ=0\}=q^{-j}
 By machine: in \(\GL_3(\F_p)\) the group, the set \(\{s_{31}=0\}\), the fixer of \(e_1\) and the fixer \(\{s:e_3^ts=e_3^t\}\) of the form \(e_3^t\) have \(168, 72, 24, 24\) elements for \(p=2\) and \(11232, 3456, 432, 432\) for \(p=3\).  Both fixers lie in \(\{s_{31}=0\}\).
 \end{problem}
 
-So a weight concentrated on a fixer lives entirely where the minor vanishes.  The next two problems show that this is the only obstruction: a vanishing minor is detected by characters, and the character sums are bounded by the weight of stabilizers.
+To bound the weight where a minor vanishes, we detect its vanishing by characters and bound the character sums by stabilizer weights.
 
 \begin{problem}\label{pr:character-sum}
 Let \(\pi\colon G\to\GL_n(\F_q)\) be a homomorphism, \(\Theta\) of positive type on \(G\), \(y,v\in\F_q^n\) and \(Y\) real.  If the \(s\) with \(\pi(s)v=v\), and the \(s\) with \(\pi(s)^{-t}y=y\), each carry at most \(Y\), then
@@ -100,22 +104,24 @@ Let \(\pi\) be as in Problem~\ref{pr:character-sum}, \(\Theta\ge0\) of positive 
 In the toy take \(j=1\), \(A_0=e_1\), \(A_1=Je_1=e_3\), so that \(\det(A_1^tsA_0)=s_{31}\).  (a) For \(\Theta\equiv1\) and \(Y\) the order of a fixer in Problem~\ref{pr:gl3-counts}, Problem~\ref{pr:det-lemma} reads \(144\le471.764\ldots\) for \(p=2\) and \(10368\le29198.213\ldots\) for \(p=3\).  (b) For \(p=2\) the indicator \(\Theta\) of the fixer of \(e_1\) is of positive type; all of its mass \(24\) lies in \(\{s_{31}=0\}\), the least admissible \(Y\) is \(24\), and Problem~\ref{pr:det-lemma} reads \(48\le183.764\ldots\).
 \end{problem}
 
-For the uniform weight the elements with \(s_{31}=0\) are a proportion \(3/7\) of \(\GL_3(\F_2)\); for the weight of (b) they are everything.  The function \(s\mapsto\lVert\Kc_s\rVert^2\) is neither, and the proof never replaces its non-open part (where the minor condition in Definition~\ref{m2-def:open} fails) by a proportion for the uniform measure.  It chooses a subgroup on which stabilizers carry little, and then Problem~\ref{pr:det-lemma} makes the singular part small.  In the toy the lemma gains almost nothing: for \(p=2\) its right side \(471.7\ldots\) exceeds the trivial bound \(2\cdot168\), and for \(p=3\) it is \(29198.2\ldots\) against \(3\cdot11232=33696\).  It gains when \(q^{j+n/2}\,Y\) is small against \(q\sum\Theta\); for the data this is Problem~\ref{pr:exponent} with \(Y=b^{-6k}H\), where \(H\) is the sum of \(\lVert\Kc_s\rVert^2\) over the chosen subgroup.
-
 \section{The open part and the terminal fixer}\label{sec:fixers}
 
-For the data let \(\en(s):=\lVert\Kc_s\rVert^2\).  By Problem~\ref{m1-pr:positive-type}, \(\en\) is of positive type, with \(u_a=\rho(a)\Pco\Pco{}^*\rho(a)^*\), so \(\en(s)\le\en(1)\).  Corollary~\ref{m8-cor:strip-data} and Problems~\ref{m1-pr:near-one} and~\ref{m1-pr:P-one} give \(\en(1)\le2D_X\).  Write \(\Mch_i\) for the \(f\) chosen places above \(p_i\), and \(\Mch=\Mch_0\cup\Mch_1\).  Each place in \(\Mch_i\) has residue size \(p_i\), and no chosen place is conjugate to another.  We use \(b\ge1000\), \(b^{10}\le p_0\le b^{11}\), \(1000(2\varrho+2)\le k\le f\), \(\varrho+1\le b\) and \(b^{11kf}\Did\le\Dmain\).  The matrices \(s_w\) have size \(r=k+2\varrho+1\).
+Write \(D_X=\dim S\) for the source dimension (Section~\ref{ob-sec:source}) and \(\Dmain=D_X^2/(\deg\cdot\mathrm{mass}_r)\) (Definition~\ref{m1-def:two-sizes}).  For the data let \(\en(s):=\lVert\Kc_s\rVert^2\).  By Problem~\ref{m1-pr:positive-type}, \(\en\) is of positive type, with witnesses \(u_a=\rho(a)\Pco\Pco{}^*\rho(a)^*\) from Problem~\ref{rl-pr:translate-gram}, so \(\en(s)\le\en(1)\).  Corollary~\ref{m8-cor:strip-data} and Problems~\ref{m1-pr:near-one} and~\ref{m1-pr:P-one} give \(\en(1)\le2D_X\).  Write \(\Mch_i\) for the \(f\) chosen places above \(p_i\), and \(\Mch=\Mch_0\cup\Mch_1\).  Each place in \(\Mch_i\) has residue size \(p_i\), and no chosen place is conjugate to another.  As in Section~\ref{ob-sec:chosen},
+\[
+ \Gb=\prod_{w\in\Mch}\GL_r(k_w),\qquad r=k+2\varrho+1 .
+\]
+We use \(b\ge1000\), \(b^{10}\le p_0\le b^{11}\), \(1000(2\varrho+2)\le k\le f\), \(\varrho+1\le b\) and \(b^{11kf}\Did\le\Dmain\).
 
 We recall Definitions~\ref{m2-def:open}, \ref{m2-def:fixer} and~\ref{m2-def:meet} at a chosen place \(w\) above \(p_0\).  For a span vector \(x\), \(s\) fixes it on the side of \(w\) if \(s_wx=x\), and on the side of \(\bar w\) if \(s_w^{-t}\) fixes \(Jx\), where \(J\) is the Gram matrix of the lattice basis modulo \(w\).  The fixer of span vectors given at a set \(\Dc\subseteq\Mch_0\) of such places is the subgroup of the \(s\) fixing each.  An element \(s\) is \emph{open} if at some \(w\in\Mch_0\) the leading minors \(\langle s\rangle_1,\dots,\langle s\rangle_\varrho\) of its pairing matrix are nonzero.  With \(A_0\) the matrix whose columns are the first \(j\) members \(v_1,\dots,v_j\) of the Bessel tuple and \(A_1=JA_0\), the minor \(\langle s\rangle_j\) at \(w\) is \(\det(A_1^ts_wA_0)\).  An element \emph{meets} at \(w\) (or at \(\bar w\)) if modulo that place the span of the Bessel tuple and that of its image share a nonzero vector, and \(\mt(s)\) is the product of \(\#k_w\) over the places \(w\) and \(\bar w\), \(w\in\Mch\), at which \(s\) meets; an element that fixes a span vector on a side meets at that place.  An element of \(\Rb\) fixes \(v_1\) modulo every chosen place: \(\Uc\) and \(U(X_0)\) fix \(v_1\) (Section~\ref{bp-sec:subgroup}), and \(v_1\) is a vector of the lattice basis.  For \(s\notin\Rb\) we have \(\rBes(s)=0\), and \(\en(s)\) is the second moment at \(s\) of the terms outside the Bessel subgroup.
 
-Let \(y_h:=b^{-6kh}\Dmain\) for \(0\le h\le f\), so \(b^{5kf}\Did\le y_h\).  For a fixer at \(h\) places, Theorem~\ref{m3-thm:open} gives \(L(\Omega)\le(1+b^{-4})y_h\) on its open subset \(\Omega\).
+Write \(y_h=b^{-6kh}\Dmain\) for \(0\le h\le f\), so \(b^{5kf}\Did\le y_h\).  Recall from Section~\ref{m8-sec:back} that \(L(\Omega)\) is the link second moment of terms of nonzero discriminant over \(\Omega\), divided by the square of the common Bessel covolume.  For a fixer at \(h\) places, Theorem~\ref{m3-thm:open} gives \(L(\Omega)\le(1+O(b^{-6}))y_h\) on its open subset \(\Omega\), with relative excess at most \(b^{-4}\).
 
 \begin{problem}\label{pr:exponent}
 \(p_0^j\sqrt{p_0^{\,r}}\le b^{6k}\) for \(0\le j\le\varrho\).
 \end{problem}
 
 \begin{problem}\label{pr:non-open}
-Let \(\Gamma'\subseteq\Gb\) be a subgroup, \(H:=\sum_{s\in\Gamma'}\en(s)\) (in this sheet), and \(w\) a chosen place above \(p_0\).  Suppose that for every span vector at \(w\), on either side, the elements of \(\Gamma'\) fixing it carry at most \(b^{-6k}H\).  Then the elements of \(\Gamma'\) that are not open carry at most \(b^{-4}H\).
+Let \(\Gamma'\subseteq\Gb\) be a subgroup and \(w\) a chosen place above \(p_0\).  Write \(H=\sum_{s\in\Gamma'}\en(s)\).  If each span vector at \(w\) has fixer in \(\Gamma'\) carrying at most \(b^{-6k}H\), then the non-open elements carry at most \(3\varrho H/p_0\ll b^{-9}H\).
 \end{problem}
 
 \begin{problem}\label{pr:scalar-not-open}
@@ -123,13 +129,13 @@ If \(s_wv_1\in k_wv_1\) at a chosen place \(w\) above \(p_0\), then \(\langle s\
 \end{problem}
 
 \begin{problem}\label{pr:open-part}
-Let \(\Gamma'\) be the fixer of span vectors at a set of \(h\) chosen places above \(p_0\).  The open elements of \(\Gamma'\) carry at most \((1+4b^{-4})\,y_h\).
+The open elements of a fixer at \(h\) chosen places above \(p_0\) carry at most \((1+O(b^{-6}))y_h\), with relative excess at most \(4b^{-4}\).
 \end{problem}
 
 The terminal case fixes vectors at all \(f\) places above \(p_0\).
 
 \begin{problem}\label{pr:terminal-sizes}
-\((b^{2f}/p_0^f)^k\Dmain\le y_f/8\).
+\((b^{2f}/p_0^f)^k\Dmain\le b^{-2kf}y_f\).
 \end{problem}
 
 \begin{problem}\label{pr:terminal}
@@ -138,16 +144,16 @@ Let \(\Gamma'\) be the fixer of span vectors at all \(f\) chosen places above \(
 
 \section{The bootstrap}\label{sec:bootstrap}
 
-Problem~\ref{pr:non-open} needs a subgroup on which stabilizers carry little, and fixing a vector costs a factor \(b^{-6k}\) in Problem~\ref{pr:open-part}.  For a set \(\Dc\) of chosen places above \(p_0\) and span vectors at its places, let \(\Gamma_{\Dc}\) be their fixer (the vectors understood); \(\Gamma_\varnothing=\Gb\).  The proof maximizes the \emph{objective} \(b^{6k\#\Dc}\sum_{s\in\Gamma_{\Dc}}\en(s)\) over the finitely many choices, the empty one included.
+How can we choose a fixer so that Problem~\ref{pr:non-open} applies?  For a set \(\Dc\) of chosen places above \(p_0\) and span vectors at its places, write \(\Gamma_{\Dc}\) for their fixer, with \(\Gamma_\varnothing=\Gb\).  The objective to maximize over these choices is \(b^{6k\#\Dc}\sum_{s\in\Gamma_{\Dc}}\en(s)\).
 
 \begin{problem}\label{pr:bootstrap-toy}
 In the toy with \(p=2\), \(\Theta\equiv1\), one place, and the factor \(b^{6k}\) replaced by \(c\): every span vector, on either side, has a fixer of \(24\) elements, and the objective at (no place, the place) is \((168,24c)\); it is \((168,96)\) for \(c=4\) and \((168,192)\) for \(c=8\).  Either choice can be the maximum.
 \end{problem}
 
 \begin{problem}\label{pr:bootstrap}
-Let \(\Dc\) with its span vectors maximize the objective, \(h:=\#\Dc\), \(H:=\sum_{s\in\Gamma_{\Dc}}\en(s)\) and \(y_h=b^{-6kh}\Dmain\).  If \(h<f\) and \(w\notin\Dc\) is a chosen place above \(p_0\), then the elements of \(\Gamma_{\Dc}\) fixing a span vector at \(w\), on either side, carry at most \(b^{-6k}H\), and
+Let \(\Dc\) and its span vectors attain the maximum, and write \(h=\#\Dc\) and \(H=\sum_{s\in\Gamma_{\Dc}}\en(s)\).  If \(h<f\), every span vector at an unused place above \(p_0\) has fixer in \(\Gamma_{\Dc}\) carrying at most \(b^{-6k}H\), and
 \[
- H\le(1+4b^{-4})\,y_h+b^{-4}H .
+ (1-3\varrho/p_0)H\le\sum_{\substack{s\in\Gamma_{\Dc}\\s\ \mathrm{open}}}\en(s) .
 \]
 \end{problem}
 
@@ -156,22 +162,19 @@ If \(H\le(1+4\delta)Y+\delta H\) with \(0\le\delta\le1/10\) and \(Y\ge0\), then 
 \end{problem}
 
 \begin{problem}\label{pr:whole}
-With \(\Dc\) as in Problem~\ref{pr:bootstrap}, \(H\le(1+9b^{-4})\,y_h\); hence \(\sum_{s\in\Gb}\en(s)\le(1+9b^{-4})\,\Dmain\).
+With \(\Dc\) as in Problem~\ref{pr:bootstrap}, \(H\le(1+O(b^{-6}))y_h\), with relative excess at most \(9b^{-4}\).  Deduce the same bound for \(\sum_{s\in\Gb}\en(s)\) with \(y_0\) in place of \(y_h\).
 \end{problem}
 
-Problem~\ref{pr:whole} gives the following estimate.
-
 \begin{theorem}[the second moment]\label{thm:second-moment}
-For the data, with \(\Pco\) the scaled Poincar\'e map and \(\rho\) the representation of Chapter~\ref{bp-chap},
+For the data with \(x\ggg 1\),
 \[
- \sum_{s\in\Gb}\lVert\Kc_s\rVert^2\le(1+9b^{-4})\,\Dmain .
+ \sum_{s\in\Gb}\lVert\Kc_s\rVert^2\le(1+O(b^{-6}))\Dmain .
 \]
+The relative excess may be bounded by \(9b^{-4}\).
 \end{theorem}
 
-With the target count of Theorem~\ref{m5-thm:count}, this gives the moment hypothesis of Theorem~\ref{rl-thm:spread} (Problem~\ref{m5-pr:spread-hyp}).
-
 \begin{leanremark}
-\raggedright In \cite{GL}, the data estimate is \tl{Data.sum\_hilbertSchmidtNorm\_scaledPoincare\_sq\_le}.  The bootstrap uses \tl{Filling.sum\_secondMoment\_le}, and the pointwise bound follows from \tl{Filling.HasAmplitudeBlocks.hilbertSchmidtNorm\_adjoint\_comp\_sq\_le}.  For Problems~\ref{pr:det-lemma}, \ref{pr:non-open} and~\ref{pr:open-part} see \tl{card\_mul\_sum\_det\_eq\_zero\_le}, \tl{Filling.sum\_not\_isOpenElement\_le} and \tl{Filling.secondMoment\_fixer\_isOpenElement\_le}.
+\raggedright In \cite{GL}, the bound with factor \(1+9b^{-4}\) is \tl{Data.sum\_hilbertSchmidtNorm\_scaledPoincare\_sq\_le}.  The bootstrap uses \tl{Filling.sum\_secondMoment\_le}, and the pointwise bound follows from \tl{Filling.HasAmplitudeBlocks.hilbertSchmidtNorm\_adjoint\_comp\_sq\_le}.  For Problems~\ref{pr:det-lemma}, \ref{pr:non-open} and~\ref{pr:open-part} see \tl{card\_mul\_sum\_det\_eq\_zero\_le}, \tl{Filling.sum\_not\_isOpenElement\_le} and \tl{Filling.secondMoment\_fixer\_isOpenElement\_le}.
 \end{leanremark}
 
 \section*{Hints}
@@ -189,19 +192,22 @@ With the target count of Theorem~\ref{m5-thm:count}, this gives the moment hypot
 \subsection*{\S\ref{sec:fixers}}
 \begin{description}
 \item[\ref{pr:exponent}] Show \(11(2j+r)\le12k\), using \(p_0\le b^{11}\), \(r=k+2\varrho+1\), \(1000(2\varrho+2)\le k\).
-\item[\ref{pr:non-open}] A non-open element has \(\langle s\rangle_j=0\) at \(w\) for some \(1\le j\le\varrho\).  For each \(j\), Problem~\ref{pr:det-lemma} for \(\Gamma'\), \(\pi(s)=s_w\), \(\Theta=\en\) and \(Y=b^{-6k}H\): \(A_0v\) and \(A_1v=J(A_0v)\) are a span vector and its form.  Then Problem~\ref{pr:exponent} and \(\varrho+1\le b\).
-\item[\ref{pr:scalar-not-open}] \(v_1\) is isotropic.
-\item[\ref{pr:open-part}] Use Problem~\ref{pr:scalar-not-open} and Theorem~\ref{m8-thm:full-amplitudes}.  Then \(\sqrt{1+\epsilon}\le1+\epsilon/2\), \(b^{-15}\le b^{-4}/2\) and \(\Did\le y_h\).
+\item[\ref{pr:non-open}] Apply Problem~\ref{pr:det-lemma} to each minor at \(w\), with \(\pi(s)=s_w\), \(\Theta=\en\) and \(Y=b^{-6k}H\).  Use Problem~\ref{pr:exponent} before summing over the minors.
+\item[\ref{pr:scalar-not-open}] The flag of \(v_1,\dots,v_\varrho\) is isotropic (Section~\ref{bp-sec:subgroup}), so \(h(v_1,v_1)=0\) also after reduction.
+\item[\ref{pr:open-part}] For the open subset \(\Omega\) of the fixer, use Problem~\ref{pr:scalar-not-open} in Theorem~\ref{m8-thm:full-amplitudes} to obtain
+\[
+ \left(\sum_{s\in\Omega}\en(s)\right)^{1/2}\le\sqrt{L(\Omega)}+b^{-15}\sqrt{\Did}.
+\]
 \item[\ref{pr:terminal-sizes}] Use \(p_0\ge b^{10}\).
-\item[\ref{pr:terminal}] Use Problem~\ref{m2-pr:fixer-meets}.  On \(\Gamma'\cap\Rb\) use \(\en\le2D_X\) and \(\Did=\#\Rb\cdot D_X\).  On \(\Gamma'\smallsetminus\Rb\) use Theorem~\ref{m8-thm:full-amplitudes} with \(z=p_0^f\) and Problem~\ref{pr:terminal-sizes}.
+\item[\ref{pr:terminal}] By Problem~\ref{m2-pr:fixer-meets}, \(\Gamma'\) is disjoint from every scalar coset \(\zeta\Rb\) with \(\zeta\ne1\).  On \(\Gamma'\cap\Rb\) use \(\en\le2D_X\).  On \(\Gamma'\smallsetminus\Rb\) use Theorem~\ref{m8-thm:full-amplitudes} with \(z_0=p_0^f\).
 \end{description}
 
 \subsection*{\S\ref{sec:bootstrap}}
 \begin{description}
 \item[\ref{pr:bootstrap-toy}] A nonzero vector of \(\F_2^3\), or a nonzero form, has \(7\) images.
-\item[\ref{pr:bootstrap}] Adding \(w\) with one span vector replaces \(\Gamma_{\Dc}\) by its intersection with the fixer of that vector; compare the objectives.  Then Problems~\ref{pr:positive}(b), \ref{pr:non-open} and~\ref{pr:open-part}.
+\item[\ref{pr:bootstrap}] Compare the objective before and after adding one span vector at an unused place.
 \item[\ref{pr:absorb}] \((1-\delta)(1+9\delta)-(1+4\delta)=\delta(4-9\delta)\).
-\item[\ref{pr:whole}] If \(h=f\), Problem~\ref{pr:terminal}; otherwise \(\delta=b^{-4}\).  Then compare with \(\Dc=\varnothing\).
+\item[\ref{pr:whole}] Compare the maximizing objective with the empty choice.  For \(h<f\), retain the bound \(3\varrho/p_0\) when absorbing the non-open part.
 \end{description}
 
 \begin{thebibliography}{LN}

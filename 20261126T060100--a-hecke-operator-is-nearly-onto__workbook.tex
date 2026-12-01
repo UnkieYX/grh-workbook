@@ -58,10 +58,11 @@
 \refstepcounter{chap}\label{chap}
 
 \paragraph{Prerequisites.}
-Elementary divisors over a discrete valuation ring \cite[Ch.~III, \S7]{La}.  Chapter~\ref{hn-chap}: Theorem~\ref{hn-thm:vertex}, the colength and the phrase ``\(U\) is onto \(\mathcal V_1\) modulo \(p^u\) up to colength \(c\)'' (Section~\ref{hn-sec:colength}, Problems~\ref{hn-pr:colength} and~\ref{hn-pr:onto-vertex}).  Chapter~\ref{dl-chap}: \(o_p\), \(r_p\), exceptional primes (Section~\ref{dl-sec:collisions}), \(S_\eta\) (Section~\ref{dl-sec:chain}), \(v_\sigma\), marks, \(a_v\), \(Y_v = p^{a_v}T_v\) (Section~\ref{dl-sec:exceptional}).  \(D_X = \dim_{\C} S\), \(\Oc_\eta\) (Chapter~\ref{ob-chap}); \(f_p\) (Definition~\ref{d3-def:fp}); \(f\) (Section~\ref{da-sec:field}), \(m, x, k, a\) (Definition~\ref{da-def:data} and the sentence after it).
+Elementary divisors over a discrete valuation ring \cite[Ch.~III, \S7]{La}.  Chapter~\ref{hn-chap}: Theorem~\ref{hn-thm:vertex}, the colength and the phrase ``\(U\) is onto \(\mathcal V_1\) modulo \(p^u\) up to colength \(c\)'' (Section~\ref{hn-sec:colength}, Problems~\ref{hn-pr:colength} and~\ref{hn-pr:onto-vertex}).  Chapter~\ref{dl-chap}: exceptional primes (Section~\ref{dl-sec:collisions}), \(S_\eta\) (Section~\ref{dl-sec:chain}), \(v_\sigma\) and marks (Section~\ref{dl-sec:exceptional}).  \(D_X = \dim_{\C} S\), \(\Oc_\eta\) (Chapter~\ref{ob-chap}); \(f_p\) (Definition~\ref{d3-def:fp}); \(f\) (Section~\ref{da-sec:field}), \(m, x, k, a\) (Definition~\ref{da-def:data} and the sentence after it).
+For the admissible data, a quantity is fixed if it depends only on \(q_0\) and \(d\) and on any additional parameters declared fixed in a statement.  We write \(A \ll B\) or \(A = O(B)\) if \(\lvert A\rvert \le c\lvert B\rvert\) for a fixed \(c>0\), \(A\asymp B\) if \(A\ll B\) and \(B\ll A\), and \(x\ggg 1\) if \(x\) is sufficiently large in terms of the fixed parameters.
 
 \medskip
-At an exceptional prime \(p < x_1\), Chapter~\ref{dl-chap} needs the colength of \(Y_v S_\eta + p^u S_\eta\) in \(S_\eta\) for the scaled Hecke operators \(Y_v\) of a mark.  The operator \(Y_v\) sums, with changes of basis and a scaling, the values of a form over the neighbours of index \(r_p\) at \(v\).  Chapter~\ref{hn-chap} saw at one vertex that such a sum loses little when the residue field is larger than the degree (Theorem~\ref{hn-thm:vertex}).  Here the degree is \(\mu\) in each of \(N_0\) Frobenius-twisted letters.  With \(\cdiv = N_0\mu\bigl(P^{-2r_0} + r_0^2/(nP)\bigr)\) for rank \(n\), index \(r_0\) and residue field size \(P^{N_0}\), the total colength is at most \(3\cdiv + \theta u\) times the number of source coordinates (Theorem~\ref{thm:elementary-divisors}).  In Sections~\ref{sec:edge}--\ref{sec:theorem} all letters other than \(p\) are local to this chapter: \(\beta\) is a family of exponents, not the diagram of the data; \(X\), \(Z\), \(I\) are finite sets, \(U\) is an endomorphism, \(\theta\) a real number, \(P\) a prime power, \(q\) a residue field size, \(d\) a depth, and \(D\), \(R\), \(R'\), \(Q\), \(Q'\), \(C\), \(B\), \(M\) are matrices.  Section~\ref{sec:marked} gives their values for the data.
+At an exceptional prime \(p < x_1\), Chapter~\ref{dl-chap} needs the colength of \(Y_v S_\eta + p^u S_\eta\) in \(S_\eta\) for the scaled Hecke operators \(Y_v\) of a mark.  The operator \(Y_v\) sums, with changes of basis and a scaling, the values of a form over neighbours at \(v\).  Chapter~\ref{hn-chap} saw at one vertex that such a sum loses little when the residue field is larger than the degree (Theorem~\ref{hn-thm:vertex}).  Here the degree is \(\mu\) in each of \(N_0\) Frobenius-twisted letters.  With \(\cdiv = N_0\mu\bigl(P^{-2r_0} + r_0^2/(nP)\bigr)\) for rank \(n\), index \(r_0\) and residue field size \(P^{N_0}\), the total colength is at most \(3\cdiv + \theta u\) times the number of source coordinates (Theorem~\ref{thm:elementary-divisors}).  In Sections~\ref{sec:edge}--\ref{sec:theorem} all letters other than \(p\) are local to this chapter: \(\beta\) is a family of exponents, not the diagram of the data; \(X\), \(Z\), \(I\) are finite sets, \(U\) is an endomorphism, \(\theta\) a real number, \(P\) a prime power, \(q\) a residue field size, \(d\) a depth, and \(D\), \(R\), \(R'\), \(Q\), \(Q'\), \(C\), \(B\), \(M\) are matrices.  Section~\ref{sec:marked} gives their values for the data.
 
 \section{The edge Hecke operator}\label{sec:edge}
 
@@ -112,7 +113,17 @@ In the model \(5=\varpi^2\), so the colength criterion of Problem~\ref{hn-pr:ont
 For \(\mu = 1\), \(\Ac\) is onto \(O^4\) modulo \(5^u\) up to colength \(3\) for \(u = 1\) and \(4\) for \(u \ge 2\), and these are the least such numbers.
 \end{problem}
 
-The columns of \(\Ec\) span a direct summand of \(O^{104}\): for \(\mu = 1\) the loss comes from the pairing and the sum.  In general, with \(D_\varpi = \operatorname{diag}(\varpi^{\dpt(\beta)})\), let \(R\) send \(F\) to \(D_\varpi\rho(\gamma(\varepsilon)^{\mathsf T})F(\pi(\varepsilon))\) at each edge \(\varepsilon = (\lambda, \omega)\) (on the \(\Bc\) factor), and \(R'\) send it to \(D_\varpi\rho(\gamma'(\omega))F(\lambda)\).  On inputs multiplied by weights \(\mathrm{pw}_\beta\) (Section~\ref{sec:middle}), \(\Ac\) is \(R\), then \(\upsilon\) and the weighted pairing at each edge, summed against \(R'\) (read from the proof).  The theorem rests on the following accounting.
+Suppose \(p\) is a nonunit in \(O\) and \(\mu<q\).  Write \(c_0 := n^2\log_p q\).  Take weights \(\mathrm{pw}_\beta \in O\) for which the coefficient pairing
+\begin{equation}\label{eq:coefficient-pairing}
+  \langle h,h'\rangle := \sum_{\beta\in\Bc} h'_\beta\,\mathrm{pw}_\beta\,h_\beta
+\end{equation}
+satisfies \(\langle\rho(\gamma)h,h'\rangle=\langle h,\rho(\gamma^{\mathsf T})h'\rangle\) for every \(\gamma\in\GL_n(W')\) and all \(h,h'\in O^{\Bc}\).  Take also weights \(\mathrm{pw}'_\beta\in O\) with \(\mathrm{pw}_\beta\mathrm{pw}'_\beta=p^{N_0c_0}\) for every \(\beta\).  We use these weights as an input \cite{GL}.
+
+Write \(W\) for the diagonal matrix of the weights \(\mathrm{pw}_\beta\) on the inputs, repeated at every vertex and for every \(Z\)-coordinate.  With \(D_\varpi=\operatorname{diag}(\varpi^{\dpt(\beta)})\), let \(R\) send \(F\) to \(D_\varpi\rho(\gamma(\varepsilon)^{\mathsf T})F(\pi(\varepsilon))\) at each edge \(\varepsilon=(\lambda,\omega)\) on the \(\Bc\)-factor, and \(R'\) send it to \(D_\varpi\rho(\gamma'(\omega))F(\lambda)\).  At each edge let \(B\) act by \(\upsilon\) on \(Z\) and \(\operatorname{diag}(\mathrm{pw}_\beta)\) on \(\Bc\).  The pairing identity then gives
+\[
+  \Ac W = R'^{\mathsf T} B R .
+\]
+The weighted factorization extends Problem~\ref{pr:factor} \cite{GL}.  To bound the colength, the following model counts the cost of supplementing an image by a few generators.
 
 \begin{problem}\label{pr:nakayama}
 Let \(O\) be a discrete valuation ring with uniformizer \(p\), \(A\) a square matrix of size \(N'\) over \(O\), \(c_1, u \ge 0\) integers and \(s_0 \subset O^{N'}\) a finite set with \(p^{c_1}O^{N'} \subseteq \operatorname{im}A + \operatorname{span}(s_0)\).  Then \(\operatorname{im}A + p^uO^{N'}\) has colength at most \(c_1N' + u\,\#s_0\) in \(O^{N'}\).
@@ -170,26 +181,18 @@ For \(\mu = 6\), the form \((z_0^5z'_0 + z_1^5z'_1)(z_0z_0'^5 + z_1z_1'^5)\) is 
 
 \section{Defects: the middle}\label{sec:middle}
 
-Suppose \(p\) is a nonunit in \(O\) and \(\mu<q\).  Write \(c_0 := n^2\log_p q\).  Take weights \(\mathrm{pw}_\beta \in O\) for which the coefficient pairing
-\[
-  \langle h,h'\rangle := \sum_{\beta\in\Bc} h'_\beta\,\mathrm{pw}_\beta\,h_\beta
-\]
-satisfies \(\langle\rho(\gamma)h,h'\rangle=\langle h,\rho(\gamma^{\mathsf T})h'\rangle\) for every \(\gamma\in\GL_n(W')\) and all \(h,h'\in O^{\Bc}\).  Take also weights \(\mathrm{pw}'_\beta\in O\) with \(\mathrm{pw}_\beta\mathrm{pw}'_\beta=p^{N_0c_0}\) for every \(\beta\).
-
-Let \(B\) act at each edge by \(\upsilon\) on \(Z\) and by \(\operatorname{diag}(\mathrm{pw}_\beta)\) on \(\Bc\); the middle matrix is \(M = Q'^{\mathsf T}BQ\).  For \(i \in \Z/N_0\) write \([i]\) for its least residue in \(\{0, \dots, N_0 - 1\}\).
+Let \(M=Q'^{\mathsf T}BQ\) be the middle matrix.  For \(i \in \Z/N_0\) write \([i]\) for its least residue in \(\{0, \dots, N_0 - 1\}\).
 
 \begin{definition}\label{def:defect}
 Let \(0 < r_0 < n\).  For \(s \in \Z/N_0\) let \(u_s = r_0\) and \(\bar u_s = r_0 - 1\) if \(s\) is even, \(u_s = r_0 - 1\) and \(\bar u_s = r_0\) if \(s\) is odd.  Define the \emph{exponent defect} at the letter \(i\) of a real family \(\beta = (\beta_s)\) by
-\[
+\begin{equation}\label{eq:defect}
   d_i(\beta) = \frac{1}{q-1}\sum_{s \in \Z/N_0}\Bigl(P^{1 + [s - 1 - i]}\beta_s(u_s) - P^{[s - i]}\beta_s(\bar u_s)\Bigr) .
-\]
+\end{equation}
 \end{definition}
 
-The proof builds a near right inverse of \(Q'^{\mathsf T}B\) whose edge values satisfy congruences measured by the exponent defect.  These congruences bound the number of generators needed to supplement \(\operatorname{im}M\).
+We use the following dimension bound for the reductions of edge values \cite{GL}: \emph{with \(\Bbbk\) as in Section~\ref{sec:ends}, \(0 < r_0 < n\), an integer \(t_0 \ge 2(n+1)\), \(0 < \theta \le 1\), \(0 < \mu\) and \(8N_0nt_0P^{2r_0} \le \theta\mu\); then \(\#\Cc\) times the dimension of the space of \(F \in \Bbbk^{\Bc}\) such that \((\rho(g)F)_\beta = 0\) for every block diagonal \(g\) (blocks of sizes \(r_0, n - r_0\)) and every \(\beta\) with \(d_i(\beta) > 3t_0\) at some letter \(i\), is at most \((1 + \theta)\#\Bc\).}
 
-The proof shows (read from the proof): \emph{with \(\Bbbk\) as in Section~\ref{sec:ends}, \(0 < r_0 < n\), an integer \(t_0 \ge 2(n+1)\), \(0 < \theta \le 1\), \(0 < \mu\) and \(8N_0nt_0P^{2r_0} \le \theta\mu\); then \(\#\Cc\) times the dimension of the space of \(F \in \Bbbk^{\Bc}\) such that \((\rho(g)F)_\beta = 0\) for every block diagonal \(g\) (blocks of sizes \(r_0, n - r_0\)) and every \(\beta\) with \(d_i(\beta) > 3t_0\) at some letter \(i\), is at most \((1 + \theta)\#\Bc\).}
-
-For the defect count, give the variable in row \(j\) weight \(j\) in an even letter and \(-j\) in an odd letter.  The root lemma (Theorem~\ref{d7-thm:root}) gives nonpositive defect at every letter along each adjacent pair within either block for a term of least weight among all terms in all block diagonal translates of a nonzero polynomial over \(\Bbbk\).  For rows \(j,j+1\), compute the defect by using \(j+1\) in place of \(r_0\) in Definition~\ref{def:defect}.
+In the proof of the dimension-bound input, give the variable in row \(j\) weight \(j\) in an even letter and \(-j\) in an odd letter.  The root lemma (Theorem~\ref{d7-thm:root}) gives nonpositive defect at every letter along each adjacent pair within either block for a term of least weight among all terms in all block diagonal translates of a nonzero polynomial over \(\Bbbk\).  For rows \(j,j+1\), compute the defect by using \(j+1\) in place of \(r_0\) in Definition~\ref{def:defect}.
 
 \begin{problem}\label{pr:flags}
 \(\F_q^n\) has \(\prod_{l=1}^n (q^l - 1)/(q - 1)\) full flags, and for \(0 \le r_0 \le n\), \(\#\Cc\) is the number of subspaces of dimension \(n - r_0\) of \(\F_q^n\).  For \(n = 2\), \(r_0 = 1\), \(q = 25\) both are \(26\).
@@ -199,9 +202,9 @@ For the defect count, give the variable in row \(j\) weight \(j\) in an even let
 (c) In the model, for real \(\beta \ge 0\), \(24d_0 = 25\beta_0(1) + 5\beta_1(0) - \beta_0(0) - 5\beta_1(1)\) and \(24d_1 = 5\beta_0(1) + 25\beta_1(0) - 5\beta_0(0) - \beta_1(1)\).  The region \(\beta \ge 0\), \(\beta_s(0) + \beta_s(1) \le 1\) (\(s = 0, 1\)) has volume \(1/4\); its part with \(d_0, d_1 \le 0\) has volume \(1/104\).  The ratio is \(1/26\).
 \end{problem}
 
-The divisibility condition on the average involves the defect at the boundary of the two blocks.  Suppose \(p\) is a nonunit in \(O\), \(0 < r_0 < n\), and \(N_0n(N_0/2 + 2)\mu + \mu + n < P^{N_0/2}\).  For every integer \(c \ge 0\) the proof constructs a matrix \(\mathrm{Av}\) over \(O\) with two properties for every \(h \in O^{\Bc}\).  For block diagonal \(g\) and \(d_i(\beta) > 9nc\) at some \(i\), one has \(\varpi^c \mid (\rho(g)\mathrm{Av}\,h)_\beta\).  Also \(\langle \mathrm{Av}\,h, h'\rangle \equiv p^{N_0c_0}\langle h, h'\rangle \pmod{\varpi^c}\) for every \(h' \in O^{\Bc}\) with \(\varpi^lh' = D_\varpi h''\) for some integer \(l \ge 0\) and \(h'' \in O^{\Bc}\) such that \(\varpi^l\) divides every entry of \(D_\varpi\rho(g)h''\) for every \(g \in \GL_n(W')\).
+The divisibility condition on the average involves the defect at the boundary of the two blocks.  Suppose \(p\) is a nonunit in \(O\), \(0 < r_0 < n\), and \(N_0n(N_0/2 + 2)\mu + \mu + n < P^{N_0/2}\).  For every integer \(c \ge 0\) we use a matrix \(\mathrm{Av}\) over \(O\) with the following properties for every \(h \in O^{\Bc}\) \cite{GL}.  For block diagonal \(g\) and \(d_i(\beta) > 9nc\) at some \(i\), one has \(\varpi^c \mid (\rho(g)\mathrm{Av}\,h)_\beta\).  Also \(\langle \mathrm{Av}\,h, h'\rangle \equiv p^{N_0c_0}\langle h, h'\rangle \pmod{\varpi^c}\) for every \(h' \in O^{\Bc}\) with \(\varpi^lh' = D_\varpi h''\) for some integer \(l \ge 0\) and \(h'' \in O^{\Bc}\) such that \(\varpi^l\) divides every entry of \(D_\varpi\rho(g)h''\) for every \(g \in \GL_n(W')\).
 
-The one-matrix input is proved in Theorem~\ref{d8-thm:average} of Chapter~\ref{d8-chap}, with \(e=\log_p q\).
+The construction of \(\mathrm{Av}\) uses the one-matrix average of Theorem~\ref{d8-thm:average}.
 
 \section{The theorem}\label{sec:theorem}
 
@@ -222,7 +225,14 @@ Let \(X\), \(Z\) and \(I\) be finite sets (\(\Cc\) is finite), \(J \colon I \to 
 \]
 \end{theorem}
 
-Under the hypotheses of Theorem~\ref{thm:elementary-divisors}, with \(c = 5N_0c_0\), the proof obtains a finite set \(s_0\) with
+Under the hypotheses of Theorem~\ref{thm:elementary-divisors}, set \(c=5N_0c_0\), \(t_0=3nc\), \(u_0=\varpi^{c-1}\), and \(A=Q'^{\mathsf T}B\).  Let \(C_c\subset O^\Bc\) consist of vectors whose block diagonal translates have coefficients in \((\varpi^c)\) at every \(\beta\) with \(d_i(\beta)>9nc\) at some \(i\).  Write \(V\) for the transpose of a left inverse of \(Q'\) followed, edgewise, by \(\upsilon^{-1}\), multiplication by \(\mathrm{pw}'_\beta\), and \(\mathrm{Av}\).  The proof gives \cite{GL}
+\[
+  \operatorname{im}Q+\operatorname{im}V
+     \ \subseteq\ C_c^{X\times\Cc\times Z},\qquad
+  AV\equiv p^{2N_0c_0}\operatorname{id}\pmod{u_0}.
+\]
+
+Take elementary divisors \(t_j\) of the image of \(V\) in the quotient by \(\operatorname{im}Q\), with basis vectors \(v_j\) lifted to a complement.  For \(t_j\mid u_0,\ u_0\nmid t_j\), the vectors \(u_0 v_j\) lie in \(C_c\) at each edge, as do the columns of \(u_0 Q\).  Thus the corresponding \(v_j\) and all columns of \(Q\) reduce to independent vectors in the space of the dimension bound above, one copy per edge and \(Z\)-coordinate.  There are at most \(\theta\,\#X\#I\) such \(v_j\).  The remaining \(t_j\) are multiples of \(u_0\), so \(AV\) has image in \(\operatorname{im}(AQ)+\operatorname{span}(s_0)\) modulo \(u_0\), with \(s_0=\{Av_j:t_j\mid u_0,\ u_0\nmid t_j\}\).  Since \(AQ=M\) and \(p^{2N_0c_0}\varpi\mid u_0\), Nakayama's lemma gives
 \[
   p^{2N_0c_0}\,O^{X \times I} \subseteq \operatorname{im}M + \operatorname{span}(s_0), \qquad \#s_0 \le \theta\,\#X\#I .
 \]
@@ -235,10 +245,13 @@ Under the hypotheses on \(n, \mu, r_0, \theta\) of Theorem~\ref{thm:elementary-d
 
 \section{At a marked prime}\label{sec:marked}
 
-Let \(p < x_1\) be exceptional, \(\eta \colon \C \to \C_p\) a ring map, \(\Mk\) a mark at \((p, \eta)\), \(v \in \Mk\), and \(\tau_0 \in \Phi_a\) with \(v_{\tau_0} = v\).  The proof realizes \(Y_v\) as an edge Hecke operator (read from the proof): \emph{put \(N_0 := f_p/o_p\) and \(\tau_i := [-p^{o_p}]^{[i]}\tau_0\) for \(i \in \Z/N_0\), with \([i]\) its least nonnegative residue; these are distinct and are exactly the \(a\)-places \(\sigma\) with \(v_\sigma \in \{v, \bar v\}\).  With \(W'\) the valuation ring of \(E\) at \(v\), \(O = \Oc_\eta\), \(P = p^{o_p}\), \(\iota_i = \Phi_{\tau_i}\) (even) if \(v_{\tau_i} = v\) and \(\iota_i = \Phi_{\tau_i} \circ (\text{complex conjugation})\) (odd) otherwise, and \(\varpi\) a square root of \(p\), they form a Frobenius cycle of length \(N_0\); and there are finite sets \(X, Z, I\) with \(\#X\#I = D_X\), a bijection \(J\), edge coordinates with \((n, \mu, r_0) = (k, a, r_p)\), and an \(\Oc_\eta\)-linear \(\psi \colon (\Oc_\eta^I)^X \to S\) with image \(S_\eta\) and \(Y_v\psi = \psi\Ac\).}  The \(\tau_i\) induce \(v\) and \(\bar v\) alternately (Problems~\ref{d3-pr:decomposition} and~\ref{d3-pr:orbit}; \(f_p\) is the order of \([-p]\), which is even), so exactly \(N_0/2\) of them induce \(v\), and \(a_v = aN_0/2\).  The proof checks the hypotheses of Theorem~\ref{thm:elementary-divisors} for \(\theta = 1/(m^2f)\).
+Take admissible data with \(x\ggg 1\).  We use \(m\asymp x^{1/2}\), \(k\asymp x^5\) (Definition~\ref{da-def:data} and Problem~\ref{da-pr:m-big}) and \(f=\#\Phi\asymp x^{11}\log x\) (Problems~\ref{da-pr:degree} and~\ref{da-pr:T}).
+Write \(S_\eta\) for the forms in \(S\) of gauge at most \(1\) everywhere, over \(\Oc_\eta=\{z\in\C:|\eta(z)|\le 1\}\) (Section~\ref{dl-sec:chain}), and \(D_X=\dim_\C S\) (Section~\ref{ob-sec:source}).  Recall that \(r_p\) is least with \(p^{r_p}\ge m\), \(o_p\) is the order of \(-p\bmod q_0\), and \(Y_v=p^{a_v}T_v\) where \(T_v\) sums over the neighbours of index \(r_p\) and \(a_v=a\,\#\{\tau\in\Phi_a:v_\tau=v\}\) (Sections~\ref{dl-sec:collisions} and~\ref{dl-sec:exceptional}).
+
+Let \(p < x_1\) be exceptional, \(\eta \colon \C \to \C_p\) a ring map, \(\Mk\) a mark at \((p, \eta)\), \(v \in \Mk\), and \(\tau_0 \in \Phi_a\) with \(v_{\tau_0} = v\).  Use the following realization of \(Y_v\) as an input \cite{GL}: \emph{put \(N_0 := f_p/o_p\) and \(\tau_i := [-p^{o_p}]^{[i]}\tau_0\) for \(i \in \Z/N_0\), with \([i]\) its least nonnegative residue; these are distinct and are exactly the \(a\)-places \(\sigma\) with \(v_\sigma \in \{v, \bar v\}\).  With \(W'\) the valuation ring of \(E\) at \(v\), \(O = \Oc_\eta\), \(P = p^{o_p}\), \(\iota_i = \eta\circ\Phi_{\tau_i}|_{W'}\) (even) if \(v_{\tau_i} = v\) and \(\iota_i = \eta\circ\Phi_{\tau_i}\circ\overline{(\cdot)}|_{W'}\) (odd) otherwise, and \(\varpi\) a square root of \(p\), they form a Frobenius cycle of length \(N_0\); and there are finite sets \(X, Z, I\) with \(\#X\#I = D_X\), a bijection \(J\), edge coordinates with \((n, \mu, r_0) = (k, a, r_p)\), and an \(\Oc_\eta\)-linear \(\psi \colon (\Oc_\eta^I)^X \to S\) with image \(S_\eta\) and \(Y_v\psi = \psi\Ac\).}  Here \(X\) is the set of double cosets at the source level, and \(Z\) indexes the Weyl basis for the places outside the cycle.  For representatives \(g_\lambda\) integral above \(p\), a coordinate of the map is \((\psi F)(g_\lambda)_i=F(\lambda)_i\) in the source Weyl basis.  The \(\tau_i\) alternate between \(v\) and \(\bar v\) in \(\Phi_a\) (Problems~\ref{d3-pr:decomposition} and~\ref{d3-pr:orbit}), and \(f_p\) is the even order of \([-p]\) with \(f_p\ge m\) (Problem~\ref{d3-pr:m-divides}).  Thus \(a_v=aN_0/2\).  The proof checks the hypotheses of Theorem~\ref{thm:elementary-divisors} for \(\theta = 1/(m^2f)\).
 
 \begin{problem}\label{pr:specialize}
-With \((n, \mu, r_0, \theta, P, N_0) = (k, a, r_p, 1/(m^2f), p^{o_p}, f_p/o_p)\) and \(a_v = aN_0/2\): \(mp \le P^{2r_p}\), \(mr_p^2 \le k\), and \(3\cdiv \le 12a_v/(mp)\).
+For these values, \(mp \le P^{2r_p}\), \(mr_p^2\le k\), and \(3\cdiv \le 12a_v/(mp)\).
 \end{problem}
 
 So Theorem~\ref{thm:elementary-divisors} gives the colength used in Chapter~\ref{dl-chap}: for a mark \(\Mk\), \(v \in \Mk\) and every integer \(u \ge 0\),
@@ -251,6 +264,8 @@ Problems~\ref{dl-pr:colength-add} and~\ref{dl-pr:budget} add the colength bounds
 \raggedright
 The adjointness and product conditions on the weights form \tl{IsEdgePairing}, and the weights exist by \tl{exists\_\allowbreak isEdgePairing}.
 In the Lean proof \cite{GL}, Theorem~\ref{thm:elementary-divisors} is \tl{FrobeniusCycle.\allowbreak elementary\_\allowbreak divisors}.  The identity for \(\Ac\) on weighted inputs is \tl{IsEdgePairing.\allowbreak edgeHecke\allowbreak Operator\_\allowbreak regroup}; the ends, \tl{exists\_\allowbreak origin\allowbreak Functions\_\allowbreak factorization\_\allowbreak det\_\allowbreak dvd}; the defect count, \tl{FrobeniusCycle.\allowbreak index\_\allowbreak mul\_\allowbreak fin\allowbreak rank\_\allowbreak defect\allowbreak Conditions\_\allowbreak le}; the average, \tl{exists\_\allowbreak average\_\allowbreak mem\_\allowbreak defect\allowbreak Conditions\_\allowbreak and\_\allowbreak dvd\_\allowbreak sub}; the middle bound, \tl{IsEdge\allowbreak Condition.\allowbreak exists\_\allowbreak finset\_\allowbreak smul\_\allowbreak top\_\allowbreak le\_\allowbreak range\_\allowbreak sup\_\allowbreak span}.  The monomial bound in Problem~\ref{pr:translation-depth} is \tl{exists\_\allowbreak le\_\allowbreak weight\_\allowbreak of\_\allowbreak mem\_\allowbreak deepForms}.  The edge coordinates and \(\psi\) are constructed in the proof of \tl{isOnto\allowbreak UpTo\allowbreak Colength\_\allowbreak scaled\allowbreak Hecke\allowbreak Operator\_\allowbreak of\_\allowbreak frobeniusCycle}; the orbit, the cycle and the size check in that of \tl{Data.\allowbreak IsMarked.\allowbreak isOnto\allowbreak UpTo\allowbreak Colength\_\allowbreak scaled\allowbreak Hecke\allowbreak Operator}, which is~\eqref{eq:mark-colength}.  In \tl{ElementaryDivisorTheorem.lean}, the proof obtains the pairing weights at line 1178, bounds each end determinant at lines 886--914, and constructs the near right inverse at lines 296--305, with its congruence at lines 958--989.  Lines 1095--1141 combine the end determinants with the middle bound, and lines 1200--1214 carry the bound to the image of \(\psi\).  The matrix in Problem~\ref{pr:edge-matrix} is computed in the model.
+
+The pairing weights and weighted factorization are in ElementaryDivisorTheorem, \tl{exists\_isEdgePairing} and line 807, respectively.  The dimension bound is \tl{index\_mul\_finrank\_defectConditions\_le} in DefectCount.  The cycle congruence is in AveragingMap, line 579, and the proof with the elementary divisors of the image of \(V\) is in ElementaryDivisorTheorem, lines 958--1068.  For the realization of \(Y_v\) see \tl{isOntoUpToColength\_scaledHeckeOperator\_of\_frobeniusCycle} in HeckeEdges.
 \end{leanremark}
 
 \section*{Hints}
@@ -285,7 +300,7 @@ In the Lean proof \cite{GL}, Theorem~\ref{thm:elementary-divisors} is \tl{Froben
 
 \subsection*{\S\ref{sec:marked}}
 \begin{description}
-\item[\ref{pr:specialize}] \(m \le p^{r_p}\), \(r_p \le 1 + \log_2 m\), \(1 \le o_p\); \(m \le 2\sqrt x\) and \(k \ge x^5/2\) (Definition~\ref{da-def:data}, Problem~\ref{da-pr:m-big}).
+\item[\ref{pr:specialize}] \(m \le p^{r_p}\), \(r_p \le 1 + \log_2 m\), \(1 \le o_p\); \(m\asymp\sqrt x\) and \(k\asymp x^5\) (Problem~\ref{da-pr:m-big}).
 \end{description}
 
 \begin{thebibliography}{GL}

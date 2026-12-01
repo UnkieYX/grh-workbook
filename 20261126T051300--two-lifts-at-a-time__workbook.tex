@@ -5,6 +5,7 @@
 \usepackage[hidelinks]{hyperref}
 \externaldocument[da-]{20261126T030300--the-data__workbook}
 \externaldocument[ob-]{20261126T040100--spaces-forms-and-twists__workbook}
+\externaldocument[dt-]{20261125T002000--definite-theta-lifts__workbook}
 \externaldocument[tn-]{20261125T002100--definite-theta-lifts-and-norms__workbook}
 \externaldocument[ss-]{20261126T030400--the-seesaw-identity__workbook}
 \externaldocument[s1-]{20261126T051200--transferring-a-bessel-period-through-a-theta-lift__workbook}
@@ -63,11 +64,11 @@ The proof of the seesaw identity (Chapter~\ref{ss-chap}) transfers the Bessel pe
 
 \section{The last pair in the lattice model}\label{sec:model}
 
-In the model of Chapter~\ref{ss-chap} take \(a=8\), \(j=4\), \(X=\Oc e_1\), \(Y=X\perp\Oc e_2=I_2\).  Let \(\varphi_4(X)=e_1^4\), with Poincar\'e image \(P\varphi_4\in\Ac_{(8)}(2)\).  The model for \(Y_{m-2},Y_{m-1},Y_m\) is \(Y,X'=I_1,Y''=I_2\), with \(X''=Y''\perp\Oc e''_3=I_3\) for \(X_m\).  Use the bases \(e'\) of \(X'\) and \(e''_1,e''_2\) of \(Y''\).  Problems~\ref{ss-pr:one-step} and~\ref{ss-pr:chain-toy} give the composite along \(Y\to X'\to Y''\),
+In the model of Section~\ref{ss-sec:toy}, \(I_n=\Oc^n\) with the standard Hermitian form over \(\Oc=\mathbb Z[\ii]\), and \(\lvert\Gamma_{I_1}\rvert=4\) (Section~\ref{dt-sec:lattices} and Problem~\ref{dt-pr:aut}).  Take \(a=8\), \(j=4\), \(X=\Oc e_1\), \(Y=X\perp\Oc e_2=I_2\).  Let \(\varphi_4(X)=e_1^4\), with Poincar\'e image \(P\varphi_4\in\Ac_{(8)}(2)\).  The model for \(Y_{m-2},Y_{m-1},Y_m\) is \(Y,X'=I_1,Y''=I_2\), with \(X''=Y''\perp\Oc e''_3=I_3\) for \(X_m\).  Use the bases \(e'\) of \(X'\) and \(e''_1,e''_2\) of \(Y''\).  The Gaussian moment of degree \(d\) is \(c_d=\sum_{v\in\Oc} v^d e^{-\pi|v|^2}\) (Section~\ref{tn-sec:smallest}).  Problems~\ref{ss-pr:one-step} and~\ref{ss-pr:chain-toy} give the composite along \(Y\to X'\to Y''\),
 \begin{equation}\label{eq:model-lower}
   \Theta^{(2)}P\varphi_4 = \Theta_{(8)}\bigl((\Theta_{(4)}\varphi_4)\cdot c_4 e'^4\bigr) = \tfrac1{16}c_4^2\bigl(c_0c_8\,{e''_1}^8 + 70\,c_4^2\,{e''_1}^4{e''_2}^4 + c_0c_8\,{e''_2}^8\bigr) .
 \end{equation}
-The line \(\Oc e_2\) contributes \(c_4e'^4=\sum_{v\in\Oc}(ve')^4e^{-\pi|v|^2}\).  Write \(h(x,y)=\operatorname{tr}(y^*x)\) as in Chapter~\ref{tn-chap}.
+Write \(h(x,y)=\operatorname{tr}(y^*x)\) as in Section~\ref{tn-sec:kernel}.
 
 \begin{problem}\label{pr:regroup}
 For \(x=(x_1,x_2)\in\Hom_\Oc(Y,X')\), let \(x_2^\sharp(e')=\bar v e''_3\) when \(x_2(e_2)=ve'\).  Then \((x,w)\mapsto(x_1,w\oplus x_2^\sharp)\) is a bijection from \(\Hom_\Oc(Y,X')\times\Hom_\Oc(X',Y'')\) to \(\Hom_\Oc(X,X')\times\Hom_\Oc(X',X'')\) preserving \(h(x,x)+h(w,w)\).
@@ -106,13 +107,13 @@ on \(U(Y_{j+1})(\A)\).  For \(j + 1 < m\), \(\Wtr_{j+1}(r) := \Wc_{j+1}(r\,(g_{j
 As in Definition~\ref{s1-def:transfer}, an \emph{equivariant} function on \(R_j(\A)\) is continuous, left \(R_j(F)\)-invariant and transforms by \(\psi_\Uc(n)\) under left translation by \(n\in\Uc(\A)\) with \(n-1\) of degree \(\ge2\).
 
 \begin{definition}[conjugate type, transpose]\label{def:transpose}
-Replace the type kernel for lower-chain forms by its complex conjugate to obtain the \emph{conjugate type}.  For \(0\le j<m\) define the \emph{transpose} of a form \(z\) of the conjugate type on \(Y_{j+1}\) to be the form on \(Y_j\) given by
+Replace the type kernel for lower-chain forms by its complex conjugate to obtain the \emph{conjugate type}.  For \(0\le j<m\) define the \emph{transpose} of a form \(z\) of the conjugate type on \(Y_{j+1}\) to be the form on \(Y_j\) given by the kernel integral with the level index of Definition~\ref{ss-def:lower}
 \[
   (\Theta_{\xi,j+1}^{\top} z)(g) := [K^{Y\circ}_j : K^Y_j(\xi)] \int_{[U(Y_{j+1})]} \theta\bigl(\omega_{j+1}(g, h)\,\phi_{j+1}(\xi)\bigr)\, z(h)\,dh .
 \]
 \end{definition}
 
-\emph{Read from the proof} (A) \cite[UnfoldingStages, line 657, and SeesawIdentity, lines 168--201, 260]{GL}.  For \(0\le j<m\), \(\Wtr_j\) is equivariant.  Every form \(z\) of the conjugate type on \(Y_{j+1}\) is automorphic and rapidly decreasing, and \(\Theta^\top_{\xi,j+1}z\) has the conjugate type on \(Y_j\).  For every form \(f\) of the lower chain on \(Y_j\), \(\int_{[U(Y_{j+1})]}z\,\Theta_{\xi,j+1}f=\int_{[U(Y_j)]}(\Theta^\top_{\xi,j+1}z)\,f\).
+\emph{Read from the proof} (A) \cite{GL}.  For \(0\le j<m\), \(\Wtr_j\) is equivariant.  Every form \(z\) of the conjugate type on \(Y_{j+1}\) is automorphic and rapidly decreasing, and \(\Theta^\top_{\xi,j+1}z\) has the conjugate type on \(Y_j\).  For every form \(f\) of the lower chain on \(Y_j\), \(\int_{[U(Y_{j+1})]}z\,\Theta_{\xi,j+1}f=\int_{[U(Y_j)]}(\Theta^\top_{\xi,j+1}z)\,f\).
 
 \begin{problem}\label{pr:stage}
 For \(0 \le j \le m-1\) and every form \(z\) of the conjugate type on \(Y_{j+1}\), the integral on the right converges absolutely and
@@ -121,7 +122,9 @@ For \(0 \le j \le m-1\) and every form \(z\) of the conjugate type on \(Y_{j+1}\
 \]
 \end{problem}
 
-For pair \(i\) write \((V,V',V'')=(Y_{2i},Y_{2i+1},Y_{2i+2})\), with definite parts \(X=X_{2i},X'=X_{2i+1},X''_0\) and actions \(\omega,\omega'\) for the two lifts.  Write \(V^-\) for \(V\) with its form negated.  In the last pair \(V=X\perp E\fm\) with \(\fm\) of norm \(-N\), \(V'=X'\), \(V''=X''_0=Y_m\) \cite[EdgePairEvaluation, lines 1086--1117, 1144--1175]{GL}.
+For pair \(i\) write \((V,V',V'')=(Y_{2i},Y_{2i+1},Y_{2i+2})\), with definite parts \(X=X_{2i},X'=X_{2i+1},X''_0\) and actions \(\omega,\omega'\) for the two lifts.  Write \(V^-\) for \(V\) with its form negated.  In the last pair \(V=X\perp E\fm\) with \(\fm\) of norm \(-N\), \(V'=X'\), \(V''=X''_0=Y_m\) \cite{GL}.
+
+The level element satisfies \(\pi_N\bar\pi_N=N\) (Definition~\ref{da-def:data} and Problem~\ref{da-pr:piN}).
 
 \begin{problem}\label{pr:last-pair}
 In a hermitian line over \(\mathbb Q(\ii)\) with basis vector \(e\) of norm \(5\), the vector \(e/(2+\ii)\) has norm \(1\).  In the last pair of the chain, \(\fm/\pi_N\) has norm \(1\) in \(Y_{m-2}^-\).  The part of grade zero of \(Y_{m-2}^- \oplus Y_m\), which is the whole space, is \(X_{m-2}^- \oplus X_m\) with \(X_m = Y_m \perp E\,\fm/\pi_N\), and \(h \in U(Y_m)\) acts on \(X_m\) as \(\diag(h, 1)\).
@@ -138,7 +141,7 @@ So for the last pair Definition~\ref{def:stage} gives
 with the Bessel quotient measures on \([R_{m-2}],[R_{m-1}]\) (Problem~\ref{pr:A-last}).  Here \(\phi=\phi_{m-1}(\xi)^{g,y}\), \(\phi'=\phi_m(\xi)^{g,y}\), where
 \(\phi_j(\xi)^{g,y}:=\omega_j((g_{j-1},y_{j-1}),(g_j,y_j))\phi_j(\xi)\).
 
-\emph{Read from the proof} (B) \cite[TwoEdges, lines 71--78, 128, 147, 195]{GL}.  The \emph{join} carries \(\phi\) on \(\Hom(V,V')\) to \(\Hom(V',V^-)\) by a scaled adjoint and takes its product with \(\phi'\) on \(\Hom(V',V'')\).  For some \(z_\theta\ne0\) depending only on the framed triple,
+\emph{Read from the proof} (B) \cite{GL}.  The \emph{join} carries \(\phi\) on \(\Hom(V,V')\) to \(\Hom(V',V^-)\) by a scaled adjoint and takes its product with \(\phi'\) on \(\Hom(V',V'')\).  For some \(z_\theta\ne0\) depending only on the framed triple,
 \begin{gather*}
   \theta(\phi \boxtimes \phi') = z_\theta\,\theta(\phi)\,\theta(\phi') , \qquad
   \Heis\tbinom{w^*}{w'}(\phi \boxtimes \phi') = \Heis(w)\phi \boxtimes \Heis(w')\phi' , \\
@@ -148,7 +151,7 @@ for all data, adelic maps \(w:V\to V'\), \(w':V'\to V''\) in rational bases and 
 \[
   \zt\bigl(\omega^\triangle(\gamma, \gamma', h)\,\phi^\triangle\bigr) = \omega^\triangle(\gamma, \gamma', \bar h)\,\zt(\phi^\triangle)
 \]
-for \(\gamma,\gamma',h\) in the adelic unitary groups of \(X,X',X''_0\), acting through the definite parts.  On the right the triple is \(X,X',X_{2i+2}\), with \(\bar h=h\) in a middle pair and \(\bar h=\diag(h,1)\) in the last.  The value \(\theta(\zt\,\phi^\triangle)\) is the mean of \(\theta(\Heis(b)\phi^\triangle)\) over adelic maps modulo rational maps as in Section~\ref{sec:strings}.  In the last pair only \(b=0\) occurs \cite[EdgePairEvaluation, lines 844, 929, and ZeroTerm, line 141]{GL}.
+for \(\gamma,\gamma',h\) in the adelic unitary groups of \(X,X',X''_0\), acting through the definite parts.  On the right the triple is \(X,X',X_{2i+2}\), with \(\bar h=h\) in a middle pair and \(\bar h=\diag(h,1)\) in the last.  The value \(\theta(\zt\,\phi^\triangle)\) is the mean of \(\theta(\Heis(b)\phi^\triangle)\) over adelic maps modulo rational maps as in Section~\ref{sec:strings}.  In the last pair only \(b=0\) occurs \cite{GL}.
 
 \begin{problem}\label{pr:last-two}
 In the last pair, for all data \(\phi, \phi'\), \(\gamma \in U(X_{m-2})(\A)\), \(\gamma' \in U(Y_{m-1})(\A)\) and \(h \in U(Y_m)(\A)\),
@@ -162,13 +165,13 @@ In \eqref{eq:last-stage} the two kernels have thus become one on the definite tr
 
 \section{Middle pairs: three strings}\label{sec:strings}
 
-For \(i<\varrho\) the three string lengths are \(s+1,s,s-1\), where \(s=2(\varrho-i)\).  Now the string maps are nonzero and the constant terms average over maps of positive degree.
+Write \(R\) and \(R'\) for the Bessel subgroups of \(V\) and \(V'\) (Section~\ref{s1-sec:strings}).  For \(i<\varrho\) the three string lengths are \(s+1,s,s-1\), where \(s=2(\varrho-i)\).  The string Gram matrices are antidiagonal with entries \(1\), except for the middle entry \(-N\) when the length is odd (Section~\ref{da-sec:data}).  The grade of string vector \(a\) on \(V\) is \(\operatorname{len}(V)-1-2a\), definite basis vectors have grade \(0\), an entry has degree equal to row grade minus column grade, and the adjoint is \(w^*=J_V^{-1}\bar w^tJ_{V'}\) (Definitions~\ref{s1-def:degree} and~\ref{s1-def:stringmap}).  The constant terms average over maps of positive degree (Definition~\ref{s1-def:ct}).
 
 \begin{definition}\label{def:stacked}
 Let \(V, V', V''\) be spaces with strings for the same \(N\), of lengths \(s+1, s, \max(s-1, 0)\) \((s \ge 0)\), with string maps \(\st_1 \colon V \to V'\) and \(\st_2 \colon V' \to V''\).  Define the \emph{stacked string map} by \(A := \binom{\st_1^*}{\st_2} \colon V' \to V^- \oplus V''\).
 \end{definition}
 
-For the adelic identities use the frames and Weil data of Chapter~\ref{s1-chap}.  With these data the theta product formula of (B) gives \(z_\theta\ne0\) for any framed triple.  In the last pair \(A=0\).  For the two matrix calculations in Problems~\ref{pr:st-instance} and~\ref{pr:A-instance}, work with hermitian spaces over \(E=\mathbb Q(\ii)\).  Take \(N=5\), \(c_V=c_{V'}=c_{V''}=1\), no definite parts, \(J_V=\mathrm{antidiag}(1,-5,1)\), \(J_{V'}=\mathrm{antidiag}(1,1)\) and \(J_{V''}=(-5)\).
+For the adelic identities use the frames and Weil data of Section~\ref{s1-sec:transfer}, with the theta data in the Fock and finite Schr\"odinger models of Section~\ref{ob-sec:theta-lift}.  With these data the theta product formula of (B) gives \(z_\theta\ne0\) for any framed triple.  In the last pair \(A=0\).  In the next two problems, work over \(E=\mathbb Q(\ii)\).  Take \(N=5\), \(c_V=c_{V'}=c_{V''}=1\), no definite parts, \(J_V=\mathrm{antidiag}(1,-5,1)\), \(J_{V'}=\mathrm{antidiag}(1,1)\) and \(J_{V''}=(-5)\).
 
 \begin{problem}\label{pr:st-instance}
 \(\st_1 = \bigl(\begin{smallmatrix} 1&0&0\\ 0&-5&0 \end{smallmatrix}\bigr)\), \(\st_2 = (1, 0)\), and \(\st_1\st_1^* = \st_2^*\st_2 = \bigl(\begin{smallmatrix} 0&0\\ -5&0 \end{smallmatrix}\bigr)\).
@@ -182,7 +185,7 @@ For the adelic identities use the frames and Weil data of Chapter~\ref{s1-chap}.
 Let \(s \ge 1\) and \(c_V = c_{V'}\).  Then \(\st_1\st_1^* = \st_2^*\st_2\); this map kills the definite part and \(f'_{s-1}\) and sends \(f'_q\) to a multiple of \(f'_{q+1}\) for \(q < s - 1\).  Also \(A^*A = -\st_1\st_1^* + \st_2^*\st_2 = 0\).
 \end{problem}
 
-The constants of \(Y_j\) agree for \(j<m\), and \(c_{Y_m}=1\) \cite[EdgePairEvaluation, lines 1144--1162]{GL}.  With \(\psi_E\) the standard additive character of \(\mathbb A_E/E\) and \(j_E\) the purely imaginary element of the Weil data (Section~\ref{s1-sec:survival}), the Heisenberg law for adelic maps between two framed spaces is \(\Heis(w)\Heis(w')=\psi_E\bigl(\tfrac12j_E\operatorname{tr}(w'^*w)\bigr)\Heis(w+w')\) \cite[HeisenbergModel, line 74, and WeilAction, line 775]{GL}.
+The constants of \(Y_j\) agree for \(j<m\), and \(c_{Y_m}=1\) \cite{GL}.  With \(\psi_E\) the standard additive character of \(\mathbb A_E/E\) and \(j_E\) the purely imaginary element of the Weil data (Section~\ref{s1-sec:survival}), the Heisenberg law for adelic maps between two framed spaces is \(\Heis(w)\Heis(w')=\psi_E\bigl(\tfrac12j_E\operatorname{tr}(w'^*w)\bigr)\Heis(w+w')\) \cite{GL}.
 
 \begin{problem}\label{pr:commute}
 Under the hypotheses of Problem~\ref{pr:isotropic}, \((An')^*(An) = 0\) and \(\Heis(An)\Heis(An') = \Heis(A(n + n'))\) on \(\Hom(V', V^- \oplus V'')\), for all adelic endomorphisms \(n, n'\) of \(V'\).
@@ -205,47 +208,47 @@ So on \(V = Y_{2i}\) an equivariant function transforms by \(\psi_\Uc\) under al
 For norms \(5\), \(-5\), the basis \(\tfrac1{10}(\fm - \fm')\), \(\fm + \fm'\) of the plane they span has Gram matrix \(\bigl(\begin{smallmatrix} 0&1\\ 1&0 \end{smallmatrix}\bigr)\); in general so has \((\fm - \fm')/2N\), \(\fm + \fm'\).
 \end{problem}
 
-Thus grade zero in \(V^-\oplus V''\) is \(X^-\oplus X''_0\) plus one hyperbolic plane, and \(X_{2i+2}=X''_0\).  In (B) first average over the positive-degree maps, then over maps from \(X'\) to \(E(\fm+\fm')\), in both cases modulo rational maps \cite[UnfoldingStages, lines 519--541]{GL}.
+Thus grade zero in \(V^-\oplus V''\) is \(X^-\oplus X''_0\) plus one hyperbolic plane, and \(X_{2i+2}=X''_0\).
 
-\emph{Read from the proof} (C), the two-period identity, for the middle and last pairs.  Let \(R, R'\) be the Bessel subgroups of \(V, V'\).  There are constants \(c_R, c_{R'}\) such that for all data \(\phi, \phi'\), every equivariant \(\Wc\) on \(R(\A)\) and every \(h \in U(X''_0)(\A)\),
+In a middle pair, for \(n\) in the unipotent radical of \(R'\), the two constant terms at \(n^{-1}\st_1\) and \(\st_2 n\) give \(z_\theta^{-1}\) times the positive-degree mean of the joined datum translated by \(An\).  The grade-zero component of \(A(n-1)\) kills the string of \(V'\) and sends \(X'\) into \(E(\fm+\fm')\), with coordinate row \(c_{V'}(n-1)_{1,X'}\), where the subscript \(1\) selects the grade-one basis vector of \(V'\) \cite{GL}.  On the unipotent group this row is an additive homomorphism, surjective on both adelic and rational points by the unitary Eichler transformations prescribing that row.  The unipotent quotient's probability Haar measure therefore pushes forward to probability Haar measure on the adelic row modulo rational rows \cite{GL}.
+
+\emph{Read from the proof} (C), the two-period identity, for the middle and last pairs.  There are constants \(c_R, c_{R'}\) such that for all data \(\phi, \phi'\), every equivariant \(\Wc\) on \(R(\A)\) and every \(h \in U(X''_0)(\A)\),
 \begin{multline}\label{eq:two-periods}
   \int_{[R']}\!\int_{[R]} \Wc(r)\,\CT_{\st_1}\bigl(\omega(r, r')\phi\bigr)\,\CT_{\st_2}\bigl(\omega'(r', h)\phi'\bigr)\,dr\,dr' \\
   = \frac{c_R c_{R'}}{z_\theta} \int_{[U(X)]} \Wc(\gamma) \int_{[U(X')]} \theta\bigl(\omega^\triangle(\gamma, \gamma', \bar h)\,\zt\,\Heis(A)(\phi \boxtimes \phi')\bigr)\,d\gamma'\,d\gamma .
 \end{multline}
-The constants compare the Bessel and unitary measures and work for all \(\phi,\phi',\Wc,h\) and all automorphic characters \(\eta,\eta'\) of the norm-one torus defining the two Weil actions, each twisted in rank \(n\) by \(\upsilon^{\lfloor n/2\rfloor}\) \cite[UnfoldingStages, lines 457--484, and DualPair/Defs, line 153]{GL}.  The last case follows by integrating Problem~\ref{pr:last-two}.
+The constants compare the Bessel and unitary measures and work for all \(\phi,\phi',\Wc,h\) and all automorphic characters \(\eta,\eta'\) of the norm-one torus defining the two Weil actions, each twisted in rank \(n\) by \(\upsilon^{\lfloor n/2\rfloor}\) \cite{GL}.  The last case follows by integrating Problem~\ref{pr:last-two}.
 
 
 \section{After each pair}\label{sec:induction}
 
-For a form \(\psi\) on \(X_j\) and a linear form \(l\) on its values let \(\coeff_l\psi(\gamma):=l(\gamma_\infty^{-1}\psi(\gamma_f))\).  As in Definition~\ref{ss-def:lower}, set \(\Wc_{l,\psi}(n\gamma):=\psi_\Uc(n)\coeff_l\psi(\gamma)\) on \(R_j(\A)\), \(j<m\).  For all \(n\in\Uc(\A)\) use \(\psi_\Uc(n):=\psi_E(\tfrac12j_E\operatorname{tr}(\st_{j+1}^*\st_{j+1}n))\) in rational coordinates, extending the formula of Section~\ref{s1-sec:survival} \cite[Equivariant, lines 220, 293--303]{GL}.
+For a form \(\psi\) on \(X_j\) and a linear form \(l\) on its values let \(\coeff_l\psi(\gamma):=l(\gamma_\infty^{-1}\psi(\gamma_f))\).  As in Definition~\ref{ss-def:lower}, set \(\Wc_{l,\psi}(n\gamma):=\psi_\Uc(n)\coeff_l\psi(\gamma)\) on \(R_j(\A)\), \(j<m\).  For all \(n\in\Uc(\A)\) use \(\psi_\Uc(n):=\psi_E(\tfrac12j_E\operatorname{tr}(\st_{j+1}^*\st_{j+1}n))\) in rational coordinates, extending the formula of Section~\ref{s1-sec:survival} \cite{GL}.
 
 \begin{problem}\label{pr:sourcefn}
 Let \(\len Y_j\) be odd and \(\Wc\) be equivariant on \(R_j(\A)\) with \(\Wc(\gamma) = \coeff_l\psi(\gamma)\) for all \(\gamma \in U(X_j)(\A)\).  Then \(\Wc = \Wc_{l,\psi}\).
 \end{problem}
 
-For \(T=V^-\oplus V''\) let \(A_f=\alpha^{-1}x_{T,f}^{-1}A_{\rm fin}x_{V',f}\), where \(A_{\rm fin}\) is the finite part in rational bases, the \(x\)'s are the finite frames and \(\alpha\) is the finite self-dual scale \cite[WeilAction, line 785]{GL}.  Each \(\phi_j(\xi)\) is a real Fock vector tensored with finite data \cite[RowChain, lines 73--77]{GL}.  On these tensors the join, zero term and translation by \(A\) have finite factors \(\boxtimes,\zt_f,\Heis_f(A_f)\) \cite[UnfoldingStages, lines 737--745, and EdgePairEvaluation, lines 157--166]{GL}.  The finite join admits a linear left inverse \(\boxtimes^{-1}\) \cite[TwoEdges, line 238, and EdgePairEvaluation, lines 162, 853--871]{GL}.
+For \(T=V^-\oplus V''\) let \(A_f=\alpha^{-1}x_{T,f}^{-1}A_{\rm fin}x_{V',f}\), where \(A_{\rm fin}\) is the finite part in rational bases, the \(x\)'s are the finite frames and \(\alpha\) is the finite idele of the Weil data for which \(\widehat{\Oc}_E\), the ring of integral finite adeles, is self-dual under \((z,u)\mapsto\psi_{E,f}(j_E\alpha\bar\alpha\,zu)\), with \(\psi_{E,f}\) the finite part of \(\psi_E\) \cite{GL}.  Each \(\phi_j(\xi)\) is a real Fock vector tensored with finite data \cite{GL}.  On these tensors the join, zero term and translation by \(A\) have finite factors \(\boxtimes,\zt_f,\Heis_f(A_f)\) \cite{GL}.  The finite join admits a linear left inverse \(\boxtimes^{-1}\).  Write \(\mathbf 1_j(\xi)^y:=\omega_j(y_{j-1},y_j)\mathbf 1_j(\xi)\).  The translated zero term \(\zt_f\Heis_f(A_f)(\mathbf1_{2i+1}(\xi)^y\boxtimes\mathbf1_{2i+2}(\xi)^y)\) belongs to the range of the definite finite join \cite{GL}.
 
 \begin{definition}\label{def:evaluated}
 For pair \(i\), \(0\le i\le\varrho\), define the \emph{evaluated pair datum} to be the pair tensor
-\begin{gather*}
-  \phi^{\ev}_i(\xi, y) := \boxtimes^{-1}\,\zt_f\,\Heis_f(A_f)\bigl(\mathbf 1_{2i+1}(\xi)^y \boxtimes \mathbf 1_{2i+2}(\xi)^y\bigr), \\
-\text{where } \mathbf 1_j(\xi)^y := \omega_j(y_{j-1}, y_j)\,\mathbf 1_j(\xi) .
-\end{gather*}
-
+\[
+  \phi^{\ev}_i(\xi, y) := \boxtimes^{-1}\,\zt_f\,\Heis_f(A_f)\bigl(\mathbf 1_{2i+1}(\xi)^y \boxtimes \mathbf 1_{2i+2}(\xi)^y\bigr).
+\]
 \end{definition}
 
 \emph{Read from the proof} (D), separation.  For the archimedean points fixed above there is a real Fock vector \(\bu_i\) with
 \[
   \zt\,\Heis(A)\bigl(\phi_{2i+1}(\xi)^{g,y} \boxtimes \phi_{2i+2}(\xi)^{g,y}\bigr) = \bu_i \otimes {\boxtimes}\,\phi^{\ev}_i(\xi, y)
 \]
-for all tame \(\xi\) and all finite \(y\).  Each \(\xi\) has weight zero \cite[LevelAndTwists, line 268]{GL}.
+for all tame \(\xi\) and all finite \(y\).  Each \(\xi\) has weight zero \cite{GL}.
 
 \emph{Read from the proof} (E), the coefficient formula.  For each tame character \(\xi\), write \(\omega^\triangle_\xi\) for the triple action on the definite spaces \(X_{2i},X_{2i+1},X_{2i+2}\) for the characters of lifts \(2i+1\) and \(2i+2\) at \(\xi\).  For every real Fock vector \(\bu\) and every linear form \(l\) on the values of forms on \(X_{2i}\) there is a linear form \(l''\) on the values of forms on \(X_{2i+2}\) such that for every tame character \(\xi\), every pair tensor \(\mathsf T = \sum v \otimes v'\) for pair \(i\), every form \(\psi\) on \(X_{2i}\) and every \(h \in U(X_{2i+2})(\A)\),
 \begin{multline*}
   \int_{[U(X_{2i})]} \coeff_l\psi(\gamma) \int_{[U(X_{2i+1})]} \theta\bigl(\omega^\triangle_\xi(\gamma, \gamma', h)(\bu \otimes {\boxtimes}\mathsf T)\bigr)\,d\gamma'\,d\gamma \\
   = \coeff_{l''}\Bigl(\sum \Theta^X_{\xi,2i+2}(v')\,\Theta^X_{\xi,2i+1}(v)\,\psi\Bigr)(h) .
 \end{multline*}
-In Problem~\ref{pr:model-l} each linear form \(d\) on \(\Sym^8(Y''_\C)\) gives the scalar analogue \(d\circ l\).  For polynomial Fock vectors (E) applies the definite theta lift twice \cite{Gr,KV,Ho}.  The proof passes to all vectors by density and continuity \cite[UnfoldingStages, lines 157--231]{GL}.
+For a polynomial Fock vector, each product of a polynomial on the first arrow and one on the second gives two successive contractions \cite{Gr,KV,Ho}.  In the lattice model, take weight four on two lines followed by a plane.  In first-arrow and second-arrow coordinates \(z\) and \((w_1,w_2)^t\), the polynomial \(z^4(w_1^4+2w_2^4)\) selects the scalar \(l(e_1^4)\) on the first line and the coefficients of \({e''_1}^4\) and \({e''_2}^4\) on the plane, with weights \(1\) and \(2\).  The product of the two contractions is \(F\mapsto l(e_1^4)([{e''_1}^4]F+2[{e''_2}^4]F)\), where brackets denote monomial coefficients.  The functional in (E) includes the factor \(z_\theta\) from (B).  The proof passes to all vectors by density and continuity \cite{GL}.
 
 \begin{problem}\label{pr:pair-step}
 Suppose \(\Wtr_{2i}=\Wc_{l,\psi}\), with \(\psi\) a form on \(X_{2i}\).  Use \(l''\) from (E) for \(l\) and \(\bu=(c_Rc_{R'}/z_\theta)\bu_i\), with the factor from the two-period identity~\eqref{eq:two-periods}.  For all \(h\in U(X''_0)(\A)\),
@@ -271,6 +274,9 @@ Problems~\ref{pr:pair-step} and~\ref{pr:sourcefn} prove Theorem~\ref{thm:two-lif
 
 \begin{leanremark}
 \raggedright Theorem~\ref{thm:two-lifts} specializes \tl{Data.exists\_unfoldStage\_eq\_algFormCoeff} \cite{GL}, with the standard data for pair \(i\) and final archimedean point \(g_{2i+2}\).  The stage functions are \tl{unfoldStageOn} and \tl{unfoldStage}, the transpose \tl{transposedLiftY}, the stacked map \tl{stackedStringMap}, the pair datum \tl{evaluatedDatum}.  In (B) the product formula is \tl{theta\_arrowProduct}; (C) specializes \tl{DoubleLiftData.exists\_integral\_constTermAtStringMap\_mul\_eq}; (D) specializes \tl{exists\_zeroTerm\_eq\_integrated}; (E) specializes \tl{integral\_theta\_tripleWeil\_eq\_lift\_comp}.\par
+The successive averages in (C) are in UnfoldingStages, lines 519--541.
+
+For the transpose see UnfoldingStages, line 657, and SeesawIdentity, lines 168--201 and 260.  The gradings and the last pair are in EdgePairEvaluation, lines 1086--1117 and 1144--1175.  For the join see TwoEdges, lines 71--78, 128, 147 and 195.  The zero term is in EdgePairEvaluation, lines 844 and 929, and ZeroTerm, line 141.  The Heisenberg action is in HeisenbergModel, line 74, and WeilAction, line 775.  The isotropic row and its Haar measure are in UnfoldingStages, lines 400--427, and BesselIntegral, lines 273--363 and 400--448.  The two-period identity uses UnfoldingStages, lines 457--484, and DualPair/Defs, line 153.  The equivariance and Weil conventions are in Equivariant, lines 220 and 293--303, WeilData, lines 71--86, WeilAction, line 785, and RowChain, lines 73--77.  For the stage evaluation see UnfoldingStages, lines 737--745, and EdgePairEvaluation, lines 157--166.  The pair tensor uses TwoEdges, line 238, and \tl{arrowTensor\_finEval} in EdgePairEvaluation.  See also LevelAndTwists, line 268, for the twist and UnfoldingStages, lines 157--231, for the coefficient formula.
 \end{leanremark}
 
 
@@ -283,7 +289,7 @@ Problems~\ref{pr:pair-step} and~\ref{pr:sourcefn} prove Theorem~\ref{thm:two-lif
 \subsection*{\S\ref{sec:stage}}
 \begin{description}
 \item[\ref{pr:stage}] Move \((g_j, y_j)\) into the datum and apply Theorem~\ref{s1-thm:transfer} to \(\Wtr_j\), with (A).
-\item[\ref{pr:last-pair}] Use \(\pi_N\bar\pi_N=N\) (Problem~\ref{da-pr:piN}).
+\item[\ref{pr:last-pair}] Use \(\pi_N\bar\pi_N=N\) (Definition~\ref{da-def:data}(6)).
 \item[\ref{pr:A-last}] All grades are \(0\); a string of length \(0\) has no vectors.
 \item[\ref{pr:last-two}] Use Problem~\ref{pr:A-last}, then the product, action and zero-term formulas of (B).
 \end{description}
@@ -291,7 +297,7 @@ Problems~\ref{pr:pair-step} and~\ref{pr:sourcefn} prove Theorem~\ref{thm:two-lif
 \begin{description}
 \item[\ref{pr:A-instance}] The adjoint of \(\binom{P}{Q}\) into \(V^- \oplus V''\) is \((-P^*, Q^*)\).
 \item[\ref{pr:isotropic}] Compute both products on each \(f'_q\), using \(\bar c_V = c_V\).
-\item[\eqref{eq:two-periods}] In a middle pair, use Problem~\ref{pr:odd} for the cancellation on \(R\).  For \(n\) in the unipotent radical of \(R'\), compare the product at \(n^{-1}\st_1,\st_2n\) with \(z_\theta^{-1}\zt_{>0}\bigl(\Heis(b_n)\Heis(A)(\phi\boxtimes\phi')\bigr)\).  Here \(b_n\) kills the string of \(V'\).  Its restriction to \(X'\) takes values on the line through \(\fm+\fm'\).  Its coordinate along \(\fm+\fm'\) is \(c_{V'}\) times the grade-one row of \(n-1\) in the rational basis.  Take the mean over this row.
+\item[\eqref{eq:two-periods}] In a middle pair, use Problem~\ref{pr:odd} for the cancellation on \(R\).
 \item[\ref{pr:ct-product}] Adjoint preserves degree because the forms pair opposite grades.  Use (B) and Fubini.
 \end{description}
 \subsection*{\S\ref{sec:induction}}
