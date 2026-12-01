@@ -10,6 +10,10 @@ Proved here in general are the deductions: the theorem from A, B and C; Theorem 
 
 ## What changed
 
+### 2 December 2026. Valuations of the single theta function
+
+*The invariant derivation at a supersingular prime* gives the exact valuation of every derivative of order divisible by four at \(p=3\), and of the derivatives of order divisible by \(p+1\) at each inert prime. The same congruence covers any residue class whose initial Taylor coefficient is a unit.
+
 ### 1 December 2026. The principal level in The data
 
 *The data* now estimates the principal level \(M\) next to the other scales, \(20\log b\le\log M\le22\log b\), and the problem on \(\Omega\) adds \(\log(M/\Omega)\asymp\log b\), which the Stirling form of \(s_\infty\) uses. The level problem keeps \(\log N\asymp m\log b\) and \(M<N\).
