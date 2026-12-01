@@ -109,6 +109,8 @@ We now bound the global term, the sum of the local terms over the places dividin
 Let \(L\) be a Galois lattice of positive rank \(r'\) whose action matrices span \(\operatorname{End}_{\Oc}(L)\).  Suppose \(g\) and \((g^c)^{-1}\) act by scalars \(\alpha\) and \(\alpha'\).  For each \(0\ne a\in\Oc\), on the equivariant maps \(L/aL\to (L/aL)^{*c}\) of Definition~\ref{w2-def:selmer-datum}, evaluation at a basis vector is injective, and every map is killed by \(\alpha-\cyc(g^c)\alpha'\).  Deduce that the supremum defining the global term is at most \(r'\ord_{\Oc}(\alpha-\cyc(g^c)\alpha')\).
 \end{problem}
 
+The image of a continuous representation \(R\colon G_E\to\mathrm{GL}_{r'}(\overline{\Q}_\ell)\) is compact. A compact subgroup of this matrix group is defined over a finite extension of \(\Q_\ell\) and stabilizes a lattice over its ring of integers \cite[proof of Theorem~3.4 in the preprint]{BGP}. Extending that lattice to the ring of integers of the Galois closure, and then to any larger coefficient ring, gives a lattice of \(R\) over every sufficiently large coefficient ring.
+
 Fix \(\iota\colon\C\simeq\overline{\Q}_\ell\) and a main-summand-like \(R\) of rank \(r'\) for \((t',\mathrm{HT})\).  In the next problems take a lattice \(L\) of \(R\) over a coefficient ring large enough for clause~(e) of Definition~\ref{dp-def:main-summand-like}.  Take \(w_0\in\mathcal M\) with \(w_0\nmid\ell\), and take \(\Sigma_0\) to be the places dividing \(\ell MN\), with \(g_0=s_{w_0}\) the tame generator at the fixed place above \(w_0\).  Clause~(e) supplies spanning by the action matrices and a scalar action at a cyclotomic value \(p_i^{r'}\); clause~(a) gives the conjugate trace identity with its nondegenerate pairing.  Use the three terms of Definition~\ref{w2-def:selmer-datum} for \(L\) with \(\Sigma(\TS)\) the places dividing \(\ell M\).  Write \(n_\ell=\val_\ell(\mathcal N)\) as in Definition~\ref{dp-def:clearing-bound}.
 
 For each \(p_i\) the chosen places have norm \(p_i\), and \(\mathcal N=\prod_{w\in\mathcal M}\#\mathrm{GL}_{rt}(k_w)\) (Section~\ref{ob-sec:chosen}).  The rank bounds \(r'\le r\) and \(t'\le t\) from Definition~\ref{dp-def:main-summand-like}(c) give \(1\le r'\max(1,t')\le rt\).  Thus the order formula gives
@@ -138,19 +140,19 @@ Clause~(f) of Definition~\ref{dp-def:main-summand-like} supplies a scalar \(y\) 
 Show that some inertia element at a place dividing \(M\) prime to \(\ell\) acts on \(L\) by a scalar \(\lambda\) with \(\lambda^2-1\in\Oc^\times\), and that its conjugate inverse acts by the same scalar.  To test the square-unit condition at \(\ell=3\), show that no unit whose residue belongs to \(\F_3^\times\) satisfies \(\lambda^2-1\in\Oc^\times\), and that \(\mathrm i\) satisfies the condition in \(\Z_3[\mathrm i]\).
 \end{problem}
 
-For a lattice in \(R\), the coefficient-ring form of the crystalline rank formula (Theorem~\ref{bk-thm:rank}) uses the labeled jumps of Definition~\ref{dp-def:main-summand-like}(b).  At each conjugate pair of embeddings there are at most \(r'\) negative jumps in total, by clause~(c) and Definition~\ref{dp-def:jumps}.  At \(w\mid\ell\), the finitely generated \(\Oc\)-module \(\mathcal Z_w=Z_f(L|_{G_w})\) of integral crystalline cocycles contains the coboundaries (Definition~\ref{bk-def:Zf}) and has rank
-\[
-  r'+\sum_{\sigma\mapsto w}\#\{u\in\mathrm{HT}_\sigma:u<0\},
-\]
-counting multiplicities.  Here \(\sigma:E\hookrightarrow\C\) runs over the embeddings inducing \(w\) through \(\iota\), and \(G_w\) is the fixed decomposition group at \(w\).  \emph{Status}: the labeled formula is read from the proof; not proved here.
+At \(w\mid\ell\) choose a local datum \(e\) identifying the fixed decomposition group \(G_w\) with \(G_K\), where \(K=e(E_w)\). Put \(P=\operatorname{Frac}\Oc\), \(V=L\otimes_{\Oc}P\), and \(\mathcal Z_w=Z_f(L|_{G_w})\) as in Definition~\ref{bk-def:Zf}. Write \(h^-_\sigma\) for the number of negative entries of \(\mathrm{HT}_\sigma\), counted with multiplicity. By the Tate--Sen theorem, for every finite \(F/\Q_\ell\), the \(G_F\)-invariants of \(\C_\ell(j)\) are \(F\) for \(j=0\) and zero otherwise \cite[Thm.~2.2.7]{BC}.
 
 \begin{problem}\label{pr:rank}
-Show that \(\sum_{w\mid\ell}(\rk_{\Oc}\mathcal Z_w-r')\le fr'\).  With \(\mathcal Z_w\) as the modules of local cocycles, check the conditions of Definition~\ref{w2-def:selmer-datum} for \(L\).
+Let \(n^-\) count the negative jumps after forgetting the \(P\)-action on \(V\). Show that
+\[
+  [K:\Q_\ell]n^-=[P:\Q_\ell]\sum_{\sigma\mapsto w}h^-_\sigma,
+  \qquad
+  \rk_{\Oc}\mathcal Z_w=r'+\sum_{\sigma\mapsto w}h^-_\sigma ,
+\]
+where \(\sigma:E\hookrightarrow\C\) induces \(w\) through \(\iota\). Deduce that \(\sum_{w\mid\ell}(\rk_{\Oc}\mathcal Z_w-r')\le fr'\). With \(\mathcal Z_w\) as the modules of local cocycles, check the conditions of Definition~\ref{w2-def:selmer-datum} for \(L\).
 \end{problem}
 
-A continuous \(\ell\)-adic representation of \(G_E\) over \(\overline{\Q}_\ell\) has a lattice over every sufficiently large coefficient ring, meaning every coefficient ring containing one fixed ring.  \emph{Status}: read from the proof; not proved here.
-
-Problems~\ref{pr:global-budget}--\ref{pr:rank}, with existence of lattices, prove the following.
+Problems~\ref{pr:global-budget}--\ref{pr:rank} applied to these lattices give the following.
 
 \begin{theorem}\label{thm:datum}
 Let \(R\) be main-summand-like of rank \(r'\) and \(w_0\in\mathcal M\) be prime to \(\ell\).  For all sufficiently large \(\Oc\), some lattice of \(R\) over \(\Oc\) carries a Selmer datum \(\TS\) for \((\Sigma_0,s_{w_0})\), where \(\Sigma_0\) consists of the places dividing \(\ell MN\).  The set \(\Sigma(\TS)\) consists of the places dividing \(\ell M\), the local relations are those of the crystalline cocycles, and \(\bd(\TS)\le (4f+3)r'n_\ell\).
@@ -166,14 +168,21 @@ A common torsion level \(c_{\mathrm{tor}}\) requires \(\bd(\TS)+1<c_{\mathrm{tor
 For a finite family of main-summand-like representations, choose one coefficient ring and data as in Theorem~\ref{thm:datum} for which \(c_{\mathrm{tor}}=(4f+3)rn_\ell+2\) is a common torsion level (Definition~\ref{w2-def:torsion-level}).  In the numerical model \(\ell=3\), \(r=e_{\Oc}=1\) and \(c_{\mathrm{tor}}=2\), the residue-field inequality asks for more than \(5\) elements.
 \end{problem}
 
-Two facts connect the character and length bounds of Theorem~\ref{tw-thm:small} to the twists used in Theorem~\ref{tw-thm:twisting}.
+The character for \(Q\) supplied by Theorem~\ref{tw-thm:small} comes with a character \(\chi_0\) of the finite ideles (Definition~\ref{w2-def:chi}).
 
-\begin{itemize}
-\item \emph{The return from Galois characters to tame characters.}  For \(Q\) admissible for \(\Sigma_0\), every character for \(Q\) is the inverse avatar of a weight-zero tame character of modulus \(Q\).  \emph{Status}: read from the proof; not proved here.
-\item \emph{Transport of crystalline relations.}  Let \(\Oc'\supseteq\Oc\) be coefficient rings and let a character over \(\Oc'\) be trivial on the fixed decomposition groups above \(\ell\).  Every crystalline relation on an \(\Oc\)-lattice, with coefficients mapped to \(\Oc'\), holds on the integral crystalline cocycles of the extended, twisted lattice.  \emph{Status}: read from the proof; not proved here.
-\end{itemize}
+\begin{problem}\label{pr:tame-avatar}
+Let \(Q\) be admissible for \(\Sigma_0\), and let \(\chi\) be a character for \(Q\) with witness \(\chi_0\). On a norm-one idele \(u\) with finite part \(u_f\), put \(\vartheta(u)=\iota^{-1}(\chi_0(u_f)^{-1})\). Construct residue characters supported on \(Q\) making \(\vartheta\) a weight-zero tame character of modulus \(Q\) (Section~\ref{ob-sec:twists}). Show that its inverse avatar is \(\chi\).
+\end{problem}
 
-The two Selmer modules in Definitions~\ref{dp-def:selmer-bound} and~\ref{w2-def:twisted-length} have the same ramification condition and both require vanishing at \(\gamma(\TS)\).  Since \(\chi\) is unramified at the inertia place of \(\gamma(\TS)\), it preserves the scalar action required in Definition~\ref{dp-def:selmer-bound}.  The crystalline relations of the twisted lattice include the transported datum relations by the second input above.  Write \(\mathrm{tw}_\ell=(4f+3)rn_\ell+2^{-\ell}\) as in Definition~\ref{dp-def:clearing-bound}.
+\begin{problem}\label{pr:crystalline-base-change}
+Fix \(w\mid\ell\), coefficient rings \(\Oc\subseteq\Oc'\), a \(G_w\)-lattice \(L\) over \(\Oc\) and an \(\Oc'^\times\)-valued character \(\chi\) trivial on \(G_w\). Write \(L'=(\Oc'\otimes_{\Oc}L)(\chi)\). Show that the natural map
+\[
+ \Oc'\otimes_{\Oc} Z_f(L)\longrightarrow Z_f(L')
+\]
+is an isomorphism. Deduce that every crystalline relation \(\sum_i a_i z(g_i)=0\) on \(Z_f(L)\), with \(a_i\in\operatorname{End}_{\Oc}(L)\) and \(g_i\in G_w\), holds on \(Z_f(L')\) after extending its coefficients.
+\end{problem}
+
+The two Selmer modules in Definitions~\ref{dp-def:selmer-bound} and~\ref{w2-def:twisted-length} have the same ramification condition and both require vanishing at \(\gamma(\TS)\).  Since \(\chi\) is unramified at the inertia place of \(\gamma(\TS)\), it preserves the scalar action required in Definition~\ref{dp-def:selmer-bound}.  The crystalline relations of the twisted lattice include the transported datum relations by Problem~\ref{pr:crystalline-base-change}.  Write \(\mathrm{tw}_\ell=(4f+3)rn_\ell+2^{-\ell}\) as in Definition~\ref{dp-def:clearing-bound}.
 
 \begin{problem}\label{pr:assemble}
 Let \(Q\) and \(\chi\) be given by Theorem~\ref{tw-thm:small} for \(\varepsilon=2^{-\ell}\), the data of Problem~\ref{pr:torsion} and the systems for all ramified critical pairs and signs.  Show that \(\chi\) is the inverse avatar of a tame character \(\vartheta\) of modulus \(Q\), and that for \(1\le j\le m\), \(\vartheta^j\) ramifies at every \(w\in Q\) and has inverse avatar \(\chi^j\).  For each datum, each such \(j\) and each sufficiently large coefficient ring \(\Oc'\), take \(L_{\mathrm{tw}}\) to be the datum's lattice extended to \(\Oc'\) and twisted by \(\chi^j\).  Show that \(\mathrm{Sel}(L_{\mathrm{tw}},\gamma(\TS))\) of Definition~\ref{dp-def:selmer-bound} is a submodule of the module of Definition~\ref{w2-def:twisted-length} for the same datum and twist.  Deduce clause~2 of Theorem~\ref{tw-thm:twisting}.
@@ -201,20 +210,25 @@ See also \nolinkurl{exists_stickelbergerSystem_ellVal_ratio_le}.
 
 \section*{Hints}
 
-Use the hints for the steps involving the tame relation, the trace pairing and the comparison after twisting.
-
 \begin{description}
 \item[\ref{pr:tame-model}] Express the cocycle condition as a homomorphism to the group of affine maps over \(\Z/9\Z\).
 \item[\ref{pr:local-bound}] Wild inertia acts trivially and has no nonzero homomorphism to \(L/aL\).  Project a cocycle to its value on \(s\).  In the kernel the tame relation puts its Frobenius value in \(\ker(L(s)^q - 1) = \ker(L(s) - 1)\) on \(L/aL\), since \(q\) is prime to \(n_v\).  Use elementary divisors.
 \item[\ref{pr:glob}] Use the matrix units and the additivity of length.
 \item[\ref{pr:global-budget}] Test the scalar identity against \(L(h)\) in the trace pairing.
 \item[\ref{pr:scalar}] Use clause~(f) and the cyclotomic character on inertia away from \(\ell\).
+\item[\ref{pr:rank}] Take \(D/\Q_\ell\) finite Galois containing \(K,P\). Over \(G_D\) the space \(\C_\ell\otimes_{\Q_\ell}V\) splits into stable factors \(\C_\ell\otimes_{P,\tau}V\) indexed by embeddings \(\tau:P\hookrightarrow D\). By the Tate--Sen theorem, the \(\overline{\Q}_\ell\)-dimension of the \(\C_\ell\)-linear maps to \(\C_\ell(-u)\) equivariant on some open subgroup counts copies of that twist. For \(g\in\operatorname{Gal}(D/\Q_\ell)\), lift \(g\) to \(G_{\Q_\ell}\). On the factor for \(\tau=g|_P\), the maps give the semilinear functionals of Section~\ref{bk-sec:limits}. Intersect the open subgroups for a basis, then shrink again to fix the images of the algebraic coefficients of a given vector. In this count each \(\tau\) occurs \([D:P]\) times and each label \(\iota^{-1}g^{-1}e|_E\) from clause~(b) of Definition~\ref{dp-def:main-summand-like} occurs \([D:K]\) times.
+
+Apply Theorem~\ref{bk-thm:rank} over \(K\). Potential crystallinity descends from the algebraic coefficient field by applying a \(P\)-linear retraction \(\overline{\Q}_\ell\to P\) to the coefficient factor in the period spanning condition. Multiplying a cocycle witness on its lattice factor gives \(\Oc\)-stability, and the underlying \(\Z_\ell\)-rank is \([P:\Q_\ell]\) times the \(\Oc\)-rank. For the final bound, pair conjugate embeddings using clause~(c) and Definition~\ref{dp-def:jumps}.
 \item[\ref{pr:torsion}] Take unramified extensions of a ring large enough for the finite family.
-\item[\ref{pr:assemble}] For the local conditions use the Artin formula on local units and on ideles supported above \(\ell\).  Use \(r'\le r\) in Theorem~\ref{thm:datum}.
+\item[\ref{pr:tame-avatar}] On norm-one finite ideles \(\chi_0\) factors through the finite group \(\mathrm{Cl}_Q\) of Section~\ref{w2-sec:systems}, with open kernel, so \(\vartheta\) is locally constant with values in roots of unity. At \(w\in Q\), evaluate \(\iota^{-1}\circ\chi_0^{-1}\) on an idele supported at \(w\) lifting a residue unit. Two lifts differ by a principal local unit. For integral \(u_f\), divide by one such lift at each \(w\in Q\) and use Definition~\ref{w2-def:chi}. Compare the two characters on the dense Artin image using Definition~\ref{dp-def:aux-twist}.
+\item[\ref{pr:crystalline-base-change}] In an \(\Oc\)-basis of \(\Oc'\), apply Definition~\ref{bk-def:Zf} to each coordinate of the cocycle and of its witness in \(B_{\max}\otimes_{\Z_\ell} L'\).
+\item[\ref{pr:assemble}] Use Problem~\ref{pr:tame-avatar}. For the local conditions use the Artin formula on local units and on ideles supported above \(\ell\). Use \(r'\le r\) in Theorem~\ref{thm:datum}.
 \item[\ref{pr:twisting}] Use the implication of Problem~\ref{w2-pr:ratio-from-system}.  For the ramification bound, restrict the sum in the small-twists theorem to \(Q\).
 \end{description}
 
 \begin{thebibliography}{SLF}
+\bibitem[BC]{BC} O.~Brinon and B.~Conrad, \emph{CMI Summer School notes on \(p\)-adic Hodge theory}, 2009, \href{https://math.uchicago.edu/~drinfeld/p-adic_periods/Brinon+Brian_Conrad.pdf}{preliminary version}.
+\bibitem[BGP]{BGP} G.~B\"ockle, W.~Gajda and S.~Petersen, \emph{Independence of \(\ell\)-adic representations of geometric Galois groups}, J. Reine Angew. Math. \textbf{736} (2018), 69--93, \href{https://arxiv.org/abs/1302.6597}{arXiv:1302.6597}.
 \bibitem[GL]{GL} L.~Sernau, \emph{GRH for Dirichlet \(L\)-functions, in Lean~4}, a shorter rewriting of the Lean proof, text by Claude, \url{https://github.com/lsernau/grh-lean}, commit \texttt{72fead1}, readable edition \texttt{grh/}.
 \bibitem[La]{La} S.~Lang, \emph{Algebra}, 3rd ed., Grad.\ Texts in Math.\ 211, Springer, 2002.
 \bibitem[SLF]{SLF} J.-P.~Serre, \emph{Local Fields}, Grad.\ Texts in Math.\ 67, Springer, 1979.

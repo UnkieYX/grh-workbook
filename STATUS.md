@@ -10,6 +10,10 @@ Proved here in general are the deductions: the theorem from A, B and C; Theorem 
 
 ## What changed
 
+### 2 December 2026. Local cocycles and characters in the Selmer datum
+
+*From a representation to a Selmer datum* now cites a stable-lattice theorem and derives the rank over the coefficient ring by counting the coefficient embeddings above each Hodge–Tate label. Two exercises construct the weight-zero tame character from its finite-idele witness and prove that extending coefficients preserves the crystalline cocycles under a locally trivial twist. The Overview updates its list of inputs accordingly.
+
 ### 1 December 2026. The principal level in The data
 
 *The data* now estimates the principal level \(M\) next to the other scales, \(20\log b\le\log M\le22\log b\), and the problem on \(\Omega\) adds \(\log(M/\Omega)\asymp\log b\), which the Stirling form of \(s_\infty\) uses. The level problem keeps \(\log N\asymp m\log b\) and \(M<N\).
