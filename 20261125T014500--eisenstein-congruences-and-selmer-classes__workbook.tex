@@ -168,6 +168,8 @@ A cocycle \(\kappa\) with nonzero class in \(H^1(\GQ, \F_p(\omega^{1-k}))\) give
 
 Which lifts are allowed?  By (O), \(\rho_f\) has a line on which \(I_p\) acts by \(\chi^{k-1}\) with unramified quotient.  Call a lift \(\rho_\varepsilon\) \emph{ordinary} if \(\F_p[\varepsilon]^2\) has a \(G_p\)-stable direct summand \(L\) of rank \(1\), reducing to \(\F_p e_2\), on which \(I_p\) acts by \(\omega^{k-1}\), with \(I_p\) acting trivially on the quotient.  Let \(t_{\mathrm{ord}} \subseteq H^1(\GQ, \ad\rho_0)\) be the set of classes of ordinary lifts, and \(t_{\mathrm{ord}}^{(j)}\) its part of weight \(j\).
 
+A finite character of \(\GQ\) unramified at \(p\) is trivial by Minkowski's discriminant bound.
+
 \begin{problem}\label{pr:ordinary}
 The lift with \(M = \mat{\alpha_1}{\beta}{\gamma}{\alpha_2}\) is ordinary if and only if \(\alpha_1\) and \(\alpha_2\) vanish on \(I_p\) and the class of \(\beta\) vanishes in \(H^1(G_p, \F_p(\omega^{1-k}))\).  Hence \(t_{\mathrm{ord}}^{(0)} = 0\), and \(t_{\mathrm{ord}}^{(+1)} = H^1(\GQ, \F_p(\omega^{k-1}))\).
 \end{problem}
@@ -193,8 +195,6 @@ Return to \(\rho_f\) with the basis \(e_1, e_2\) of Problem~\ref{pr:diag}, with 
 \begin{problem}\label{pr:red-ideal}
 \(I = \pi^{m+n}\Oc\), and \(a\) and \(d\) are characters of \(\GQ\) modulo \(I\).
 \end{problem}
-
-Every finite character of \(\GQ\) unramified at \(p\) is trivial, since \(\Q\) has no nontrivial extension unramified at every finite prime.
 
 \begin{problem}\label{pr:trace-cong}
 \(a \equiv 1\) and \(d \equiv \chi^{k-1}\) modulo \(I\).  Hence \(v(a_\ell(f) - 1 - \ell^{k-1}) \ge m + n\) for every prime \(\ell \ne p\).
@@ -267,7 +267,7 @@ The declaration names omit the namespace \nolinkurl{New}.
 \begin{description}
 \item[\ref{pr:tangent}] Expand \(\rho_\varepsilon(\sigma\tau) = \rho_\varepsilon(\sigma)\rho_\varepsilon(\tau)\).
 \item[\ref{pr:weights}] Conjugate each \(E_{ij}\) by \(\rho_0(\sigma)\) and by \(\mathrm{diag}(1,t)\).
-\item[\ref{pr:ordinary}] A rank-one summand reducing to \(\F_p e_2\) is spanned by \(e_2 + \varepsilon x e_1\).  For the weight \(0\) part, \(\Q\) has no nontrivial extension unramified at every prime.
+\item[\ref{pr:ordinary}] A rank-one summand reducing to \(\F_p e_2\) is spanned by \(e_2 + \varepsilon x e_1\).
 \item[\ref{pr:plus-side}] Use the global Euler characteristic formula before Problem~\ref{tt-pr:sha2}, with \(M=\F_p(\omega^{k-1})\), \(H^i=H^i(\GQ,M)\) and \(c\) complex conjugation.
 \[
   \frac{|H^0|\,|H^2|}{|H^1|}=\frac{|M^{c=1}|}{|M|}.

@@ -11,7 +11,6 @@
 \externaldocument[da-]{20261126T030300--the-data__workbook}
 \externaldocument[ob-]{20261126T040100--spaces-forms-and-twists__workbook}
 \externaldocument[bp-]{20261126T020210--bessel-poincare-series-and-their-gram-operators__workbook}
-\externaldocument[m2-]{20261126T052000--which-terms-survive-characters-minors-and-the-gain-at-the-level__workbook}
 
 % Chapter number; \ref{chap} gives it.
 \newcounter{chap}
@@ -145,7 +144,7 @@ Write \(k=\operatorname{rk}X_0\), \(r=\operatorname{rk}Y_0\), \(f\) for the numb
 The normalization and correlation in the following theorem use the period bound of Theorem~\ref{b1-thm:period} and the average in Section~\ref{b1-sec:norm}.  The length in Definition~\ref{b1-def:period} is \(\inf_{s\in R_\tau}(\lVert sy\rVert+1)\), with the operator norm in the rescaled basis.  The tail bound and a common integrable decay majorant for the full and truncated functions are inputs from the proof.
 
 \begin{theorem}[Bessel functions]\label{thm:bessel-system}
-For the data of Theorem~\ref{da-thm:existence}(ii), at each infinite place \(\tau\) there are a finite nonempty set \(I_\tau\), a number \(d_\tau>0\) equal to the formal degree of the discrete series of the real unitary group \(G_\tau\) of \(Y_0\) with doubled Harish-Chandra parameter \(2\varsigma_\tau\), an irreducible unitary representation of \(U(X_0)_\tau\) on \(\C^{I_\tau}\) of the source highest weight, and continuous functions \(W_\tau,W_\tau^\flat\colon G_\tau\to\C^{I_\tau}\) such that:
+Along an admissible family with \(x\ggg1\), at each infinite place \(\tau\) there are a finite nonempty set \(I_\tau\), a number \(d_\tau>0\) equal to the formal degree of the discrete series of the real unitary group \(G_\tau\) of \(Y_0\) with doubled Harish-Chandra parameter \(2\varsigma_\tau\), an irreducible unitary representation of \(U(X_0)_\tau\) on \(\C^{I_\tau}\) of the source highest weight, and continuous functions \(W_\tau,W_\tau^\flat\colon G_\tau\to\C^{I_\tau}\) such that:
 \begin{enumerate}
 \item[(a)] \(W_\tau(xy)=\psi_{\Uc}(x)W_\tau(y)\) for \(x\in\Uc_\tau\), and \(W_\tau(hy)\) is the representation applied to \(W_\tau(y)\) for \(h\in U(X_0)_\tau\); the same holds for \(W_\tau^\flat\);
 \item[(b)] \(\int_{\Uc_\tau\backslash G_\tau}W_{\tau,i}\overline{W_{\tau,j}}=\delta_{ij}\) for \(i,j\in I_\tau\);
@@ -209,8 +208,6 @@ If \(\Kc_{st}=\Kc_s\rB(t)\) for all \(s\in\Gb\) and \(t\in\Rb\), then \(\rho(t)\
 \begin{problem}\label{pr:bessel-translate}
 Under the hypotheses of Problem~\ref{pr:intertwine}, assume also that \(\rB\) is a unitary representation of \(\Rb\).  Then \(\Kc_{ts}=\rB(t)\Kc_s\) for \(t\in\Rb\), \(s\in\Gb\), and \(\lVert\Kc_t-\rB(t)\rVert=\lVert\Po^*\Po-1\rVert\) for \(t\in\Rb\).  Moreover \(\sum_{t\in\Rb}\lVert\rB(t)\rVert^2=\Did\).
 \end{problem}
-
-For a datum in the family, each strip of Theorem~\ref{m2-thm:strip} contains \(\Rb\), so the strip estimate gives \(\sum_{t\in\Rb}\lVert\Kc_t-\rB(t)\rVert^2\le b^{-12}\Did\).
 
 \begin{problem}\label{pr:near-one}
 Under the hypotheses of Problem~\ref{pr:bessel-translate},

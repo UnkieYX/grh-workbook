@@ -60,7 +60,7 @@ Throughout, \(\log\) is the natural logarithm.  Unless otherwise specified, esti
 \medskip
 Which fields, weights and levels give a chain of \(m\asymp\sqrt x\) lifts for each large integer \(x\)?
 
-The construction starts with a fixed exponent \(0<\eta<1/100\).  Enlarge its threshold \(x_0(\eta)\) to \(x_0'(\eta)\) so that the prime number theorem gives \(\lvert R_q(x_1)\rvert\le x^{-2}\) for the remainders of Chapter~\ref{gf-chap} with \(q=1,q_0\) (Problem~\ref{mi-pr:PNT}(i)).  With these thresholds, Theorem~\ref{thm:existence}(ii) gives a diagonal family indexed by all sufficiently large integers.  On this family, Problem~\ref{mi-pr:integers} bounds the positive part of \(R_{q_0}(x)\) by \(O(x^{-1/2+o(1)})\).
+Theorem~\ref{thm:existence} constructs a family indexed by all sufficiently large integers.  Problem~\ref{mi-pr:PNT} chooses thresholds for which the remainders of Chapter~\ref{gf-chap} satisfy \(\lvert R_q(x_1)\rvert\le x^{-2}\) for \(q=1,q_0\).
 
 \section{The modulus and the prime \texorpdfstring{\(d\)}{d}}\label{sec:parameters}
 
@@ -140,7 +140,7 @@ Along an admissible family, \(L=x^{o(1)}\), \(\log x=o(L)\), and for every fixed
 \[
   x^c=o(x_1),\qquad x_1^c=o(b),\qquad L^c=o(x).
 \]
-Also \(q_1d=x^{O(1)}\).
+Also \(\log x_1=o(L)\) and \(q_1d=x^{O(1)}=o(b)\).
 
 For any fixed \(c>0\), for \(x\ggg1\) the datum satisfies
 \[
@@ -196,7 +196,7 @@ for the \emph{main prime sum} and the \emph{total remainder}.  For the prime-sum
 \]
 
 \begin{problem}\label{pr:weights}
-\(x_1\mid a\).  Along an admissible family, \(a/x_1\le\kappa(\tau)\le b\) for every \(\tau\in\Phi\) when \(x\ggg1\).
+For every datum, \(x_1\mid a\).  If \(x\le x_1\), then \(a/x_1\le\kappa(\tau)\le b\) for every \(\tau\in\Phi\).
 \end{problem}
 
 \begin{problem}\label{pr:sfin}
@@ -226,7 +226,12 @@ For every \(\tau\in\Phi\), \(s_\infty(\kappa(\tau))-\sfin(\kappa(\tau),\tau)\asy
 \end{problem}
 
 \begin{problem}\label{pr:smain}
-\(\displaystyle\smain/a=\log x_1-\frac{\#\Phi_b}{f}\log(x_1/x)+c_1\asymp\log x_1\).  Moreover, \(1/(\varphi(q_0)L)\le\#\Phi_b/f\le1/\varphi(q_0)\).
+For every datum,
+\[
+  \smain/a=\log x_1-\frac{\#\Phi_b}{f}\log(x_1/x)+c_1,
+  \qquad 1/(\varphi(q_0)L)\le\#\Phi_b/f\le1/\varphi(q_0).
+\]
+Along an admissible family, \(\smain/a\asymp\log x_1\).
 \end{problem}
 
 \section{The level primes}\label{sec:level}
@@ -247,7 +252,7 @@ Every prime \(p\equiv1\pmod4\) is \(\pi\bar\pi\) for some \(\pi\in\Z[i]\subset\O
 For any choices satisfying items (1)--(5) of Definition~\ref{def:data}, if \(\log(xq_1d)\le L\), then \(6mL\le L_-\le25mL\).
 \end{problem}
 
-The lower endpoint of the window for \(\log N\) bounds the saving \(a\log N\) from below in Problem~\ref{sz-pr:level-pays}.  For the admissible fillings of Section~\ref{bp-sec:gram}, both endpoints enter the bounds \(b^{11kf}\le\mathcal D_{\mathrm{main}}/\mathcal D_{\mathrm{id}}\le(M/b^6)^{kf}\) for the ratio of the main to the identity second moment (Definition~\ref{mo-def:two-sizes}).
+The lower endpoint of the window for \(\log N\) bounds the saving \(a\log N\) from below in Problem~\ref{sz-pr:level-pays}.  For the admissible fillings of Section~\ref{bp-sec:gram}, both endpoints enter the bounds \(b^{11kf}\le\mathcal D_{\mathrm{main}}/\mathcal D_{\mathrm{id}}\le(M/b^6)^{kf}\) for the ratio of the main to the identity second moment following Definition~\ref{mo-def:two-sizes}.
 
 \begin{problem}\label{pr:MN}
 Along an admissible family with \(x\ggg1\), \(\log N\asymp mL\) and \(M<N\).
@@ -348,7 +353,7 @@ In \path{New/Reduction/Data/FieldsAndPlaces.lean}, \path{Parameters.placeOfInt} 
 \item[\ref{pr:least}] Compare with the preceding powers of \(2\) and \(3\).
 \item[\ref{pr:eps-bounds}] Divide the rounding errors in \(b\) and \(x_1\) by \(e^{W^7}\) and \(e^W\), respectively, using \(\log q_1=O(\log x)\).
 \item[\ref{pr:window}] For (i), use \(s\ll\log x\) in \(Q=q_2^2\).  For (ii), compare \(\vartheta_1(2e^u;Q)\) and \(\vartheta_1(e^u;Q)\).
-\item[\ref{thm:existence}(ii)] Take \(\varepsilon(x)=1/n\) for the largest integer \(n>100\) with \(\max(x_0'(1/n),e^{n^2})\le x\).  Use \(\varepsilon(x)\log x\ge\sqrt{\log x}\) to compare \(x^{\varepsilon(x)/14}\) with \(\log x\), and use \((\log x_1)^6/L\le L^{-1/7}\).
+\item[\ref{thm:existence}(ii)] For \(\varepsilon=1/n\), enlarge the threshold to \(\max(x_0'(1/n),e^{n^2})\) before diagonalizing.
 \end{description}
 
 {\small

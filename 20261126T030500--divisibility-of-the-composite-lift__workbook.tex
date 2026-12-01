@@ -159,8 +159,7 @@ The translations \(\mathfrak t = (\mathfrak t_j)_{j \ge 0} \in \Tc\) and the tra
 For a twist \(\vartheta\), a finitely supported \(\Psi\colon \Tc \to \C\) is a \emph{weak chain datum} for \(\vartheta\) if the entries of \(\bar{\pi}_M\mathfrak t_j\) on its support are integral away from \(N\Nm Q_\vartheta\) for every \(j\), every coefficient satisfies \(\lvert\eta(\Psi(\mathfrak t))\rvert_\ell\le1\) for every prime \(\ell\nmid\Nm Q_\vartheta\) and every ring map \(\eta\colon\C\to\C_\ell\), and \(\sum_{\mathfrak t}\Psi(\mathfrak t)\bigotimes_{j<m}v_j(\mathfrak t)\) is fixed by the levels of \(X_0,\dots,X_{m-1}\).  When \(Q_\vartheta=\varnothing\) require, for every automorphism \(\sigma\) of \(\C\),
 \[
   \sum_{\mathfrak t}\lvert\sigma(\Psi(\mathfrak t))\rvert
-  \le M^{3fmn_m^2}N^{f\sum_{i=0}^{\varrho}n_{2i+1}}
-  =\exp(x^{O(1)}).
+  \le M^{3fmn_m^2}N^{f\sum_{i=0}^{\varrho}n_{2i+1}}.
 \]
 \end{definition}
 
@@ -218,6 +217,8 @@ How large is \(S'\) in \(S_\eta\)?  Recall the criterion of Sections~\ref{sd-sec
 \begin{problem}\label{pr:colength-add}
 Let \(\Oc\) be a commutative ring, \(p \in \Oc\), \(\mathcal L\) a submodule of an \(\Oc\)-module \(\mathcal W\), and \(Y_1\), \(Y_2\) \(\Oc\)-linear endomorphisms of \(\mathcal W\) that are onto \(\mathcal L\) modulo \(p^u\) up to colengths \(c_1\) and \(c_2\).  Then \(Y_1Y_2\) is onto \(\mathcal L\) modulo \(p^u\) up to colength \(c_1 + c_2\).
 \end{problem}
+
+Take \(L^2\ge15\), which holds for \(x\ggg1\) by Problem~\ref{da-pr:chain}.
 
 \begin{problem}\label{pr:budget}
 For a mark \(\Mk\), \(\sum_{v \in \Mk} a_v \le af\) and \(\#\Mk \le f\), and
@@ -315,7 +316,7 @@ The chain expansion is in ChainDatumExpansion, line 357, and inputs (i) and (ii)
 \item[\ref{pr:crude}] Problem~\ref{pr:geometric} with \(o = 1\).
 \item[\ref{pr:two-pieces}] The ultrametric inequality.
 \item[\ref{pr:colength-add}] A product of two matrices.
-\item[\ref{pr:budget}] Count the places inducing marked primes.  Use \(p<x_1\le b\) and \(L\to\infty\).
+\item[\ref{pr:budget}] Count the places inducing marked primes and use \(j_p\le2mfa/p+1\) and \(p<x_1\le b\).
 \end{description}
 
 \subsection*{\S\ref{sec:sum}}

@@ -57,7 +57,7 @@
 \paragraph{Prerequisites.}
 Chapter~\ref{da-chap}, \emph{The data}: the parameters, the field \(E\) and its places, the scales, ranks and signs, and the level primes.  From Chapter~\ref{sd-chap} the isomorphisms \(\iota \mid \ell\) and the rings \(\Oc_\iota\); from Chapter~\ref{at-chap} twisted lattices (Section~\ref{at-sec:toy}), their index and covolume (Section~\ref{at-sec:general}).  Finite groups \(\mathrm{GL}_r\) over finite fields and their irreducible characters, at the level of Green's parametrization; unitary groups over CM fields and their adelic points; Witt's and Landherr's theorems \cite{Sch}; algebraic modular forms \cite{Gr}; the Fock model (Section~\ref{fm-sec:fock}).
 
-We use the asymptotic conventions of Chapter~\ref{da-chap}.  Assume \(x\ggg1\).
+We use the asymptotic conventions of Chapter~\ref{da-chap}.  For asymptotic estimates, work along an admissible family with \(x\ggg1\).
 
 \medskip
 Which spaces, forms and characters does the proof attach to the data?  This chapter fixes them, following \cite{GL}; the later chapters use this notation.  The Poincar\'e map is defined in Chapter~\ref{bp-chap}, the composite lift and the data of each lift of the chain in Chapter~\ref{ss-chap}, and gains and exceptional primes in Chapter~\ref{dl-chap}; the gauge of a form at a prime, which measures its integrality, is defined below (Definition~\ref{def:gauge}).  Critical pairs and the target lattice are defined at the end of this chapter.
@@ -71,7 +71,7 @@ A finite place \(w\) of \(E\) is \emph{chosen} if it divides \(\pi_M\); let \(\m
 Each \(p_i\) splits completely in \(E\) since \(p_i\equiv1\pmod{q_1d}\) (Problem~\ref{da-pr:rd}), and \([E:K]=f=T(s)\varphi(q_0)\) (Problem~\ref{da-pr:degree}).  The larger finite group \(\prod_{w \in \mathcal M} \mathrm{GL}_{rt}(k_w)\), with matrices of size \(rt = 5r^2\), has order \(\mathcal N := \prod_{w \in \mathcal M} \#\mathrm{GL}_{rt}(k_w)\).
 
 \begin{problem}\label{pr:group-order}
-For \(i = 0, 1\) there are exactly \(f\) chosen places above \(p_i\), and \(\#k_w = p_i\) for \(w \in \mathcal M_i\).  Moreover \(\log \mathcal N \le (rt)^2 f \log M=x^{O(1)}\).
+For each datum and each \(i = 0, 1\), there are exactly \(f\) chosen places above \(p_i\), and \(\#k_w = p_i\) for \(w \in \mathcal M_i\).  Moreover, \(\log \mathcal N \le (rt)^2 f \log M\).  Along an admissible family, \((rt)^2 f \log M=x^{O(1)}\).
 \end{problem}
 
 \section{The gap and the weights of the lifts}\label{sec:weights}

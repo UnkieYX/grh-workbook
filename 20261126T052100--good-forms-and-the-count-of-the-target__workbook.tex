@@ -143,7 +143,7 @@ where \(\sigma(u)\) is the sum of the entries just above the diagonal in the blo
 \[
  \tr\rB(s) = D_X\,\psi_{\Uc}(s).
 \]
-(The trace sums the diagonal entries of the blocks \(\nu^{-1}\mathrm{Amp}(R(F);c,s^{-1},c)\) in the amplitude convention of Definition~\ref{m1-def:amplitude}, with \(\nu\) the common Bessel covolume.  The definite part of each Bessel term reduces to \(1\) at a chosen place of the identity component, so it is trivial by Problem~\ref{pr:one-place-free}.  Inversion conjugates the diagonal amplitude entries, so the block over \(s^{-1}\) is \(\psi_{\Uc}(s)\) times the block over \(1\).)
+(The trace sums the diagonal entries of the blocks \(\nu^{-1}\mathrm{Amp}(R(F);c,s^{-1},c)\) in the amplitude convention of Definition~\ref{m1-def:amplitude}, with \(\nu\) the common Bessel covolume.  The definite part of each Bessel term reduces to \(1\) at a chosen place of the identity component, so it is trivial by Problem~\ref{pr:one-place-free}.  If \(s\in\bar{\Uc}\), translation by a unipotent lift of \(s\) gives \(\mathrm{Amp}(R(F);c,s^{-1},c)=\psi_{\Uc}(s)\mathrm{Amp}(R(F);c,1,c)\).  If \(s\notin\bar{\Uc}\), the sum over \(s^{-1}\) is empty.)
 
 \begin{definition}\label{def:conj-average}
 Define the \emph{conjugacy average} of a function \(\psi\) on a finite group \(H\) by \(\psi^\natural(s) := (\#H)^{-1}\sum_{y \in H}\psi(ysy^{-1})\).
@@ -183,7 +183,7 @@ Recall from Chapter~\ref{rl-chap} that \(L\colon\mathcal X\to\mathcal Y\) is a n
 If \(L\) is a near isometry with error \(\varepsilon\), \(p\) is an orthogonal projection and \(\lVert(1-p)L\rVert^2\le\varepsilon'\dim\mathcal X\), then \(pL\) is a near isometry with error \(\varepsilon+\varepsilon'\).
 \end{problem}
 
-\paragraph{The bad shares.}  The single-place bound \(\eta\) tends to \(1\).  We estimate its \(f\)-th power.  Write \(\varepsilon'=(1+q_2+2r)/p_i\).  By Problem~\ref{da-pr:chain}, \(f(1+q_2+2r)=o(b)\), since \(s=O(\log x)\) and \(f\asymp x^{11}\log x\) (Problem~\ref{da-pr:T}).  Thus \(1<r<p_i\), \(\varepsilon'\le1\) and \(f\varepsilon'=o(b^{-8})\) since \(p_i\ge b^{10}\).  Also \(2r(2r\log p_i+1)L=o(f)\) by \(r^2L^2=o(f)\) (Problems~\ref{da-pr:chain} and~\ref{da-pr:T}), so \(\eta^f=o(b^{-8})\).  Problem~\ref{pr:bernoulli} gives \((1-g_i)(1)\le b^{-8}/2\) for \(x\ggg1\).
+\paragraph{The bad shares.}  Write \(L=\log b\) and \(\varepsilon'=(1+q_2+2r)/p_i\).  Since \(q_2=x^{O(1)}\) and \(b^{10}\le p_i\le b^{11}\) by Definition~\ref{da-def:data} and the formula for \(q_2\) in Section~\ref{da-sec:field}, Problems~\ref{da-pr:chain} and~\ref{da-pr:T} give \(1<r<p_i\), \(\varepsilon'\le1\) and \(f\varepsilon'=o(b^{-9})\).  Also \(\log p_i\le11L\) and \(r^2L^2=o(f)\), so \(2r(2r\log p_i+1)L=o(f)\) and \(\eta^f=o(b^{-8})\).  Problem~\ref{pr:bernoulli} gives \((1-g_i)(1)\le b^{-8}/2\).
 
 For central idempotents \(g_0 \in \C[\Gb_0]\), \(g_1 \in \C[\Gb_1]\), the element \(g_0 \otimes g_1 \in \C[\Gb]\) has coefficient \(g_0(s_0)g_1(s_1)\) at \((s_0, s_1)\), and \(\rho(g_0 \otimes g_1) = \rho(g_0)\rho(g_1)\), a product of two commuting orthogonal projections.  Problems~\ref{pr:central-proj}, \ref{pr:two-proj} and~\ref{pr:one-prime} bound the norm removed by this product.  The bound \(\lVert\Po{}^*\Po-1\rVert^2\le b^{-12}D_X\) of Problem~\ref{m2-pr:near-one-data} gives the near-isometry error \(b^{-6}\) before projection.
 

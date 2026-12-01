@@ -61,7 +61,7 @@ How does a determinant comparison bound the prime-sum remainder?  Theorems~A and
 Along an admissible family with \(x\ggg 1\), write \(L=\log b\), \(H=\main\), \(U=faL^3\) and \(F=UL\), where \(\main\) and \(\rem\) are the main amount and total remainder of Section~\ref{da-sec:amounts}.  Write \(D=\dim T\) and \(s_R=\dim S_{\mathrm{ram}}\) for the target and ramified source dimensions.
 For \(g\) in the finite group \(\bar G\), write \(A_g\colon S_{\mathrm{ram}}\to T\) for the normalized translate of the Poincar\'e map of Chapter~\ref{ta-chap}.  For \(z\in T\) and \(\sigma\in\operatorname{Aut}(\C)\), write \(\lVert z\rVert_\sigma^2\) for the squared length of its untwisted lift at the conjugate \(\sigma\) (Definition~\ref{ob-def:target-lattice}).
 
-The admissible fillings supplied in Section~\ref{bp-sec:gram} allow us to use Theorem~B along the family.  We use the following bounds from Theorems~A, B and~C.
+For each such datum, Section~\ref{bp-sec:gram} supplies an admissible filling with a Bessel system at each infinite place, as required by Theorem~B.  We use the following bounds from Theorems~A, B and~C.
 \begin{itemize}
 \item[(A1)] The set \(S_{\mathrm{short}}\) of integral forms \(\varphi\in S_{\mathrm{ram}}^{\mathrm{int}}\) with \(\lVert A_g\varphi\rVert_\sigma^2\le \exp(H-m\,\rem+F)\) for every \(g\) and \(\sigma\) spans \(S_{\mathrm{ram}}\) (Theorem~\ref{ta-thm:A}(a)).
 \item[(A2)] For finite \(J\subseteq\bar G\), every finite family drawn from \(\bigcup_{g\in J} A_g(S_{\mathrm{ram}}^{\mathrm{int}})\) has index at most \(2\,\#J\,s_R U\) (Theorem~\ref{ta-thm:A}(b)).
@@ -136,14 +136,14 @@ For \(q\ge1\) prime to \(d\) and real \(y\ge2\), \(R_q(y)-R_q(\lfloor y\rfloor)=
 For \(y\ge 2\) and \(-1\le\alpha\le0\), \(\lfloor y\rfloor^\alpha\le 2y^\alpha\) by \(\lfloor y\rfloor\ge y/2\).
 
 \begin{problem}\label{pr:reals}
-For fixed \(\varepsilon>0\) and real \(y\ggg 1\), \(R_{q_0}(y)\le y^{-1/2+\varepsilon}\).
+For fixed \(\varepsilon>0\), \(R_{q_0}(y)\le y^{-1/2+\varepsilon}\) for all sufficiently large real \(y\).
 \end{problem}
 
 \begin{theorem}[One-sided bound]\label{thm:one-sided}
-Let \(q_0\ge 1\) be a multiple of \(18480\), let \(d\equiv q_0/2-1\pmod{q_0}\) be prime, and fix \(\varepsilon>0\).  Then \(R_{q_0}(y)\le y^{-1/2+\varepsilon}\) for real \(y\ggg 1\).
+Let \(q_0\ge 1\) be a multiple of \(18480\), let \(d\equiv q_0/2-1\pmod{q_0}\) be prime, and fix \(\varepsilon>0\).  Then \(R_{q_0}(y)\le y^{-1/2+\varepsilon}\) for all sufficiently large real \(y\), with threshold depending on \(q_0,d,\varepsilon\).
 \end{theorem}
 
-The one-sided criterion (Theorem~\ref{zr-thm:dirichlet}) applies for a positive multiple \(q_0\) of \(8\), a nonnegative integer \(d_0\equiv 7\pmod 8\) prime to \(q_0\), and fixed \(\beta>1/2\).  If \(R_{d,q_0}(y)\le y^{\beta-1}\) for \(y\ggg 1\) for each prime \(d\equiv d_0\pmod{q_0}\), then \(L(s,\nu)\ne 0\) for every character \(\nu\) modulo \(q_0\) and every \(s\ne 1\) with \(\operatorname{Re}s>\beta\).  The threshold for \(y\) may depend on \(d\).
+The one-sided criterion (Theorem~\ref{zr-thm:dirichlet}) applies for a positive multiple \(q_0\) of \(8\), a nonnegative integer \(d_0\equiv 7\pmod 8\) prime to \(q_0\), and fixed \(\beta>1/2\).  If \(R_{d,q_0}(y)\le y^{\beta-1}\) for all sufficiently large real \(y\) for each prime \(d\equiv d_0\pmod{q_0}\), then \(L(s,\nu)\ne 0\) for every character \(\nu\) modulo \(q_0\) and every \(s\ne 1\) with \(\operatorname{Re}s>\beta\).  The threshold for \(y\) may depend on \(d\).
 
 For \(q \ge 1\), take \(q_0 = 18480q\) and \(d_0 = q_0/2 - 1\).  Since \(8 \mid q_0/2\), we have \(d_0 \equiv 7 \pmod 8\) and \(\gcd(d_0,q_0)=1\) by \(q_0 - 2d_0 = 2\).
 
@@ -179,7 +179,7 @@ A form of the fixed-modulus estimate used in Problem~\ref{pr:PNT} is \path{New.e
 \subsection*{\S\ref{sec:end}}
 \begin{description}
 \item[\ref{pr:Rx}] Use Problem~\ref{gf-pr:dense} and \(f/v\le\varphi(q_0)L\).  Use \((m\,\rem)_+\ll faL^4\) for the \(O(L^5/m)\) term and \(m\,\rem\le faL^5\) for the explicit term.
-\item[\ref{pr:PNT}] Take \(A=42/\eta\) in (i) and enlarge the threshold so that the resulting \(O_\eta(x^{-3})\) is at most \(x^{-2}\) for both moduli.
+\item[\ref{pr:PNT}] Use Problem~\ref{zr-pr:R-limit}(ii) with \(A>28/\eta\).
 \item[\ref{pr:integers}] Apply Problem~\ref{pr:Rx} with the estimates of Problem~\ref{pr:PNT} and use \(L=x^{o(1)}\).
 \item[\ref{pr:floor}] Subtract the integrals in Problem~\ref{zr-pr:R-limit}(i), using \(E_{d,q}(t)=O_{q,d}(t)\).
 \item[\ref{pr:reals}] Bound the \(o(1)\) of Problem~\ref{pr:integers} by \(0<\varepsilon'<\min(\varepsilon,1/2)\), then use Problem~\ref{pr:floor} and the bound on \(\lfloor y\rfloor^\alpha\).

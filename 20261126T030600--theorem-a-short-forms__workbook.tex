@@ -99,8 +99,6 @@ With \(\epsilon_p := \gamma_p-\lfloor\gamma_p\rfloor\), one has \(v_p(c_B)=-\gam
 \]
 \end{problem}
 
-How much does the index increase when the model halves \(c_B\) and quarters the squared lengths?
-
 \begin{problem}\label{pr:model}
 Let \(k = n = 2\), \(\Pi_0 = \{2, 3\}\) and \(B(\varphi_1, \varphi_2) = (4\varphi_1 + 6\varphi_2, 12\varphi_2)\).
 \begin{enumerate}
@@ -147,6 +145,8 @@ Write \(\epsilon_p = \gain(p)-\err(p)-g_p\) for \(p\in\Pi\cup\{N\}\).  The logar
   2\log c_B + 2\Sigma = 2\sum_{p\in\Pi\cup\{N\}}\bigl(\err(p)+\epsilon_p\bigr)\log p,
   \qquad 0\le \epsilon_p<1.
 \]
+
+Recall that \(x_1^2=o(b)\) and \(\log N\ll m\log b\) (Problems~\ref{da-pr:chain} and~\ref{da-pr:MN}), with \(m\le2\sqrt{x}\) by Definition~\ref{da-def:data}.
 
 \begin{problem}\label{pr:scales}
 \(\sum_{p \in \Pi \cup \{N\}}\log p=o(b)\) and \(b=o(U)\).
@@ -226,8 +226,8 @@ with one implied constant for all these forms.  In particular the spanning bound
 \subsection*{\S\ref{sec:theorem-a}}
 \begin{description}
 \item[\ref{pr:translate-short}] Compare the gauge of a fixed value vector at \(g\) and at \(gz_w\).  What does the triangle inequality give for the norm before squaring?
-\item[\ref{pr:ramify-short}] Simultaneously diagonalize the \(T_w\).
-\item[\ref{pr:scales}] Bound the sum by \(x_1\log x_1+\log N\) and use Problems~\ref{da-pr:chain} and~\ref{da-pr:MN}.
+\item[\ref{pr:ramify-short}] Apply Problem~\ref{pr:translate-short} once for each \(w\mid\pi_N\).
+\item[\ref{pr:scales}] Bound the sum by \(x_1\log x_1+\log N\).
 \item[\ref{pr:short-lifts}] Use the seesaw at the trivial twist and start with \(z=c_{\mathrm{ss}}^{-1}\mathcal P\varphi\) in the good-part estimate.
 \item[\ref{pr:integral-image}] Apply the valuation identity of Problem~\ref{pr:cB-local} to the seesaw and divisibility bounds for each twist of level prime to \(p\), then use the good-part input.
 \item[\ref{pr:index-one-translate}] Apply the colength bound to the tuple of preimages and use Problem~\ref{pr:integral-image}.

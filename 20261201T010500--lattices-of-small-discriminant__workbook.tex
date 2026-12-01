@@ -268,7 +268,7 @@ We use two bounds.  For a lattice of index \(I\) in its saturation, the row test
   N^{f\ell}H^{2\varrho+6}(200fk\,\mathrm{rd}_E)^{f(k+1)\ell}\,2^k
      \le \ts^{\ell+1}/b^f .
 \]
-Admissibility gives the displayed inequality and at least \((N^k/b)^f\) cosets.  Along an admissible family the inequality also follows for \(x\ggg1\) from \(\log N=O(n\log b)\), \(n^4=o(k)\) and \(\log(200fk\,\mathrm{rd}_E)=o(\log b)\) by Problems~\ref{da-pr:chain}, \ref{da-pr:m-big}, \ref{da-pr:MN} and~\ref{da-pr:rd}.  The mean over translates is therefore at most \(\ts^{\ell+1}/N^{kf}\).  Apply Problem~\ref{pr:class-average}.
+Admissibility gives the displayed inequality and at least \((N^k/b)^f\) cosets.  The mean over translates is therefore at most \(\ts^{\ell+1}/N^{kf}\).  Apply Problem~\ref{pr:class-average}.
 \end{proof}
 
 In the reduction group \(\Gb\), the subgroup \(\Rb\) is the image of the integral finite adelic points of the Bessel subgroup (Definition~\ref{bp-def:bessel-rep}). Choose one representative \(s_0\) of each coset \(s\Rb\) and call \(s_0^{-1}s\in\Rb\) the \emph{label} of \(s\). A term \((c',\gamma)\) at \(c\) is counted at a given label if \(\gamma\) is near, is the chosen representative of its double coset, has a cell rank and lies over a block \((c,s,c')\) of that label. Its lattice \(L_\gamma\) is the term lattice of Definition~\ref{m8-def:common}. At a fixed label, the term is determined by the image of the Bessel tuple up to left multiplication by the frame-fixing unipotents of level \(M\) at \(c\) (Definition~\ref{m8-def:near}).  The matrix of a term is \((h(\gamma v_b,v_a))_{a,b}\) (Definition~\ref{m2-def:frame}).  We use the bound \(b^{270n^3f}\) for the number of these matrices and, at fixed cell rank and matrix, the bound
@@ -281,7 +281,7 @@ for the number of lifts over \(L\).  The latter counts the lift of the pairings 
 For any class \(c\), any label, and any \(L\subseteq\Lambda_c\) of rank \(k-\ell\), \(0\le\ell\le k\), with \(\dsc(L)\le H\), at most \(b^{2000n^6(\ell+1)f}\) terms \((c',\gamma)\) at that label have \(L\subseteq L_\gamma\).
 \end{theorem}
 
-A pair of near representatives in Definition~\ref{m8-def:near} has the label of its common reduction. Its common lattice lies in \(\Lambda_c\) and in both term lattices, has rank \(k-\ell\) for a pair of corank \(\ell\), and has discriminant \(\dsc(\gamma,\gamma')\). \emph{Status}: these lattice properties are read from the code. Admissibility gives \(k\ge1000(2n)^9\).  Along an admissible family this holds for \(x\ggg1\) since \(n=m/2\asymp\sqrt x\) and \(k\asymp x^5\) (Problem~\ref{da-pr:m-big}).
+A pair of near representatives in Definition~\ref{m8-def:near} has the label of its common reduction. Its common lattice lies in \(\Lambda_c\) and in both term lattices, has rank \(k-\ell\) for a pair of corank \(\ell\), and has discriminant \(\dsc(\gamma,\gamma')\). \emph{Status}: these lattice properties are read from the code. Admissibility gives \(k\ge1000(2n)^9\).
 
 \begin{problem}\label{pr:count}
 Let \(0\le\ell\le n^3\).

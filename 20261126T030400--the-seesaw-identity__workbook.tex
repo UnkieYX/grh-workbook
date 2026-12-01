@@ -57,7 +57,7 @@
 From Chapter~\ref{dt-chap}: the lattices \(I_n\) over \(\Oc = \Z[\ii]\), the groups \(\Gamma_L\), forms of weight \((a)\) and their norm (Sections~\ref{dt-sec:lattices} and~\ref{dt-sec:forms}), and Problems~\ref{dt-pr:aut} and~\ref{dt-pr:class-one}.  From Chapter~\ref{tn-chap}: the lifts \(\Theta_{(a)}\), the moments \(c_a\), and Problems~\ref{tn-pr:equiv}, \ref{tn-pr:adjoint}, \ref{tn-pr:ca}, \ref{tn-pr:U1U1}, \ref{tn-pr:U1U2}, \ref{tn-pr:U2U1}, \ref{tn-pr:seesaw} and~\ref{tn-pr:compose}.  From Chapter~\ref{bp-chap}: the finite Poincar\'e map of Section~\ref{bp-sec:smallest}, the Poincar\'e maps \(\Pc_{g,\lambda}\) and \(\Pc\) (Definition~\ref{bp-def:poincare}), and Theorem~\ref{bp-thm:B}.  From Chapters~\ref{da-chap} and~\ref{ob-chap}: the data, and the spaces, forms and twists, in the notation fixed there.  Inner products of forms on definite lattices are linear in the first variable.
 
 \medskip
-Theorem~A concerns lifts of the normalized translates \(A_s\) along \(Y_0 \to \dots \to Y_m\), whose first space is indefinite.  The estimates of size and divisibility are proved along the definite chain \(X_0 \to \dots \to X_m\).  How does the proof pass between the chains?  The seesaw identity expresses the lift of the Poincar\'e image of a ramified form as a nonzero scalar times a combination of definite lifts restricted to \(Y_m\).  We first study one lift between lattices of ranks one and two.
+Theorem~A concerns lifts of the normalized translates \(A_s\) (Definition~\ref{ta-def:normalized}) along \(Y_0 \to \dots \to Y_m\), whose first space is indefinite.  The estimates of size and divisibility are proved along the definite chain \(X_0 \to \dots \to X_m\).  How does the proof pass between the chains?  The seesaw identity expresses the lift of the Poincar\'e image of a ramified form as a nonzero scalar times a combination of definite lifts restricted to \(Y_m\).  We first study one lift between lattices of ranks one and two.
 
 
 \section{A Poincar\'e map between definite lattices}\label{sec:toy}
@@ -209,7 +209,7 @@ Fix a datum.  Let \(\lambda\) be a linear form on the values of the source forms
 The equality is of algebraic forms on \(Y_m\).
 \end{theorem}
 
-For the pair \((g,\lambda)\) that defines \(\Pc\) (Definition~\ref{bp-def:poincare}), choose one such scalar and denote it by \(c_{\mathrm{ss}}\).  The normalized translates \(A_s\) use the factor \(c_{\mathrm{ss}}^{-1}\) (Definition~\ref{ta-def:normalized}).
+For the pair \((g,\lambda)\) that defines \(\Pc\) (Definition~\ref{bp-def:poincare}), choose one such scalar and denote it by \(c_{\mathrm{ss}}\).
 
 \begin{leanremark}
 \raggedright Theorem~\ref{thm:seesaw} is \tl{Data.seesaw\_identity} in the Lean proof \cite{GL}; the objects of Definitions~\ref{def:lower}--\ref{def:chain-datum} are \tl{Data.liftY}, \tl{Data.lowerChain}, \tl{Data.liftKernel}, \tl{Data.levelX}, \tl{Data.Translations}, \tl{Data.gluedTensor}, \tl{Data.restrictToY}, \tl{Data.compositeLift} and \tl{Data.IsChainDatum}.  The passage to algebraic forms is \tl{lowerChain\_eq\_of\_lowerChainUpTo\_eq}, and the image formula for \(S_{\ram}\) is \tl{ramifiedSourceForms\_eq\_range}.  The declarations of the four steps are named in Chapters~\ref{s1-chap}--\ref{s4-chap}.

@@ -167,17 +167,17 @@ For \(z=1\), write \(\upsilon\) for the restriction of the splitting character t
 \begin{lemma}[Rank-two period inputs]\label{lem:rank-two}
 Let \(P=(\nu,1)\) be ramified and use the period \(\Lambda_Q\) above for admissible \(Q\).
 \begin{enumerate}
-\item[(i)] There is a nonzero scale \(N_P\), independent of \(Q\) and \(\tau\), such that \(\Nc N_P\Lambda_Q(\tau)=\sum_i a_i\tau(u_i)\) has coefficients integral away from \(q_Q\).  Here \(i=(c,y)\) runs over the standard classes and \(y\in\mathrm{GL}_2(\Oc_E/\mathfrak m)\), with \(u_{c,y}=\det(h_c\tilde y)\) for a split integral lift \(\tilde y\).  The coefficient \(a_{c,y}\) is the kernel at \((1,h_c\tilde y)\) with the identity residue test at \(\mathfrak m\) and trivial auxiliary character, multiplied by \(\Nc N_P\) and divided by the stabilizer order of \(h_c\) \cite[Integral coefficients of the rank-two norm]{Liu}.
+\item[(i)] There is a nonzero scale \(N_P\), independent of \(Q\) and \(\tau\), such that \(\Nc N_P\Lambda_Q(\tau)=\sum_i a_i\tau(u_i)\) has coefficients integral away from \(q_Q\).  Here \(i=(c,y)\) runs over the standard classes and \(y\in\mathrm{GL}_2(\Oc_E/\mathfrak m)\), with \(u_{c,y}=\det(h_c\tilde y)\) for a split integral lift \(\tilde y\).  The coefficient \(a_{c,y}\) is the kernel at \((1,h_c\tilde y)\) with the identity residue test at \(\mathfrak m\) and trivial auxiliary character, multiplied by \(\Nc N_P\) and divided by the stabilizer order of \(h_c\) \cite[\S30.2.2]{Liu}.
 \item[(ii)] At every genuine twist \(\xi\) of modulus \(Q\), including the trivial twist at \(Q=\varnothing\), the period is nonzero and
 \[
    |\Lambda_Q(\xi)|^2/|\Lambda_\varnothing(1)|^2=q_Q R_P(\xi)^2.
 \]
-See \cite[Doubling and the local integrals, determinant period ratio]{Liu}.
+See \cite[(91)]{Liu}.
 \item[(iii)] If \(v\notin Q\) and \(Q\cup\{v\}\) is admissible, let \(\tau'\) be \(\tau\) with its modulus enlarged to \(Q\cup\{v\}\) and its character and tame parts unchanged.  For a uniformizer idele \(y_v\) at \(v\), write \(a=(\nu\tau)(y_v/\bar y_v)\) and \(q_v=\#k_v\).  Then
 \[
   \Lambda_{Q\cup\{v\}}(\tau')=(1-a^{-1})(1-a^{-1}q_v^{-1})\Lambda_Q(\tau).
 \]
-See \cite[Doubling and the local integrals, insertion of a split place]{Liu}.
+See \cite[\S30.2.1, immediately before (92)]{Liu}.
 \end{enumerate}
 \end{lemma}
 
@@ -268,6 +268,9 @@ The following SageMath code \cite{Sage} encloses the lattice sums needed for the
 \begingroup
 \small
 \begin{verbatim}
+from fractions import Fraction
+from math import gcd, prod
+
 from sage.all import ComplexIntervalField
 
 C = ComplexIntervalField(240)
@@ -285,6 +288,51 @@ def column(z, omit_zero=False):
                        else row(z+n*i) for n in range(-24, 25))
 
 G4 = column(C(0), True).real()
+
+def label(a, b, q, j):
+    u = (a+j*b) * pow((a-j*b) % q, -1, q) % q
+    return min(u, q-u)
+
+def coefficients(q, j, ramified=False):
+    modulus = 5*q if ramified else q
+    sums = [C(0) for _ in range((q-1)//2)]
+    for a in range(modulus):
+        for b in range(-(modulus//2), modulus//2+1):
+            if gcd(a*a+b*b, modulus) != 1:
+                continue
+            u = label(a, b, q, j)
+            sign = -1 if ramified and label(a, b, 5, 3) == 2 else 1
+            sums[u-1] += sign * column((C(a)+i*b)/modulus)
+    return [s/(G4*modulus**4) for s in sums]
+
+def recover(value, scale):
+    assert value.imag().contains_zero()
+    real = (scale*value).real()
+    low, high = real.lower().ceil(), real.upper().floor()
+    assert low == high
+    return Fraction(int(low), scale)
+
+for q, j in [(13, 5), (17, 13)]:
+    polynomial = [C(1)]  # descending powers
+    for c in coefficients(q, j):
+        middle = [b-c*a for a, b in zip(polynomial, polynomial[1:])]
+        polynomial = [polynomial[0]] + middle + [-c*polynomial[-1]]
+    denominators = [recover(c, q**(6*k)).denominator
+                    for k, c in enumerate(polynomial)]
+    assert denominators == [q**(4*k) for k in range(len(polynomial))]
+    print(q, denominators)
+
+zeta = (2*p*i/3).exp()
+residues = [pow(2, e, 13) for e in range(6)]
+logs = {min(u, 13-u): e % 3 for e, u in enumerate(residues)}
+for ramified, scale in [(False, 13**12), (True, 65**8)]:
+    cs = coefficients(13, 5, ramified)
+    values = [sum(c*zeta**((k*logs[u]) % 3)
+                  for u, c in enumerate(cs, 1)) for k in (1, 2)]
+    result = recover(prod(values), scale)
+    if ramified:
+        result /= Fraction(96**2*5, 125**2)
+    print(result)
 \end{verbatim}
 \endgroup
 
