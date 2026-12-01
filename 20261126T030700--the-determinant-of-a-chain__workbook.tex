@@ -50,7 +50,7 @@
 \refstepcounter{chap}\label{chap}
 
 \paragraph{Prerequisites.}
-Linear algebra over \(\C\): adjoints and determinants.  From Chapter~\ref{tn-chap}: the real Gaussian moments \(c_a\) of Section~\ref{tn-sec:smallest}, and Problems~\ref{tn-pr:ca}, \ref{tn-pr:U1U1} and~\ref{tn-pr:rallis}.  From Chapter~\ref{ob-chap}: the chosen places \(\mathcal M\), the spaces \(Y_j\), \(W_j\), \(V_j\), the principal and good forms \(H(V) \supseteq H_g(V)\) with the Petersson product (Definition~\ref{ob-def:petersson}), the target forms \(T = H_g(Y_0)\) of dimension \(d_T\), tame characters \(\xi\) with their sets \(Q_\xi\), twists and \(m\)-fold twists \(\vartheta\), the characters \(\mu_j^0\) of the lifts, the lower chain \(\Theta_\xi\), the single lifts \(\hat u_{\xi,j}\) and \(u_{\xi,j}\), the determinants \(Z(\vartheta)\), \(Z_j(\vartheta)\), and the partial Hecke values \(L^S(z,\nu)\) and critical pairs, with their ratios \(R_P(\vartheta, \epsilon)\) (Definition~\ref{ob-def:pair}).  The theta identities used below are stated at their point of use as inputs.  From Chapter~\ref{c1-chap}: the twist factor \(c_Q\) (Definition~\ref{c1-def:twist-factor}), the Rallis operators \(\Rc_j(\xi; V)\) (Definition~\ref{c1-def:rallis-operator}) and Theorem~\ref{c1-thm:one-lift}.  From Chapter~\ref{c2-chap}: Corollary~\ref{c2-cor:equal}.  From Chapter~\ref{c4-chap}: the ratios \(\rho_{ij}(\vartheta)\), and the product \(\Rc_\vartheta\) (Definitions~\ref{c4-def:rho} and~\ref{c4-def:rallis-product}), Theorem~\ref{c4-thm:chain-gram} and Problems~\ref{c4-pr:theta-injective} and~\ref{c4-pr:rho-pair}.  From Chapter~\ref{c5-chap}: the turn ratios \(\rho'_{ij}(\vartheta)\) (Definition~\ref{c5-def:turn-ratio}), auxiliary forms (Definition~\ref{c5-def:aux}), Theorem~\ref{c5-thm:aux} and Problem~\ref{c5-pr:turn-pair}.  From Chapter~\ref{sd-chap}: heights of families (Problems~\ref{sd-pr:height-mul} and~\ref{sd-pr:height-easy}); from Chapter~\ref{l5-chap}: families with small ratios (Definition~\ref{l5-def:small-ratios}).  Chapter~\ref{cs-chap} explains why a chain of \(m\) maps is used; it is not needed for the problems.
+Linear algebra over \(\C\): adjoints and determinants.  From Chapter~\ref{tn-chap}: the real Gaussian moments \(c_a\) of Section~\ref{tn-sec:smallest}, and Problems~\ref{tn-pr:ca}, \ref{tn-pr:U1U1} and~\ref{tn-pr:rallis}.  From Chapter~\ref{ob-chap}: the chosen places \(\mathcal M\), the spaces \(Y_j\), \(W_j\), \(V_j\), the principal and good forms \(H(V) \supseteq H_g(V)\) with the Petersson product (Definition~\ref{ob-def:petersson}), the target forms \(T = H_g(Y_0)\) of dimension \(d_T\), tame characters \(\xi\) with their sets \(Q_\xi\), twists and \(m\)-fold twists \(\vartheta\), the characters \(\mu_j^0\) of the lifts, the lower chain \(\Theta_\xi\), the single lifts \(\hat u_{\xi,j}\) and \(u_{\xi,j}\), the determinants \(Z(\vartheta)\), \(Z_j(\vartheta)\), and the partial Hecke values \(L^S(z,\nu)\) and critical pairs, with their ratios \(R_P(\vartheta, \epsilon)\) (Definition~\ref{ob-def:pair}).  The lift, determinant and height inputs are stated where used.  From Chapter~\ref{sd-chap}: heights of families (Problems~\ref{sd-pr:height-mul} and~\ref{sd-pr:height-easy}).  Chapter~\ref{cs-chap} explains why a chain of \(m\) maps is used; it is not needed for the problems.
 
 A quantity is fixed if it depends only on \(q_0\) and \(d\) and on any additional parameters declared fixed in a statement.  We write \(A \ll B\) or \(A = O(B)\) if \(\lvert A\rvert \le c\lvert B\rvert\) for a fixed \(c>0\), \(A\asymp B\) if \(A\ll B\) and \(B\ll A\), and \(x\ggg 1\) if \(x\) is sufficiently large in terms of the fixed parameters.  We write \(A=o(B)\) if \(\lvert A\rvert\le\varepsilon\lvert B\rvert\) for all sufficiently large \(x\) in terms of the fixed parameters and any fixed \(\varepsilon>0\).
 
@@ -188,7 +188,7 @@ The power \(n\) is \(j-i\) for \(\rho_{ij}\) and \(j+1\) for
 \(\rho'_{ij}\).  The characters in each \(R_P\) have nonzero weight,
 so both \(L\)-values are nonzero by Section~\ref{c3-sec:integrals}.
 
-For an \(m\)-fold twist, each power \(\vartheta^n\) with \(1\le n\le m\) has the same modulus and residue characters \((\psi_w^n)\), nontrivial at all \(w\in Q_\vartheta\) (Section~\ref{ob-sec:twists}).  Height bounds add under products, and \(\lvert y_\iota\rvert_\iota\le1\) for every \(\iota\) gives height at most zero (Problems~\ref{sd-pr:height-mul} and~\ref{sd-pr:height-easy}).
+Height bounds add under products, and \(\lvert y_\iota\rvert_\iota\le1\) for every \(\iota\) gives height at most zero (Problems~\ref{sd-pr:height-mul} and~\ref{sd-pr:height-easy}).
 
 \begin{problem}\label{pr:count-ratios}
 Let \(\theta=(\theta_\iota)\) be a family of \(m\)-fold twists.
@@ -196,10 +196,7 @@ Suppose each inverse \(\iota\mapsto R_P(\theta_\iota^n,1)^{-1}\) from
 these factorizations has height at most \(x_1\).  Then the inverse
 products of the \(\rho_{ij}(\theta_\iota)\) and of the
 \(\rho'_{ij}(\theta_\iota)\) have heights at most \(\binom{m}{2}tx_1\)
-and \(m^2tx_1\), respectively.  By the bounds on \(m,r,x_1,b\) in Definition~\ref{da-def:data},
-\[
-  m^2tx_1 \le 60x^6x_1 \le 60x_1^2 = o(b).
-\]
+and \(m^2tx_1\), respectively.  Both bounds are \(o(b)\).
 \end{problem}
 
 \begin{problem}\label{pr:norm-height}
@@ -258,7 +255,7 @@ The height bound \(m^2tx_1\) of Theorem~\ref{thm:small-ratios} is stated in \tex
 \subsection*{\S\ref{sec:aux}}
 \begin{description}
 \item[\ref{pr:count-ratios}] Count the pairs in each index set and use
-Problem~\ref{sd-pr:height-mul}.
+Problem~\ref{sd-pr:height-mul}.  Use \(m^2t\le60x^6\) and \(x_1^{10^6}\le b\) (Definition~\ref{da-def:data}).
 \item[\ref{pr:norm-height}] Take the \(\iota\)-absolute value of
 \(\bigl((\Nm Q_{\theta_\iota})^{-e/2}\bigr)^2\) and use
 Problem~\ref{sd-pr:height-easy}(a).

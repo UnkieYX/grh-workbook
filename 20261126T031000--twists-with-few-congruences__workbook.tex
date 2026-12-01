@@ -16,6 +16,7 @@
 \externaldocument[w2-]{20261126T060600--lengths-as-values-of-polynomials__workbook}
 \externaldocument[ob-]{20261126T040100--spaces-forms-and-twists__workbook}
 \externaldocument[l5-]{20261126T051100--test-forms-and-the-height-of-a-hecke-ratio__workbook}
+\externaldocument[l3-]{20261126T050900--hecke-values-as-norms-of-lifts__workbook}
 
 % Chapter number; \ref{chap} gives it.
 \newcounter{chap}
@@ -75,7 +76,7 @@ The insertion identity of Definition~\ref{w2-def:system} has a classical model o
 For a nontrivial character \(\chi\) of \((\Z/u)^\times\) and a prime \(v \nmid u\), \(\chi(\theta^{\Q}_{uv}) = (1 - \chi(v)^{-1})\,\chi(\theta^{\Q}_u)\): an insertion identity with \(\alpha\) trivial, one sign and \(L = [0]\).  For \(u = 5\), \(\chi(2) = \mathrm i\) and \(v = 3\): \(\chi(\theta^{\Q}_5) = (-3 + \mathrm i)/5\) and \(\chi(\theta^{\Q}_{15}) = (-2 + 4\mathrm i)/5\).
 \end{problem}
 
-The polynomial input is Theorem~\ref{w2-thm:polynomials}; it is read from the proof and developed in Chapter~\ref{w2-chap}.  It holds for any finite \(\Sigma_0\) with \(g_0\) inertial at a place of \(\Sigma_0\) prime to \(\ell\); we use it with \(\Sigma_0\) containing the places above \(\ell\).  Fix a torsion level \(\ctor\) for the data.  The theorem gives an integer \(s_0 \ge 1\) and, for every rational \(\rho > 0\) with \(s_0\rho < 1\) and every sufficiently large \(h_1\), a set \(Q\) with homomorphisms \(\lg_w\colon G_E \to \Z/\ell^{h_1}\), \(w \in Q\), and for each datum and each system a polynomial \(F\) and a point, with the properties (1)--(3) stated there.  For \(\ell^{h_1}\)-th roots of unity \(\zeta_w\), the product \(\chi_\zeta := \prod_{w \in Q} \zeta_w^{\lg_w}\) is a character for \(Q\) in the sense of Definition~\ref{w2-def:chi}.  Each \(\lg_w\) is a character for \(\{w\}\) with the value \(1\) at an element of an inertia group at \(w\); thus it is onto on inertia at \(w\), anticyclotomic (meaning \(\lg_w(g^c) = -\lg_w(g)\)), unramified outside \(w\) and \(\bar w\), and trivial on the decomposition groups above \(\ell\).
+The polynomial input is Theorem~\ref{w2-thm:polynomials}; it is read from the proof and developed in Chapter~\ref{w2-chap}.  It holds for any finite \(\Sigma_0\) with \(g_0\) inertial at a place of \(\Sigma_0\) prime to \(\ell\); we use it with \(\Sigma_0\) containing the places above \(\ell\).  Fix a torsion level \(\ctor\) for the data.  The theorem gives an integer \(s_0 \ge 1\) and, for every rational \(\rho > 0\) with \(s_0\rho < 1\) and every sufficiently large \(h_1\), a set \(Q\) with homomorphisms \(\lg_w\colon G_E \to \Z/\ell^{h_1}\), \(w \in Q\), and for each datum and each system a polynomial \(F\) and a point.  For \(\ell^{h_1}\)-th roots of unity \(\zeta_w\), the product \(\chi_\zeta := \prod_{w \in Q} \zeta_w^{\lg_w}\) is a character for \(Q\) in the sense of Definition~\ref{w2-def:chi}.  Each \(\lg_w\) is a character for \(\{w\}\) with the value \(1\) at an element of an inertia group at \(w\); thus it is onto on inertia at \(w\), anticyclotomic (meaning \(\lg_w(g^c) = -\lg_w(g)\)), unramified outside \(w\) and \(\bar w\), and trivial on the decomposition groups above \(\ell\).
 
 \begin{problem}\label{pr:psi-power}
 For \(\chi_\zeta = \prod_{w} \zeta_w^{\lg_w}\) and \(n \ge 1\), \(\chi_\zeta^n = \prod_{w} (\zeta_w^n)^{\lg_w}\), and \(\chi_\zeta^{\ell^{h_1}} = 1\).  For \(w \in Q\) some \(g\) in an inertia group at \(w\) has \(\chi_\zeta(g) = \zeta_w\).
@@ -91,6 +92,8 @@ The polynomial input bounds \(2\#Q\le s_0\) independently of \(h_1\), and suppli
   \val\bigl(F((\zeta_w^j-1)_w)\bigr)\le\val(F(x_F))+\delta
       \quad (1\le j\le m,\ \text{every }F).
 \]
+
+At \(X=(\zeta_w^j-1)_w\), the system polynomial satisfies \(F(X)=\chi_\zeta^j(\St_Q)\).  For a datum, \(\val(F(X))<\bd(\TS)+1\) gives \(\mathrm{len}\,\Sel_Q(\TS\chi_\zeta^j)\le\val(F(X))\) (Theorem~\ref{w2-thm:polynomials}).
 
 \begin{problem}\label{pr:twist-from-roots}
 Let \(0 < \varepsilon < 1\) and \(m \ge 1\).  There are an admissible set \(Q\) and homomorphisms \(\lg_w\) as in Theorem~\ref{w2-thm:polynomials}, and a character \(\chi_\zeta = \prod_{w} \zeta_w^{\lg_w}\) such that, for all \(1 \le n \le m\), \(\mathrm{len}\,\Sel_Q(\TS\chi_\zeta^n) \le \bd(\TS) + \varepsilon\) for every datum, \(\val(\chi_\zeta^n(\St_Q)) \le \bd(\St) + \varepsilon\) for every system, \(\chi_\zeta^n\) is ramified at every place of \(Q\), and \(\sum_{w' \in Q \cup \bar Q}\val\bigl(\chi_\zeta^n(s_{w'}) - 1\bigr) \le \varepsilon\) for any generators \(s_{w'}\) of tame inertia.
@@ -124,15 +127,13 @@ Let \(\iota\colon \C \simeq \Ql\), and let \(R_1, \dots, R_n\) (\(n \ge 0\); not
 \end{enumerate}
 \end{theorem}
 
-The next problem computes one such group order and its valuation.
-
 \begin{problem}\label{pr:group-order}
 \(\#\mathrm{GL}_3(\mathbb F_7) = 33784128 = 2^6\cdot 3^4\cdot 7^3\cdot 19\), and \(\val_3(7^e - 1) = 1, 1, 2\) for \(e = 1, 2, 3\), with sum \(4 = \val_3(\#\mathrm{GL}_3(\mathbb F_7))\).
 \end{problem}
 
 \section{Regular families}\label{sec:regular}
 
-How do the local twists give a family with small ratios and denominators within the budget?  Theorem~\ref{at-thm:twist} uses one allowed twist per prime and isomorphism to control divisibility before comparison with the archimedean size.  Use Definitions~\ref{l5-def:small-ratios} and~\ref{l5-def:regular}, with \(B = U/(mk)\) and \(U = fa\log^3 b\) as in Definition~\ref{da-def:budget}.  Besides small inverse ratios, regularity asks for a budget \(\cl(\ell)\) that clears the good-form projection and gives
+How do the local twists give a family with small ratios and denominators within the budget?  Use Definitions~\ref{l5-def:small-ratios} and~\ref{l5-def:regular}, with \(B = U/(mk)\) and \(U = fa\log^3 b\) as in Definition~\ref{da-def:budget}.  Write \(\pr_{P,\vartheta}\) for the orthogonal projection onto \(\C\phi_{P,\vartheta}\) (Definition~\ref{l3-def:char-lift}).  Besides small inverse ratios, regularity asks for a budget \(\cl(\ell)\) that clears the good-form projection and gives
 \[
   \bigl|\iota\langle\pr_{P,\vartheta}\Xi,\pr_{P,\vartheta}\Xi'\rangle\bigr|
     \le e^{\cl(\ell)},\qquad \sum_{\ell\in P_0}\cl(\ell)\le B

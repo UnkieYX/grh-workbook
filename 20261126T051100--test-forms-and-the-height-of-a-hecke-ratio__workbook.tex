@@ -65,7 +65,7 @@ Characters of finite abelian groups; \(\C_\ell\), \(\lvert\ell\rvert_\ell = 1/\e
 A quantity is fixed if it depends only on \(q_0\) and \(d\) and on any additional parameters declared fixed in a statement.  We write \(A \ll B\) or \(A = O(B)\) if \(\lvert A\rvert \le c\lvert B\rvert\) for a fixed \(c>0\), \(A\asymp B\) if \(A\ll B\) and \(B\ll A\), and \(x\ggg 1\) if \(x\) is sufficiently large in terms of the fixed parameters.  We write \(A=o(B)\) if \(\lvert A\rvert\le \varepsilon\lvert B\rvert\) for every fixed \(\varepsilon>0\) once \(x\) is sufficiently large in terms of \(\varepsilon\) as well.
 
 \medskip
-We use admissible data with \(x\ggg 1\).  The cost of one lift (Chapter~\ref{col-chap}) uses a height bound for the inverse Hecke ratios of the pairs \(P = (\nu,z)\) main for \(j\).  By Theorem~\ref{l3-thm:pair}, \(R_P(\vartheta)^{-1} = (\Nm Q_\vartheta)^{2z-1}\lVert\phi_{P,1}\rVert^2/\lVert\phi_{P,\vartheta}\rVert^2\).  The untwisted squared norm has a height bound.  The algebraic part \(\alg_P(\vartheta)\) is the conductor-normalized squared norm times the fixed factor \(\mathcal N d_P^2\) of Definition~\ref{l3-def:alg}, and is integral at \(\ell\nmid\Nm Q_\vartheta\).  How does the proof bound \(\lvert\lVert\phi_{P,\vartheta}\rVert^2\rvert_\iota\) from below?  It pairs \(\phi_{P,\vartheta}\) with test forms built from the sharp jet of Chapter~\ref{l4-chap} and an auxiliary Hecke ratio.
+We use admissible data with \(x\ggg 1\).  The cost of one lift (Chapter~\ref{col-chap}) uses a height bound for the inverse Hecke ratios of the pairs \(P = (\nu,z)\) main for \(j\).  The untwisted squared norm has a height bound.  The algebraic part \(\alg_P(\vartheta)\) is the conductor-normalized squared norm times the fixed factor \(\mathcal N d_P^2\) of Definition~\ref{l3-def:alg}, and is integral at \(\ell\nmid\Nm Q_\vartheta\).  How does the proof bound \(\lvert\lVert\phi_{P,\vartheta}\rVert^2\rvert_\iota\) from below?  It pairs \(\phi_{P,\vartheta}\) with test forms built from the sharp jet of Chapter~\ref{l4-chap} and an auxiliary Hecke ratio.
 
 \section{Two tests and a line}\label{sec:line}
 
@@ -93,7 +93,7 @@ Write \(\pr_{P,\vartheta}\) for the orthogonal projection onto \(\C\phi_{P,\vart
 Let \(P = (\nu, z)\) be a critical pair with \(z \ge 2\), \(\vartheta\) a twist and \(\ell\) a prime.  We define a \emph{test form for \(\ell\)} (for \(P\) and \(\vartheta\)) to be a form \(\Xi\) in the space of forms of \(\phi_{P,\vartheta}\), on the definite space of rank \(2z\) (Definition~\ref{l3-def:char-lift}), such that:
 \begin{enumerate}
 \item \(\Xi\) is integral at every ring homomorphism \(\eta\colon \C \to \C_\ell\) (Definition~\ref{ob-def:gauge});
-\item \(\Xi\) is orthogonal to the false lifts of the rank-one lift: for every finite place \(w\) of \(E\) with \(\bar w \ne w\) that is not a place of the lift or the conjugate of one, \(\Xi\) is orthogonal to every form in the image of \(e_{X-1}\) that is killed by the Hecke polynomial at \(w\) at its test value (as in Definition~\ref{l1-def:false}) and by the descent, the adjoint of the lift.  Write \(q_w=\#k_w\) and \(\nu_w\) for the Frobenius value of the trivial character in rank one.  The test value in Definition~\ref{dp-def:false-lift} specializes to
+\item \(\Xi\) is orthogonal to the false lifts of the rank-one lift: for every finite place \(w\) of \(E\) with \(\bar w \ne w\) that is not a place of the lift or the conjugate of one, \(\Xi\) is orthogonal to every form in the image of \(e_{X-1}\) that is killed by the Hecke polynomial at \(w\) at its test value (as in Definition~\ref{l1-def:false}) and by the descent, the adjoint of the lift.  Write \(q_w=\#k_w\) and \(\nu_w=q_w^{1/2}\widetilde\upsilon(y_w)^{-1}\), where \(y_w\) is the uniformizer idele at \(w\) and \(\widetilde\upsilon\) is the splitting Hecke character of Subsection~\ref{ob-sec:theta-lift}.  The test value in Definition~\ref{dp-def:false-lift} specializes to
 \[
   \frac{1}{\nu_w q_w^{2z-2}} .
 \]
@@ -115,7 +115,7 @@ Chapter~\ref{tw-chap} proves that regular families exist.
 
 \section{A large pairing from characters}\label{sec:large}
 
-Where does a test form with a large pairing come from?  Its pairing with \(\phi_{P,\vartheta}\) is a scalar multiple of a normalized character sum of a theta kernel with twelve coordinates at each \(\tau\).  After scaling, the value at the identity is the coefficient estimated in Theorem~\ref{l4-thm:attained}, where six copies supply coupled degrees at non-split primes and the other six supply the remaining degrees (Section~\ref{l4-sec:twelve}).
+Where does a test form with a large pairing come from?  Its pairing with \(\phi_{P,\vartheta}\) is a scalar multiple of a normalized character sum of a theta kernel with twelve coordinates at each \(\tau\).  After scaling, the value at the identity is the coefficient estimated in Theorem~\ref{l4-thm:attained}.
 
 \begin{problem}\label{pr:orthogonality}
 Let \(\Cl\) be a finite abelian group of order \(N_c\), \(\mathrm{kn}\colon \Cl \to \C\), and for a character \(\psi\) of \(\Cl\) let \(\mathrm{av}_\psi := N_c^{-1}\sum_{g \in \Cl}\psi(g)\,\mathrm{kn}(g)\).  Then \(\sum_\psi \mathrm{av}_\psi = \mathrm{kn}(1)\), the sum over all characters, and for every prime \(\ell\) and every ring homomorphism \(\eta\colon\C\to\C_\ell\) some \(\psi\) has \(\lvert\eta(\mathrm{av}_\psi)\rvert \ge \lvert\eta(\mathrm{kn}(1))\rvert\).  If \(N_c = 2\) and \(\mathrm{kn}\) is the indicator of \(1\), both \(\mathrm{av}_\psi\) equal \(1/2\), of \(2\)-adic absolute value \(2 \ge \lvert\mathrm{kn}(1)\rvert_2\).
@@ -157,7 +157,7 @@ The exact pairing.  Let \(P\) be main for \(j\), \(P'\) a critical pair with emp
     \mathrm{av}_{\psi,g_0} := \frac{1}{N_c}\sum_{c \in \Cl}\psi(g_cg_0)\,\mathrm{kn}(g_cg_0) ,
   \end{gathered}
 \]
-where \(\alg_{\psi_3,\psi_1} := \alg_{P^{(4)}_{\psi_3}}(1)\,\alg_{P^{(2z-20)}_{\psi_1}}(1)\).  Here \(\Xi\) is a class sum, against the lift of \(P'\) at \(\vartheta\) and the untwisted lifts of the two auxiliary pairs, of a point form with the integer vector above.  We take the pointwise kernel identity as an input and sum it over translated classes \cite[TwistedValueHeights, \tl{exists\_isTestForm\_inner\_kernelForm\_eq}]{GL}.  The point fixes the integer vector on the first block, so its transported coordinates are integral in the gauge of Definition~\ref{ob-def:gauge} at every embedding.  The vanishing identity \tl{stdClassSum\_period\_eq\_zero} gives orthogonality of the innermost class sum to false lifts, and the two outer class sums preserve both conditions \cite[TwistedValueHeights, \tl{isTestForm\_trivialLiftClassSum\_pointForm} and \tl{trivialLiftClassSum\_mem}]{GL}.
+where \(\alg_{\psi_3,\psi_1} := \alg_{P^{(4)}_{\psi_3}}(1)\,\alg_{P^{(2z-20)}_{\psi_1}}(1)\).  Here \(\Xi\) is a class sum, against the lift of \(P'\) at \(\vartheta\) and the untwisted lifts of the two auxiliary pairs, of a point form with the integer vector above.  We take the pointwise kernel identity as an input and sum it over translated classes.  The point fixes the integer vector on the first block, so its transported coordinates are integral in the gauge of Definition~\ref{ob-def:gauge} at every embedding.  The vanishing identity \tl{stdClassSum\_period\_eq\_zero} gives orthogonality of the innermost class sum to false lifts, and the two outer class sums preserve both conditions.
 
 \begin{problem}\label{pr:test-pairing}
 Let \(P\) be main for \(j\) and \(P'\) a critical pair with empty row of rank four.  Write \(\ctest := \catt\,\alg_{P'}(1)\,L_*\).  Then \(\ctest \ne 0\) and \(\log\lvert\sigma(\ctest)\rvert \le fmb/k + O(x^{34})\) for every \(\sigma\in\Aut(\C)\).  For every prime \(\ell\), every ring homomorphism \(\eta\colon\C\to\C_\ell\) and every twist \(\vartheta\) with \(\ell\nmid\Nm Q_\vartheta\) there is a test form \(\Xi\) for \(\ell\) for \(P\) and \(\vartheta\) with
@@ -217,11 +217,13 @@ Let \(\theta\) be regular, \(1 \le j \le m\), and \(P\) a critical pair main for
 \end{theorem}
 
 \begin{problem}\label{pr:negative}
-For the data, \(\hdir\ge b\,\#\Phi_a\) (Problem~\ref{da-pr:hdir}).  Show that \(B = o(\hdir)\).  Deduce that the bound of Theorem~\ref{thm:main-pair} is negative.
+Show that \(B = o(\hdir)\).  Deduce that the bound of Theorem~\ref{thm:main-pair} is negative.
 \end{problem}
 
 \begin{leanremark}
-\raggedright In the Lean proof \cite{GL} (\tl{grh/src/New/}), Theorem~\ref{thm:main-pair} is \tl{Data.heightLe\_inv\_ratio}, whose proof also chooses \(P'\); \eqref{eq:test-pairing} is \tl{Data.exists\_isTestForm\_le\_norm\_inner\_trivialLift}, in whose proof are the group \(\Gm\), the blocks, the classes \(\Cl\) and the value \(c_{\mathrm{kn}}\,\mathrm{kn}(1)\) (step \tl{h\_lower}); its step \tl{h\_inner} is the exact pairing for the choices made there.  The exact pairing in general follows from \tl{Data.exists\_isTestForm\_inner\_kernelForm\_eq}, \tl{Data.modKernel\_div\_apply} and \tl{LValueData.trivialLift\_eq\_stdClassSum\_translate}.  Test forms are \tl{DescentPair.IsTestForm}; Definitions~\ref{def:small-ratios} and~\ref{def:regular} are \tl{Data.HasSmallRatios} and \tl{Data.IsRegularFamily}.  The auxiliary pairs come from \tl{Data.exists\_hasEmptyRow}, the explicit size bound for their algebraic parts is \tl{Data.CriticalPair.norm\_map\_integralAlgebraicPart\_le}, \(L_*\) is from \tl{Data.exists\_root\_prod\_integralAlgebraicPart}, the integer vector is \tl{Rows.exists\_int\_weylRep\_invariant\_fockPoly\_eq\_smul\_monomial}, and the lifting of characters of \(\Cl\) is in \tl{exists\_norm\_le\_norm\_twisted\_classSum}.
+\raggedright In the Lean proof \cite{GL} (\tl{grh/src/New/}), Theorem~\ref{thm:main-pair} is \tl{Data.heightLe\_inv\_ratio}, whose proof also chooses \(P'\); \eqref{eq:test-pairing} is \tl{Data.exists\_isTestForm\_le\_norm\_inner\_trivialLift}, in whose proof are the group \(\Gm\), the blocks, the classes \(\Cl\) and the value \(c_{\mathrm{kn}}\,\mathrm{kn}(1)\) (step \tl{h\_lower}); its step \tl{h\_inner} is the exact pairing for the choices made there.  The exact pairing in general follows from \tl{Data.exists\_isTestForm\_inner\_kernelForm\_eq} (\tl{TwistedValueHeights.lean}), \tl{Data.modKernel\_div\_apply} and \tl{LValueData.trivialLift\_eq\_stdClassSum\_translate}.  Test forms are \tl{DescentPair.IsTestForm}; Definitions~\ref{def:small-ratios} and~\ref{def:regular} are \tl{Data.HasSmallRatios} and \tl{Data.IsRegularFamily}.  The auxiliary pairs come from \tl{Data.exists\_hasEmptyRow}, the explicit size bound for their algebraic parts is \tl{Data.CriticalPair.norm\_map\_integralAlgebraicPart\_le}, \(L_*\) is from \tl{Data.exists\_root\_prod\_integralAlgebraicPart}, the integer vector is \tl{Rows.exists\_int\_weylRep\_invariant\_fockPoly\_eq\_smul\_monomial}, and the lifting of characters of \(\Cl\) is in \tl{exists\_norm\_le\_norm\_twisted\_classSum}.
+
+The class sums preserve the test conditions by \tl{isTestForm\_trivialLiftClassSum\_pointForm} and \tl{trivialLiftClassSum\_mem} in \tl{TwistedValueHeights.lean}.
 \end{leanremark}
 
 \section*{Hints}
@@ -245,7 +247,7 @@ For the data, \(\hdir\ge b\,\#\Phi_a\) (Problem~\ref{da-pr:hdir}).  Show that \(
 \item[\ref{pr:sizes}] Compare each term with \(B\), using \(x_1\ge x^{10^6}\).
 \item[\ref{pr:two-tests}] Keep the twist fixed.  Which two maps \(\C \to \C_\ell\) account for the two orders of the arguments of the inner product?
 \item[\ref{pr:multiplier}] Apply the line identity of Problem~\ref{pr:line} to the two tests.
-\item[\ref{pr:negative}] Use \(f = \#\Phi_a\,\varphi(q_0)\) since \(\Phi_a\) is one fibre of reduction modulo \(q_0\) (Problem~\ref{da-pr:degree}), and compare \(x\log^3 b\) with \(mk\).
+\item[\ref{pr:negative}] Use \(B\log b=o(\hdir)\) from Problem~\ref{col-pr:negative}.
 \end{description}
 
 \begin{thebibliography}{GL}

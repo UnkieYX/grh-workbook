@@ -65,12 +65,12 @@ Complex inner product spaces and Gaussian binomial coefficients \cite[Ch.~1]{St}
 A quantity is fixed if it depends only on \(q_0\) and \(d\) and on any additional parameters declared fixed in a statement.  We write \(A\ll B\) or \(A=O(B)\) if \(\lvert A\rvert\le c\lvert B\rvert\) for a fixed \(c>0\), \(A\asymp B\) if \(A\ll B\) and \(B\ll A\), and \(x\ggg 1\) if \(x\) is sufficiently large in terms of the fixed parameters.
 
 \medskip
-The cost bound in Theorem~\ref{col-thm:main} of Chapter~\ref{col-chap} uses a comparison operator \cite[LiftVolumeHeight, line 729]{GL}.  How is it constructed?  For an \(m\)-fold twist \(\vt\), the determinant quotient in that bound is given by Problem~\ref{l1-pr:quotient}:
+The cost bound in Theorem~\ref{col-thm:main} of Chapter~\ref{col-chap} uses a comparison operator.  How is it constructed?  For an \(m\)-fold twist \(\vt\), the determinant quotient in that bound is given by Problem~\ref{l1-pr:quotient}:
 \[
   \frac{Z_j(1)}{Z_j(\vt)}
   = \frac{D_{\vt^j}}{D_1}\Bigl(\frac{\Hc_j(\vt^j)}{\Hc_j(1)}\Bigr)^{-d_T},
 \]
-where \(Z_j(\vt)=\det(u_{\vt^j,j}^*u_{\vt^j,j})\), \(d_T\) is the dimension of the target forms (Section~\ref{ob-sec:forms}), and \(D_\xi\) is the determinant of the compression of \(\Upsilon_\xi\) to the image of \(u_{\xi,j}\).  Definition~\ref{l1-def:comparison} requires (1) a nonzero Hecke ratio, (2) pullbacks \(u_{\xi,j}^*\Upsilon_\xi u_{\xi,j}\) equal to a common positive definite operator times that ratio, (3) \(\Upsilon_\xi\) sending lifts into the orthogonal complement of the false lifts, (4) preservation of integrality away from the twist modulus, and (5) \(N_\sigma(\Upsilon_1 y)\le e^{6fmb\log^2 b}N_\sigma(y)\) at the trivial twist, where \(N_\sigma\) measures the squared norm in conjugated coordinates.  A seesaw over \(\Z[\ii]\) illustrates how rescaling a period makes it independent of the twist.
+where \(Z_j(\vt)=\det(u_{\vt^j,j}^*u_{\vt^j,j})\), \(d_T\) is the dimension of the target forms (Section~\ref{ob-sec:forms}), and \(D_\xi\) is the determinant of the compression of \(\Upsilon_\xi\) to the image of \(u_{\xi,j}\).  A comparison operator makes the pullback pairings a common positive definite pairing times \(\Hc_j(\vt)/\Hc_j(1)\) (Definition~\ref{l1-def:comparison}).  A seesaw over \(\Z[\ii]\) illustrates how rescaling a period makes it independent of the twist.
 
 \section{A seesaw with a twist}\label{sec:toy}
 
@@ -127,11 +127,11 @@ Modulo \(9\), let \(\Gamma := \{Y \equiv 1 \pmod 3\} = \{1,4,7\}\).  For \(v\in\
 Let a finite group \(\Gamma\) act on a finite set \(X\) on the right, and let \(S, N\subseteq X\) be such that for \(x\in S\) exactly one \(Y\in\Gamma\) has \(xY\in N\), and \(xY\in N\) implies \(x\in S\).  Then \(\mathbf 1_S(x) = \sum_{Y}\mathbf 1_N(xY)\), and for every \(\Gamma\)-invariant \(f\), \(\sum_{x}\mathbf 1_S(x)f(x) = \#\Gamma\sum_x \mathbf 1_N(x)f(x)\).
 \end{problem}
 
-In the proof, \(X\) consists of matrices modulo \(\pi_M^2\), where \((\pi_M)\) is the product of the chosen primes (Section~\ref{ob-sec:chosen} and \cite[ExchangeData, line 80]{GL}).  Invertible \(r\times r\) matrices congruent to \(1\) modulo \(\pi_M\) act on the right.  Here \(S\) is given by the gluing congruence and \(N\) by block normalization.  The group order occurs in \(c^\circ_i\) below \cite[GluedLattices, lines 490--535 and GluingMaps, line 999]{GL}.
+In the proof, \(X\) consists of matrices modulo \(\pi_M^2\), where \((\pi_M)\) is the product of the chosen primes (Section~\ref{ob-sec:chosen}).  Invertible \(r\times r\) matrices congruent to \(1\) modulo \(\pi_M\) act on the right.  Here \(S\) is given by the gluing congruence and \(N\) by block normalization.  The group order occurs in \(c^\circ_i\) below.
 
 \section{The general statement}\label{sec:general}
 
-For the rest of the chapter, take admissible data with \(x\ggg 1\) and fix \(1\le j\le m\).  Recall that \(W_j\) has rank \(r\) and \(V_j\) rank \(r+t\) with \(t=5r\) (Sections~\ref{da-sec:data} and~\ref{ob-sec:spaces}).  Write \(V_j=V''\oplus V^\circ\) with definite summands of ranks \(r+9m+1\) and \(t-9m-1\).  A choice \(i\) specifies a \(3m\times(r+9m+1)\) matrix modulo \(\pi_M^2\), a class of the standard definite space of rank \(6m+1\) at principal level \(\pi_M^2\), and at each infinite place \(r^8-(t+1)/2\) lists of \(2m\) row indices of that space.  Let \(c\) range over the classes of \(V^\circ\) at principal level \(\pi_M^2\).  Write \(\mu^-\) for the minus diagram of the untwisted \(j\)-th descent pair and \(h>0\) for its hook number.  Tuples \(\zeta=(\zeta_{i,c})\) carry one Weyl module of weight \(\mu^-\) per slot \((i,c)\), with the sum of the Gram pairings \cite[ExchangeData, lines 169--193, 294, 444--449 and GluingMaps, lines 58--88]{GL}.
+For the rest of the chapter, take admissible data with \(x\ggg 1\) and fix \(1\le j\le m\).  Recall that \(W_j\) has rank \(r\) and \(V_j\) rank \(r+t\) with \(t=5r\) (Sections~\ref{da-sec:data} and~\ref{ob-sec:spaces}).  Write \(V_j=V''\oplus V^\circ\) with definite summands of ranks \(r+9m+1\) and \(t-9m-1\).  A choice \(i\) specifies a \(3m\times(r+9m+1)\) matrix modulo \(\pi_M^2\), a class of the standard definite space of rank \(6m+1\) at principal level \(\pi_M^2\), and at each infinite place \(r^8-(t+1)/2\) lists of \(2m\) row indices of that space.  Let \(c\) range over the classes of \(V^\circ\) at principal level \(\pi_M^2\).  Write \(\mu^-\) for the minus diagram of the untwisted \(j\)-th descent pair and \(h>0\) for its hook number.  Tuples \(\zeta=(\zeta_{i,c})\) carry one Weyl module of weight \(\mu^-\) per slot \((i,c)\), with the sum of the Gram pairings.
 
 In the gluing period, \(V''\) supplies the kernel pairing carrying the twist, and \(V^\circ\) supplies the untwisted kernel paired with the class tests.
 
@@ -141,10 +141,10 @@ For a twist \(\vt\), define the \emph{gluing map} from tuples \(\zeta\) to the t
   g_\vt\zeta=M^{l_1}\sum_{i,c,d''}\delta_{\operatorname{block}(d'',c)\gamma_i}
      \bigl(\phi''_{\vt,i}(d'')\mathbin{\odot}\zeta_{i,c}\bigr).
 \]
-Here \(\mathbin{\odot}\) denotes the Cartan product, \(d''\) runs over class representatives of \(V''\) at the row-fixing level of \(i,\vt\), and \(c\) in the subscript denotes its chosen representative.  The class form satisfies \(\langle\delta_x(v),\phi\rangle=\langle v,\phi(x)\rangle\).  The matrix \(\gamma_i\) is a glued lattice basis chosen at the trivial twist and \(l_1\) the denominator exponent of the splitting.  The first factor \(\phi''_{\vt,i}=\overline{c''L_{\vt,i}}\) comes from a vector-valued theta series \(L_{\vt,i}\) on \(\mathrm U(V'')(\mathbb A_f)\), with \(c''\ne0\) depending only on the data and \(j\) \cite[TestedForms, line 138, GluedLattices, line 550, GluedForms, line 450, LineCoordinates, line 331 and GluingMaps, lines 190--199, 211--247, 350--354]{GL}.
+Here \(\mathbin{\odot}\) denotes the Cartan product, \(d''\) runs over class representatives of \(V''\) at the row-fixing level of \(i,\vt\), and \(c\) in the subscript denotes its chosen representative.  The class form satisfies \(\langle\delta_x(v),\phi\rangle=\langle v,\phi(x)\rangle\).  The matrix \(\gamma_i\) is a glued lattice basis chosen at the trivial twist and \(l_1\) the denominator exponent of the splitting.  The first factor \(\phi''_{\vt,i}=\overline{c''L_{\vt,i}}\) comes from a vector-valued theta series \(L_{\vt,i}\) on \(\mathrm U(V'')(\mathbb A_f)\), with \(c''\ne0\) depending only on the data and \(j\).
 \end{definition}
 
-First, write \(\mathsf S_{\vt,i}(g)\) for the pairing, conjugate-linear in \(\phi''_{\vt,i}\), with the theta kernel for \((W_j,V'')\), summed over the row-fixing classes.  Its finite datum tests the rows of the choice matrix stacked over the level generator times the identity modulo \(\pi_M^2\).  It evaluates the residue character, with local factors \(\chi_{M,w}^{\,j}\vt_w\), on the determinant of the distinguished rows modulo the product of \((\pi_M)^2\) and the prime ideals at the places in \(Q_\vartheta\).  Here \(\vt_w\) is the local tame part \cite[LevelAndTwists, line 336, GluedLattices, lines 272--278, 422--425 and GluingMaps, lines 249--255]{GL}.  The exchange identity (Theorem~\ref{c3-thm:exchange}) makes the two matched periods proportional by a scalar whose squared modulus is a fixed constant times the exchange factor.  In the last of three applications, the first two applications having produced a carrier form of signature \((2m,m)\), one obtains functions \(F_i\) on \(\mathrm U(W_j)(\mathbb A)\) independent of the twist.  There is a scalar \(c'_\vt\) per twist such that \(c'_\vt\mathsf S_{\vt,i}(g)=c''F_i(g)\) for all \(i,g\), and
+First, write \(\mathsf S_{\vt,i}(g)\) for the pairing, conjugate-linear in \(\phi''_{\vt,i}\), with the theta kernel for \((W_j,V'')\), summed over the row-fixing classes.  Its finite datum tests the rows of the choice matrix stacked over the level generator times the identity modulo \(\pi_M^2\).  It evaluates the residue character, with local factors \(\chi_{M,w}^{\,j}\vt_w\), on the determinant of the distinguished rows modulo the product of \((\pi_M)^2\) and the prime ideals at the places in \(Q_\vartheta\).  Here \(\vt_w\) is the local tame part.  In the last of three applications of Theorem~\ref{c3-thm:exchange}, the first two applications having produced a carrier form of signature \((2m,m)\), one obtains functions \(F_i\) on \(\mathrm U(W_j)(\mathbb A)\) independent of the twist.  There is a scalar \(c'_\vt\) per twist such that \(c'_\vt\mathsf S_{\vt,i}(g)=c''F_i(g)\) for all \(i,g\), and
 \[
   \lvert c'_\vt\rvert^2 = C/\Hc_j(\vt)\qquad\text{for every twist }\vt,
 \]
@@ -152,14 +152,14 @@ with one \(C\in\C\) and \(1/0:=0\) in this identity.  The three exchange factors
 \begin{equation}\label{eq:period-pairing}
   c'_\vt\,\langle\zeta, g_\vt^*u_{\vt,j}y\rangle = \sum_i c^\circ_i\int y\,F_i\,\Theta^\circ(\zeta_i),
 \end{equation}
-integrated over the adelic unitary group of \(W_j\) modulo its rational points.  Here \(c^\circ_i\ne0\) is independent of \(\vt\), and \(\Theta^\circ(\zeta_i)\) pairs the slice \((\zeta_{i,c})_c\) conjugate-linearly with the untwisted theta kernel for \((W_j,V^\circ)\) at principal level \(\pi_M^2\).  \emph{Status}: read from the code \cite[OneExchange, line 93, ThreeExchanges, lines 181, 284, 748 and GluingMaps, lines 293--319, 999--1048]{GL}.  The right side is independent of \(\vt\), so
+integrated over the adelic unitary group of \(W_j\) modulo its rational points.  Here \(c^\circ_i\ne0\) is independent of \(\vt\), and \(\Theta^\circ(\zeta_i)\) pairs the slice \((\zeta_{i,c})_c\) conjugate-linearly with the untwisted theta kernel for \((W_j,V^\circ)\) at principal level \(\pi_M^2\).  \emph{Status}: read from the code.  The right side is independent of \(\vt\), so
 \begin{equation}\label{eq:period-lift}
   c'_\vt\, g_\vt^*u_{\vt,j} = \per_j := c'_1\, g_1^*u_{1,j} .
 \end{equation}
-Third, we use as an input that \(\per_j\) is injective on \(H_g(W_j)\) \cite[GluingMaps, \tl{New.Rows.periodLift\_injective}]{GL}.  For a proof see Chapter~\ref{l6-chap}.  For stable-range nonvanishing compare \cite{Li92}.
+Third, we use as an input that \(\per_j\) is injective on \(H_g(W_j)\).  For a proof see Chapter~\ref{l6-chap}.  For stable-range nonvanishing compare \cite{Li92}.
 
 \begin{problem}\label{pr:nonzero}
-If \eqref{eq:period-lift} holds for every twist, \(\per_j\) is injective and \(\dim H_g(W_j)=d_T>0\) (Corollary~\ref{c2-cor:equal}; positivity by \cite[SpanningTheorem, line 307]{GL}), then \(c'_\vt\ne0\) for every twist.
+If \eqref{eq:period-lift} holds for every twist, \(\per_j\) is injective and \(\dim H_g(W_j)=d_T>0\) (Corollary~\ref{c2-cor:equal}), then \(c'_\vt\ne0\) for every twist.
 \end{problem}
 
 \begin{problem}\label{pr:ratio}
@@ -186,12 +186,12 @@ Let \(q\) be a prime power, \(X\in\C\), \(F\) a bounded function on a group \(G\
 In Problem~\ref{pr:small-roots} with \(q=2\), \(n=2\) and \(\lvert X\rvert=1/8\), \(\sum_U\lvert a_U\rvert=45/32\), and \(\sup\lvert F\rvert\le\frac{13}{32}\sup\lvert F\rvert\).
 \end{problem}
 
-Fix a false lift \(\phif\) at a split place \(w\) with \(w,\bar w\notin\Mch\cup Q_\vt\) (Definition~\ref{l1-def:false}).  Its normalized descent to \(W_j\) vanishes, and every product of hyperplane sums with a nonzero indexing row over the chosen-place group \(\prod_{v\in\Mch}\mathrm{GL}_r(k_v)\) kills it (Section~\ref{ob-sec:chosen}).  Write \(\chi_W=\upsilon^{r_-}\) for the character of the norm-one ideles attached to \(W_j\), where \(r_-\) is the number of negative signs of \(W_j\) \cite[AuxiliaryPair, line 332]{GL}.  The step adding a hyperbolic plane uses the following input \cite[HyperbolicPlaneStep, lines 64, 385 and 437]{GL}.  Write \(W'=W_j\oplus\mathbb H^a\), \(n=\operatorname{rk}W'\), \(k'=\operatorname{rk}V_j-n\), \(q=\#k_w\), and let \(F\) be the new descent of a conjugate matrix coefficient of \(\phif\) with character \(\chi=\chi_W\upsilon^a\).  Vanishing at the preceding step makes \(F\) bounded.  Write \(c_w\) for the test value in Definition~\ref{l1-def:false} and \(\nu_{\bar w}(\beta,d')\) for the Frobenius value of a character \(\beta\) in rank \(d'\) (Definition~\ref{dp-def:false-lift}).  After cancelling the nonzero scalar factor in the Hecke transfer, the equation for \(F\) is
+Fix a false lift \(\phif\) at a split place \(w\) with \(w,\bar w\notin\Mch\cup Q_\vt\) (Definition~\ref{l1-def:false}).  Its normalized descent to \(W_j\) vanishes, and every product of hyperplane sums with a nonzero indexing row over the chosen-place group \(\prod_{v\in\Mch}\mathrm{GL}_r(k_v)\) kills it (Section~\ref{ob-sec:chosen}).  Write \(\chi_W=\upsilon^{r_-}\) for the character of the norm-one ideles attached to \(W_j\), where \(r_-\) is the number of negative signs of \(W_j\).  The step adding a hyperbolic plane uses the following input.  Write \(W'=W_j\oplus\mathbb H^a\), \(n=\operatorname{rk}W'\), \(k'=\operatorname{rk}V_j-n\), \(q=\#k_w\), and let \(F\) be the new descent of a conjugate matrix coefficient of \(\phif\) with character \(\chi=\chi_W\upsilon^a\).  Vanishing at the preceding step makes \(F\) bounded.  Write \(c_w\) for the test value in Definition~\ref{l1-def:false} and \(\nu_{\bar w}(\beta,d')\) for the Frobenius value of a character \(\beta\) in rank \(d'\) (Definition~\ref{dp-def:false-lift}).  After cancelling the nonzero scalar factor in the Hecke transfer, the equation for \(F\) is
 \[
   \sum_{U\le k_w^n}(-X)^{\dim U}q^{\binom{\dim U}{2}}F(gg_U)=0,
   \qquad X=q^{k'}\frac{\nu_{\bar w}(\chi,n)}{\nu_{\bar w}(1,n+k')}c_w ,
 \]
-where \(g_U\) is the adelic element given at \(w\) by the subspace coset representative in the Hecke polynomial.  The tower rank condition below gives \(q^{n+1}|X|\le1\), so Problem~\ref{pr:small-roots} applies.  If \(2\operatorname{rk}W_j+2n_{\mathbb H}+3<\operatorname{rk}V_j\), the theta descents to \(W_j\oplus\mathbb H^{n_{\mathbb H}}\) of every conjugate matrix coefficient of \(\phif\) vanish for the character \(\chi_W\upsilon^{n_{\mathbb H}}\) and every Schwartz datum vacuum off the level and its conjugate.  Taking \(n_{\mathbb H}=\operatorname{rk}V''\) gives \(\Theta^\circ((g_\vt^*\phif)_i)(g)=0\) for all choices \(i\) and adelic \(g\).  \emph{Status}: read from the code \cite[HyperbolicPlaneStep, lines 64, 437 and GluingMaps, lines 912--958]{GL}.  For theta towers compare \cite[Ch.~I, \S\S1--2]{Ra84}.
+where \(g_U\) is the adelic element given at \(w\) by the subspace coset representative in the Hecke polynomial.  The tower rank condition below gives \(q^{n+1}|X|\le1\), so Problem~\ref{pr:small-roots} applies.  If \(2\operatorname{rk}W_j+2n_{\mathbb H}+3<\operatorname{rk}V_j\), the theta descents to \(W_j\oplus\mathbb H^{n_{\mathbb H}}\) of every conjugate matrix coefficient of \(\phif\) vanish for the character \(\chi_W\upsilon^{n_{\mathbb H}}\) and every Schwartz datum vacuum off the level and its conjugate.  Taking \(n_{\mathbb H}=\operatorname{rk}V''\) gives \(\Theta^\circ((g_\vt^*\phif)_i)(g)=0\) for all choices \(i\) and adelic \(g\).  \emph{Status}: read from the code.  For theta towers compare \cite[Ch.~I, \S\S1--2]{Ra84}.
 
 \begin{problem}\label{pr:tower-rank}
 For \(n_{\mathbb H}=r+9m+1\) the rank condition becomes \(18m+5<2r\), which holds since \(m\asymp\sqrt x\) and \(r\asymp x^5\) (Problem~\ref{da-pr:m-big}).
@@ -213,13 +213,13 @@ A frame expresses \(g_\vt g_\vt^*\) as a sum of operators of rank at most one.
 Let \(h>0\) be an integer, \(F\) an integer matrix with \(d\) independent columns (indexed by a basis of a Weyl module) and rows indexed by tensors \(T\), \(G := F^tF\), and let an integer matrix \(H\) satisfy \(GH = hI\).  Then \(\eta_T := HF^te_T\in\Z^d\) satisfies \(G\eta_T = hF^te_T\), the \(\eta_T\) form a tight frame for \((G,h)\), and \(\eta_T^*G\eta_T\le h^2\).
 \end{problem}
 
-For the Weyl modules of the proof, \(G\) is the integral Gram matrix and \(H\) the matrix of Fock pairings of the basis polynomials.  The identity \(GH=hI\) and the integral frame are read from the code \cite[GramMatrix, lines 101, 447]{GL}.
+For the Weyl modules of the proof, \(G\) is the integral Gram matrix and \(H\) the matrix of Fock pairings of the basis polynomials.  The identity \(GH=hI\) and the integral frame are read from the code.
 
 \begin{problem}\label{pr:sym-frame}
 For \(\Sym^a(\C^n)\) with \(n\ge2\), let \(H\) be the matrix of Fock pairings of the monomials \(z^\alpha\), which are orthogonal with squared norm \(\alpha!\) (Problem~\ref{sd-pr:fock}), and take the basis \(m_\alpha\), \(\lvert\alpha\rvert = a\), with \(m_\alpha\) the sum of the distinct tensors \(e_{w_1}\otimes\dots\otimes e_{w_a}\) of content \(\alpha\) (so \(m_\alpha = (a!/\alpha!)e^\alpha\) in the notation of Chapter~\ref{dt-chap}), and \(F\) the inclusion into tensors.  Then \(G = \operatorname{diag}(a!/\alpha!)\), \(H = \operatorname{diag}(\alpha!)\) and \(h = a!\).  For \(\Sym^2\C^2\) (basis \(11,12,22\)): \(G = \operatorname{diag}(1,2,1)\), \(h = 2\), the frame is \(2e_{11}, e_{12}, e_{12}, 2e_{22}\), with squared \(G\)-norms \(4,2,2,4\), and \(\sum_T\eta_T\eta_T^tG = 4I\).
 \end{problem}
 
-For each class \(c\) fix a rational unitary \(\delta_c\) of \(V^\circ\).  For the representation \(\rho\) on the Weyl module of the minus diagram \(\mu^-\), place \(\overline{\rho(\delta_c^{-1})\eta_T}\) in slot \((i,c)\) of the gluing tuple (Definition~\ref{def:glue}) and zero elsewhere.  The tuples \(f_a\), indexed by \(a=((i,c),T)\) with \(T\) a filling of \(\mu^-\) with strictly increasing columns, satisfy \(\sum_a\langle f_a,\zeta\rangle f_a=h^2\zeta\) for every tuple.  In each slot \(\rho(\delta_c)\overline{f_a(i,c)}\) is integral in the Weyl basis.  \emph{Status}: read from the code \cite[LiftVolumeHeight, line 350]{GL}.  The frame gives the rank-one expansion \tl{comparisonOp\_eq\_sum} \cite[LiftVolumeHeight, line 390]{GL}.
+For each class \(c\) fix a rational unitary \(\delta_c\) of \(V^\circ\).  For the representation \(\rho\) on the Weyl module of the minus diagram \(\mu^-\), place \(\overline{\rho(\delta_c^{-1})\eta_T}\) in slot \((i,c)\) of the gluing tuple (Definition~\ref{def:glue}) and zero elsewhere.  The tuples \(f_a\), indexed by \(a=((i,c),T)\) with \(T\) a filling of \(\mu^-\) with strictly increasing columns, satisfy \(\sum_a\langle f_a,\zeta\rangle f_a=h^2\zeta\) for every tuple.  In each slot \(\rho(\delta_c)\overline{f_a(i,c)}\) is integral in the Weyl basis.  \emph{Status}: read from the code.  The frame gives the following rank-one expansion.
 
 \begin{problem}\label{pr:rank-one-sum}
 Then \(\Upsilon_\vt\phi = \sum_a\Nc\,\langle g_\vt f_a,\phi\rangle\, g_\vt f_a\).
@@ -232,7 +232,7 @@ Let \(\ell\) be a prime, \(\C_\ell\) the completion of an algebraic closure of \
 For target forms, integrality at \(\eta\) means that the Weyl gauge is at most \(1\) at every finite adelic argument (Definition~\ref{ob-def:gauge}).  A tuple \(\zeta\) is integral at \(\eta\) if, in every slot
 \((i,c)\), the Weyl gauge of \(\overline{\zeta_{i,c}}\) at the chosen
 representative of \(c\), taken at \(\eta\circ\mathrm{conj}\), is at
-most \(1\) \cite[GluingMaps, line 82]{GL}.  For \(\ell\nmid\Nm Q_\vt\) one can choose the \(\delta_c\) to make the frame integral at every \(\eta\) above \(\ell\).  Gluing preserves integrality there and every target stabilizer order divides \(\Nc\) (compare Problem~\ref{l3-pr:class-sum}), giving the hypotheses above.  \emph{Status}: read from the code \cite[LiftVolumeHeight, lines 407--433, GluingMaps, line 552, LiftChains, line 548 and PAdicGauge, line 750]{GL}.
+most \(1\).  For \(\ell\nmid\Nm Q_\vt\) one can choose the \(\delta_c\) to make the frame integral at every \(\eta\) above \(\ell\).  Gluing preserves integrality there and every target stabilizer order divides \(\Nc\) (compare Problem~\ref{l3-pr:class-sum}), giving the hypotheses above.  \emph{Status}: read from the code.
 
 Liu uses the adjoint on class coordinates for the size estimate
 \cite[The norm at the trivial twist]{Liu}.  Write \(C_S,C_T\) for
@@ -245,9 +245,9 @@ for target forms.
 
 Write \(\lambda := fmb\log^2 b\).  The gluing estimate gives
 \(N_\sigma(g_1\zeta) \le e^{2\lambda}N_\sigma(\zeta)\) for every tuple
-\(\zeta\) and every \(\sigma\) \cite[GluingMaps, line 755]{GL}.
+\(\zeta\) and every \(\sigma\).
 The bounds for \(\Nc\) and \(h\) give \(\log(\Nc h^2)\ll x^{999}\)
-(Problem~\ref{ob-pr:group-order} and \cite[GluingMaps, line 599]{GL}).
+(Problem~\ref{ob-pr:group-order}, with the hook bound from the proof).
 Since \(\lambda\ge b\ge x^{10^6}\), we have \(\Nc h^2\le e^\lambda\).
 
 \begin{problem}\label{pr:clause5}
@@ -268,6 +268,10 @@ Chapter~\ref{l3-chap} treats the factors of the inverse ratio
 
 \begin{leanremark}
 \raggedright In \cite{GL}, \tl{LiftVolumeHeight.lean}, Theorem~\ref{thm:operator} is \tl{New.Data.isComparisonOperator\_comparisonOp}.  In \tl{GluingMaps.lean}, Definition~\ref{def:glue} gives \tl{New.Rows.glue}, and the period integral is \tl{twistFactor\_mul\_inner\_adjoint\_glue}.  At the bottom of the tower, \tl{normalizedDescent\_eq\_zero\_of\_mem\_orthogonal} gives vanishing of the normalized descent, \tl{hyperplaneSum\_apply\_eq\_zero} gives annihilation by the hyperplane sums, and \tl{tamePart\_twistPlace\_ne\_one} gives nontriviality of the tame part at each twist place.  The proof of \tl{descentsVanish\_hyperbolicSum} obtains vanishing for all the prescribed Schwartz data at the highest vector by \tl{lift\_polyVector\_blockDatum\_eq\_zero} and \tl{descentsVanish\_of\_hyperplaneSumsAnnihilate}.
+
+The use of the operator in the cost bound is in \tl{LiftVolumeHeight.lean}, line 729.  For the gluing congruence and group order, see \tl{ExchangeData.lean}, line 80, \tl{GluedLattices.lean}, lines 490--535, and \tl{GluingMaps.lean}, line 999.  The spaces of Definition~\ref{def:glue} use \tl{ExchangeData.lean}, lines 169--193, 294, 444--449, and \tl{GluingMaps.lean}, lines 58--88.  For the theta factor in that definition see \tl{TestedForms.lean}, line 138, \tl{GluedLattices.lean}, line 550, \tl{GluedForms.lean}, line 450, \tl{LineCoordinates.lean}, line 331, and \tl{GluingMaps.lean}, lines 190--199, 211--247, 350--354.  The finite period datum uses \tl{LevelAndTwists.lean}, line 336, \tl{GluedLattices.lean}, lines 272--278, 422--425, and \tl{GluingMaps.lean}, lines 249--255.  The exchanges and~\eqref{eq:period-pairing} use \tl{OneExchange.lean}, line 93, \tl{ThreeExchanges.lean}, lines 181, 284, 748, and \tl{GluingMaps.lean}, lines 293--319, 999--1048.  Injectivity is \tl{New.Rows.periodLift\_injective} in \tl{GluingMaps.lean}.  Positivity of \(d_T\) is in \tl{SpanningTheorem.lean}, line 307.
+
+For \(\chi_W\) see \tl{AuxiliaryPair.lean}, line 332.  The tower step and the descent vanishing use \tl{HyperbolicPlaneStep.lean}, lines 64, 385, 437, and \tl{GluingMaps.lean}, lines 912--958.  The Gram identity and integral frame use \tl{GramMatrix.lean}, lines 101, 447.  For the tuple frame and the rank-one expansion \tl{comparisonOp\_eq\_sum}, see \tl{LiftVolumeHeight.lean}, lines 350, 390.  The finite integrality calculation uses \tl{GluingMaps.lean}, lines 82, 552, \tl{LiftVolumeHeight.lean}, lines 407--433, \tl{LiftChains.lean}, line 548, and \tl{PAdicGauge.lean}, line 750.  The archimedean gluing estimate and the hook bound are in \tl{GluingMaps.lean}, lines 755 and 599, respectively.
 \end{leanremark}
 
 \section*{Hints}

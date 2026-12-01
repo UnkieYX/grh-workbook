@@ -10,6 +10,10 @@ Proved here in general are the deductions: the theorem from A, B and C; Theorem 
 
 ## What changed
 
+### 1 December 2026. Part IX card-fix audit
+
+The trace comparison uses the undoubled parameter gap, the Kummer inputs use positive precision, and the Ribet cocycle description uses the modules of its sheet. Theorem C states the small-ratio bounds where they enter, the rank-one test value identifies its Frobenius factor, and the small-twists argument states both polynomial evaluation rules. The sheets place mathematical inputs at their point of use and collect the SageMath computation in a numerical checks subsection.
+
 ### 1 December 2026. Theorem C
 
 The scale exercise gives \(m^2tx_1+x_1^2=o(b)\) and \(b=o(fa\log^4 b)\).  The determinant comparison retains the actual number of completing forms and gives the explicit lower bound used in the main inequality.
