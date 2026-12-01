@@ -4,6 +4,7 @@
 \usepackage{xr-hyper}
 \usepackage[hidelinks]{hyperref}
 \externaldocument[sm-]{20261125T000000--slope-method__workbook}
+\externaldocument[gf-]{20261125T005000--galois-fourier-and-averaging__workbook}
 \externaldocument[st-]{20261124T214500--supersingular-theta-divisibility__workbook}
 \externaldocument[ip-]{20261124T214600--the-isotropic-plane__workbook}
 \externaldocument[ch-]{20261125T003000--the-chain-and-the-square-root__workbook}
@@ -52,7 +53,7 @@
 \paragraph{Prerequisites.}
 Formal power series over a commutative ring.  Finite extensions of \(\Q_p\), their valuations, and lattices over their rings of integers; the length of a module of finite length.  Gaussian binomial coefficients \(\qbinom{n}{l}{Q}\) \cite[Ch.~I, \S2, Example~3]{Mac}.  From Chapter~\ref{sm-chap}, \emph{Size against divisibility}: that a sublattice of small colength has small index, so that a gain on it is charged its colength.  From Chapter~\ref{ch-chap}, \emph{The chain and the square root}: Section~\ref{ch-sec:chain}.  From Chapter~\ref{hn-chap}, \emph{Hecke nondegeneracy on the tree}: the loss, defined in Section~\ref{hn-sec:tree}.  From Chapter~\ref{ho-chap}, \emph{Hecke operators and theta lifts}: Section~\ref{ho-sec:split}, in particular Problem~\ref{ho-pr:split-chain}.  Section~\ref{sec:proof} says where the proof uses this transfer; the step in the generality of the proof is Theorem~\ref{d3-thm:full-mark} of Chapter~\ref{d3-chap}, and the rest of the chapter does not use it.
 
-Problem~\ref{ch-pr:subadd} adds the divisibility exponents that hold on the whole lattice at each step of the chain.  In the proof, Theorem~\ref{d3-thm:full-mark} bounds the gauge of the restricted chain on the image of the integral source forms under a power of a product of Hecke operators.  The local model in Chapter~\ref{hn-chap} measures the colength of the values of a Hecke operator at a single lattice.  How does a gain on a sublattice at the start of a chain become a gain of the composite?  In the model of Problem~\ref{ho-pr:split-chain}, moving the source operator through the chain introduces signed complete symmetric functions.  Their valuations enter the bound in Section~\ref{sec:gain}.  The model below uses one Hecke operator.  Theorem~\ref{d3-thm:full-mark} uses a product indexed by a full mark above~\(p\).
+Problem~\ref{ch-pr:subadd} adds the divisibility exponents that hold on the whole lattice at each step of the chain.  The local model in Chapter~\ref{hn-chap} measures the colength of the values of a Hecke operator at a single lattice.  How does a gain on a sublattice at the start of a chain become a gain of the composite?  In the model of Problem~\ref{ho-pr:split-chain}, moving the source operator through the chain introduces signed complete symmetric functions.  Their valuations enter the bound in Section~\ref{sec:gain}.  The model below uses one Hecke operator.  At certain inert primes \(p\), collisions in the divisibility count can cost more than the allowed loss, so the proof selects one prime from each relevant conjugate pair above \(p\) (a full mark) and uses the product of the split Hecke operators there to remove the collisions.
 
 \section{Elementary and complete symmetric functions}\label{sec:sym}
 
@@ -154,11 +155,13 @@ For \(1 \le j \le m\),
 \(\displaystyle \Kc_j\, \Ec^{(0)}_r = \sum_{l=0}^r (-1)^l h_l(Z_j)\, \Ec^{(j)}_{r-l}\, \Kc_j\).
 \end{theorem}
 
-At a split place with residue field of order \(q^2\), let \(T^{(j)}_i\) be the lattice Hecke operators in rank \(N_j\), with \(1\le r\le N_0\le \dots\le N_m\).  Set \(\Ec^{(j)}_i=q^{-i(N_j-i)}T^{(j)}_i\) and \(E_j(X)=\sum_{i=0}^r\Ec^{(j)}_iX^i\).  The integral Hecke polynomial through degree \(r\) is \(E_j(-q^{N_j-1}X)\).  For \(N_{j+1}-N_j=t+1\), a split transfer with argument \(q^{t+1}X\) and scalar factor \(\prod_{l=0}^t(1-\beta q^{N_j+2l}X)\) takes the form~\eqref{eq:R} with block~\eqref{eq:block}.
+At a split place with residue field of order \(q^2\), let \(T^{(j)}_i\) be the lattice Hecke operators in rank \(N_j\), with \(1\le r\le N_0\le \dots\le N_m\).  Set \(\Ec^{(j)}_i=q^{-i(N_j-i)}T^{(j)}_i\) and \(E_j(X)=\sum_{i=0}^r\Ec^{(j)}_iX^i\).  The lattice Hecke polynomial of Section~\ref{ho-sec:split} through degree \(r\) is \(\widetilde E_j(X) = \sum_{i=0}^r q^{i(i-1)}(-X)^i T_i^{(j)} = E_j(-q^{N_j-1}X)\).
+
+For \(N_{j+1}-N_j=t+1\), consider the split transfer with source argument \(q^{t+1}X\) and scalar factor \(\prod_{l=0}^t(1-\beta q^{N_j+2l}X)\).  With \(U=-q^{N_{j+1}-1}X\) the target and source polynomials become \(E_{j+1}(U)\) and \(E_j(U)\), and each scalar factor becomes \(1+\beta q^{2l-t}U\).  This gives~\eqref{eq:R} with block~\eqref{eq:block}.
 
 \section{A gain on a sublattice}\label{sec:gain}
 
-For each \(j\) let \(\Int_j \subset F_j\) be an \(\Oc\)-lattice of full rank.  For \(w \in F_j\) let \(\ord(w)\) be the least valuation of a coordinate of \(w\) in a basis of \(\Int_j\), with \(\ord(0) = \infty\); we use \(v(0) = +\infty\) and \(\min\varnothing = +\infty\).  For a linear map \(\phi \colon F_i \to F_j\) let \(\gain(\phi)\) be the least value of \(\ord(\phi y)\) over the members \(y\) of a basis of \(\Int_i\).  For \(k = \Q_p\) and \(\phi \ne 0\), \(\gain(\phi)\) is the largest integer \(n\) with \(\phi(\Int_i) \subseteq p^n \Int_j\); so \(\gain(\phi) \log p\) plays at \(p\) the role of the divisibility \(-h_{\mathrm{fin}}\) of Section~\ref{ch-sec:chain}.
+For each \(j\) let \(\Int_j \subset F_j\) be an \(\Oc\)-lattice of full rank.  For \(w \in F_j\) let \(\ord(w)\) be the least valuation of a coordinate of \(w\) in a basis of \(\Int_j\), with \(\ord(0) = \infty\); we use \(v(0) = +\infty\) and \(\min\varnothing = +\infty\).  For a linear map \(\phi \colon F_i \to F_j\) let \(\gain(\phi)\) be the least value of \(\ord(\phi y)\) over the members \(y\) of a basis of \(\Int_i\).  For \(k = \Q_p\) and \(\phi \ne 0\), \(\gain(\phi)\) is the largest integer \(n\) with \(\phi(\Int_i) \subseteq p^n \Int_j\).  It plays the role of the exponent \(e_j\) in Problem~\ref{ch-pr:subadd}, whose contribution on the logarithmic scale is \(e_j \log p\).
 
 \begin{problem}\label{pr:gain}
 \(\ord\) and \(\gain\) do not depend on the bases.  \(\ord(\phi w) \ge \ord(w) + \gain(\phi)\), \(\gain(\phi\psi) \ge \gain(\phi) + \gain(\psi)\), \(\gain(\phi + \psi) \ge \min(\gain(\phi), \gain(\psi))\), and \(\gain(c\phi) = v(c) + \gain(\phi)\) for \(c \in k^\times\).
@@ -233,7 +236,7 @@ Theorem~\ref{thm:chain-gain} uses the gains \(\gamma_j(i)\), the scaling valuati
 
 \section{The step in the proof}\label{sec:proof}
 
-At an exceptional prime \(p < x_1\), Theorem~\ref{d3-thm:full-mark} uses one copy of the product of the Hecke operators of a full mark in the datum of each lift, as in the choice \(S=\{1,\ldots,m\}\) of Problem~\ref{pr:induction}.  The bound is used in Section~\ref{c35-sec:exceptional}.
+Let \(x_1\) be the larger prime-sum cutoff of Section~\ref{gf-sec:thick}.  At an inert prime \(p < x_1\) that needs a full mark, Theorem~\ref{d3-thm:full-mark} uses one copy of the product of its Hecke operators in the datum of each lift, as in the choice \(S=\{1,\ldots,m\}\) of Problem~\ref{pr:induction}.  The bound is used in Section~\ref{c35-sec:exceptional}.
 
 \section*{Hints}
 

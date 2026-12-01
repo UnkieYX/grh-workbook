@@ -10,6 +10,10 @@ Proved here in general are the deductions: the theorem from A, B and C; Theorem 
 
 ## What changed
 
+### 1 December 2026. Hecke transfer and chain divisibility
+
+*Hecke operators and theta lifts* makes the neighbour counts and the rescaling between lifts explicit. *Divisibility along the chain* gives the change of variable for the split normalization and explains why the divisibility argument uses a full mark.
+
 ### 1 December 2026. Four new chapters
 
 Four chapters turn statements that were taken from the Lean code into exercises: *Lattices of small discriminant: Siegel's lemma and a height zeta function* (Part VII, after the remaining terms), *An average on polynomials in a matrix* (Part VIII, after Pieri's inequalities), *Products span: peaks, isolation and the circle mean* (Part IX, after the comparison operator) and *The operator at one auxiliary place* (Part IX, after the auxiliary primes). Each was audited against the Lean proof. The neighbouring chapters point to them. Later chapters are renumbered; labels, tags and file names are unchanged.
