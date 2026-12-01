@@ -10,6 +10,10 @@ Proved here in general are the deductions: the theorem from A, B and C; Theorem 
 
 ## What changed
 
+### 2 December 2026. Hankel determinants of the lemniscatic sine
+
+A side sheet proves the upper bound \(c_\chi\le\log(4\pi/\varpi^2)\) proposed in *One CM determinant*.  It compares a Gaussian-factorial denominator with the growth of two entire functions at a sequence of nonzero Hankel determinants.
+
 ### 1 December 2026. Valuations of the single theta function
 
 *The invariant derivation at a supersingular prime* gives the exact valuation of every derivative of order divisible by four at \(p=3\), and of the derivatives of order divisible by \(p+1\) at each inert prime.  The same congruence covers any residue class whose initial Taylor coefficient is a unit.
