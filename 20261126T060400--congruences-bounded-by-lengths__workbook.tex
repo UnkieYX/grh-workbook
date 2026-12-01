@@ -86,7 +86,7 @@ Let \(\Oc\) be a commutative ring, \(G\) a group, and \(U_1, \dots, U_n \colon G
 Let \(\rho \colon G \to \GL_s(\Oc)\) be a homomorphism (a \emph{block}) and \(\mathsf B\) an \(\Oc\)-module.  A \emph{Ribet cocycle} for \(\rho\) with values in \(\mathsf B^s\) is a map \(z \colon G \to \mathsf B^s\) with \(z(gh) = z(g) + \rho(g)z(h)\) for all \(g, h\), that obeys the relations among the \(U(g) - 1\): for every finitely supported \(\theta \colon G \to \Oc\) with \(\sum_g \theta(g)(U(g) - 1) = 0\), also \(\sum_g \theta(g) z(g) = 0\).  Call \(z\) \emph{normalized at} \(g_* \in G\) if \(z(g_*) = 0\).
 \end{definition}
 
-As in Problem~\ref{pc-pr:graph-map}, a Ribet cocycle is an equivariant \(\Oc\)-linear map \(\Lc\to\mathsf B^s\), sending \(U(g)-1\) to \(z(g)\).
+As in Problem~\ref{pc-pr:graph-map}, a Ribet cocycle is an equivariant \(\Oc\)-linear map \(\Lc\to\mathsf B^s\), sending \(U(g)-1\) to \(z(g)\).  Here \(G\) acts on \(\Lc\) by left multiplication by \(U(g)\) and on \(\mathsf B^s\) by \(\rho(g)\).
 
 \begin{problem}\label{pr:normalize}
 Suppose \(\rho(g_*) = y \cdot 1\) with \(y - 1 \in \Oc^\times\).  Then a coboundary \(g \mapsto \rho(g)m - m\) that vanishes at \(g_*\) is \(0\), and every Ribet cocycle for \(\rho\) differs by exactly one coboundary from a Ribet cocycle normalized at \(g_*\).
@@ -251,7 +251,7 @@ In the Lean proof \cite{GL} (names relative to \texttt{New.Selmer}), Theorem~\re
 \begin{description}
 \item[\ref{pr:normalize}] Evaluate the coboundary at \(g_*\).  For existence, check that the coboundary of \((y - 1)^{-1}z(g_*)\) obeys the relations: multiply a relation on the right by \(U(g_*)\).
 \item[\ref{pr:model-lattice}] Hermite normal form over \(\Z\) of the \(8\)-component vectors.
-\item[\ref{pr:model-cocycles}] For \(U_1\) alone, \(U_1\) is trivial on the \(3\)-cycles.
+\item[\ref{pr:model-cocycles}] Use equivariance to identify which linear forms on the quotients of Problem~\ref{pr:model-lattice} give cocycles.  For \(U_1\) alone, \(U_1\) is trivial on the \(3\)-cycles.
 \end{description}
 
 \subsection*{\S\ref{sec:fitting}}

@@ -8,6 +8,9 @@
 \externaldocument[gf-]{20261125T005000--galois-fourier-and-averaging__workbook}
 \externaldocument[sp-]{20261125T005500--columns-from-a-sphere__workbook}
 \externaldocument[cs-]{20261125T003000--the-chain-and-the-square-root__workbook}
+\externaldocument[sz-]{20261126T050300--the-size-of-the-composite-lift__workbook}
+\externaldocument[mo-]{20261126T051900--unfolding-twice-gram-operators-as-sums-over-rational-points__workbook}
+\externaldocument[bp-]{20261126T020210--bessel-poincare-series-and-their-gram-operators__workbook}
 
 % Chapter number; \ref{chap} gives it.
 \newcounter{chap}
@@ -81,7 +84,7 @@ How many infinite places lie over each class modulo \(q_0\)?  For integers \(s\g
   l_0(s):=3^{\lfloor\log_3 s\rfloor+4},\qquad T(s):=3l_0(s)2^s,\qquad
   q_1:=q_0T(s),\qquad q_2:=(q_0d)^{s+6},
 \]
-with \(\lfloor\log_3 0\rfloor:=0\).  Thus \(q_0,q_1\) have the same prime divisors and \(d\nmid q_1\).  Write \(E=E_s:=K(\zeta_{q_1})\), where \(\zeta_{q_1}\) is a primitive \(q_1\)-th root of unity.  In particular \(5040\mid q_1\), so \(E\) contains a primitive \(5040\)-th root of unity.
+with \(\lfloor\log_3 0\rfloor:=0\).  Thus \(q_0,q_1\) have the same prime divisors and \(d\nmid q_1\).  Write \(E=E_s:=K(\zeta_{q_1})\), where \(\zeta_{q_1}\) is a primitive \(q_1\)-th root of unity.  Since \(5040\mid q_1\), the power \(\zeta_{q_1}^{q_1/5040}\) supplies the primitive \(5040\)-th root needed for the Weil data of Definition~\ref{bp-def:filling}.
 
 Denote by \(\Phi\) the infinite places of \(E\) and write \(f:=\#\Phi\).  Fix an embedding \(E\hookrightarrow\C\) over \(K\).  Composition with this embedding and the action on \(\zeta_{q_1}\) identify \(\Phi\) with \(\mathrm{Gal}(E/K)\simeq(\Z/q_1\Z)^\times\) (Problems~\ref{gf-pr:cm-type} and~\ref{gf-pr:galois}).  For \((k,q_1)=1\) write \([k]\) for the place of class \(k\bmod q_1\).  For \(n\ge1\) prime to \(q_1\) the partner of \(\tau\in\Phi\) is \([-n]\tau\) (Problem~\ref{gf-pr:frobenius-partner}).  For \(q'\mid q_1\) denote reduction modulo \(q'\) by \(\mathrm{cl}_{q'}\) and write \(\Phi_a:=\mathrm{cl}_{q_0}^{-1}(1)\).
 
@@ -93,7 +96,7 @@ Denote by \(\Phi\) the infinite places of \(E\) and write \(f:=\#\Phi\).  Fix an
 \([E:K]=f=\varphi(q_0)T(s)\), and every fibre of \(\mathrm{cl}_{q_0}\) has \(T(s)\) places.
 \end{problem}
 
-Write \(\rd_E:=\lvert\operatorname{disc}E\rvert^{1/[E:\Q]}\).  We use \(K\subset\Q(\zeta_d)\) and \(\rd_{\Q(\zeta_n)}=n\prod_{p\mid n}p^{-1/(p-1)}\) \cite[Ex.~2.1 and Prop.~2.7]{Wa}.
+Write \(\rd_E:=\lvert\operatorname{disc}E\rvert^{1/[E:\Q]}\).  We use \(K\subset\Q(\zeta_d)\) and \(\rd_{\Q(\zeta_n)}=n\prod_{p\mid n}p^{-1/(p-1)}\) \cite[Ex.~2.1 and Prop.~2.7]{Wa}.  If \(F\subseteq F'\) are number fields, then \(\rd_F\le\rd_{F'}\) by the discriminant formula in a tower \cite[Ch.~III, \S2]{Ne}.
 
 \begin{problem}\label{pr:rd}
 \(q_1d\mid q_2\) and \(E\subset\Q(\zeta_{q_1d})\), so \(\rd_E\le q_1d\) and every prime \(p\equiv1\pmod{q_1d}\) splits completely in \(E\).
@@ -163,7 +166,7 @@ How much of the size of a derivative remains after its finite divisibility is ta
       \lambda_1(n)\Bigl(\frac yn-\kappa([-n]\sigma)\Bigr)_+,
   \qquad s_\infty(j):=\log j!+j\log\frac M\Omega.
 \]
-The coprimality condition loses no terms of positive weight (Problem~\ref{gf-pr:coef}).  The \emph{direction amount}, the \emph{main amount} and the \emph{unit of error} are
+The coprimality condition loses no terms of positive weight (Problem~\ref{gf-pr:coef}).  The quantity \(s_\infty(j)\) measures the size of a derivative of order \(j\), and \(\sfin(\kappa(\sigma),\sigma)\) measures its guaranteed divisibility at order \(\kappa(\sigma)\).  The \emph{direction amount}, the \emph{main amount} and the \emph{unit of error} are
 \[
   \hdir:=\sum_{\tau\in\Phi}\bigl(s_\infty(\kappa(\tau))-\sfin(\kappa(\tau),\tau)\bigr),
   \qquad \hmain:=mk\hdir,\qquad U:=faL^3 .
@@ -188,7 +191,7 @@ for the \emph{main prime sum} and the \emph{total remainder}.  For the prime-sum
 \end{problem}
 
 \begin{problem}\label{pr:sfin}
-For \(0\le y\le a\), \(0\le\sfin(y,\sigma)\ll y\log x_1\), with support on \(n<x_1\).
+Assume \(x\le x_1\), as holds eventually by Problem~\ref{pr:chain}.  For \(0\le y\le a\), \(0\le\sfin(y,\sigma)\ll y\log x_1\), with support on \(n<x_1\).
 \end{problem}
 
 \begin{problem}\label{pr:omega}
@@ -206,7 +209,7 @@ For each integer \(n \ge 1\), write \(\log(n!) = (n+\tfrac12)\log n - n + \tfrac
 \end{problem}
 
 \begin{problem}\label{pr:hdir}
-\(\displaystyle\hdir\asymp L\sum_{\tau\in\Phi}\kappa(\tau)\), with \(\hdir\ge b\,\#\Phi_a\).
+For every \(\tau\in\Phi\), \(s_\infty(\kappa(\tau))-\sfin(\kappa(\tau),\tau)\asymp L\kappa(\tau)\), with comparison constants independent of \(\tau\).  Hence \(\displaystyle\hdir\asymp L\sum_{\tau\in\Phi}\kappa(\tau)\), with \(\hdir\ge b\,\#\Phi_a\).
 \end{problem}
 
 \begin{problem}\label{pr:main}
@@ -214,7 +217,7 @@ For each integer \(n \ge 1\), write \(\log(n!) = (n+\tfrac12)\log n - n + \tfrac
 \end{problem}
 
 \begin{problem}\label{pr:smain}
-\(\displaystyle\smain/a=\log x_1-\frac{\#\Phi_b}{f}\log(x_1/x)+c_1\asymp\log x_1\).
+\(\displaystyle\smain/a=\log x_1-\frac{\#\Phi_b}{f}\log(x_1/x)+c_1\asymp\log x_1\).  Moreover, \(1/(\varphi(q_0)L)\le\#\Phi_b/f\le1/\varphi(q_0)\).
 \end{problem}
 
 \section{The level primes}\label{sec:level}
@@ -235,8 +238,10 @@ Every prime \(p\equiv1\pmod4\) is \(\pi\bar\pi\) for some \(\pi\in\Z[i]\subset\O
 If \(\log(xq_1d)\le L\), items (1)--(5) of Definition~\ref{def:data} give \(6mL\le L_-\le25mL\).
 \end{problem}
 
+The lower endpoint of the window for \(\log N\) bounds the saving \(a\log N\) from below in Problem~\ref{sz-pr:level-pays}.  For each datum with an admissible filling, both endpoints enter the bounds \(b^{11kf}\le\mathcal D_{\mathrm{main}}/\mathcal D_{\mathrm{id}}\le(M/b^6)^{kf}\) for the ratio of the main to the identity second moment (Definition~\ref{mo-def:two-sizes}).
+
 \begin{problem}\label{pr:MN}
-\(\log N\asymp mL\) and \(M<N\).
+Along an admissible family with \(x\ggg1\), \(\log N\asymp mL\) and \(M<N\).
 \end{problem}
 
 \section{Existence}\label{sec:existence}
@@ -247,7 +252,7 @@ Can all the choices be made at a prescribed first scale?  For the construction f
 \(\sqrt x\le m<2\sqrt x\), \(x^5\le r<3x^5\) and \(s\le32\log x\).
 \end{problem}
 
-Write \(W:=x^{\varepsilon/6}\) and choose \(x_1:=\lfloor e^W\rfloor\) and \(b\) the least multiple of \(q_1x_1\) exceeding \(e^{W^6}\).  As above, write \(L:=\log b\).
+The least multiple of an integer \(n\ge1\) exceeding a real \(u\ge0\) is at most \(u+n\).  Write \(W:=x^{\varepsilon/6}\) and choose \(x_1:=\lfloor e^W\rfloor\) and \(b\) the least multiple of \(q_1x_1\) exceeding \(e^{W^6}\).  As above, write \(L:=\log b\).
 
 \begin{problem}\label{pr:eps}
 These choices satisfy item (1) of Definition~\ref{def:data}, with \(L\ge W^6\) and \(\log x_1\le W\).
@@ -261,7 +266,8 @@ Write \(Q:=q_2^2\) and \(\vartheta_1(z;Q):=\sum_{p\le z,\ p\equiv1\bmod Q}\log p
 The prime powers in the corresponding estimate for \(\psi\) contribute \(O(\sqrt z\log z)\).
 
 \begin{problem}\label{pr:window}
-For every \(u\ge W\) there is a prime \(p\equiv1\pmod Q\) with \(u<\log p\le u+\log2\).
+(i) There is a fixed \(A>0\) such that \(Q\le W^A\) for all sufficiently large \(x\).
+(ii) For every \(u\ge W\) there is a prime \(p\equiv1\pmod Q\) with \(u<\log p\le u+\log2\).
 \end{problem}
 
 \begin{problem}\label{pr:eps-bounds}
@@ -270,7 +276,7 @@ For every \(u\ge W\) there is a prime \(p\equiv1\pmod Q\) with \(u<\log p\le u+\
 
 To choose \(\Phi_b\), take a fixed integer \(D>66/\varepsilon\).  Then \(W\le2^s=m^{22}\le W^D\), \(l_0(s)\ll\log x\) and \(l_0(s)(kt+1)\ll x^{10}\log x=o(2^s)\).  Since \(D\) is fixed and \(l_0(s)\ll\log x\), we also have \((2l_0(s))^D\le W\) and \(3l_0(s)D2^D\le W^3\).  Thus Problem~\ref{sp-pr:count} and Theorem~\ref{sp-thm:progressions} give a set of class \(-1\), sparse up to \(kt\), with \(T(s)\le\#\Phi_b W^6\le\#\Phi_b L\).
 
-The interval \([10L,11L]\) contains \(h_K+1\) disjoint intervals of length \(\log2\) above \(W\).  Problems~\ref{pr:window}, \ref{pr:rd} and~\ref{pr:alpha} therefore supply \(p_0,p_1\) and \(\alpha\).  Since \(s\ll\log x\), we have \(\log(xq_1d)=O(\log x)\le L\), so Problem~\ref{pr:Lminus} gives \(L_-\ge6mL>W\).  A final window starting at \(L_-\) supplies \(N\), since \(\log2\le\sqrt L\), and Problem~\ref{pr:piN} gives its norm element since \(4\mid Q\).
+The interval \([10L,11L]\) contains \(h_K+1\) disjoint intervals of length \(\log2\) above \(W\).  Problems~\ref{pr:window}(ii), \ref{pr:rd} and~\ref{pr:alpha} therefore supply \(p_0,p_1\) and \(\alpha\).  Since \(s\ll\log x\), we have \(\log(xq_1d)=O(\log x)\le L\), so Problem~\ref{pr:Lminus} gives \(L_-\ge6mL>W\).  A final window starting at \(L_-\) supplies \(N\), since \(\log2\le\sqrt L\), and Problem~\ref{pr:piN} gives its norm element since \(4\mid Q\).
 
 \begin{theorem}\label{thm:existence}
 (i) For fixed \(0<\varepsilon<1/100\) and each integer \(x\ge x_0(\varepsilon)\) there is a datum with first scale \(x\) and
@@ -283,6 +289,8 @@ The interval \([10L,11L]\) contains \(h_K+1\) disjoint intervals of length \(\lo
 
 \begin{leanremark}
 \raggedright In \cite{GL} (namespace \texttt{New}), \texttt{Parameters} and \texttt{Data} specify the data.  The bounds \texttt{Data.constantBound\_le} and \texttt{Data.log\_N\_mem\_Icc} are explicit.  The Lean proof uses the explicit bounds \texttt{Data.scale\_inequalities} where the workbook uses admissible families.  The two amounts and the remainder are \texttt{Data.directionAmount}, \texttt{Data.mainAmount} and \texttt{Data.totalRemainder}.  Theorem~\ref{thm:existence}(i) corresponds to \texttt{eventually\_exists\_data\_scales} in \path{New/Reduction/OneSidedBound.lean}.
+
+In \path{New/Reduction/Data/FieldsAndPlaces.lean}, \path{Parameters.placeOfInt} extends \([k]\) to all integers by sending a nonunit modulo \(q_1\) to the identity place, and \path{Parameters.thirteen_le_of_chiK_ne_one} gives the bound in Problem~\ref{pr:split}(ii).  The primitive root is supplied by the \path{HasPrimitiveRoot5040} instance for \path{Parameters.E} in \path{New/Derivatives/Field/PrimeDecomposition.lean}.  The spaces and their Grams are \path{Data.spaceY}, \path{Data.spaceY_gram_eq} and \path{Data.isStd_spaceY_last} in \path{New/UpperBound/Objects/Rows.lean}.  The construction uses \path{eventually_exists_data} in \path{New/Reduction/Data/Existence.lean} and the prime-window input \path{exists_prime_modEq_one_log_mem} in \path{Lib/Analytic/Primes.lean}.
 \end{leanremark}
 
 \section*{Hints}
@@ -329,7 +337,7 @@ The interval \([10L,11L]\) contains \(h_K+1\) disjoint intervals of length \(\lo
 \subsection*{\S\ref{sec:existence}}
 \begin{description}
 \item[\ref{pr:least}] Compare with the preceding powers of \(2\) and \(3\).
-\item[\ref{pr:window}] Since \(s\ll\log x\), \(Q\le W^A\) for some fixed \(A\).  Compare \(\vartheta_1(2e^u;Q)\) and \(\vartheta_1(e^u;Q)\).
+\item[\ref{pr:window}] For (i), use \(s\ll\log x\) in \(Q=q_2^2\).  For (ii), compare \(\vartheta_1(2e^u;Q)\) and \(\vartheta_1(e^u;Q)\).
 \item[\ref{pr:eps-bounds}] Divide the rounding errors in \(b\) and \(x_1\) by \(e^{W^6}\) and \(e^W\), respectively, using \(\log q_1=O(\log x)\).
 \item[\ref{thm:existence}(ii)] Take \(\varepsilon(x)=1/n\) for the largest integer \(n>100\) with \(\max(x_0'(1/n),e^{n^2})\le x\).  Use \(\varepsilon(x)\log x\ge\sqrt{\log x}\) to compare \(x^{\varepsilon(x)/12}\) with \(\log x\).
 \end{description}

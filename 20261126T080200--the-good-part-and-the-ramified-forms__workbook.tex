@@ -107,15 +107,17 @@ For a standard definite space of rank \(n\le n_m\), write \(c(K)=\#(\Gamma\backs
   \log c(K) \ll fn^2\bigl(\log x+\log(MN)\bigr).
 \]
 
+The final level \(K_{\mathrm{last}}(1)\) contains the principal congruence subgroup of \(\pi_M\pi_N\) (Definition~\ref{ob-def:final-level}), and \(Y_m\) has rank \(n_m-1\) (Section~\ref{ob-sec:spaces}).  The squared norm is the sum of the pointwise squared Weyl norms over classes, with reciprocal stabilizer weights at most \(1\) (Section~\ref{ta-sec:theorem-a}).
+
 \begin{problem}\label{pr:count}
-There are at most \(\exp(x^{O(1)})\) classes at \(K_{\mathrm{last}}(1)\).
+There are at most \(\exp(x^{O(1)})\) classes at \(K_{\mathrm{last}}(1)\).  Deduce that for \(y\in H(Y_0)\), \(\sigma\in\Aut(\C)\) and \(c\in\R\), if \(\lvert\sigma(\Theta_1 y)(g)\rvert^2\le e^c\) for every \(g\in G_f(Y_m)\), then \(\lVert\Theta_1 y\rVert_\sigma^2\le\exp(c+x^{O(1)})\).
 \end{problem}
 
 \begin{problem}\label{pr:group-size}
 \(\#\Gb\) divides \(\Nc\), and \(\log\Nc=x^{O(1)}=o(U)\).
 \end{problem}
 
-The squared norm is the sum of the pointwise squared Weyl norms over classes, with reciprocal stabilizer weights at most \(1\) (Section~\ref{ta-sec:theorem-a}).  The pointwise estimate, class count, and integral action give the following theorem.
+The pointwise estimate, class count, and integral action give the following theorem.
 
 \begin{theorem}[the good part]\label{thm:good-part}
 Let \(z \in H(Y_0)\), \(s \in \Gb\), \(c \in \R\) and \(\sigma \in \Aut(\C)\).  If \(\lvert\sigma(\Theta_1 z)(g)\rvert^2 \le e^c\) for all \(g \in G_f(Y_m)\), then

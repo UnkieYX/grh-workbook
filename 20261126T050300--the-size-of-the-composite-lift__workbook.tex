@@ -73,7 +73,7 @@ Recall \(\sinf(j) = \log j! + j\log(M/\Omega)\) with \(\Omega = e^{\mathrm{CS}(d
 \[
   \Sigma = \sum_{p \in \Pi}\gain(p)\log p .
 \]
-We have \(a/x_1\le\kappa(\tau)\le b\) by Problem~\ref{da-pr:weights}.  By Problem~\ref{da-pr:omega}, \(\log(M/\Omega)\asymp\log b\); in particular \(\log(M/\Omega)>0\), and \(\sinf(j)\ge0\) for every integer \(j\ge0\) since \(\log j!\ge0\).  Also \(\log(M\rd/2\pi)=\log(M/\Omega)+\mathrm{CS}(d)\ll\log b\).  By Definition~\ref{da-def:data}(6), \(\log N\ge L_-(\kappa,m,M,\log b)\).
+We have \(a/x_1\le\kappa(\tau)\le b\) by Problem~\ref{da-pr:weights}.  Since \(a=xb\) and \(x=o(b)\) (Definition~\ref{da-def:data}(1) and Problem~\ref{da-pr:chain}), we have \(\log a\le2\log b\) for \(x\ggg1\).  By Problem~\ref{da-pr:omega}, \(\log(M/\Omega)\asymp\log b\); in particular \(\log(M/\Omega)>0\), and \(\sinf(j)\ge0\) for every integer \(j\ge0\) since \(\log j!\ge0\).  Also \(\log(M\rd/2\pi)=\log(M/\Omega)+\mathrm{CS}(d)\ll\log b\).  By Definition~\ref{da-def:data}(6), \(\log N\ge L_-(\kappa,m,M,\log b)\).
 
 Recall that \(\Phi\) is identified with \((\Z/q_1)^\times\), that \(\Phi_a\) consists of the places of class \(1\bmod q_0\), and that \(f=\#\Phi\) (Section~\ref{da-sec:field}).  By Problems~\ref{dl-pr:gain-zero} and~\ref{dl-pr:part-at-p}, and the sum over primes immediately after the latter,
 \[
@@ -91,6 +91,8 @@ The \(2\Sigma\) term cancels against the leading term of \(2\log c_B\) (Definiti
   \sinf(a) - \smain = a\Bigl(\frac1f\sum_{\tau \in \Phi}\log\kappa(\tau) + \log\frac{M\rd}{2\pi}\Bigr) + O(\log a) .
 \]
 \end{problem}
+
+The restriction to \(Y_m\) contributes a term \(-a\log N\) to the squared-norm exponent at each place of \(\Phi_a\).  The lower endpoint \(L_-\) was chosen to cover the excess \(m(\sinf(a)-\smain)\) up to \(O(a\log b)\).  We have \(m\le2\sqrt{x}\le a\) by Definition~\ref{da-def:data}(1)--(2).
 
 \begin{problem}\label{pr:level-pays}
 \(m(\sinf(a) - \smain) - a\log N \le O(a\log b)\).
@@ -182,7 +184,7 @@ Let \(j < m\), \(\tau \in \Phi\) and \(0 \le i < n_j\).  Then \(\row_\tau(0)\le 
 
 For the data, at a level containing the principal congruence subgroup of \(\pi_M\pi_N\), in rank at most \(n_m\), there are at most \(\exp(x^{O(1)})\) classes (Section~\ref{a2-sec:good}).
 
-The branching map of Definition~\ref{ss-def:composite} has squared operator norm at most \(\exp(x^{O(1)})\) for the normalized Weyl norms of Section~\ref{a1-sec:eval}.
+The branching map of Definition~\ref{ss-def:composite} has an integer matrix in the integral Weyl coordinates.  Its squared operator norm is at most \(\exp(x^{O(1)})\) for the normalized Weyl norms of Section~\ref{a1-sec:eval}.
 
 For a form \(F\) and a ring homomorphism \(\sigma\colon\C\to\C\), \(\lvert\sigma F(g)\rvert^2\) is the squared norm \(H(\sigma F(g),\sigma F(g))\), where \(H\) is the invariant Hermitian form for the product of the unitary groups, normalized by \(H(\mathrm{ev}(1),\mathrm{ev}(1))=1\) for the evaluation vector of Definition~\ref{a1-def:minors}.
 
@@ -229,7 +231,7 @@ The conjugated-jet integral is in JetConjugatesAndBounds, lines 586--655.  The c
 \begin{description}
 \item[\ref{pr:exponent-identity}] The identity for \(2\Sigma\) displayed before Problem~\ref{pr:exponent-identity}.
 \item[\ref{pr:factorial-excess}] Compare \(\log a!\) with \(\int_1^a \log t\,dt\), and insert the formulas for \(c_1\) and \(\Omega\).
-\item[\ref{pr:level-pays}] Subtract the lower endpoint \(L_-\) from the expression in Problem~\ref{pr:factorial-excess} after dividing by \(a\) and multiplying by \(m\).  Use \(\log(M\rd/2\pi)\ll\log b\).
+\item[\ref{pr:level-pays}] Subtract the lower endpoint \(L_-\) from the expression in Problem~\ref{pr:factorial-excess} after dividing by \(a\) and multiplying by \(m\).  Use \(\log(M\rd/2\pi)\ll\log b\) and \(m\le a\) to absorb the terms of size \(O(\log b)\) and \(O(m\log a/a)\).
 \item[\ref{pr:chain-size}] Problems~\ref{pr:exponent-identity} and~\ref{pr:level-pays}, and \(\#\Phi_a \le f\).
 \end{description}
 

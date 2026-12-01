@@ -54,7 +54,7 @@ From Chapter~\ref{da-chap} we use the scale comparisons of Problem~\ref{da-pr:ch
 We use the asymptotic conventions of Chapter~\ref{da-chap}.
 
 \medskip
-Work along an admissible family with \(x\ggg1\).  An inert prime \(p<x_1\) is exceptional if \(p\not\equiv\pm1\bmod m\) and \(o_p\) is odd with \(o_p\le r_p\), where \(o_p\) is the order of \(-p\bmod q_0\) and \(r_p\) is least with \(p^{r_p}\ge m\) (Section~\ref{dl-sec:collisions}).  When \(o_p=1\), the collision cost \(m C_p(\varnothing)\) exceeds \(L_p\) by Problem~\ref{dl-pr:why-mark}, since \((\log b)^2=o(m)\) by Problem~\ref{da-pr:chain}.  A full mark \(\Mk\) selects one prime induced by a place of \(\Phi_a\) from each conjugate pair meeting that image (Section~\ref{dl-sec:exceptional}).  How does a Hecke operator at primes above \(p\) remove the collisions, and what does it cost?
+Work along an admissible family with \(x\ggg1\).  An inert prime \(p<x_1\) is exceptional if \(p\not\equiv\pm1\bmod m\) and \(o_p\) is odd with \(o_p\le r_p\), where \(o_p\) is the order of \(-p\bmod q_0\) and \(r_p\) is least with \(p^{r_p}\ge m\) (Section~\ref{dl-sec:collisions}).  When \(o_p=1\), the collision cost \(m C_p(\varnothing)\) exceeds \(L_p\) by Problem~\ref{dl-pr:why-mark}, since \((\log b)^2=o(m)\) by Problem~\ref{da-pr:chain}.  For such a prime, a mark \(\Mk\) selects primes induced by places of \(\Phi_a\), with at most one from each conjugate pair.  It is full if it selects one from every pair meeting that image (Section~\ref{dl-sec:exceptional}).  Chapter~\ref{dl-chap} applies \(Y_{\Mk}^m\) before the chain for a full mark.  How does a Hecke operator at primes above \(p\) remove the collisions, and what does it cost?
 
 \section{The primes above an exceptional prime}\label{sec:primes}
 
@@ -116,6 +116,8 @@ Fix sets \(\Ic_v\) of rows, \(\#\Ic_v \le r_p\), for \(v \in \Mk\).  For \(\tau\
 (i) At \(\tau\), the extension to finite adeles of \(u \mapsto \eta(\Phi_\tau(\bar u))\) sends \(g_{\Ic}\) to the diagonal matrix with entries \(p^{-\epsilon_\tau(i)}\), where \(\epsilon_\tau(i) = 1\) if \(v_\tau \in \Mk\) and \(i \in \Ic(\tau)\), \(\epsilon_\tau(i) = -1\) if \(\bar v_\tau \in \Mk\) and \(i \in \Ic(\tau)\), and \(\epsilon_\tau(i) = 0\) otherwise; so a box in row \(i\) at \(\tau\) has its gauge multiplied by \(\lvert p^{-\epsilon_\tau(i)}\rvert = p^{\epsilon_\tau(i)}\).  (ii) For every integer \(c\), \(\sum_{\tau :\, \kappa(\tau) = c}\, \sum_i \epsilon_\tau(i) = 0\).
 \end{problem}
 
+We use standard data and gauge multiplication as in Definitions~\ref{d2-def:standard} and~\ref{d2-def:raises}.  The diagram has no columns of height strictly between \(n_j\) and \(n_{j+1}\) (Problem~\ref{d2-pr:fits}), so (III) of Section~\ref{d2-sec:kernel} bounds the absolute value of each Schur entry by that of a jet along a product of minors for the same output filling.  For a standard datum of denominator \(1\), (IV) gives the normal form at the kernel scale.
+
 We use the following input extending the Schur-entry criterion (II) of Section~\ref{d2-sec:kernel} to a diagonal \cite{GL}.  \emph{(C)} Let \(\phi\) be a standard datum of denominator \(\delta\) on \(\mathrm{Hom}(X_j, X_{j+1})\), let \(g_1, g_2\) be elements of the finite adelic unitary group of \(X_{j+1}\) whose components at the places above \(p\) are integral with integral inverses, and let \(g_0\) be an element of the same group sent at each \(\tau\), as in Problem~\ref{pr:diagonal}, to a diagonal matrix with entries \(y_\tau(i)\).  For a filling \(\mathbf i\) put \(\mathrm{dw}(\mathbf i) := \prod_\tau \lvert\det y_\tau\rvert^{e_\tau} \prod_{\text{boxes}} \lvert y_\tau(\text{row})\rvert\), where \(e_\tau\), a function of \(\kappa(\tau)\) and \(j\), is the exponent of the determinant in the weight on \(X_{j+1}\) at \(\tau\).  Suppose that, for every standard datum of denominator \(\delta\) and every pair consisting of an output filling \(\mathbf i'\) and an input filling \(\mathbf i\), the \((\mathbf i',\mathbf i)\) entry of the Schur jet matrix of its jet series at the scale of the kernel has \(p\)-adic absolute value after \(\eta\) which, multiplied by \(\mathrm{dw}(\mathbf i')\), is at most \(\mathfrak b\).  Then \((1, g_1g_0g_2)\phi\), the translate under the Weil representation as in Definition~\ref{d2-def:raises}, multiplies gauges by at most \(\mathfrak b\).
 
 For \(\tau \in \Phi\), \(h \ge 1\) and rows \(i\) let \(\ch(\tau, h, i) := 1\) if either \(v_\tau \in \Mk\), \(h = 1\) and \(i \notin \Ic(\tau)\), or \(\bar v_\tau \in \Mk\) and \(i \in \Ic(\tau)\); and \(\ch(\tau, h, i) := 0\) otherwise.
@@ -123,6 +125,8 @@ For \(\tau \in \Phi\), \(h \ge 1\) and rows \(i\) let \(\ch(\tau, h, i) := 1\) i
 \begin{problem}\label{pr:charges-mark}
 The numbers \(\ch\) are charges for \((\beta, \Phi_{\Mk})\), with \(\beta\) read at heights below \(n_{j+1}\).  [With two rows and \(\Ic_v = \{0\}\): \(\ch(\tau, 1, \cdot) = (0, 1)\) if \(v_\tau \in \Mk\), \(\ch(\tau, h, \cdot) = (1, 0)\) for every \(h\) if \(\bar v_\tau \in \Mk\), and in each pairing exempt by Definition~\ref{d1-def:charges} the two charges add up to \(1\) in each row.]
 \end{problem}
+
+Write \(\Dc_j(\Phi')\) for the stage bound of Definition~\ref{d2-def:stage}, with \(\beta\) read at heights below \(n_{j+1}\).
 
 \begin{problem}\label{pr:neighbour}
 Let \(\phi\) be a standard datum of denominator \(1\) on \(\mathrm{Hom}(X_j, X_{j+1})\) and \(g\) a neighbour of index at most \(r_p\) at \(\Mk\).  Then \((1, g)\phi\) multiplies gauges by at most
@@ -195,6 +199,11 @@ For \(\sigma \in \Phi_{\Mk}\), \(r_p\bl(\sigma) \le a/(pm) + \mathbf 1_{\Phi_a}(
 \end{problem}
 
 In the model of Problem~\ref{d2-pr:model-ineq} at \(p = 7\), the set \(\{1, 9\}\) plays the part of \(\Phi_{\Mk}\): \(C_7(\{1, 9\}) = 0\), and the left side there is \(46865/48\), against \(\gain(7)/m = 1022\) (Problems~\ref{d2-pr:toy-values} and~\ref{d2-pr:toy-gain}).
+
+For a full mark, \(C_p(\Phi_{\Mk})=0\) (Problem~\ref{dl-pr:full-mark}), \(c_p=1\) and \(L_p=fa(\log b)^2/p\) (Sections~\ref{dl-sec:gain} and~\ref{dl-sec:collisions}).  Theorem~\ref{d2-thm:stage}(b) therefore gives
+\[
+  \Dc_j(\Phi_{\Mk})\ge \frac{\gain(p)}m + \#(\Phi_a\cap\Phi_{\Mk})\,\frac{a}{x_1}-\frac{L_p}m .
+\]
 
 \begin{problem}\label{pr:stage-cost}
 If \(\Mk\) is full, then \(\#\Mk\cdot\tr + r_p\sum_{\sigma \in \Phi_{\Mk}}\bl(\sigma) - \Dc_j(\Phi_{\Mk}) \le (2L_p - \gain(p))/m\).

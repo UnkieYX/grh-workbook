@@ -11,6 +11,7 @@
 \externaldocument[da-]{20261126T030300--the-data__workbook}
 \externaldocument[ob-]{20261126T040100--spaces-forms-and-twists__workbook}
 \externaldocument[bp-]{20261126T020210--bessel-poincare-series-and-their-gram-operators__workbook}
+\externaldocument[m2-]{20261126T052000--which-terms-survive-characters-minors-and-the-gain-at-the-level__workbook}
 
 % Chapter number; \ref{chap} gives it.
 \newcounter{chap}
@@ -153,7 +154,7 @@ For the data of Theorem~\ref{da-thm:existence}(ii), at each infinite place \(\ta
 \end{enumerate}
 \end{theorem}
 
-For the block identity use the full functions of Theorem~\ref{thm:bessel-system}.  Write \(W_i(y):=\prod_\tau W_{\tau,i_\tau}(y_\tau)\) for a Bessel coordinate \(i=(i_\tau)_\tau\) on the real group \(G_\infty\).  In the admissible filling of Definition~\ref{bp-def:filling}, the source basis \(e_{c,i}\) is indexed by a Bessel coordinate and a class \(c\) in the finite adelic quotient of \(U(X_0)\) by rational points on the left and the source level on the right.  Write \(h_c\) for its representative.  Write \(K_M\) for the group of integral elements of reduction \(1\) and \(\nu\) for the common unipotent covolume.  Use the class cutoff \(u_c\) of Definition~\ref{bp-def:bessel-rep}.  The Poincar\'e seed of \(e_{c,i}\) is \(u_c(y)W_i(y)1_{h_cK_M}(x)\), before scaling by \((\operatorname{vol}(K_M)\nu)^{-1/2}\) (Section~\ref{bp-sec:poincare} and Definition~\ref{bp-def:scaled}).
+For a datum in the family, use in the block identity the full functions \(W_\tau\) of the Bessel systems in the filling that defines \(\Po\) (Definition~\ref{bp-def:filling}).  Write \(W_i(y):=\prod_\tau W_{\tau,i_\tau}(y_\tau)\) for a Bessel coordinate \(i=(i_\tau)_\tau\) on the real group \(G_\infty\).  The source basis \(e_{c,i}\) is indexed by a Bessel coordinate and a class \(c\) in the finite adelic quotient of \(U(X_0)\) by rational points on the left and the source level on the right.  Write \(h_c\) for its representative.  Write \(K_M\) for the group of integral elements of reduction \(1\) and \(\nu\) for the common unipotent covolume.  Use the class cutoff \(u_c\) of Definition~\ref{bp-def:bessel-rep}.  It is nonnegative and measurable, and for every \(y\in G_\infty\) the sum of \(u_c(u_\infty y)\) over \(u\in\Uc(F)\) with \(h_c^{-1}u_fh_c\in K_M\) is \(1\).  The Poincar\'e seed of \(e_{c,i}\) is \(u_c(y)W_i(y)1_{h_cK_M}(x)\), before scaling by \((\operatorname{vol}(K_M)\nu)^{-1/2}\) (Section~\ref{bp-sec:poincare} and Definition~\ref{bp-def:scaled}).
 
 \begin{definition}\label{def:amplitude}
 For classes \(c,c'\) and \(\gamma\in U(Y_0)(F)\), define the \emph{amplitude} of \(\gamma\) to be the matrix with entries
@@ -208,6 +209,8 @@ If \(\Kc_{st}=\Kc_s\rB(t)\) for all \(s\in\Gb\) and \(t\in\Rb\), then \(\rho(t)\
 \begin{problem}\label{pr:bessel-translate}
 Under the hypotheses of Problem~\ref{pr:intertwine}, assume also that \(\rB\) is a unitary representation of \(\Rb\).  Then \(\Kc_{ts}=\rB(t)\Kc_s\) for \(t\in\Rb\), \(s\in\Gb\), and \(\lVert\Kc_t-\rB(t)\rVert=\lVert\Po^*\Po-1\rVert\) for \(t\in\Rb\).  Moreover \(\sum_{t\in\Rb}\lVert\rB(t)\rVert^2=\Did\).
 \end{problem}
+
+For a datum in the family, each strip of Theorem~\ref{m2-thm:strip} contains \(\Rb\), so the strip estimate gives \(\sum_{t\in\Rb}\lVert\Kc_t-\rB(t)\rVert^2\le b^{-12}\Did\).
 
 \begin{problem}\label{pr:near-one}
 Under the hypotheses of Problem~\ref{pr:bessel-translate},

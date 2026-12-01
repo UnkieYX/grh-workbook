@@ -104,6 +104,8 @@ Let \(\pi\) be as in Problem~\ref{pr:character-sum}, \(\Theta\ge0\) of positive 
 In the toy take \(j=1\), \(A_0=e_1\), \(A_1=Je_1=e_3\), so that \(\det(A_1^tsA_0)=s_{31}\).  (a) For \(\Theta\equiv1\) and \(Y\) the order of a fixer in Problem~\ref{pr:gl3-counts}, Problem~\ref{pr:det-lemma} reads \(144\le471.764\ldots\) for \(p=2\) and \(10368\le29198.213\ldots\) for \(p=3\).  (b) For \(p=2\) the indicator \(\Theta\) of the fixer of \(e_1\) is of positive type; all of its mass \(24\) lies in \(\{s_{31}=0\}\), the least admissible \(Y\) is \(24\), and Problem~\ref{pr:det-lemma} reads \(48\le183.764\ldots\).
 \end{problem}
 
+In Problem~\ref{pr:det-toy}(a), the trivial bounds for the left side are \(2\cdot168=336\) at \(p=2\) and \(3\cdot11232=33696\) at \(p=3\).  For large \(q\), the character estimate makes the singular part small when \(q^{j+n/2}Y\) is small compared with \(q\sum_s\Theta(s)\).
+
 \section{The open part and the terminal fixer}\label{sec:fixers}
 
 Write \(D_X=\dim S\) for the source dimension (Section~\ref{ob-sec:source}) and \(\Dmain=D_X^2/(\deg\cdot\mathrm{mass}_r)\) (Definition~\ref{m1-def:two-sizes}).  For the data let \(\en(s):=\lVert\Kc_s\rVert^2\).  By Problem~\ref{m1-pr:positive-type}, \(\en\) is of positive type, with witnesses \(u_a=\rho(a)\Pco\Pco{}^*\rho(a)^*\) from Problem~\ref{rl-pr:translate-gram}, so \(\en(s)\le\en(1)\).  Corollary~\ref{m8-cor:strip-data} and Problems~\ref{m1-pr:near-one} and~\ref{m1-pr:P-one} give \(\en(1)\le2D_X\).  Write \(\Mch_i\) for the \(f\) chosen places above \(p_i\), and \(\Mch=\Mch_0\cup\Mch_1\).  Each place in \(\Mch_i\) has residue size \(p_i\), and no chosen place is conjugate to another.  As in Section~\ref{ob-sec:chosen},
@@ -144,7 +146,7 @@ Let \(\Gamma'\) be the fixer of span vectors at all \(f\) chosen places above \(
 
 \section{The bootstrap}\label{sec:bootstrap}
 
-How can we choose a fixer so that Problem~\ref{pr:non-open} applies?  For a set \(\Dc\) of chosen places above \(p_0\) and span vectors at its places, write \(\Gamma_{\Dc}\) for their fixer, with \(\Gamma_\varnothing=\Gb\).  The objective to maximize over these choices is \(b^{6k\#\Dc}\sum_{s\in\Gamma_{\Dc}}\en(s)\).
+How can we choose a fixer so that Problem~\ref{pr:non-open} applies?  For a set \(\Dc\) of chosen places above \(p_0\) and span vectors at its places, write \(\Gamma_{\Dc}\) for their fixer, with \(\Gamma_\varnothing=\Gb\).  The objective to maximize over these choices is \(b^{6k\#\Dc}\sum_{s\in\Gamma_{\Dc}}\en(s)\).  The factor \(b^{6k\#\Dc}\) compensates for the factor \(b^{-6k}\) per fixed place in \(y_h\).
 
 \begin{problem}\label{pr:bootstrap-toy}
 In the toy with \(p=2\), \(\Theta\equiv1\), one place, and the factor \(b^{6k}\) replaced by \(c\): every span vector, on either side, has a fixer of \(24\) elements, and the objective at (no place, the place) is \((168,24c)\); it is \((168,96)\) for \(c=4\) and \((168,192)\) for \(c=8\).  Either choice can be the maximum.

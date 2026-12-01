@@ -93,7 +93,7 @@ For \(\mu = 1\), in the basis \(\beta = 00, 01, 10, 11\), the depths are \(1, 0,
 For \(\mu = 1\), \(\rho(\gamma^{\mathsf T}) = \rho(\gamma)^{\mathsf T}\) for every \(\gamma\).  Hence \(\Ac = \Ec^{\mathsf T}\Ec\), where \(\Ec\) is the \(104 \times 4\) matrix (in this sheet) whose rows are those of the \(26\) matrices \(D_\varpi\rho(h_c)\), with \(D_\varpi = \operatorname{diag}(\varpi^{\dpt(\beta)})\).
 \end{problem}
 
-In the model with \(\mu = 1\), \(\Ac\) restricts a vector to the \(26\) edges, then pairs and adds.
+In the model with \(\mu = 1\), \(\Ac\) restricts a vector to the \(26\) edges, then pairs and adds.  The columns of \(\Ec\) span a direct summand of \(O^{104}\), so the colength arises in the pairing and the sum over edges.
 
 \begin{problem}\label{pr:edge-matrix}
 (m) By machine: for \(\mu = 1\),
@@ -204,7 +204,7 @@ In the proof of the dimension-bound input, give the variable in row \(j\) weight
 
 The divisibility condition on the average involves the defect at the boundary of the two blocks.  Suppose \(p\) is a nonunit in \(O\), \(0 < r_0 < n\), and \(N_0n(N_0/2 + 2)\mu + \mu + n < P^{N_0/2}\).  For every integer \(c \ge 0\) we use a matrix \(\mathrm{Av}\) over \(O\) with the following properties for every \(h \in O^{\Bc}\) \cite{GL}.  For block diagonal \(g\) and \(d_i(\beta) > 9nc\) at some \(i\), one has \(\varpi^c \mid (\rho(g)\mathrm{Av}\,h)_\beta\).  Also \(\langle \mathrm{Av}\,h, h'\rangle \equiv p^{N_0c_0}\langle h, h'\rangle \pmod{\varpi^c}\) for every \(h' \in O^{\Bc}\) with \(\varpi^lh' = D_\varpi h''\) for some integer \(l \ge 0\) and \(h'' \in O^{\Bc}\) such that \(\varpi^l\) divides every entry of \(D_\varpi\rho(g)h''\) for every \(g \in \GL_n(W')\).
 
-The construction of \(\mathrm{Av}\) uses the one-matrix average of Theorem~\ref{d8-thm:average}.
+The construction of \(\mathrm{Av}\) uses the one-matrix average of Theorem~\ref{d8-thm:average} with \(e=\log_p q\).
 
 \section{The theorem}\label{sec:theorem}
 

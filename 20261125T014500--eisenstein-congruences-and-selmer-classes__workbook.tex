@@ -9,6 +9,7 @@
 \externaldocument[gr-]{20261125T011000--galois-representations-black-box__workbook}
 \externaldocument[tf-]{20261126T031000--twists-with-few-congruences__workbook}
 \externaldocument[oc-]{20261126T020430--the-minus-part-by-gauss-sums__workbook}
+\externaldocument[da-]{20261126T030300--the-data__workbook}
 
 % Chapter number; \ref{chap} gives it.
 \newcounter{chap}
@@ -193,6 +194,8 @@ Return to \(\rho_f\) with the basis \(e_1, e_2\) of Problem~\ref{pr:diag}, with 
 \(I = \pi^{m+n}\Oc\), and \(a\) and \(d\) are characters of \(\GQ\) modulo \(I\).
 \end{problem}
 
+Every finite character of \(\GQ\) unramified at \(p\) is trivial, since \(\Q\) has no nontrivial extension unramified at every finite prime.
+
 \begin{problem}\label{pr:trace-cong}
 \(a \equiv 1\) and \(d \equiv \chi^{k-1}\) modulo \(I\).  Hence \(v(a_\ell(f) - 1 - \ell^{k-1}) \ge m + n\) for every prime \(\ell \ne p\).
 \end{problem}
@@ -208,7 +211,7 @@ Chapter~\ref{tf-chap}, \emph{Twists with few congruences}, treats simultaneous t
 
 \section{From the CM field to characters}\label{sec:shapiro}
 
-The projection denominator bound and the simultaneous twisting theorem use Selmer groups over an abelian CM field.  For the strict local conditions below, the character components are twisted strict Selmer groups over \(\Q\), as in the cyclotomic case of Problem~\ref{tt-pr:induced}.
+The projection denominator bound and the simultaneous twisting theorem use Selmer groups over the CM field \(E=K(\zeta_{q_1})\) of Chapter~\ref{da-chap}, which is abelian over \(\Q\) since \(E\subseteq\Q(\zeta_{q_1d})\) (Problem~\ref{da-pr:rd}).  For the strict local conditions below, the character components are twisted strict Selmer groups over \(\Q\), as in the cyclotomic case of Problem~\ref{tt-pr:induced}.
 
 Let \(E\) be an abelian number field with \(\Gamma := \Gal(E/\Q)\) of order prime to \(p\).  Let \(\Oc := \Zp[\mu_{\lvert\Gamma\rvert}]\), let \(W := W_e \otimes_{\Zp} \Oc\) with \(W_e = \mathbb{Q}_p/\Zp(-e)\) as in Chapter~\ref{tt-chap}, and let \(G_E \subseteq G_\Q\) be the absolute Galois groups.  Let \(\Sha_p(E, e)_\Oc\) be the group of classes in \(H^1(G_E, W)\) that vanish on the inertia group \(I_w\) of every place \(w \nmid p\) and on the decomposition group \(D_w\) of every \(w \mid p\).  Since \(\Oc\) is free of finite rank over \(\Zp\), continuous cohomology and the restriction maps commute with \(\otimes_{\Zp} \Oc\), so \(\Sha_p(E, e)_\Oc = \Sha_p(E, e) \otimes_{\Zp} \Oc\), with \(\Sha_p(E, e)\) as in Chapter~\ref{tt-chap}.  For a character \(\psi \colon \Gamma \to \Oc^\times\), let \(\Sha_p(\Q, e; \psi)_\Oc\) be defined in the same way from \(H^1(G_\Q, W \otimes \psi^{-1})\).  Let \(\Gamma\) act on \(\Oc[\Gamma]\) by left multiplication, so that \(G_\Q\) acts on it through \(\Gamma\), and let \(\gamma \in \Gamma\) act on \(H^1(G_E, W)\) by \((\gamma c)(h) := \tilde\gamma\, c(\tilde\gamma^{-1} h \tilde\gamma)\), for any lift \(\tilde\gamma \in G_\Q\) of \(\gamma\).
 
@@ -232,6 +235,7 @@ Every class killed by \(p\) in the \(\psi\)-part of \(\Sha_p(E, e)_\Oc\) lifts t
 \nolinkurl{New/Congruences/FirstOrder/DenominatorBound.lean}, and the simultaneous twisting theorem is
 \nolinkurl{Selmer.exists_mFoldTwist_hasDivisibleSelmerLengthLe} in
 \nolinkurl{New/Congruences/Selmer/TwistingTheorem.lean}.
+The cyclotomic embedding of \nolinkurl{Data.E} is \nolinkurl{Parameters.toCycloField}.
 The declaration names omit the namespace \nolinkurl{New}.
 \end{leanremark}
 

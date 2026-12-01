@@ -87,7 +87,7 @@ For \(\chi_\zeta = \prod_{w} \zeta_w^{\lg_w}\) and \(n \ge 1\), \(\chi_\zeta^n =
 Let \(0 < \rho < 1\) and \(m \ge 1\), and let the \(\zeta_w\), \(w \in Q\), be \(\ell^{h_1}\)-th roots of unity with \(\val(\zeta_w - 1) \le \rho/m\).  Then \(\val\bigl(\chi_\zeta^n(s_{w'}) - 1\bigr) \le \rho\) for every \(1 \le n \le m\), every \(w' \in Q \cup \bar Q\) and every generator \(s_{w'}\) of tame inertia at a place of \(\bar{\Q}\) above \(w'\).  Hence \(\sum_{w' \in Q \cup \bar Q}\val\bigl(\chi_\zeta^n(s_{w'}) - 1\bigr) \le 2\,\#Q\,\rho\).
 \end{problem}
 
-The polynomial input bounds \(2\#Q\le s_0\) independently of \(h_1\), and supplies each \(F\) with a point \(x_F\) of coordinate valuations at least \(\rho\) and \(\val(F(x_F))\le\bd+s_0\rho\).  For a family of such points with \(\val(F(x_F))\le\bd+1\), Corollary~\ref{w1-pr:powers} gives a level \(h_0\) depending only on \(\ell,s_0,\rho,m\), those budgets and the desired loss \(\delta>0\).  If \(h_1\ge h_0\), one tuple of \(\ell^{h_1}\)-th roots satisfies
+The polynomial input bounds \(2\#Q\le s_0\) independently of \(h_1\), and supplies \(F\in\Zl[X_w:w\in Q]\) and a point \(x_F\in\Zl^Q\) of coordinate valuations at least \(\rho\) and \(\val(F(x_F))\le\bd+s_0\rho\).  For a family of such points with \(\val(F(x_F))\le\bd+1\), Corollary~\ref{w1-pr:powers} gives a level \(h_0\) depending only on \(\ell,s_0,\rho,m\), those budgets and the desired loss \(\delta>0\).  If \(h_1\ge h_0\), one tuple of \(\ell^{h_1}\)-th roots satisfies
 \[
   \val(\zeta_w-1)\le\rho/m,\qquad
   \val\bigl(F((\zeta_w^j-1)_w)\bigr)\le\val(F(x_F))+\delta
@@ -127,6 +127,8 @@ Let \(\iota\colon \C \simeq \Ql\), and let \(R_1, \dots, R_n\) (\(n \ge 0\); not
 \item for each ramified critical pair \(P\) and each sign \(\epsilon\), the ratio \(R_P(\vartheta^j, \epsilon)\) of Definition~\ref{ob-def:pair} has \(\val_+\bigl(\iota(R_P(\vartheta^j, \epsilon))\bigr) \le \mathrm{tw}_\ell\).
 \end{enumerate}
 \end{theorem}
+
+The following example models the contribution of one general linear factor to \(\val_\ell(\mathcal N)\) in \(\mathrm{tw}_\ell\).
 
 \begin{problem}\label{pr:group-order}
 \(\#\mathrm{GL}_3(\mathbb F_7) = 33784128 = 2^6\cdot 3^4\cdot 7^3\cdot 19\), and \(\val_3(7^e - 1) = 1, 1, 2\) for \(e = 1, 2, 3\), with sum \(4 = \val_3(\#\mathrm{GL}_3(\mathbb F_7))\).

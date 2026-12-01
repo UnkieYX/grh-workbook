@@ -230,6 +230,8 @@ In \cite{GL}, omitting the outer namespace \nolinkurl{New},
 Theorem~\ref{thm:at-ell} is the above-\(\ell\) clause of
 \leansrc{Lib/GaloisRep/Main/AllRanks.lean}{465}{\nolinkurl{GaloisRep.sphericalCompat_std}}.
 The weight gives jumps by \nolinkurl{jumps}.
+The semilinear maps defining their multiplicities are
+\leansrc{Lib/PadicHodge/Crystalline/Basic.lean}{196}{\nolinkurl{Period.hodgeTateMaps}}.
 Their multiplicities, the Weil pair and the period operator are
 \leansrc{Lib/PadicHodge/Crystalline/Basic.lean}{210}{\nolinkurl{Period.jump}}, \leansrc{Lib/PadicHodge/Crystalline/Basic.lean}{134}{\nolinkurl{Period.IsWeilPair}} and
 \leansrc{Lib/PadicHodge/Crystalline/Basic.lean}{224}{\nolinkurl{Period.linearFrob}}.
@@ -255,6 +257,10 @@ See also the definitions of
 \leansrc{Lib/Adelic/Unitary/Defs.lean}{498}{adelic basis},
 and \leansrc{Lib/PadicHodge/Characters.lean}{90}{avatar construction} and
 \leansrc{Lib/PadicHodge/Characters.lean}{1029}{its Frobenius value}.
+The comparison uses Hecke eigensystems in Shimura variety cohomology, the congruence relation and crystalline comparison.
+In odd rank it glues restricted representations from quadratic weak base changes.
+In general, two theta lifts to rank \(2n+1\) give two lists of \(n+1\) extra characters after twisting.
+At split places the two extra factors are coprime and can be canceled.
 For the construction of the comparison see the
 \leansrc{Lib/Shimura/Eigenspace.lean}{689}{cohomological representation},
 \leansrc{Lib/GaloisRep/Main/OddRank.lean}{418}{odd-rank gluing},

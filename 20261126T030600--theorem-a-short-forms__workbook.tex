@@ -99,6 +99,8 @@ With \(\epsilon_p := \gamma_p-\lfloor\gamma_p\rfloor\), one has \(v_p(c_B)=-\gam
 \]
 \end{problem}
 
+How much does the index increase when the model halves \(c_B\) and quarters the squared lengths?
+
 \begin{problem}\label{pr:model}
 Let \(k = n = 2\), \(\Pi_0 = \{2, 3\}\) and \(B(\varphi_1, \varphi_2) = (4\varphi_1 + 6\varphi_2, 12\varphi_2)\).
 \begin{enumerate}
@@ -125,8 +127,10 @@ Let \(w \mid \pi_N\) and \(Z > 0\).  If \(\varphi \in S\) is \(Z\)-short, then \
 
 Theorem~\ref{a1-thm:short-span}(b) gives spanning of \(S\) by \(4^{-f}e^U\)-short forms.  The congruence \(N\equiv1\bmod q_1d\) makes \(N\) split completely in \(E\) (Definition~\ref{da-def:data} and Problem~\ref{da-pr:rd}), and \(\pi_N\bar\pi_N=N\) selects one place from each conjugate pair.  The operators satisfy \(T_w^{N-1}=1\) since \(z_w^{N-1}\) belongs to the source level (Section~\ref{ob-sec:source}).
 
+By Problem~\ref{ss-pr:ram-image}, \(\prod_{w\mid\pi_N}(1-T_w)S=\Sram\).
+
 \begin{problem}\label{pr:ramify-short}
-There are \(f\) places \(w\mid\pi_N\), and \(\prod_{w\mid\pi_N}(1-T_w)S=\Sram\).  Deduce that the \(e^U\)-short forms span \(\Sram\).
+There are \(f\) places \(w\mid\pi_N\).  The operator \(\prod_{w\mid\pi_N}(1-T_w)\) sends \(4^{-f}e^U\)-short forms to \(e^U\)-short forms.  Deduce that the \(e^U\)-short forms span \(\Sram\).
 \end{problem}
 
 By Theorem~\ref{ss-thm:seesaw}, there is \(c_{\mathrm{ss}}\in\C^\times\) such that for every twist \(\vartheta\) some chain datum \(\Psi\) satisfies \(\Theta_\vartheta(\mathcal P\varphi)=c_{\mathrm{ss}}B_{\vartheta,\Psi}\varphi\) for all \(\varphi\in\Sram\).  Use the error \(\err\) of Theorem~\ref{dl-thm:divisibility}, with \(\sum_{p\in A}\err(p)\log p\le U\) for every finite set \(A\) of primes.
@@ -171,7 +175,7 @@ Theorem~\ref{a2-thm:ramified-dim} gives \(\dim\Sram\ge(1-f/(N-1))D_X\) and \(f/(
 
 Vectors of \(T\) integral at \(\iota\), and the index of a finite family in \(T\), are those of the target lattice (Definition~\ref{ob-def:target-lattice}): \(y \in T\) is integral at \(\iota\) above \(p\) if \(\Theta_\vartheta y\) is integral at \(\iota\) for every \(m\)-fold twist \(\vartheta\) of level prime to \(p\).  A finite family \((y_i)\) has index at most \(\delta\) if there are numbers \(\delta_p \ge 0\), one for each prime, with \(\sum_{p\in F}\delta_p\log p\le\delta\) for every finite set \(F\) of primes, such that for every \(p\) and every \(\iota\) above \(p\) there is a square matrix \(u\) over \(\Oc_\iota\), indexed by the family, with \(\lvert\iota(\det u)\rvert_p\ge p^{-\delta_p}\) and \(\sum_j u_{ij}y_j\) integral at \(\iota\) for every \(i\).  At a given \(\iota\), the same matrix serves every allowed twist.
 
-For a prime \(p\) and a ring map \(\eta\colon\C\to\C_p\), write \(S'_{p,\eta}\) and \(j_{p,\eta}\) for the module \(S'\subseteq S_{\mathrm{ram},\eta}\) and integer \(l\) supplied by Theorem~\ref{dl-thm:divisibility}(d).  Write \(\Oc_\eta=\{z\in\C:\lvert\eta(z)\rvert_p\le1\}\).  For every twist of level prime to \(p\) and every chain datum for it, \(B_{\vartheta,\Psi}\varphi\) has valuation at least \(\gain(p)-\err(p)\) on this module.  For \(p\notin\Pi\cup\{N\}\) both \(\gain(p)\) and \(\err(p)\) vanish (Problem~\ref{dl-pr:gain-zero} and Theorem~\ref{dl-thm:divisibility}(b)).  The integrality part of the good-part input (Theorem~\ref{a2-thm:good-part}) says that for \(z\in H(Y_0)\), \(s\in\Gb\), a tame character \(\xi\) and \(\lambda\in\C\), integrality of \(\lambda\Theta_\xi z\) at \(\eta\) implies integrality of \(\lambda\Theta_\xi(\#\Gb\,\rho(e_0)\rho(s)z)\) there.
+For a prime \(p\) and a ring map \(\eta\colon\C\to\C_p\), write \(S_{\mathrm{ram},\eta}\) for the forms in \(\Sram\) integral at \(\eta\) (Section~\ref{dl-sec:chain}).  Write \(S'_{p,\eta}\) and \(j_{p,\eta}\) for the module \(S'\subseteq S_{\mathrm{ram},\eta}\) and integer \(l\) supplied by Theorem~\ref{dl-thm:divisibility}(d).  Write \(\Oc_\eta=\{z\in\C:\lvert\eta(z)\rvert_p\le1\}\).  For every twist of level prime to \(p\) and every chain datum for it, \(B_{\vartheta,\Psi}\varphi\) has valuation at least \(\gain(p)-\err(p)\) on this module.  For \(p\notin\Pi\cup\{N\}\) both \(\gain(p)\) and \(\err(p)\) vanish (Problem~\ref{dl-pr:gain-zero} and Theorem~\ref{dl-thm:divisibility}(b)).  The integrality part of the good-part input (Theorem~\ref{a2-thm:good-part}) says that for \(z\in H(Y_0)\), \(s\in\Gb\), a tame character \(\xi\) and \(\lambda\in\C\), integrality of \(\lambda\Theta_\xi z\) at \(\eta\) implies integrality of \(\lambda\Theta_\xi(\#\Gb\,\rho(e_0)\rho(s)z)\) there.
 
 \begin{problem}\label{pr:integral-image}
 Let \(\iota\) lie above \(p\), and let \(\eta\) be the homomorphism induced by \(\iota\).  Then \(A_s\varphi\) is integral at \(\iota\) for every \(\varphi \in S'_{p,\eta}\) and every \(s \in \Gb\).

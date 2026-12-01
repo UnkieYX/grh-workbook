@@ -4,6 +4,7 @@
 \usepackage{xr-hyper}
 \usepackage[hidelinks]{hyperref}
 \externaldocument[tc-]{20261126T040200--theorem-c__workbook}
+\externaldocument[cf-]{20261126T050800--compressions-and-false-lifts__workbook}
 \externaldocument[sd-]{20261125T000000--slope-method__workbook}
 \externaldocument[cs-]{20261125T003000--the-chain-and-the-square-root__workbook}
 \externaldocument[tn-]{20261125T002100--definite-theta-lifts-and-norms__workbook}
@@ -147,6 +148,9 @@ factor \(\det(\Rc_\vartheta \mid T) =
 \prod_j \det(\Rc_j(\vartheta^j; Y_0) \mid T)\) in \(Z(\vartheta)\) and
 \(\prod_j Z_j(\vartheta)\).  Dividing cancels the Rallis determinants
 and hence the \(L\)-values of the target eigensystems.
+Problem~\ref{cf-pr:quotient} expresses each remaining single-lift ratio
+\(Z_j(\vartheta)/Z_j(1)\) through a compression determinant and Hecke
+values of characters.
 Following Liu \cite[The chain determinant ratio]{Liu}, compare this
 quotient at \(\vartheta\) and at \(1\).
 
@@ -185,7 +189,9 @@ By Problems~\ref{c4-pr:rho-pair} and~\ref{c5-pr:turn-pair}, each
 of \(t\) ratios \(R_P(\vartheta^n,1)\) with \(P\) a ramified critical pair.
 A ramified critical pair has \(1\le z\le t\), negative weight between \(z\) and \(4b\), and nontrivial residue character exactly at the chosen places (Definition~\ref{ob-def:pair}).
 The power \(n\) is \(j-i\) for \(\rho_{ij}\) and \(j+1\) for
-\(\rho'_{ij}\).  The characters in each \(R_P\) have nonzero weight,
+\(\rho'_{ij}\).  For \(\rho'_{ij}\) the pairs are
+\(P_z=(\mu^0_{i+1}\mu^0_{j+1},z)\) for \(1\le z\le t\).
+The characters in each \(R_P\) have nonzero weight,
 so both \(L\)-values are nonzero by Section~\ref{c3-sec:integrals}.
 
 Height bounds add under products, and \(\lvert y_\iota\rvert_\iota\le1\) for every \(\iota\) gives height at most zero (Problems~\ref{sd-pr:height-mul} and~\ref{sd-pr:height-easy}).
@@ -204,6 +210,8 @@ Let \(\theta=(\theta_\iota)\) be a family of \(m\)-fold twists with
 \(\ell\nmid \Nm Q_{\theta_\iota}\) for every prime \(\ell\) and every \(\iota\mid\ell\).
 For every integer \(e\), the family
 \(\iota\mapsto(\Nm Q_{\theta_\iota})^{-e/2}\) has height at most \(0\).
+If \(\theta\) also satisfies the hypotheses of Problem~\ref{pr:count-ratios},
+show that adjoining this norm factor preserves both height bounds there.
 \end{problem}
 
 By Definition~\ref{l5-def:small-ratios}, a family has small ratios if
@@ -249,7 +257,7 @@ The height bound \(m^2tx_1\) of Theorem~\ref{thm:small-ratios} is stated in \tex
 \subsection*{\S\ref{sec:factor}}
 \begin{description}
 \item[\ref{pr:abs-ratio}] Evaluate at \(1\) first.
-\item[\ref{pr:normalized-quotient}] Treat \(d_T=0\) separately before dividing by \(c(1)\).
+\item[\ref{pr:normalized-quotient}] Use positivity to take moduli after cancellation.  For \(d_T>0\), use injectivity to see that \(c(1)\ne0\).  Treat \(d_T=0\) separately.
 \end{description}
 
 \subsection*{\S\ref{sec:aux}}

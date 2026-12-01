@@ -54,6 +54,10 @@ Inner products are conjugate-linear in the first argument.  From Chapter~\ref{c1
 \medskip
 Write \(Z(\vartheta)\) for the Gram determinant of the lower chain on
 \(T\) at twist \(\vartheta\) (Section~\ref{ob-sec:chain}).
+By Theorem~\ref{c1-thm:one-lift}, for a tame character \(\xi\) the Gram
+operator of the lift \(\hat u_{\xi,j}\) on \(H(W_j)\)
+(Section~\ref{ob-sec:chain}) is \(a_j c_{Q_\xi}\Rc_j(\xi;W_j)\), with
+\(a_j\ne0\) independent of \(\xi\).
 The chain determinant quotient cancels \(c_{Q_\vartheta}^{m d_T}\det(\Rc_\vartheta\mid T)\) between the chain determinant and the product of the single-lift determinants (Problem~\ref{dch-pr:normalized-quotient}).
 Why is its Gram operator a scalar multiple of the product of the \(m\)
 Rallis operators, and how do ratios of \(L\)-values enter that scalar?
@@ -155,6 +159,12 @@ Its tame part is \(\omega_w^{-(n+1)}\) at \(w \in \cM\),
 and nontrivial at every \(w \in \cM \cup Q_\vartheta\).
 \end{problem}
 
+By Problem~\ref{pr:pairs}, the exchange factor at \((i,n)\) corresponds
+to \(\rho_{i+1,\,i+n+2}\).  Its character has a tame part and nonzero
+weight by Problem~\ref{pr:square-char}, including at the trivial twist.
+The partial \(L\)-values in the exchange factor and the ratio are finite
+and nonzero by Section~\ref{c3-sec:integrals}.
+
 \emph{Realization of the triangle.}  The proof supplies (F), (D) and
 (A).  To see the point data for (D), write \(N=r+nt\).  The common space is the sum of the two middle spaces of rank \(N+t\), and the large and small partners are the spaces at \(H_{i,n+2}\) and \(H_{i+1,n}\), respectively (Problem~\ref{pr:square-ranks}).  Test the composites by a linear functional on \(H_{i+1,n+1}\).  Stack the descent and lift matrices in the composite through the small partner, and concatenate the lift and descent matrices in the composite through the large partner.  The two arguments of the tested square law, for an \(N\times N\) matrix \(\eta\) and an \(N\times t\) block \(S\) over \(\mathfrak R\), can be taken as
 \[
@@ -162,7 +172,7 @@ and nontrivial at every \(w \in \cM \cup Q_\vartheta\).
   \qquad
   \left[\binom{I_N}{0}\ \begin{pmatrix}\eta&S\\0&I_t\end{pmatrix}\right].
 \]
-For the matched data (Definition~\ref{c3-def:matched}), use the common coordinates in small-then-large order.  Write \(Y=\binom{Y_1}{Y_2}\) and \(X=(X_1,X_2)\) in this order and let \(\chi\) be the residue character of \(\nu_{i,n}(\vartheta)\).  With \(w_0=\binom{\eta}{0}\), the column datum is \(\chi(\det Y_1)^{-1}\) on \(Y_1\) invertible and \(-Y_2Y_1^{-1}=w_0\), and the row datum is \(\chi(\det X_2)^{-1}\) on \(X_2\) invertible and \(X_2^{-1}X_1=w_0\).  Both are zero off those sets.  The second displayed argument includes the determinant-one shear with block \(S\).  The law for these evaluations carries the weights \(g_n\) and \(g_{n+2}\).  The proof sums over the data of the descent, using the next datum to average the free block, and obtains (D) with
+For the matched data (Definition~\ref{c3-def:matched}), reorder the common coordinates of the displayed arguments by taking the second \(N\)-block first, then the first \(N\)-block, then the \(t\)-block.  The first block in this order is the small block and the remaining two form the large block.  Write \(Y=\binom{Y_1}{Y_2}\) and \(X=(X_1,X_2)\) in this order and let \(\chi\) be the residue character of \(\nu_{i,n}(\vartheta)\).  With \(w_0=\binom{\eta}{0}\), the column datum is \(\chi(\det Y_1)^{-1}\) on \(Y_1\) invertible and \(-Y_2Y_1^{-1}=w_0\), and the row datum is \(\chi(\det X_2)^{-1}\) on \(X_2\) invertible and \(X_2^{-1}X_1=w_0\).  Both are zero off those sets.  The second displayed argument includes the determinant-one shear with block \(S\).  The law for these evaluations carries the weights \(g_n\) and \(g_{n+2}\).  The proof sums over the data of the descent, using the next datum to average the free block, and obtains (D) with
 \(\lvert c_{i,n}(\vartheta)\rvert^2 =
 C_{i,n}\,\ex_t(\cM \cup Q_\vartheta, \nu_{i,n}(\vartheta))\),
 where \(C_{i,n}\) is independent of \(\vartheta\) and
@@ -190,12 +200,6 @@ Between the two reversals the square has \(\ex_0=1\)
 \(\lvert G(\#\mathfrak R)^{Nt}\rvert^{-2}\), with
 \((\#\mathfrak R)^{Nt}\) from summing over the free \(N\times t\) block of the enlarged datum.
 All other factors in the squared modulus are independent of the twist.
-
-The characters in the exchange factors and in \(\rho_{ij}\) have
-a tame part and nonzero weight by Problems~\ref{pr:pairs}
-and~\ref{pr:square-char}, including at the trivial twist.  Their
-partial \(L\)-values are finite and nonzero by
-Section~\ref{c3-sec:integrals}.
 
 \begin{problem}\label{pr:square-product}
 For each square \((i,n)\) there is a constant \(C\ge 0\), independent

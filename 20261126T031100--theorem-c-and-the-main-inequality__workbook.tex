@@ -118,8 +118,10 @@ Since \(L\to\infty\) along the family, the first term may also be taken to be \(
 The construction of the data chooses the level prime \(N\) using a prime window (Chapter~\ref{da-chap}, Problem~\ref{da-pr:window}).
 Fix \(0<\eta<1/100\) for the construction of Theorem~\ref{da-thm:existence}(i).  For \(q\in\{1,q_0\}\) and every fixed \(A>0\), Problem~\ref{zr-pr:R-limit}(ii) gives \(R_q(y)=O((\log y)^{-A})\) as \(y\to\infty\).
 
+A datum furnished by Theorem~\ref{da-thm:existence}(i) has \(\log x_1\ge x^{\eta/12}\) and, by Definition~\ref{da-def:data}(2), \(m\ge\sqrt x\).  Given enlarged thresholds \(x_0'(\eta)\ge x_0(\eta)\), part~(ii) of the theorem chooses \(\eta(x)\to0\) with \(x\ge x_0'(\eta(x))\), giving an admissible family indexed by all large integers.
+
 \begin{problem}\label{pr:PNT}
-For fixed \(\eta\) there is a threshold \(x_0'(\eta)\ge x_0(\eta)\) such that, for every integer \(x\ge x_0'(\eta)\), the data of Theorem~\ref{da-thm:existence}(i) satisfy \(\lvert R_q(x_1)\rvert\le x^{-2}\) for \(q\in\{1,q_0\}\).  Hence there is an admissible family, indexed by all large integers \(x\), with this bound and \(m\ge\sqrt x\).
+For fixed \(\eta\), all sufficiently large integers \(x\) and every real \(y\) with \(\log y\ge x^{\eta/12}\), one has \(\lvert R_q(y)\rvert\le x^{-2}\) for \(q\in\{1,q_0\}\).  Hence there is an admissible family, indexed by all large integers \(x\), with \(\lvert R_q(x_1)\rvert\le x^{-2}\) for these \(q\) and \(m\ge\sqrt x\).
 \end{problem}
 
 \begin{problem}\label{pr:integers}
@@ -127,7 +129,7 @@ For this family, \((R_{q_0}(x))_+\ll L^5/m+Lx^{-2}=x^{-1/2+o(1)}\).
 \end{problem}
 
 \begin{problem}\label{pr:floor}
-For real \(y\ge 2\), \(R_{q_0}(y)-R_{q_0}(\lfloor y\rfloor)=O(1/y)\).
+For \(q\ge1\) prime to \(d\) and real \(y\ge2\), \(R_q(y)-R_q(\lfloor y\rfloor)=O_{q,d}(1/y)\).
 \end{problem}
 
 For \(y\ge 2\) and \(-1\le\alpha\le0\), \(\lfloor y\rfloor^\alpha\le 2y^\alpha\) by \(\lfloor y\rfloor\ge y/2\).
@@ -159,7 +161,7 @@ Every zero \(s\) of a Dirichlet \(L\)-function with \(0 < \operatorname{Re} s < 
 \end{problem}
 
 \begin{leanremark}
-\raggedright In the Lean proof~\cite{GL}, the explicit bounds in Theorem~\ref{thm:main} and Problem~\ref{pr:Rx} are \path{New.star_inequality} and \path{New.Data.primeRemainder_le}, respectively.  Theorems~\ref{thm:one-sided} and~\ref{thm:grh} are \path{New.eventually_primeRemainder_le_rpow} and \path{New.grh}.  Hadamard's inequality for the covolume is \path{New.TwistedLattice.covolumeLe_of_normSqAt_le}.  The estimates at \(x_1\) and at integers have counterparts in \path{New.eventually_abs_primeRemainder_exp_le} and \path{New.eventually_primeRemainder_natCast_le}.  The floor estimates have counterparts in \path{New.primeRemainder_sub_primeRemainder_floor_le} and \path{New.natFloor_rpow_le_two_mul_rpow}.  Problem~\ref{pr:line} is \path{New.zeros_on_line}, in \path{grh/src/New/Main.lean}, applied to \path{New.grh}.
+\raggedright In the Lean proof~\cite{GL}, the explicit bounds in Theorem~\ref{thm:main} and Problem~\ref{pr:Rx} are \path{New.star_inequality} and \path{New.Data.primeRemainder_le}, respectively.  Theorems~\ref{thm:one-sided} and~\ref{thm:grh} are \path{New.eventually_primeRemainder_le_rpow} and \path{New.grh}.  The declaration \path{New.star_inequality} is in \path{grh/src/New/Reduction/MainInequality.lean}.  The other three are in \path{grh/src/New/Reduction/OneSidedBound.lean}.  Hadamard's inequality for the covolume is \path{New.TwistedLattice.covolumeLe_of_normSqAt_le}.  The estimates at \(x_1\) and at integers have counterparts in \path{New.eventually_abs_primeRemainder_exp_le} and \path{New.eventually_primeRemainder_natCast_le}.  The floor estimates have counterparts in \path{New.primeRemainder_sub_primeRemainder_floor_le} and \path{New.natFloor_rpow_le_two_mul_rpow}.  Problem~\ref{pr:line} is \path{New.zeros_on_line}, in \path{grh/src/New/Main.lean}, applied to \path{New.grh}.
 A form of the fixed-modulus estimate used in Problem~\ref{pr:PNT} is \path{New.eventually_abs_primeRemainder_le} in \path{grh/src/New/Reduction/Zeros/PrimeNumberTheorem.lean}.  The data \path{New.Data}, including the level field \path{New.Data.N}, are defined in \path{New/Reduction/Data/AdmissibleData.lean}.  The construction \path{New.eventually_exists_data} in \path{New/Reduction/Data/Existence.lean} uses \path{New.exists_prime_modEq_one_log_mem} in \path{Lib/Analytic/Primes.lean}.
 \end{leanremark}
 
@@ -176,9 +178,9 @@ A form of the fixed-modulus estimate used in Problem~\ref{pr:PNT} is \path{New.e
 \subsection*{\S\ref{sec:end}}
 \begin{description}
 \item[\ref{pr:Rx}] Use Problem~\ref{gf-pr:dense} and bound \(f/v\) by \(\varphi(q_0)L\).
-\item[\ref{pr:PNT}] Take \(A=36/\eta\) and use Theorem~\ref{da-thm:existence}(ii).
+\item[\ref{pr:PNT}] Take \(A=36/\eta\).
 \item[\ref{pr:integers}] Apply Problem~\ref{pr:Rx} with the estimates of Problem~\ref{pr:PNT} and use \(L=x^{o(1)}\).
-\item[\ref{pr:floor}] Subtract the integrals in Problem~\ref{zr-pr:R-limit}(i), using \(E_{d,q_0}(t)=O(t)\).
+\item[\ref{pr:floor}] Subtract the integrals in Problem~\ref{zr-pr:R-limit}(i), using \(E_{d,q}(t)=O_{q,d}(t)\).
 \item[\ref{pr:reals}] Bound the \(o(1)\) of Problem~\ref{pr:integers} by \(0<\varepsilon'<\min(\varepsilon,1/2)\), then use Problem~\ref{pr:floor} and the bound on \(\lfloor y\rfloor^\alpha\).
 \item[\ref{pr:induced}] Compare Euler products for \(\operatorname{Re} s > 1\), then continue analytically.
 \item[\ref{pr:line}] The extra Euler factors are nonzero for \(\operatorname{Re}s>0\).  Use the primitive functional equation and Theorem~\ref{thm:grh}.

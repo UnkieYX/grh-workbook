@@ -78,6 +78,8 @@ For all \(\Xi, \Xi' \in V\),
 \]
 \end{problem}
 
+The projection can introduce a denominator even for integral test vectors, as in Chapter~\ref{cg-chap}.
+
 \begin{problem}\label{pr:line-toy}
 In \(V = \C^2\) with the standard inner product let \(v = (1,2)\), \(\Xi = (1,0)\) and \(\Xi' = (0,1)\).  Then \(\langle\Xi,v\rangle\langle v,\Xi'\rangle = 2\) and \(\langle\pr\Xi, \pr\Xi'\rangle = 2/5\), so \(\lvert\langle\pr\Xi,\pr\Xi'\rangle\rvert_\iota = 5\) for every \(\iota \mid 5\), although \(v\), \(\Xi\) and \(\Xi'\) have integral coordinates.
 \end{problem}
@@ -111,7 +113,7 @@ The family \(\theta\) has \emph{small ratios} if (i) \(\ell\) is prime to \(\Nm 
 The family \(\theta\) is \emph{regular} if it has small ratios and (iii) for every \(1 \le j \le m\) there are reals \(\cl(\ell)\), one for each prime \(\ell\), with \(\sum_{\ell \in P_0} \cl(\ell) \le B\) for every finite set \(P_0\) of primes, such that for every \(\iota \mid \ell\), with \(\vartheta := \theta_\iota^j\): \(\cl(\ell)\) clears the projection at \((\iota, \vartheta, j)\) (Definition~\ref{l1-def:clears}); and for every critical pair \(P\) main for \(j\) and any two test forms \(\Xi\), \(\Xi'\) for \(\ell\) for \(P\) and \(\vartheta\), \(\lvert\langle\pr_{P,\vartheta}\Xi, \pr_{P,\vartheta}\Xi'\rangle\rvert_\iota \le e^{\cl(\ell)}\).
 \end{definition}
 
-Chapter~\ref{tw-chap} proves that regular families exist.
+That regular families exist is Theorem~\ref{tw-thm:regular}.
 
 \section{A large pairing from characters}\label{sec:large}
 
@@ -246,7 +248,7 @@ The class sums preserve the test conditions by \tl{isTestForm\_trivialLiftClassS
 \item[\ref{pr:prime-sums}] Problems~\ref{dl-pr:part-at-p} and~\ref{da-pr:sfin}; all terms are nonnegative.
 \item[\ref{pr:sizes}] Use \(m^2\le 4x\), \(mk=o(x_1)\) and \(x_1^2=o(b)\) (Problem~\ref{da-pr:chain}).
 \item[\ref{pr:two-tests}] Keep the twist fixed.  Which two maps \(\C \to \C_\ell\) account for the two orders of the arguments of the inner product?
-\item[\ref{pr:multiplier}] Apply the line identity of Problem~\ref{pr:line} to the two tests.
+\item[\ref{pr:multiplier}] Apply the line identity of Problem~\ref{pr:line} to the two tests.  For the total cost, use Problem~\ref{pr:prime-sums} and Definition~\ref{def:regular}(iii).
 \item[\ref{pr:negative}] Use \(B\log b=o(\hdir)\) from Problem~\ref{col-pr:negative}.
 \end{description}
 

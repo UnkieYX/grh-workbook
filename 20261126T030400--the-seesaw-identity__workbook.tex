@@ -8,6 +8,7 @@
 \externaldocument[da-]{20261126T030300--the-data__workbook}
 \externaldocument[bp-]{20261126T020210--bessel-poincare-series-and-their-gram-operators__workbook}
 \externaldocument[ob-]{20261126T040100--spaces-forms-and-twists__workbook}
+\externaldocument[ta-]{20261126T030600--theorem-a-short-forms__workbook}
 \externaldocument[d2-]{20261126T050200--one-lift-at-a-small-non-split-prime__workbook}
 \externaldocument[s1-]{20261126T051200--transferring-a-bessel-period-through-a-theta-lift__workbook}
 \externaldocument[s2-]{20261126T051300--two-lifts-at-a-time__workbook}
@@ -208,7 +209,7 @@ Fix a datum.  Let \(\lambda\) be a linear form on the values of the source forms
 The equality is of algebraic forms on \(Y_m\).
 \end{theorem}
 
-For the pair \((g,\lambda)\) that defines \(\Pc\) (Definition~\ref{bp-def:poincare}), choose one such scalar and denote it by \(c_{\mathrm{ss}}\).
+For the pair \((g,\lambda)\) that defines \(\Pc\) (Definition~\ref{bp-def:poincare}), choose one such scalar and denote it by \(c_{\mathrm{ss}}\).  The normalized translates \(A_s\) use the factor \(c_{\mathrm{ss}}^{-1}\) (Definition~\ref{ta-def:normalized}).
 
 \begin{leanremark}
 \raggedright Theorem~\ref{thm:seesaw} is \tl{Data.seesaw\_identity} in the Lean proof \cite{GL}; the objects of Definitions~\ref{def:lower}--\ref{def:chain-datum} are \tl{Data.liftY}, \tl{Data.lowerChain}, \tl{Data.liftKernel}, \tl{Data.levelX}, \tl{Data.Translations}, \tl{Data.gluedTensor}, \tl{Data.restrictToY}, \tl{Data.compositeLift} and \tl{Data.IsChainDatum}.  The passage to algebraic forms is \tl{lowerChain\_eq\_of\_lowerChainUpTo\_eq}, and the image formula for \(S_{\ram}\) is \tl{ramifiedSourceForms\_eq\_range}.  The declarations of the four steps are named in Chapters~\ref{s1-chap}--\ref{s4-chap}.

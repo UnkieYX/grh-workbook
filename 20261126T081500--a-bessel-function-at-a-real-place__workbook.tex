@@ -198,17 +198,19 @@ The period at \(y_*\) is \(\Per(y_*)=\langle W_{y_*,v}(y_*),v\rangle\), the inte
 using the operator norm in the sign basis.  The set contains a neighborhood of the identity in \(R\), so \(V_1(y_*)>0\).  The \emph{Bessel length} of \(y\) is \(\inf_{s\in R}(\|sy\|+1)\), with the operator norm in the rescaled basis.
 \end{definition}
 
-The following bound is an input.  At the position \(y_*\) used for the bound, \(g=y_*^{-1}sy_*\), for \(s\in R\), sends each member of the translated Bessel tuple \((y_*^{-1}\tilde v_1,\dots,y_*^{-1}\tilde v_\varrho,y_*^{-1}\tilde z)\) to itself plus a combination of earlier vectors.  Let \(h\) be the compact projection of \(s\).  Let \(D_l\) be the diagonal matrix of the highest weight of the lowest \(K\)-type of \(\pi_l\) in the sign basis, and \(D_u\) that of the highest weight of \(\sigma_\tau\) in the standard basis of \(X_0\).  In these coordinates,
+We use the following period bound from \cite{GL}.
+
+\begin{theorem}[Lower bound for the period]\label{thm:period}
+For the data, at each \(\tau\) there is \(y_*\in G_\tau\) of Bessel length at most \(b^{5n}\) with \(V_1(y_*)\le b^{60(r+k)^2}|\Per(y_*)|\).
+\end{theorem}
+
+At the position \(y_*\) in Theorem~\ref{thm:period}, write \(g=y_*^{-1}sy_*\) for \(s\in R\).  Then \(g\) sends each member of the translated Bessel tuple \((y_*^{-1}\tilde v_1,\dots,y_*^{-1}\tilde v_\varrho,y_*^{-1}\tilde z)\) to itself plus a combination of earlier vectors.  Let \(h\) be the compact projection of \(s\).  Let \(D_l\) be the diagonal matrix of the highest weight of the lowest \(K\)-type of \(\pi_l\) in the sign basis, and \(D_u\) that of the highest weight of \(\sigma_\tau\) in the standard basis of \(X_0\).  In these coordinates,
 \(\tr(D_l(g-1))-\tr(D_u(h-1))=\sigma_R-\overline{\sigma_R}\), where the sum \(\sigma_R\) is additive under multiplication in \(R\).  Write \(F(s)\) for the period integrand of Definition~\ref{def:period}.  The counterpart of Problem~\ref{pr:cone} is
 \[
  |F(s)|\le2\operatorname{Re}F(s)+
   6b^{-150(r+k)^2}(2/\|g\oplus h\|)^{9(r+k)^2},
 \]
 with the last power integrable on \(R\).  The norm of \(g\oplus h\) is the operator norm on the direct sum.
-
-\begin{theorem}[Lower bound for the period]\label{thm:period}
-For the data, at each \(\tau\) there is \(y_*\in G_\tau\) of Bessel length at most \(b^{5n}\) with \(V_1(y_*)\le b^{60(r+k)^2}|\Per(y_*)|\).
-\end{theorem}
 
 \section{Norm and correlation}\label{sec:norm}
 

@@ -9,6 +9,7 @@
 \externaldocument[dt-]{20261125T002000--definite-theta-lifts__workbook}
 \externaldocument[tn-]{20261125T002100--definite-theta-lifts-and-norms__workbook}
 \externaldocument[col-]{20261126T030800--the-cost-of-one-lift__workbook}
+\externaldocument[bp-]{20261126T020210--bessel-poincare-series-and-their-gram-operators__workbook}
 \externaldocument[c2-]{20261126T050500--equal-multiplicities__workbook}
 \externaldocument[c3-]{20261126T050600--the-exchange-identity__workbook}
 \externaldocument[l1-]{20261126T050800--compressions-and-false-lifts__workbook}
@@ -158,8 +159,10 @@ integrated over the adelic unitary group of \(W_j\) modulo its rational points. 
 \end{equation}
 Third, we use as an input that \(\per_j\) is injective on \(H_g(W_j)\).  For a proof see Chapter~\ref{l6-chap}.  For stable-range nonvanishing compare \cite{Li92}.
 
+Corollary~\ref{c2-cor:equal} gives \(\dim H_g(W_j)=d_T\), and Theorem~\ref{bp-thm:B} gives \(d_T>0\).
+
 \begin{problem}\label{pr:nonzero}
-If \eqref{eq:period-lift} holds for every twist, \(\per_j\) is injective and \(\dim H_g(W_j)=d_T>0\) (Corollary~\ref{c2-cor:equal}), then \(c'_\vt\ne0\) for every twist.
+If \eqref{eq:period-lift} holds for every twist, \(\per_j\) is injective and \(\dim H_g(W_j)>0\), then \(c'_\vt\ne0\) for every twist.
 \end{problem}
 
 \begin{problem}\label{pr:ratio}
@@ -186,7 +189,7 @@ Let \(q\) be a prime power, \(X\in\C\), \(F\) a bounded function on a group \(G\
 In Problem~\ref{pr:small-roots} with \(q=2\), \(n=2\) and \(\lvert X\rvert=1/8\), \(\sum_U\lvert a_U\rvert=45/32\), and \(\sup\lvert F\rvert\le\frac{13}{32}\sup\lvert F\rvert\).
 \end{problem}
 
-Fix a false lift \(\phif\) at a split place \(w\) with \(w,\bar w\notin\Mch\cup Q_\vt\) (Definition~\ref{l1-def:false}).  Its normalized descent to \(W_j\) vanishes, and every product of hyperplane sums with a nonzero indexing row over the chosen-place group \(\prod_{v\in\Mch}\mathrm{GL}_r(k_v)\) kills it (Section~\ref{ob-sec:chosen}).  Write \(\chi_W=\upsilon^{r_-}\) for the character of the norm-one ideles attached to \(W_j\), where \(r_-\) is the number of negative signs of \(W_j\).  The step adding a hyperbolic plane uses the following input.  Write \(W'=W_j\oplus\mathbb H^a\), \(n=\operatorname{rk}W'\), \(k'=\operatorname{rk}V_j-n\), \(q=\#k_w\), and let \(F\) be the new descent of a conjugate matrix coefficient of \(\phif\) with character \(\chi=\chi_W\upsilon^a\).  Vanishing at the preceding step makes \(F\) bounded.  Write \(c_w\) for the test value in Definition~\ref{l1-def:false} and \(\nu_{\bar w}(\beta,d')\) for the Frobenius value of a character \(\beta\) in rank \(d'\) (Definition~\ref{dp-def:false-lift}).  After cancelling the nonzero scalar factor in the Hecke transfer, the equation for \(F\) is
+Fix a false lift \(\phif\) at a split place \(w\) with \(w,\bar w\notin\Mch\cup Q_\vt\) (Definition~\ref{l1-def:false}).  Its normalized descent to \(W_j\) vanishes, and every product of hyperplane sums with a nonzero indexing row over the chosen-place group \(\prod_{v\in\Mch}\mathrm{GL}_r(k_v)\) kills it (Section~\ref{ob-sec:chosen}).  Write \(\chi_W=\upsilon^{r_-}\) for the character of the norm-one ideles attached to \(W_j\), where \(r_-\) is the number of negative signs of \(W_j\).  The step adding a hyperbolic plane uses the following input.  Write \(W'=W_j\oplus\mathbb H^a\), \(n=\operatorname{rk}W'\), \(k'=\operatorname{rk}V_j-n\), \(q=\#k_w\), and let \(F\) be the new descent of a conjugate matrix coefficient of \(\phif\) with character \(\chi=\chi_W\upsilon^a\).  Vanishing at the preceding step makes \(F\) bounded.  Write \(c_w\) for the test value in Definition~\ref{l1-def:false} and \(\nu_{\bar w}(\beta,d')\) for the Frobenius value of a character \(\beta\) in rank \(d'\) (Definition~\ref{dp-def:false-lift}).  At this step \(a\ge1\).  The Hecke transfer has scalar factor \(\prod_{i=0}^{k'-1}(1-q^i\nu_{\bar w}(\chi,n)c_w)\).  Since \(q^{k'}|\nu_{\bar w}(\chi,n)c_w|=q^{1-a}\le1\), every \(q^i\nu_{\bar w}(\chi,n)c_w\) in the product has modulus less than one.  Cancelling the scalar factor gives
 \[
   \sum_{U\le k_w^n}(-X)^{\dim U}q^{\binom{\dim U}{2}}F(gg_U)=0,
   \qquad X=q^{k'}\frac{\nu_{\bar w}(\chi,n)}{\nu_{\bar w}(1,n+k')}c_w ,
