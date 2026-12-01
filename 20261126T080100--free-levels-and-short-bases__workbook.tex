@@ -9,7 +9,6 @@
 \externaldocument[da-]{20261126T030300--the-data__workbook}
 \externaldocument[ob-]{20261126T040100--spaces-forms-and-twists__workbook}
 \externaldocument[ta-]{20261126T030600--theorem-a-short-forms__workbook}
-\externaldocument[d6-]{20261126T050300--the-size-of-the-composite-lift__workbook}
 \externaldocument[m5-]{20261126T052100--good-forms-and-the-count-of-the-target__workbook}
 \externaldocument[m9-]{20261201T010500--lattices-of-small-discriminant__workbook}
 
@@ -53,15 +52,16 @@
 
 \paragraph{Prerequisites.}
 Hermitian lattices over the integers of a CM field, finite adeles, the different and the trace form of a number field.  Lattices in \(\R^m\) and their duals.  Weyl modules of \(\mathrm{GL}_n\) at the level of highest weights.  From Chapter~\ref{ob-chap}: the standard lattice stabilizer \(\Ko(V)\) (Section~\ref{ob-sec:spaces}), the principal level (Section~\ref{ob-sec:forms}), the gauge and integrality at a ring homomorphism \(\eta\colon\C\to\C_p\) (Definition~\ref{ob-def:gauge}), the source forms \(S\) (Section~\ref{ob-sec:source}) and the target lattice (Definition~\ref{ob-def:target-lattice}).  From Chapter~\ref{ta-chap}: \(Z\)-short forms (Section~\ref{ta-sec:theorem-a}).  From Chapter~\ref{dt-chap}: the Hermitian \(\Z[i]\)-lattice \(\Z[i]^n\) is alone in its genus for \(n\le4\) (Problem~\ref{dt-pr:class-one}).  From Chapter~\ref{da-chap}: the data.  Pairing conditions of twisted lattices: Chapter~\ref{at-chap}, Section~\ref{at-sec:toy}.
+A quantity is fixed if it depends only on \(q_0\) and \(d\) and on any additional parameters declared fixed in a statement.  We write \(A \ll B\) or \(A = O(B)\) if \(\lvert A\rvert \le c\lvert B\rvert\) for a fixed \(c>0\), \(A\asymp B\) if \(A\ll B\) and \(B\ll A\), and \(x\ggg 1\) if \(x\) is sufficiently large in terms of the fixed parameters.
 
 \medskip
-Input~1 of Theorem~\ref{ta-thm:A} (Chapter~\ref{ta-chap}) rests on one statement: the \(4^{-f}e^U\)-short source forms span \(S\), with \(U\) as in Section~\ref{da-sec:amounts}.  Why should short forms span at all?  If the group \(\Gamma\) of rational unitary matrices acts freely on the cosets \(gK\) of the level \(K\), a form is determined by its values at representatives of the double classes, and those values may be prescribed arbitrarily.  It is then enough to find, at each point \(g\), a basis of the Weyl module consisting of vectors that are integral at \(g\) and short at every conjugate.  Section~\ref{sec:free} treats such levels, Section~\ref{sec:short} uses transference to find short \(E\)-bases of \(E^n\) in the lattice of \(g\), and Section~\ref{sec:eval} turns them into short vectors of a Weyl module.
+For data with \(x\ggg 1\), write \(U=fa\log^3 b\) as in Section~\ref{da-sec:amounts}.  We show that the \(4^{-f}e^U\)-short source forms span \(S\), the starting point for input~1 of Theorem~\ref{ta-thm:A}.  Why should short forms span at all?  If the group \(\Gamma\) of rational unitary matrices acts freely on the cosets \(gK\) of the level \(K\), the values of a form at class representatives may be prescribed arbitrarily.  It is then enough to find, at each representative \(g\), a basis of the Weyl module consisting of vectors that are integral at \(g\) and short at every conjugate.
 
 \section{Free levels}\label{sec:free}
 
 Let \(E\) be a CM field with a CM type, \(f\) its number of infinite places \(\tau\), \(\Phi_\tau\) the chosen embeddings, \(z\mapsto\bar z\) complex conjugation, \(\Oh\) the integral finite adeles.  For \(n\ge1\), \(G_f\) is the finite adelic unitary group of the standard definite form \(\sum_i\bar x_iy_i\) on \(E^n\), \(\Gamma\) its group of rational points, and \(\Ko = G_f\cap\mathrm{GL}_n(\Oh)\) the stabilizer of \(\Oh^n\), as in Section~\ref{ob-sec:spaces}.  A \emph{level} is a subgroup \(K\subseteq\Ko\) containing a neighbourhood of the identity; its \emph{classes} are the finitely many double cosets \(\Gamma gK\).  For a nonzero ideal \(\mathfrak a\) of \(\Oc_E\), \(\Ko(\mathfrak a)\) consists of the elements of \(\Ko\) that reduce to \(1\) modulo \(\mathfrak a\).
 
-A \emph{weight} \(\kappa=(\kappa_\tau)\) is a dominant weight \(\kappa_{\tau,1}\ge\dots\ge\kappa_{\tau,n}\) of \(\mathrm{GL}_n\) at each \(\tau\); put \(\lvert\kappa\rvert_{<n}:=\sum_\tau\sum_i(\kappa_{\tau,i}-\kappa_{\tau,n})\).  Its Weyl module \(W_\kappa\) (Section~\ref{sec:eval}) carries the action \(\rho_\kappa\) of \(\prod_\tau\mathrm{GL}_n\), the gauge of Definition~\ref{ob-def:gauge}, and the Weyl squared norm \(\lvert\cdot\rvert^2\), invariant under \(\prod_\tau U(n)\).  A form of weight \(\kappa\) and level \(K\) is a function \(F\colon G_f\to W_\kappa\) with \(F(\gamma gk)=\gamma F(g)\) for \(\gamma\in\Gamma\), \(k\in K\), where \(\gamma\) acts by \(\rho_\kappa((\Phi_\tau(\bar\gamma))_\tau)\), with conjugation and each embedding applied entrywise, as for the source forms (Section~\ref{ob-sec:source}).
+A \emph{weight} \(\kappa=(\kappa_\tau)\) is a dominant weight \(\kappa_{\tau,1}\ge\dots\ge\kappa_{\tau,n}\) of \(\mathrm{GL}_n\) at each \(\tau\).  Write \(\lvert\kappa\rvert_{<n}:=\sum_\tau\sum_i(\kappa_{\tau,i}-\kappa_{\tau,n})\).  Its Weyl module \(W_\kappa\) carries the action \(\rho_\kappa\) of \(\prod_\tau\mathrm{GL}_n\), the gauge of Definition~\ref{ob-def:gauge}, and the Weyl squared norm \(\lvert\cdot\rvert^2\), invariant under \(\prod_\tau U(n)\).  A form of weight \(\kappa\) and level \(K\) is a function \(F\colon G_f\to W_\kappa\) with \(F(\gamma gk)=\gamma F(g)\) for \(\gamma\in\Gamma\), \(k\in K\), where \(\gamma\) acts by \(\rho_\kappa((\Phi_\tau(\bar\gamma))_\tau)\), with conjugation and each embedding applied entrywise, as for the source forms (Section~\ref{ob-sec:source}).
 
 \begin{definition}\label{def:free}
 A level \(K\) is \emph{free} if \(\Gamma\cap gKg^{-1}=\{1\}\) for every \(g\in G_f\).
@@ -99,7 +99,7 @@ At a free level, \(\langle F,F'\rangle=\sum_c\langle F(g_c),F'(g_c)\rangle_W\). 
 
 \section{Short bases}\label{sec:short}
 
-For \(g\in G_f\) let \(\Lambda(g):=E^n\cap g\Oh^n\), and for \(y\in E^n\) let \(\lvert y\rvert^2:=\sum_\tau\sum_i\lvert\Phi_\tau(y_i)\rvert^2\).  Through \(y\mapsto(\Phi_\tau(y_i))_{\tau,i}\), \(\Lambda(g)\) is a lattice of rank \(2fn\) in \(\C^{fn}=\R^{2fn}\), with the inner product \(\operatorname{Re}\sum\bar x_jy_j\).  Fix a positive integer \(N'\) in the different of \(E\).
+For \(g\in G_f\) write \(\Lambda(g):=E^n\cap g\Oh^n\), and for \(y\in E^n\) write \(\lvert y\rvert^2:=\sum_\tau\sum_i\lvert\Phi_\tau(y_i)\rvert^2\).  Through \(y\mapsto(\Phi_\tau(y_i))_{\tau,i}\), \(\Lambda(g)\) is a lattice of rank \(2fn\) in \(\C^{fn}=\R^{2fn}\), with the inner product \(\operatorname{Re}\sum\bar x_jy_j\).  Let \(N'\) be a positive integer in the different of \(E\).
 
 \begin{problem}\label{pr:first-min}
 Every nonzero \(y\in\Lambda(g)\) has \(\lvert y\rvert\ge1\).  For \(E=\Q(i)\), \(n=1\) and \(g\) with components \(5\) and \(5^{-1}\) at \(2+i\) and \(2-i\) and \(1\) elsewhere, \(\Lambda(g)=\frac{2+i}{2-i}\Z[i]\), and the bound is attained.
@@ -149,7 +149,7 @@ Problems~\ref{pr:short-basis}--\ref{pr:count-integers} prove the following.
 Let \(E\) be a CM field with \(f\) infinite places, \(N'\) a positive integer in its different, and \(\csb=6N'(fn)^2\).  The standard definite space of rank \(n\) has at most \((1+2\csb^3)^{4fn^2}\) classes \(\Gamma\backslash G_f/\Ko\).
 \end{theorem}
 
-For \(\Q(i)\), \(n=1\), \(N'=2\) the bound is \(3457^4\), and there is one class.  Chapter~\ref{d6-chap} uses this count for the data.
+For \(\Q(i)\), \(n=1\), \(N'=2\) the bound is \(3457^4\), and there is one class.
 
 \section{Evaluation vectors and short forms}\label{sec:eval}
 
@@ -180,10 +180,13 @@ Fix short bases, and read \(\mathsf X^{(\tau)}\) with \(j\) the identity.  For \
 If \(E\subseteq\Q(\zeta_n)\), then \(n\in\mathfrak D_E\) by the formula for the cyclotomic different \cite[Ex.~2.8(b)]{Wa} and transitivity of the different in towers \cite[Ch.~III, \S2]{Ne}.
 
 \begin{problem}\label{pr:data-bound}
-For the data, \(N'=q_1d\) lies in the different of \(E\), and with \(n=k\), \(4^f\csb^{6(kf+fa)}\le e^U\) with \(U=fa\log^3 b\) from Section~\ref{da-sec:amounts}.
+For the data, \(N'=q_1d\) lies in the different of \(E\).  With \(n=k\),
+\[
+  f\log 4 + 6(kf+fa)\log\csb \ll fa\log x = o(U).
+\]
 \end{problem}
 
-The following theorem gives the short-spanning bound for a free level and its specialization to \(S\).
+The short evaluation vectors give spanning delta forms, with \(\lvert\kappa\rvert_{<k}=a\,\#\Phi_a\le fa\) for the source weights of Section~\ref{ob-sec:source}.
 
 \begin{theorem}\label{thm:short-span}
 \begin{enumerate}
@@ -192,10 +195,8 @@ The following theorem gives the short-spanning bound for a free level and its sp
 \end{enumerate}
 \end{theorem}
 
-Problems~\ref{pr:dim-free}, \ref{pr:delta}, \ref{pr:short-basis}, \ref{pr:eval-span} and~\ref{pr:eval-short} prove Theorem~\ref{thm:short-span}(a).  Problems~\ref{pr:free} and~\ref{pr:data-bound} give its specialization in~(b), which Chapter~\ref{ta-chap} uses to derive input~1 of Theorem~\ref{ta-thm:A}.  Problem~\ref{pr:pairing} gives the pairing condition of Definition~\ref{ob-def:target-lattice}.  Taken as given: transference \cite{Ba}; the basis of products of minors \cite{DEP}, \cite{Fu}; the Weyl module with its normalized invariant form; the integrality of the Weyl pairing, read from \cite{GL}; one class in the genus of \(\Z[i]^n\) for \(1\le n\le4\) (Problem~\ref{dt-pr:class-one}).
-
 \begin{leanremark}
-In the proof \cite{GL} (prefix \tl{New.} omitted), Theorem~\ref{thm:short-span}(a) is \tl{span\_isShort\_eq\_top} with \(M=nf+\lvert\kappa\rvert_{<n}\) (the declaration allows every natural number \(M\ge nf+\lvert\kappa\rvert_{<n}\) with \(\csb^{6M}\le Z\)), and~(b) is \tl{Data.span\_isShort\_eq\_top}.  Definition~\ref{def:short-basis} records the conditions on the matrix in \tl{Space.exists\_short\_basis\_stdSpace}, and Problem~\ref{pr:short-basis} is its case of positive rank; transference is the lattice case of \tl{weak\_transference\_covering\_radius}; Theorem~\ref{thm:class-count} is the case of positive rank of \tl{Space.card\_stdClasses\_le}; the pairing fact before Problem~\ref{pr:pairing} is \tl{gramForm\_mem\_embValRing}.  For the Weyl module see \tl{weylEval} and \tl{weylNormSq}.
+\raggedright In \cite{GL}, omitting \tl{New.}, Theorem~\ref{thm:short-span}(a) is \tl{span\_isShort\_eq\_top} with \(M=nf+\lvert\kappa\rvert_{<n}\).  Part~(b) is \tl{Data.span\_isShort\_eq\_top}.  The short basis and class count are \tl{Space.exists\_short\_basis\_stdSpace} and \tl{Space.card\_stdClasses\_le}.  Transference uses \tl{weak\_transference\_covering\_radius} and the Weyl pairing uses \tl{gramForm\_mem\_embValRing}.  The evaluation vector and squared norm are \tl{weylEval} and \tl{weylNormSq}.
 \end{leanremark}
 
 \section*{Hints}
@@ -223,7 +224,7 @@ In the proof \cite{GL} (prefix \tl{New.} omitted), Theorem~\ref{thm:short-span}(
 \begin{description}
 \item[\ref{pr:eval-span}] Which polynomial corresponds to a linear functional that annihilates all these evaluations?
 \item[\ref{pr:eval-short}] (a) At \(\eta\), compare the determinant factor with that of the integral matrix \(g^{-\kappa_{\tau,n}}\B_\tau\) under the same embedding.  (b) After applying \(\sigma\), use Hadamard's inequality on the determinants and a QR decomposition of each \(z_\tau=\sigma(\B(g)^{(\tau)}y_\tau)\).  If \(z_\tau=Q_\tau R_\tau\) with \(Q_\tau\) unitary and \(R_\tau\) upper triangular, which flag minors of \(R_\tau\) can be nonzero?
-\item[\ref{pr:data-bound}] Use Problem~\ref{da-pr:rd} for the cyclotomic containment.  Then \(f\le q_1\le b\), \(q_1d\le b\), \(k\le r\le a<b^2\) (Definition~\ref{da-def:data} and Problems~\ref{da-pr:chain} and~\ref{da-pr:m-big}) and \(\log b\ge 10\).
+\item[\ref{pr:data-bound}] Use Problem~\ref{da-pr:rd} for the cyclotomic containment.  For the logarithmic estimate use Problem~\ref{da-pr:T} and the ranks and scales of Section~\ref{da-sec:data}.
 \end{description}
 
 \begin{thebibliography}{LLS}
