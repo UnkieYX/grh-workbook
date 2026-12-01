@@ -10,6 +10,10 @@ Proved here in general are the deductions: the theorem from A, B and C; Theorem 
 
 ## What changed
 
+### 1 December 2026. The principal level in The data
+
+*The data* now estimates the principal level \(M\) next to the other scales, \(20\log b\le\log M\le22\log b\), and the problem on \(\Omega\) adds \(\log(M/\Omega)\asymp\log b\), which the Stirling form of \(s_\infty\) uses. The level problem keeps \(\log N\asymp m\log b\) and \(M<N\).
+
 ### 1 December 2026. Citations to the data
 
 The main inequality and the short-form chapters now cite the current scale and level bounds in *The data*. The ramified dimension estimate uses \(N>M\ge b^{20}\), and the composite-lift size estimate uses the exact lower endpoint for \(\log N\) with \(\log(M/\Omega)\asymp\log b\).

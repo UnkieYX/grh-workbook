@@ -129,6 +129,10 @@ The chain of \(m\) lifts has target rank \(r\).  Write \(k:=r+1-m\) for the sour
 \(L=o(x)\), \(\log x_1=o(L)\) and \(q_1d=o(b)\).
 \end{problem}
 
+\begin{problem}\label{pr:M}
+\(20L\le\log M\le22L\).
+\end{problem}
+
 \begin{problem}\label{pr:m-big}
 \(m\asymp\sqrt x\) and \(k\sim r\asymp x^5\).
 \end{problem}
@@ -180,7 +184,7 @@ For \(0\le y\le a\), \(0\le\sfin(y,\sigma)\ll y\log x_1\), with support on \(n<x
 \end{problem}
 
 \begin{problem}\label{pr:omega}
-\(\log(1/\Omega)\sim11\log x\).
+\(\log(1/\Omega)\sim11\log x\) and \(\log(M/\Omega)\asymp L\).
 \end{problem}
 
 \begin{problem}\label{pr:jet}
@@ -222,7 +226,7 @@ Items (1)--(5) of Definition~\ref{def:data} give \(0<L_-\asymp mL\).
 \end{problem}
 
 \begin{problem}\label{pr:MN}
-\(b^{20}\le M\le b^{22}\), \(\log N\asymp mL\), and \(M<N\).
+\(\log N\asymp mL\) and \(M<N\).
 \end{problem}
 
 \section{Existence}\label{sec:existence}
@@ -292,8 +296,8 @@ For every such \(x\) there are admissible data with first scale \(x\), \(L\le2x^
 \subsection*{\S\ref{sec:amounts}}
 \begin{description}
 \item[\ref{pr:sfin}] Use the least weight and apply partial summation to \(\sum_{n\le z}\Lambda(n)\).
-\item[\ref{pr:omega}] Take logarithms in Problems~\ref{pr:rd} and~\ref{pr:rd-lower}.
-\item[\ref{pr:jet}] Use the prime interval for \(M\) and Robbins's form of Stirling's formula \cite[(1)--(2)]{Rob}.
+\item[\ref{pr:omega}] Take logarithms in Problems~\ref{pr:rd} and~\ref{pr:rd-lower}.  For \(M/\Omega\), use Problems~\ref{pr:chain} and~\ref{pr:M}.
+\item[\ref{pr:jet}] Use Problem~\ref{pr:omega} and Robbins's form of Stirling's formula \cite[(1)--(2)]{Rob}.
 \item[\ref{pr:hdir}] Compare the finite cost per derivative with \(\log M-L\).  For the lower bound sum over \(\Phi_b\).
 \item[\ref{pr:main}] Use \(\#\Phi_a=f/\varphi(q_0)\) and compare \(mk\) with \(xL^4\).
 \item[\ref{pr:smain}] Average \(\log(a/\kappa)\) over the two weights.  How large can \(\#\Phi_b/f\) be?
@@ -304,7 +308,7 @@ For every such \(x\) there are admissible data with first scale \(x\), \(L\le2x^
 \item[\ref{pr:alpha}] Choose one prime ideal above each split prime and compare their ideal classes.
 \item[\ref{pr:piN}] Use \(4\mid q_1\).
 \item[\ref{pr:Lminus}] Compare \(\log(M\rd_E/2\pi)\) with \(L\) before subtracting \(15L/2\).
-\item[\ref{pr:MN}] Use the width of the window in Definition~\ref{def:data}(6).
+\item[\ref{pr:MN}] Use the width of the window in Definition~\ref{def:data}(6) and Problem~\ref{pr:Lminus}.  For \(M<N\), compare with Problem~\ref{pr:M}.
 \end{description}
 
 \subsection*{\S\ref{sec:existence}}
