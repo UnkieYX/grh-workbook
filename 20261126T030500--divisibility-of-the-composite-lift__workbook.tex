@@ -63,7 +63,7 @@ Chapter~\ref{da-chap}: the parameters, the field \(E\) and its places (Section~\
 We use the asymptotic conventions of Chapter~\ref{da-chap}, with \(q_0,d\) and any parameters declared fixed held fixed.
 
 \medskip
-Take admissible data with \(x\ggg 1\) and write \(L=\log b\), so \(U=faL^3\) (Section~\ref{da-sec:amounts}).
+Along an admissible family with \(x\ggg1\), write \(L=\log b\), so \(U=faL^3\) (Section~\ref{da-sec:amounts}).
 For the application to Theorem~A, we show that for every prime \(p\) and every ring map \(\eta\colon\C\to\C_p\) there is a submodule of the integral ramified source forms on which \(B_{\vartheta,\Psi}\) has valuation at least \(\gain(p)-\err(p)\), with the gain of Section~\ref{sec:gain}, for every twist \(\vartheta\) with \(p\nmid\Nm Q_\vartheta\) and every chain datum \(\Psi\) for it.  Its colength divides \(p^l\) for an integer \(0\le l\le\err(p)D_X\), where \(D_X=\dim_\C S\).  For every finite set \(A\) of natural numbers, \(\sum_{p\in A}\err(p)\log p\le U\).  We follow the four cases of the proof.
 \begin{itemize}
 \item Read from the proof: the expansion of a chain datum into a weak one (Definition~\ref{def:weak} and Theorem~\ref{thm:plain}) and inputs~(i) and~(ii) of Section~\ref{sec:chain}.
@@ -131,7 +131,7 @@ Let \(q_0 = 18480\) and let \(p\) be a prime not dividing \(q_0\).  If \(o_p\) i
 Let \(o \ge 0\) be an integer.  If every collision \((\tau, e)\) outside \(\Phi'\) has \(e \ge o\), then \(C_p(\Phi') \le 2fa/p^o\).
 \end{problem}
 
-Definition~\ref{da-def:data}(1) gives \(L\ge 10^6\log x_1\to\infty\), so \(L^2\ge 15\) in this setting.  Item (2) gives \(m\ge2\).
+Since \(\log x_1=o(L)\), we have \(L^2\ge15\) for \(x\ggg1\).  Definition~\ref{da-def:data}(2) gives \(m\ge2\).
 
 \begin{problem}\label{pr:non-exceptional}
 Let \(p < x_1\) be a prime with \(\chi_K(p) \ne 1\) that is not exceptional.  Then \(m\, C_p(\varnothing) \le L_p\).
@@ -188,7 +188,7 @@ Let \(\mathcal V_0, \dots, \mathcal V_m\) be finite-dimensional \(\C_p\)-spaces 
 Let \(p < x_1\) be prime with \(\chi_K(p) \ne 1\), \(p \nmid \Nm Q_\vartheta\), and \(\Psi\) a chain datum for \(\vartheta\).  For \(\varphi \in S_\eta\), \(B_{\vartheta,\Psi}\varphi\) has valuation at least \(\gain(p) - L_p - m\, C_p(\varnothing)\).
 \end{problem}
 
-Let \(p \nmid \Nm Q_\vartheta\) and let \(\Psi\) be a chain datum for \(\vartheta\).  If \(p < x_1\) is non-split and not exceptional, then by Problems~\ref{pr:non-exceptional} and~\ref{pr:collision-chain}, \(B_{\vartheta,\Psi}\) has valuation at least \(\gain(p) - 2L_p\) on \(S_\eta\).  If \(p \ne N\) and either \(\chi_K(p) = 1\) or \(p \ge x_1\), then \(p \ne d\), since \(d\) is fixed and \(x_1\ge x^{10^6}\) by Definition~\ref{da-def:data}(1).  By~(i), \(B_{\vartheta,\Psi}\) maps \(S_\eta\) to integral forms, and \(\gain(p) = 0\).
+Let \(p \nmid \Nm Q_\vartheta\) and let \(\Psi\) be a chain datum for \(\vartheta\).  If \(p < x_1\) is non-split and not exceptional, then by Problems~\ref{pr:non-exceptional} and~\ref{pr:collision-chain}, \(B_{\vartheta,\Psi}\) has valuation at least \(\gain(p) - 2L_p\) on \(S_\eta\).  If \(p \ne N\) and either \(\chi_K(p) = 1\) or \(p \ge x_1\), then \(p \ne d\), since \(d\) is fixed and \(x_1\to\infty\).  By~(i), \(B_{\vartheta,\Psi}\) maps \(S_\eta\) to integral forms, and \(\gain(p) = 0\).
 
 \section{Exceptional primes}\label{sec:exceptional}
 
@@ -246,7 +246,7 @@ For every finite set \(A\) of natural numbers, \(\sum_{p \in A} \loss(p)\log p \
 \end{problem}
 
 \begin{problem}\label{pr:final}
-For the data of Definition~\ref{da-def:data}, where \((\log x_1)^6\le L\) and \(x_1\ge x^{10^6}\), \(faL^2(1+\log x_1)^2\ll UL^{-2/3}\).  Hence it is \(o(U)\), since \(L\ge10^{12}\log x\).
+Along the family, \(faL^2(1+\log x_1)^2=o(U)\).
 \end{problem}
 
 \section{The theorem}\label{sec:theorem}
@@ -318,7 +318,7 @@ The chain expansion is in ChainDatumExpansion, line 357, and inputs (i) and (ii)
 \item[\ref{pr:pm-one}] \(mc \le p + 1 \le 2p\).
 \item[\ref{pr:term}] Problem~\ref{pr:pm-one}, or \(c = p\).
 \item[\ref{pr:harmonic}] Sum over the integers \(c\) in Problem~\ref{pr:term}, and add the contribution at \(N\).
-\item[\ref{pr:final}] Use \((\log x_1)^6\le L\) and \(x_1\ge x^{10^6}\).
+\item[\ref{pr:final}] Use \((\log x_1)^2=o(L)\) and \(x=x_1^{o(1)}\).
 \end{description}
 
 \begin{thebibliography}{GL}

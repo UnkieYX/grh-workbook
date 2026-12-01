@@ -10,6 +10,10 @@ Proved here in general are the deductions: the theorem from A, B and C; Theorem 
 
 ## What changed
 
+### 1 December 2026. The data as families
+
+*The data* now states the scale gaps along admissible families and constructs one indexed by all large integers from the fixed-\(\varepsilon\) data. *The main inequality* chooses such a family with both prime-sum remainders at \(x_1\) at most \(x^{-2}\) in absolute value. *Theorem C* and *Divisibility of the composite lift* use the family scale bounds.
+
 ### 1 December 2026. The principal level in The data
 
 *The data* now estimates the principal level \(M\) next to the other scales, \(20\log b\le\log M\le22\log b\), and the problem on \(\Omega\) adds \(\log(M/\Omega)\asymp\log b\), which the Stirling form of \(s_\infty\) uses. The level problem keeps \(\log N\asymp m\log b\) and \(M<N\).

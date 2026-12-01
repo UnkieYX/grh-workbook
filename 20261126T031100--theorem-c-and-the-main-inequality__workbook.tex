@@ -51,14 +51,14 @@
 
 \paragraph{Prerequisites.}
 Hadamard's inequality for positive definite Hermitian matrices \cite[\S7.8]{HJ}.  For Dirichlet \(L\)-functions we use induction of characters, \(L(1,\chi)\ne 0\) for nonprincipal \(\chi\), and the primitive functional equation \cite[Ch.~4, Ch.~5, Ch.~8, Ch.~9]{Dav}.  We use the prime-sum remainders and the one-sided criterion of Chapter~\ref{zr-chap}, the total remainder identity of Chapter~\ref{gf-chap}, the data of Chapter~\ref{da-chap}, and the target lattice of Chapter~\ref{ob-chap}.  We take Theorems~A, B and~C of Chapters~\ref{ta-chap}, \ref{bp-chap} and~\ref{tc-chap} as black boxes.  Apart from the stated bounds, we use only the complex linearity of the normalized translates.
-A quantity is fixed if it depends only on \(q_0\) and \(d\) and on any additional parameters declared fixed in a statement.  We write \(A \ll B\) or \(A = O(B)\) if \(\lvert A\rvert \le c\lvert B\rvert\) for a fixed \(c>0\), \(A\asymp B\) if \(A\ll B\) and \(B\ll A\), and \(x\ggg 1\) if \(x\) is sufficiently large in terms of the fixed parameters.
+We use the asymptotic conventions of Chapter~\ref{da-chap}.
 
 \medskip
 How does a determinant comparison bound the prime-sum remainder?  Theorems~A and~B supply independent forms with short lifts and a bounded index.  Theorem~C supplies a lower bound for their covolume plus twice the index.  We compare the bounds for one family, as in the proof of \cite[Prop.~5.3]{Liu}.
 
 \section{The main inequality}\label{sec:main}
 
-For admissible data with \(x\ggg 1\), write \(L=\log b\), \(H=\main\), \(U=faL^3\) and \(F=UL\), where \(\main\) and \(\rem\) are the main amount and total remainder of Section~\ref{da-sec:amounts}.  Write \(D=\dim T\) and \(s_R=\dim S_{\mathrm{ram}}\) for the target and ramified source dimensions.
+Along an admissible family with \(x\ggg 1\), write \(L=\log b\), \(H=\main\), \(U=faL^3\) and \(F=UL\), where \(\main\) and \(\rem\) are the main amount and total remainder of Section~\ref{da-sec:amounts}.  Write \(D=\dim T\) and \(s_R=\dim S_{\mathrm{ram}}\) for the target and ramified source dimensions.
 For \(g\) in the finite group \(\bar G\), write \(A_g\colon S_{\mathrm{ram}}\to T\) for the normalized translate of the Poincar\'e map of Chapter~\ref{ta-chap}.  For \(z\in T\) and \(\sigma\in\operatorname{Aut}(\C)\), write \(\lVert z\rVert_\sigma^2\) for the squared length of its untwisted lift at the conjugate \(\sigma\) (Definition~\ref{ob-def:target-lattice}).
 
 We use the following bounds from Theorems~A, B and~C.
@@ -90,7 +90,7 @@ Problem~\ref{da-pr:main} gives \(H/F\to+\infty\), so \(H>0\) in this setting.  W
 \end{problem}
 
 \begin{theorem}[Main inequality]\label{thm:main}
-For admissible data with \(x\ggg 1\), \((m\,\rem)_+\ll faL^4\).  In particular \(m\,\rem\le faL^5\).
+Along an admissible family, \((m\,\rem)_+\ll faL^4\).  In particular \(m\,\rem\le faL^5\) for \(x\ggg1\).
 \end{theorem}
 
 \section{From the main inequality to the theorem}\label{sec:end}
@@ -102,7 +102,7 @@ How does the bound for \(\rem\) control the prime sum at the first scale?  Fix p
 \]
 where \(\Lambda\) is the von Mangoldt function, \((n/d)\) is the Legendre symbol, \(\varphi\) is Euler's totient, and \(c_{d,q}\) is the constant for which \(R_q(y)\to0\) (Problem~\ref{zr-pr:R-limit}).
 
-For admissible data, write \(u=\#\Phi_a\) and \(v=\#\Phi_b\).  The fibre count of Problem~\ref{gf-pr:fibres} gives \(f=\varphi(q_0)u\).  By Problem~\ref{da-pr:degree} and Definition~\ref{da-def:data}, \(0<u\le vL\).  Theorem~\ref{gf-thm:remainder} gives
+Along an admissible family, write \(u=\#\Phi_a\) and \(v=\#\Phi_b\).  The fibre count of Problem~\ref{gf-pr:fibres} gives \(f=\varphi(q_0)u\).  By Problem~\ref{da-pr:degree} and Definition~\ref{da-def:data}, \(0<u\le vL\).  Theorem~\ref{gf-thm:remainder} gives
 \[
   \frac{\rem}{a} = v\bigl(R_{q_0}(x)-R_{q_0}(x_1)\bigr) + u R_1(x_1).
 \]
@@ -112,18 +112,18 @@ The main inequality gives
 \[
   R_{q_0}(x) \le O(L^5/m)+\lvert R_{q_0}(x_1)\rvert+L\,\lvert R_1(x_1)\rvert .
 \]
-Since \(L\ge 10^6\log x_1\to\infty\) by Definition~\ref{da-def:data}(1), the first term may also be taken to be \(\varphi(q_0)L^6/m\).
+Since \(L\to\infty\) along the family, the first term may also be taken to be \(\varphi(q_0)L^6/m\) for \(x\ggg1\).
 \end{problem}
 
 The construction of the data chooses the level prime \(N\) using a prime window (Chapter~\ref{da-chap}, Problem~\ref{da-pr:window}).
-Fix \(0<\eta<1/100\).  By Theorem~\ref{da-thm:existence}, for each integer \(x\ggg 1\) there are data with this first scale and with \(L\le 2x^\eta\), \(m\ge \sqrt{x}\) and \(\log x_1\ge x^{\eta/12}\).  For \(q\in\{1,q_0\}\) and every fixed \(A>0\), Problem~\ref{zr-pr:R-limit}(ii) gives \(R_q(y)=O((\log y)^{-A})\) as \(y\to\infty\).
+Fix \(0<\eta<1/100\) for the construction of Theorem~\ref{da-thm:existence}(i).  For \(q\in\{1,q_0\}\) and every fixed \(A>0\), Problem~\ref{zr-pr:R-limit}(ii) gives \(R_q(y)=O((\log y)^{-A})\) as \(y\to\infty\).
 
 \begin{problem}\label{pr:PNT}
-For these data, \(\lvert R_q(x_1)\rvert\le x^{-2}\) for \(q\in\{1,q_0\}\).
+For fixed \(\eta\) there is a threshold \(x_0'(\eta)\ge x_0(\eta)\) such that, for every integer \(x\ge x_0'(\eta)\), the data of Theorem~\ref{da-thm:existence}(i) satisfy \(\lvert R_q(x_1)\rvert\le x^{-2}\) for \(q\in\{1,q_0\}\).  Hence there is an admissible family, indexed by all large integers \(x\), with this bound and \(m\ge\sqrt x\).
 \end{problem}
 
 \begin{problem}\label{pr:integers}
-At these integers, \((R_{q_0}(x))_+\ll x^{-1/2+5\eta}\).
+For this family, \((R_{q_0}(x))_+\ll L^5/m+Lx^{-2}=x^{-1/2+o(1)}\).
 \end{problem}
 
 \begin{problem}\label{pr:floor}
@@ -176,10 +176,10 @@ A form of the fixed-modulus estimate used in Problem~\ref{pr:PNT} is \path{New.e
 \subsection*{\S\ref{sec:end}}
 \begin{description}
 \item[\ref{pr:Rx}] Use Problem~\ref{gf-pr:dense} and bound \(f/v\) by \(\varphi(q_0)L\).
-\item[\ref{pr:PNT}] Take \(A>24/\eta\).
-\item[\ref{pr:integers}] Apply Problem~\ref{pr:Rx} with \(L\le 2x^\eta\) and the estimates of Problem~\ref{pr:PNT}.
+\item[\ref{pr:PNT}] Take \(A=36/\eta\) and use Theorem~\ref{da-thm:existence}(ii).
+\item[\ref{pr:integers}] Apply Problem~\ref{pr:Rx} with the estimates of Problem~\ref{pr:PNT} and use \(L=x^{o(1)}\).
 \item[\ref{pr:floor}] Subtract the integrals in Problem~\ref{zr-pr:R-limit}(i), using \(E_{d,q_0}(t)=O(t)\).
-\item[\ref{pr:reals}] Choose \(0<\eta<\min(1/100,\varepsilon/5)\) and use Problems~\ref{pr:integers} and~\ref{pr:floor} with the bound on \(\lfloor y\rfloor^\alpha\).
+\item[\ref{pr:reals}] Bound the \(o(1)\) of Problem~\ref{pr:integers} by \(0<\varepsilon'<\min(\varepsilon,1/2)\), then use Problem~\ref{pr:floor} and the bound on \(\lfloor y\rfloor^\alpha\).
 \item[\ref{pr:induced}] Compare Euler products for \(\operatorname{Re} s > 1\), then continue analytically.
 \item[\ref{pr:line}] The extra Euler factors are nonzero for \(\operatorname{Re}s>0\).  Use the primitive functional equation and Theorem~\ref{thm:grh}.
 \end{description}
