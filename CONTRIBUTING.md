@@ -13,6 +13,18 @@ Each sheet treats one ingredient of the argument, in its simplest setting, in th
 - All hints are in one *Hints* section at the end of the file.  A hint names the starting point or the tool; it does not carry out the argument.
 - There are no solutions.
 
+**Economy and coherence.**
+- Each section opens with the question it answers, and its problems build to one stated result whose use the reader can see.
+- An object, toy model or normal form is defined in one place.  Other sheets recall it by statement with `\ref`.  Before adding a problem, search the other sheets for it.
+- A problem that another problem implies is cut.
+- Prose says what a result is for and adds nothing more.  One lead-in sentence introduces a theorem.  No remark afterwards restates it, re-derives a case or points ahead.  A capstone states the answer it computes.
+- Do not over-cut.  Keep a sentence or a number that sets up a later payoff, such as a size that later cancels or the reason for a method.
+- Every number is used and checkable.  None is given at a parameter outside the problem's hypothesis.
+- A standard characterization that later problems need is stated in the text where its object is defined.  For example, "L is unimodular if and only if L → Hom(L, O) is bijective, if and only if det G = 1" belongs where unimodular lattices are defined.
+- A construction says where it lives.  For example, the Young symmetrizer has integer coefficients, so S_λ(Q^n) is defined.
+- No forward references.  A chapter may name the later chapter that proves one of its inputs, but its text must make sense without following the link.
+- Text after a problem appears on the next problem's page in the site's "one at a time" mode.  A comment on a problem goes in the problem or in the text before it.
+
 **Notation.**
 - Conventions (side of actions, matrix entries, normalizations) are fixed once for the whole workbook in [Notation](https://ultronozm.github.io/grh-workbook/20261127T100000--overview__workbook.html#sec:notation) in the Overview; a sheet that departs from one says so in its Prerequisites.
 - No letter has two meanings, and standard letters keep their standard meanings.  Drop subscripts that are constant throughout a sheet, and say so once.
@@ -25,7 +37,7 @@ Each sheet treats one ingredient of the argument, in its simplest setting, in th
 - The rewritten Lean proof is cited as `[GL]`, with the same `\bibitem` text in every sheet (repository, commit `72fead1`, readable edition `grh/`); a statement read from it goes in a remark "In the Lean formalization" that names the declaration.
 
 **Acceptance.**
-A sheet is added only after an independent solver, given just the sheet, its hints, its prerequisites, the earlier sheets and the cited books, has worked every problem.  Problems found false, unclear, missing a step or needing an unstated result are fixed first.
+A sheet is added only after an independent solver, given just the sheet, its hints, its prerequisites, the earlier sheets and the cited books, has worked every problem.  Problems found false, unclear, missing a step or needing an unstated result are fixed first.  A separate read then checks the points under *Economy and coherence* against the neighbouring sheets, and compares the sheet with the written expositions of the same proof listed in the index.
 
 **Numbering.**
 The index `20261125T012000--grh-workbook__guide.org` is the only record of the chapter order; the main chapters are numbered 1, 2, 3, … in that order.  The optional Overview precedes Part I and has its own section and problem numbers.  Never type a chapter, section, problem or theorem number.
