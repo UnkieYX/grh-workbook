@@ -271,17 +271,29 @@ In particular, \(\len D\le\mathrm{glob}(T)\).
 \end{problem}
 
 \begin{theorem}[tied primes]\label{thm:tied}
-Let \(T_{\mathrm{Sel},1}, \dots, T_{\mathrm{Sel},n}\) be Selmer data for \((\Sigma_0, g_0)\) over \(\Oc\), \(c \ge 0\) an integer with \(2\rk T_{\mathrm{Sel},i}\,\ord_{\Oc}(\ell^{c}) + 1 < \#k_{\Oc}\) for all \(i\), and \(W\) a neighbourhood of \(g_0\) in \(G_E\).  There is a nonnegative integer \(n_Q\) such that for every integer \(h_1 > c\) there are tied primes at level \(\ell^{h_1}\), for \(c\) and \(W\), with \(\#Q \le n_Q\), for which the tied module of each \(T_{\mathrm{Sel},i}\) at level \(\ell^{c}\) has \(\Oc\)-length at most \(\mathrm{glob}(T_{\mathrm{Sel},i}) + \mathrm{plc}(T_{\mathrm{Sel},i})\).
+Let \(T_1,\dots,T_n\) be Selmer data for \((\Sigma_0,g_0)\) over \(\Oc\),
+let \(c\ge 0\) be an integer with
+\(2\rk T_i\,\ord_{\Oc}(\ell^c)+1<\#k_{\Oc}\) for all \(i\),
+and let \(W\) be a neighbourhood of \(g_0\) in \(G_E\).
+There is a nonnegative integer \(n_Q\) such that for every integer
+\(h_1>c\) there are tied primes \(Q\) at level \(\ell^{h_1}\), for \(c\)
+and \(W\), satisfying
+\[
+  \#Q\le n_Q,\qquad
+  \len Z_Q(T_i,\ell^c)\le \mathrm{glob}(T_i)+\mathrm{plc}(T_i)
+  \quad (1\le i\le n).
+\]
 \end{theorem}
 
 Problems~\ref{pr:first-prime} and~\ref{pr:minimum} give a minimizing
-\(Q\) at each level.  For a nonzero tied module,
+\(Q\) at each level with \(\#Q\le 1+\tot_\varnothing\).
+This gives a single \(n_Q=1+\tot_\varnothing\) for all \(h_1>c\).
+For a nonzero tied module,
 Problem~\ref{pr:primitive} supplies the depth
 and the cocycle for Problem~\ref{pr:commutator}.  The dual Selmer
 argument of \cite[\emph{Duality for the final local representation}]{Liu}
-gives the bound by Problems~\ref{pr:selmer-bound}
+gives the length bound by Problems~\ref{pr:selmer-bound}
 and~\ref{pr:selmer-diagonal}--\ref{pr:dual-maps}.
-This proves the theorem with \(n_Q=1+\tot_\varnothing\).
 
 \begin{leanremark}
 \raggedright \begin{sloppypar}
