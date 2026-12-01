@@ -50,6 +50,7 @@
 
 \paragraph{Prerequisites.}
 Local fields: decomposition groups, the degree \([E_v : \Q_\ell] = e_vf_v\) \cite[Ch.~II, \S2, Cor.~1 to Prop.~3]{SLF}, and Frobenius elements \cite[Ch.~IV]{SLF}; Legendre's formula \(\val_\ell(n!) = \sum_{i \ge 1}\lfloor n/\ell^i\rfloor\).  From Chapter~\ref{da-chap}: Definition~\ref{da-def:data} (the sparse set \(\Phi_b\), \(l_0(s)\)), Problems~\ref{da-pr:class}, \ref{da-pr:split}, \ref{da-pr:l0} and~\ref{da-pr:MN}, and the budget \(B\) of Definition~\ref{da-def:budget}; the construction of \(\Phi_b\) in Chapter~\ref{sp-chap}.  Theorem~\ref{pc-thm:graph}.  From Chapter~\ref{dp-chap}: coefficient rings \(\Oc\) and normalized lengths (Section~\ref{dp-sec:statement}), Definitions~\ref{dp-def:jumps}, \ref{dp-def:main-summand-like} and~\ref{dp-def:clearing-bound}.  Chapter~\ref{bk-chap} defines crystalline cocycles and gives their rank (Theorem~\ref{bk-thm:rank}) and finite index bound (Problem~\ref{bk-pr:crystalline-index}).
+A quantity is fixed if it depends only on \(q_0\) and \(d\) and on any additional parameters declared fixed in a statement.  We write \(A \ll B\) or \(A = O(B)\) if \(\lvert A\rvert \le c\lvert B\rvert\) for a fixed \(c>0\), \(A\asymp B\) if \(A\ll B\) and \(B\ll A\), and \(x\ggg 1\) if \(x\) is sufficiently large in terms of the fixed parameters.
 
 \medskip
 The clearing bound \(\cl_\ell\) of Definition~\ref{dp-def:clearing-bound} allows \(r'\loc_\ell\) for imposing crystalline relations on torsion cocycles of a main summand of rank \(r'\).  We use the local estimate at each place above \(\ell\) to bound the cost over the places, then sum \(\loc_\ell\log\ell\) over the primes.  For a positive integer \(n\), write \(\val_\ell(n)\) for the exponent of \(\ell\) in \(n\).
@@ -157,34 +158,26 @@ If \(\ell \mid q_1\), then \(s_{\sigma_g} = s_{\sigma_{g'}}\) for all \(g, g' \i
 
 \section{The sum over the primes}\label{sec:sum}
 
-\begin{problem}\label{pr:log-loss}
-For data, \(\log D_b\le 26\,b\log b\).  Hence for every finite set \(P_0\) of primes,
-\[
-  \sum_{\ell\in P_0}\loc_\ell\log\ell
-  \le 4\cdot10^6\, f\,\frac mk\,\log D_b
-  \le 104\cdot10^6\, f\,\frac mk\, b\log b .
-\]
-\end{problem}
+How much of the denominator budget \(B\) do the local losses use?  Take data with \(x\ggg 1\) and factor \(D_b\) over the primes to bound the sum.
 
-Problem~\ref{pr:log-loss} gives the following bound.
+\begin{problem}\label{pr:log-loss}\label{pr:vs-budget}
+(i) \(\log D_b \le 26\,b\log b\).
+(ii) \(f(m/k)b\log b = (m^2/x)B/(\log b)^2\).
+\end{problem}
 
 \begin{theorem}\label{thm:local-loss}
-For all data and every finite set \(P_0\) of primes,
+For every finite set \(P_0\) of primes,
 \[
-  \sum_{\ell \in P_0}\loc_\ell\log\ell \le 4\cdot10^6 e^{180}\, f\,\frac mk\, b\log b .
+  \sum_{\ell \in P_0}\loc_\ell\log\ell
+  \ll f\,\frac mk\, b\log b
+  \ll \frac{B}{(\log b)^2}.
 \]
+The first implied constant may be taken to be \(104\cdot10^6\).
 \end{theorem}
-
-
-\begin{problem}\label{pr:vs-budget}
-The right side of Theorem~\ref{thm:local-loss} is at most \(16\cdot10^6 e^{180}\,B/(\log b)^2\).
-\end{problem}
-
-Problem~\ref{dp-pr:budget-sum} combines Theorem~\ref{thm:local-loss} with the bounds for the other terms of \(\cl_\ell\) and for \(\val_\ell(C_1)\).
 
 \begin{leanremark}
 \raggedright \begin{sloppypar}
-In the Lean proof \cite{GL}, the quantities in Definition~\ref{def:loss} are expressed using \texttt{New.Selmer.crystallineLoss}, \texttt{New.Selmer.defectBound} and \texttt{New.Selmer.localDefectBound}.  Definition~\ref{def:dual-defect} uses \texttt{New.Lift.dualDefect}.  The bound~\eqref{eq:dual-defect} is \texttt{New.Selmer.summand\_defect\_le\_at\_place}.  The estimate before Problem~\ref{pr:far-start} is the completion-group case of \texttt{New.Lift.KummerChart.dualDefect\_eq\_zero\_and\_dualDefect\_le}.  The passage from thick embeddings to chart letters uses \texttt{New.Selmer.eventually\_exists\_lettersReadThick}.  Theorem~\ref{thm:local-loss} is \texttt{New.Selmer.sum\_localDefectBound\_mul\_log\_le}.
+In the Lean proof \cite{GL}, the quantities in Definition~\ref{def:loss} are expressed using \texttt{New.Selmer.crystallineLoss}, \texttt{New.Selmer.defectBound} and \texttt{New.Selmer.localDefectBound}.  Definition~\ref{def:dual-defect} uses \texttt{New.Lift.dualDefect}.  The bound~\eqref{eq:dual-defect} is \texttt{New.Selmer.summand\_defect\_le\_at\_place}.  The estimate before Problem~\ref{pr:far-start} is the completion-group case of \texttt{New.Lift.KummerChart.dualDefect\_eq\_zero\_and\_dualDefect\_le}.  The passage from thick embeddings to chart letters uses \texttt{New.Selmer.eventually\_exists\_lettersReadThick}.  The bound for the sum in Theorem~\ref{thm:local-loss} is stated explicitly in \texttt{New.Selmer.sum\_localDefectBound\_mul\_log\_le}.
 \end{sloppypar}
 \end{leanremark}
 
@@ -212,8 +205,7 @@ In the Lean proof \cite{GL}, the quantities in Definition~\ref{def:loss} are exp
 
 \subsection*{\S\ref{sec:sum}}
 \begin{description}
-\item[\ref{pr:log-loss}] Use Problem~\ref{da-pr:MN} for \(M\), and bound \((2b)!\) by \((2b)^{2b}\).  Count at most \(60\half^3\) factors in \(\Int_b\), and use \(120r^{48}\le b\) from the data bounds on \(r\) and \(b\).  Factor \(D_b\) over the primes.
-\item[\ref{pr:vs-budget}] \(B = fxb\log^3b/(mk)\) and \(m \le 2\sqrt x\).
+\item[\ref{pr:log-loss}] For (i), use Problem~\ref{da-pr:MN} for \(M\), and count the factors in \(\Int_b\).  For (ii), expand \(B\) using \(a=xb\).
 \end{description}
 
 {\small
