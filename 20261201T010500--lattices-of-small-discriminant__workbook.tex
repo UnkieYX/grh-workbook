@@ -47,7 +47,7 @@
 \refstepcounter{chap}\label{chap}
 
 \paragraph{Prerequisites.}
-Hermitian forms, Smith normal form and real lattice covolumes. We state the needed bound from Minkowski's second theorem.
+Hermitian forms, Smith normal form and real lattice covolumes. We state the needed bound from Minkowski's second theorem.  We use the asymptotic conventions of Chapter~\ref{da-chap}.
 
 \medskip
 How can we bound the sum of \(\dsc(L)^{-k}\) over all pairs of near representatives sharing a block, grouped by their common lattice \(L\), where \(k\) is the source rank (Theorem~\ref{m8-thm:count})?  Over the Gaussian integers, we sum first over subspaces and then over their sublattices subject to a row condition.
@@ -217,7 +217,7 @@ For any such \(u\) and integer \(t\ge0\), the sum over \(E\)-subspaces of codime
 \]
 \end{theorem}
 
-For the class and term estimates use an admissible filling (Definition~\ref{bp-def:filling}), as supplied by the data of Definition~\ref{da-def:data}. Write \(k=\dim X_0\), \(n=\varrho+1\), \(H=b^{n^3f}\) and \(\ts=b^{kf/4}\) as in Definition~\ref{m8-def:size}. Let \(G_f\) be the finite adelic unitary group of \(X_0\), \(\Gamma\) its group of rational points and \(K\) the source level. The classes \(c\) are the double cosets \(\Gamma\backslash G_f/K\) of Definition~\ref{bp-def:scaled}; write \([u]\) for the class of \(u\) and \(n_{\mathrm{cl}}\) for their number.
+For the class and term estimates, use the admissible fillings supplied in Section~\ref{bp-sec:gram} (Definition~\ref{bp-def:filling}). Write \(k=\dim X_0\), \(n=\varrho+1\), \(H=b^{n^3f}\) and \(\ts=b^{kf/4}\) as in Definition~\ref{m8-def:size}. Let \(G_f\) be the finite adelic unitary group of \(X_0\), \(\Gamma\) its group of rational points and \(K\) the source level. The classes \(c\) are the double cosets \(\Gamma\backslash G_f/K\) of Definition~\ref{bp-def:scaled}; write \([u]\) for the class of \(u\) and \(n_{\mathrm{cl}}\) for their number.
 
 Let \(\Lambda_c=\mathrm{Lat}_c\cap X_0(\mathbb A_{E,f})\) as in Definition~\ref{m8-def:common}. In the orthonormal coordinates of the chosen class chart, \(\Lambda_c\) is the standard integral lattice with the distinguished coordinate in \(\pi\hat{\mathcal O}_E\), where \(\pi\bar\pi=N\) is the finite idele of the filling (Definition~\ref{bp-def:filling}).  The class stabilizers \(\Gamma\cap uKu^{-1}\) are trivial. Thus the right-invariant probability measure on \(\Gamma\backslash G_f\) gives equal mass to all the classes, since each has the measure of one copy of \(K\) before normalization.
 
@@ -263,12 +263,12 @@ For the row test, let \(J\) be the subgroup of the standard integral unitary gro
 \]
 where \(k_0\) is the distinguished coordinate.  Since \(y^{-1}y'\in J\), \(y'\) and \(y\) give the same row modulo \(\pi\) on \(u\hat{\Oc}_E^k\).
 
-We use two bounds.  For a lattice of index \(I\) in its saturation, the row test holds on at most \(IN^{f\ell}\) cosets.  The index sum at \(\mu=2\varrho+4\) is at most \(2^k\).  With Theorem~\ref{thm:adelic-height}, the resulting sum over translates is bounded by the left side of the admissibility estimate
+We use two bounds.  For a lattice of index \(I\) in its saturation, the row test holds on at most \(IN^{f\ell}\) cosets.  The index sum at \(\mu=2\varrho+4\) is at most \(2^k\).  With Theorem~\ref{thm:adelic-height}, the resulting sum over translates is bounded by the left side of the estimate
 \[
   N^{f\ell}H^{2\varrho+6}(200fk\,\mathrm{rd}_E)^{f(k+1)\ell}\,2^k
      \le \ts^{\ell+1}/b^f .
 \]
-Admissibility also gives at least \((N^k/b)^f\) cosets.  The mean over translates is therefore at most \(\ts^{\ell+1}/N^{kf}\).  Apply Problem~\ref{pr:class-average}.
+Admissibility gives the displayed inequality and at least \((N^k/b)^f\) cosets.  The mean over translates is therefore at most \(\ts^{\ell+1}/N^{kf}\).  Apply Problem~\ref{pr:class-average}.
 \end{proof}
 
 In the reduction group \(\Gb\), the subgroup \(\Rb\) is the image of the integral finite adelic points of the Bessel subgroup (Definition~\ref{bp-def:bessel-rep}). Choose one representative \(s_0\) of each coset \(s\Rb\) and call \(s_0^{-1}s\in\Rb\) the \emph{label} of \(s\). A term \((c',\gamma)\) at \(c\) is counted at a given label if \(\gamma\) is near, is the chosen representative of its double coset, has a cell rank and lies over a block \((c,s,c')\) of that label. Its lattice \(L_\gamma\) is the term lattice of Definition~\ref{m8-def:common}. At a fixed label, the term is determined by the image of the Bessel tuple up to left multiplication by the frame-fixing unipotents of level \(M\) at \(c\) (Definition~\ref{m8-def:near}).  The matrix of a term is \((h(\gamma v_b,v_a))_{a,b}\) (Definition~\ref{m2-def:frame}).  We use the bound \(b^{270n^3f}\) for the number of these matrices and, at fixed cell rank and matrix, the bound

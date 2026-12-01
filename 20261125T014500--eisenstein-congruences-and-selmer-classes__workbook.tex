@@ -9,6 +9,7 @@
 \externaldocument[gr-]{20261125T011000--galois-representations-black-box__workbook}
 \externaldocument[tf-]{20261126T031000--twists-with-few-congruences__workbook}
 \externaldocument[oc-]{20261126T020430--the-minus-part-by-gauss-sums__workbook}
+\externaldocument[da-]{20261126T030300--the-data__workbook}
 
 % Chapter number; \ref{chap} gives it.
 \newcounter{chap}
@@ -167,6 +168,8 @@ A cocycle \(\kappa\) with nonzero class in \(H^1(\GQ, \F_p(\omega^{1-k}))\) give
 
 Which lifts are allowed?  By (O), \(\rho_f\) has a line on which \(I_p\) acts by \(\chi^{k-1}\) with unramified quotient.  Call a lift \(\rho_\varepsilon\) \emph{ordinary} if \(\F_p[\varepsilon]^2\) has a \(G_p\)-stable direct summand \(L\) of rank \(1\), reducing to \(\F_p e_2\), on which \(I_p\) acts by \(\omega^{k-1}\), with \(I_p\) acting trivially on the quotient.  Let \(t_{\mathrm{ord}} \subseteq H^1(\GQ, \ad\rho_0)\) be the set of classes of ordinary lifts, and \(t_{\mathrm{ord}}^{(j)}\) its part of weight \(j\).
 
+A finite character of \(\GQ\) unramified at \(p\) is trivial by Minkowski's discriminant bound.
+
 \begin{problem}\label{pr:ordinary}
 The lift with \(M = \mat{\alpha_1}{\beta}{\gamma}{\alpha_2}\) is ordinary if and only if \(\alpha_1\) and \(\alpha_2\) vanish on \(I_p\) and the class of \(\beta\) vanishes in \(H^1(G_p, \F_p(\omega^{1-k}))\).  Hence \(t_{\mathrm{ord}}^{(0)} = 0\), and \(t_{\mathrm{ord}}^{(+1)} = H^1(\GQ, \F_p(\omega^{k-1}))\).
 \end{problem}
@@ -208,7 +211,7 @@ Chapter~\ref{tf-chap}, \emph{Twists with few congruences}, treats simultaneous t
 
 \section{From the CM field to characters}\label{sec:shapiro}
 
-The projection denominator bound and the simultaneous twisting theorem use Selmer groups over an abelian CM field.  For the strict local conditions below, the character components are twisted strict Selmer groups over \(\Q\), as in the cyclotomic case of Problem~\ref{tt-pr:induced}.
+The projection denominator bound and the simultaneous twisting theorem use Selmer groups over the CM field \(E=K(\zeta_{q_1})\) of Chapter~\ref{da-chap}, which is abelian over \(\Q\) since \(E\subseteq\Q(\zeta_{q_1d})\) (Problem~\ref{da-pr:rd}).  For the strict local conditions below, the character components are twisted strict Selmer groups over \(\Q\), as in the cyclotomic case of Problem~\ref{tt-pr:induced}.
 
 Let \(E\) be an abelian number field with \(\Gamma := \Gal(E/\Q)\) of order prime to \(p\).  Let \(\Oc := \Zp[\mu_{\lvert\Gamma\rvert}]\), let \(W := W_e \otimes_{\Zp} \Oc\) with \(W_e = \mathbb{Q}_p/\Zp(-e)\) as in Chapter~\ref{tt-chap}, and let \(G_E \subseteq G_\Q\) be the absolute Galois groups.  Let \(\Sha_p(E, e)_\Oc\) be the group of classes in \(H^1(G_E, W)\) that vanish on the inertia group \(I_w\) of every place \(w \nmid p\) and on the decomposition group \(D_w\) of every \(w \mid p\).  Since \(\Oc\) is free of finite rank over \(\Zp\), continuous cohomology and the restriction maps commute with \(\otimes_{\Zp} \Oc\), so \(\Sha_p(E, e)_\Oc = \Sha_p(E, e) \otimes_{\Zp} \Oc\), with \(\Sha_p(E, e)\) as in Chapter~\ref{tt-chap}.  For a character \(\psi \colon \Gamma \to \Oc^\times\), let \(\Sha_p(\Q, e; \psi)_\Oc\) be defined in the same way from \(H^1(G_\Q, W \otimes \psi^{-1})\).  Let \(\Gamma\) act on \(\Oc[\Gamma]\) by left multiplication, so that \(G_\Q\) acts on it through \(\Gamma\), and let \(\gamma \in \Gamma\) act on \(H^1(G_E, W)\) by \((\gamma c)(h) := \tilde\gamma\, c(\tilde\gamma^{-1} h \tilde\gamma)\), for any lift \(\tilde\gamma \in G_\Q\) of \(\gamma\).
 
@@ -232,6 +235,7 @@ Every class killed by \(p\) in the \(\psi\)-part of \(\Sha_p(E, e)_\Oc\) lifts t
 \nolinkurl{New/Congruences/FirstOrder/DenominatorBound.lean}, and the simultaneous twisting theorem is
 \nolinkurl{Selmer.exists_mFoldTwist_hasDivisibleSelmerLengthLe} in
 \nolinkurl{New/Congruences/Selmer/TwistingTheorem.lean}.
+The cyclotomic embedding of \nolinkurl{Data.E} is \nolinkurl{Parameters.toCycloField}.
 The declaration names omit the namespace \nolinkurl{New}.
 \end{leanremark}
 
@@ -263,7 +267,7 @@ The declaration names omit the namespace \nolinkurl{New}.
 \begin{description}
 \item[\ref{pr:tangent}] Expand \(\rho_\varepsilon(\sigma\tau) = \rho_\varepsilon(\sigma)\rho_\varepsilon(\tau)\).
 \item[\ref{pr:weights}] Conjugate each \(E_{ij}\) by \(\rho_0(\sigma)\) and by \(\mathrm{diag}(1,t)\).
-\item[\ref{pr:ordinary}] A rank-one summand reducing to \(\F_p e_2\) is spanned by \(e_2 + \varepsilon x e_1\).  For the weight \(0\) part, \(\Q\) has no nontrivial extension unramified at every prime.
+\item[\ref{pr:ordinary}] A rank-one summand reducing to \(\F_p e_2\) is spanned by \(e_2 + \varepsilon x e_1\).
 \item[\ref{pr:plus-side}] Use the global Euler characteristic formula before Problem~\ref{tt-pr:sha2}, with \(M=\F_p(\omega^{k-1})\), \(H^i=H^i(\GQ,M)\) and \(c\) complex conjugation.
 \[
   \frac{|H^0|\,|H^2|}{|H^1|}=\frac{|M^{c=1}|}{|M|}.

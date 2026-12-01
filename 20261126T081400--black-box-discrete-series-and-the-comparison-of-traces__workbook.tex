@@ -8,6 +8,8 @@
 \externaldocument[ob-]{20261126T040100--spaces-forms-and-twists__workbook}
 \externaldocument[m1-]{20261126T051900--unfolding-twice-gram-operators-as-sums-over-rational-points__workbook}
 \externaldocument[bp-]{20261126T020210--bessel-poincare-series-and-their-gram-operators__workbook}
+\externaldocument[b1-]{20261126T081500--a-bessel-function-at-a-real-place__workbook}
+\externaldocument[c2-]{20261126T050500--equal-multiplicities__workbook}
 \externaldocument[da-]{20261126T030300--the-data__workbook}
 
 \newcounter{chap}
@@ -43,7 +45,7 @@
 \maketitle
 \refstepcounter{chap}\label{chap}
 
-Two steps of the proof use the same matrix coefficient at the real places.  The Bessel functions of Theorem~\ref{m1-thm:bessel-system} use a weighted average of a translate of the coefficient over the Bessel subgroup, with the formal degree \(d_\tau\) determining the squared \(L^2\)-norm \((\#I_\tau)^2/d_\tau\) of the translate correlation for the coordinate set \(I_\tau\).  The coefficient is evaluated in a sign frame, an infinite-place basis in which the Gram matrix is diagonal with the prescribed signs (Section~\ref{ob-sec:spaces}).  The comparison of Hecke traces for spaces with different real signatures uses conjugacy-class integrals of the corresponding kernel.  Here we state the inputs for both steps and work out the coefficient and its integrals for two-by-two matrices.
+Two steps of the proof use the same matrix coefficient at the real places.  The Bessel functions of Theorem~\ref{m1-thm:bessel-system} average a translate of the coefficient over the Bessel subgroup, weighted by the inverse subgroup action on a fixed unit vector, including the inverse Bessel character.  Theorem~\ref{b1-thm:period} supplies the lower bound used to normalize the average.  The formal degree \(d_\tau\) determines the squared \(L^2\)-norm \((\#I_\tau)^2/d_\tau\) of the translate correlation for the coordinate set \(I_\tau\).  The coefficient is evaluated in a sign frame, an infinite-place basis in which the Gram matrix is diagonal with the prescribed signs (Section~\ref{ob-sec:spaces}).  The comparison of Hecke traces for spaces with different real signatures uses conjugacy-class integrals of the corresponding kernel.  Here we state the inputs for both steps and work out the coefficient and its integrals for two-by-two matrices.
 
 \paragraph{Prerequisites.}
 Schur orthogonality for compact groups and Weyl's character formula for \(U(n)\).
@@ -207,7 +209,7 @@ With \(E\), \(V\) and \(l_\tau\) as in the setup for this section, suppose that
 Then the operators induced by \(a\) through right translation have equal traces on the spaces of forms for \(V\) and \(V'\). As for principal forms in Section~\ref{ob-sec:forms}, these are the bounded continuous automorphic functions right invariant under \(K_f\) and fixed by right convolution with the product of the real kernels for the respective signs.
 \end{theorem}
 
-\noindent For the classical comparison see \cite{AC,FK,Lab}, and for the use of a cuspidal component see Harris--Labesse \cite[Proposition~1.10.5]{HL}.
+\noindent For the classical comparison see \cite{AC,FK,Lab}, and for the use of a cuspidal component see Harris--Labesse \cite[Proposition~1.10.5]{HL}.  Theorem~\ref{c2-thm:equal-traces} applies this comparison to the good forms.
 
 \begin{theorem}[Landherr's theorem]\label{thm:landherr}
 Hermitian spaces for a quadratic extension of number fields that are isometric at each completion of the base field are isometric over the extension.

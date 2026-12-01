@@ -44,7 +44,7 @@
 \refstepcounter{chap}\label{chap}
 
 \paragraph{Prerequisites.}
-Linear algebra over \(\C\): traces, characteristic polynomials and Newton's identities \cite[Ch.~I, \S2]{Mac}.  Modular forms of weight two on \(\Gamma_0(N)\) and their Hecke operators \cite[Ch.~5]{DS}.  From Chapter~\ref{ho-chap}, \emph{Hecke operators and theta lifts}: Section~\ref{ho-sec:brandt}, with Problems~\ref{ho-pr:brandt} and~\ref{ho-pr:basis}.  From Chapter~\ref{ob-chap}, \emph{Spaces, forms and twists}: the chosen places \(\Mcal\), the group \(\bar G\), good families of labels and the idempotent \(e_0\) (Section~\ref{ob-sec:chosen}); the gap \(\Delta\) and the target parameter \(\varsigma_\tau\) (Section~\ref{ob-sec:weights}, Problem~\ref{ob-pr:parameter}); the spaces \(Y_0\), \(W_j\) and their signs (Sections~\ref{ob-sec:spaces} and~\ref{ob-sec:forms}, Problem~\ref{ob-pr:signs-W}); principal and good forms \(H(V) \supseteq H_g(V)\) and the target \(T = H_g(Y_0)\) of dimension \(d_T\); tame characters (Section~\ref{ob-sec:twists}).  We use admissible data (Definition~\ref{da-def:data} of Chapter~\ref{da-chap}), with \(r = 3^{e'}\) odd, \(x^5 \le r\), \(m\) even, and integral weights \(\kappa(\tau)\).  From Chapter~\ref{c1-chap}: the Rallis operators \(\Rc_j(\xi; V)\) (Definition~\ref{c1-def:rallis-operator}).  Inner products are conjugate-linear in the first variable.  Problems marked ``by machine'' use Sage \cite{Sage}.
+Linear algebra over \(\C\): traces, characteristic polynomials and Newton's identities \cite[Ch.~I, \S2]{Mac}.  Modular forms of weight two on \(\Gamma_0(N)\) and their Hecke operators \cite[Ch.~5]{DS}.  From Chapter~\ref{ho-chap}, \emph{Hecke operators and theta lifts}: Section~\ref{ho-sec:brandt}, with Problems~\ref{ho-pr:brandt} and~\ref{ho-pr:basis}.  From Chapter~\ref{ob-chap}, \emph{Spaces, forms and twists}: the chosen places \(\Mcal\), the group \(\bar G\), good families of labels and the idempotent \(e_0\) (Section~\ref{ob-sec:chosen}); the gap \(\Delta\) and the target parameter \(\varsigma_\tau\) (Section~\ref{ob-sec:weights}, Problem~\ref{ob-pr:parameter}); the spaces \(Y_0\), \(W_j\) and their signs (Sections~\ref{ob-sec:spaces} and~\ref{ob-sec:forms}, Problem~\ref{ob-pr:signs-W}); principal and good forms \(H(V) \supseteq H_g(V)\) and the target \(T = H_g(Y_0)\) of dimension \(d_T\); tame characters (Section~\ref{ob-sec:twists}).  We use the data and asymptotic conventions of Chapter~\ref{da-chap}.  From Chapter~\ref{c1-chap}: the Rallis operators \(\Rc_j(\xi; V)\) (Definition~\ref{c1-def:rallis-operator}).  Inner products are conjugate-linear in the first variable.  Problems marked ``by machine'' use Sage \cite{Sage}.
 
 \medskip
 The single lifts of Chapter~\ref{dch-chap}, \emph{The determinant of a chain}, start from the spaces \(W_j\), which have the rank of \(Y_0\) but other signs at the real places.  How can a determinant on \(H_g(W_j)\) be compared with one on \(T = H_g(Y_0)\), when no map between the two spaces is given?  In the proof one Hecke algebra acts on both spaces with equal traces.  The equality implies that the two spaces have the same dimension, that each element of the Hecke algebra has the same characteristic polynomial on both, and that each Hecke eigensystem occurs with the same multiplicity.
@@ -101,6 +101,8 @@ At level \(37\) the factor of the constants is \(X - 3\), and what remains is th
 
 \section{Equal traces}\label{sec:traces}
 
+Assume \(x\ggg1\).
+
 Let \(V\) be a framed space of rank \(r\) over \(E\) with numbered signs \(s = (s(0), \dots, s(r-1))\) (in this sheet \(s\) is a system of signs and, below, \(a\) an element of a group algebra; the numbers \(s\) and \(a\) of the data do not occur), such as \(Y_0\) or \(W_j\) (Sections~\ref{ob-sec:spaces} and~\ref{ob-sec:forms}).  Through the frames, all such \(V\) have the same finite adelic unitary group \(G_f\), that of the identity form; it acts on forms on \(V\) by right translation.  \(H(V)\) and its subspaces carry the Petersson inner product \(\langle y', y\rangle\) of Definition~\ref{ob-def:petersson}, conjugate-linear in the first argument.
 
 \begin{definition}\label{def:gap}
@@ -110,6 +112,8 @@ With \(\varsigma_\tau\) the initial segment of the target parameter at \(\tau\) 
 Under the gap hypothesis the proof shows that \(H(V)\) is finite-dimensional.
 
 In the parameter \(\varsigma_\tau\) of Section~\ref{ob-sec:weights}, the first \(k-1\) entries end at \(1-k/2\) and the last \(m\) are \(-\kappa(\tau)-\Delta,\ldots,-\kappa(\tau)-m\Delta\).  The first block has positive signs for both spaces.  In the second block they alternate starting with \(+1\) for \(Y_0\) (Section~\ref{ob-sec:spaces}) and are \(j\) positive signs followed by \(m-j\) negative signs for \(W_j\) (Problem~\ref{ob-pr:signs-W}).
+
+By Definition~\ref{da-def:data}(2), \(r\) is odd and \(m\) is even, so \(k=r+1-m\) is even.
 
 \begin{problem}\label{pr:gap-Y-W}
 The gap hypothesis holds for \(Y_0\) and for \(W_j\), \(1 \le j \le m\).
@@ -134,7 +138,7 @@ For the remaining hypothesis, \(H_g(V)=e_0H(V)\), and \(e_0\) is the sum of \(e_
   \frac1{\#U}\sum_{u\in U}\Xi_{c_w}(gu)
   =\tr\bigl(\pi_{c_w}(g)\operatorname{pr}_{\pi_{c_w}^U}\bigr)=0 .
 \]
-The coefficients of \(e_{c_w}\) are proportional to \(\overline{\Xi_{c_w}}\), so the vanishing holds for the inflated test of \(e_c\) and its left translates.  The proof uses the comparison for each \(h e_c\), which preserves principal-level vectors.  For a classical comparison with a cuspidal component see \cite[Props.~1.10.5--1.10.6]{HL}.  Summing the traces by Problem~\ref{pr:remove-constants}(a) gives the following.
+The coefficients of \(e_{c_w}\) are proportional to \(\overline{\Xi_{c_w}}\), so the vanishing holds for the inflated test of \(e_c\) and its left translates.  Represent \(h\) by a spherical element \(a\in\C[G_f^{\Mcal}]\) and \(e_c\) by a linear combination \(\widetilde e_c\) of integral lifts at the chosen places.  The same element \(a\widetilde e_c\in\C[G_f]\) acts as \(h e_c\) on both spaces and preserves principal-level fixed vectors in every representation.  Its test function is a linear combination of left translates of the test for \(e_c\), so the vanishing applies to \(h e_c\).  For a classical comparison with a cuspidal component see \cite[Props.~1.10.5--1.10.6]{HL}.  Summing the traces by Problem~\ref{pr:remove-constants}(a) gives the following.
 
 \begin{theorem}\label{thm:equal-traces}
 Let \(V\) and \(V'\) be framed spaces of rank \(r\) over \(E\) whose numbered signs satisfy the gap hypothesis.  Then every \(h \in \TM\) has \(\tr(h \mid H_g(V)) = \tr(h \mid H_g(V'))\).
@@ -195,10 +199,7 @@ The primitive-label test is \path{isCuspidalAt_convIndicator_tupleIdem} in \path
 
 \subsection*{\S\ref{sec:traces}}
 \begin{description}
-\item[\ref{pr:gap-Y-W}] Use \(\kappa(\tau)\ge a/x_1\ge k/2\) from Definition~\ref{da-def:data} at the block boundary.
-\[
-  \kappa(\tau)+\Delta+1-k/2\ge\Delta .
-\]
+\item[\ref{pr:gap-Y-W}] At the block boundary, use \(q_1x_1\mid b\) and \(q_1\ge m^{22}\).
 \item[\ref{pr:commute}] Compare components place by place; \(e_0 \in \C[\bar G]\).
 \end{description}
 

@@ -61,6 +61,7 @@
 
 \paragraph{Prerequisites.}
 Discrete valuation rings, lengths, elementary divisors; Fitting ideals \cite[\S20.2]{Ei}.  Representations of \(S_3\).  From Chapter~\ref{pc-chap}: Section~\ref{pc-sec:relations}, Problem~\ref{pc-pr:graph-map} and Theorem~\ref{pc-thm:graph}; Problem~\ref{pc-pr:sha-lower}.  Problem~\ref{cg-pr:toy}.  From Chapter~\ref{dp-chap}: Section~\ref{dp-sec:statement} with all its definitions, Theorem~\ref{dp-thm:denominators}, Problems~\ref{dp-pr:budget} and~\ref{dp-pr:det-bound}.  From Chapter~\ref{cp-chap}: Problems~\ref{cp-pr:generator}, \ref{cp-pr:gl-order} and~\ref{cp-pr:pairing}.  The local loss \(\loc_\ell\) of Definition~\ref{n3-def:loss}; Theorem~\ref{tt-thm:oddsha} for \(X_{\mathrm{odd}}\).
+In the clearing application, use the asymptotic conventions of the Prerequisites of Chapter~\ref{da-chap}.
 
 \medskip
 Theorem~\ref{dp-thm:denominators} bounds the denominator of the projection onto a space of lifts at \(\iota\) by \(\cl_\ell\log\ell\).  This sheet serves that step: it states the bound for the eigenvalues of one clearing operator, Theorem~\ref{thm:eigenvalues}, and deduces the bound for the projection from it (Problem~\ref{pr:deduce}).  In Problem~\ref{pc-pr:sha-lower} a congruence of exponent \(e\) gave a cyclic module of classes of length \(e\).  Here bounds for the lengths of modules of cocycles enter, through a Fitting ideal, an upper bound for the order at the lift of a coefficient of a Hecke element.  The element multiplies certain determinant families, which vanish on the lifts, into a module of traces; in the two-system model it can be chosen to vanish at the other system.  How small can its order at the lift be?  We work this out on \(S_3\) at \(3\), where the congruence exponent and the length of the normalized cocycles both equal \(1\), and then count the costs of separating characters and of tame ramification in the setting of Chapter~\ref{dp-chap}.
@@ -85,7 +86,7 @@ Let \(\Oc\) be a commutative ring, \(G\) a group, and \(U_1, \dots, U_n \colon G
 Let \(\rho \colon G \to \GL_s(\Oc)\) be a homomorphism (a \emph{block}) and \(\mathsf B\) an \(\Oc\)-module.  A \emph{Ribet cocycle} for \(\rho\) with values in \(\mathsf B^s\) is a map \(z \colon G \to \mathsf B^s\) with \(z(gh) = z(g) + \rho(g)z(h)\) for all \(g, h\), that obeys the relations among the \(U(g) - 1\): for every finitely supported \(\theta \colon G \to \Oc\) with \(\sum_g \theta(g)(U(g) - 1) = 0\), also \(\sum_g \theta(g) z(g) = 0\).  Call \(z\) \emph{normalized at} \(g_* \in G\) if \(z(g_*) = 0\).
 \end{definition}
 
-As in Problem~\ref{pc-pr:graph-map}, a Ribet cocycle is an equivariant \(\Oc\)-linear map \(\Lc\to\mathsf B^s\), sending \(U(g)-1\) to \(z(g)\).
+As in Problem~\ref{pc-pr:graph-map}, a Ribet cocycle is an equivariant \(\Oc\)-linear map \(\Lc\to\mathsf B^s\), sending \(U(g)-1\) to \(z(g)\).  Here \(G\) acts on \(\Lc\) by left multiplication by \(U(g)\) and on \(\mathsf B^s\) by \(\rho(g)\).
 
 \begin{problem}\label{pr:normalize}
 Suppose \(\rho(g_*) = y \cdot 1\) with \(y - 1 \in \Oc^\times\).  Then a coboundary \(g \mapsto \rho(g)m - m\) that vanishes at \(g_*\) is \(0\), and every Ribet cocycle for \(\rho\) differs by exactly one coboundary from a Ribet cocycle normalized at \(g_*\).
@@ -161,7 +162,7 @@ So the bound is attained by \(\mathfrak f = (3, 0)\), which vanishes at \(U_2\) 
 
 \section{The costs and the bound for one operator}\label{sec:costs}
 
-We now use the data of Chapter~\ref{da-chap}, the order \(\mathcal N=\prod_{w\in\mathcal M}\#\GL_{rt}(k_w)\) of Section~\ref{ob-sec:chosen}, and the setting and definitions of Section~\ref{dp-sec:statement}: \(\ell\), \(\iota\), \(\val\), \(\val_+\), coefficient rings \(\Oc\), \(G_E\), \(\cyc\), and \(n_\ell = \val_\ell(\mathcal N)\) and \(\varepsilon_\ell\) of Definition~\ref{dp-def:clearing-bound}; in this sheet \(o_\ell := \val_\ell(X_{\mathrm{odd}})\), so that the first term of \(\varepsilon_\ell\) is \(t\,o_\ell\).  For an isotypic system containing a nonzero lift generator, the trace identity of Definition~\ref{dp-def:main-summand} gives the trace of the normalized representation as the trace of the main summand twisted by \(\hat\vartheta\), plus \(\sum_{0 \le e < t'}\cyc^{-e}\).  Separating these \(t'\) characters costs a power of \(\ell\).
+For the clearing application, we use the order \(\mathcal N=\prod_{w\in\mathcal M}\#\GL_{rt}(k_w)\) of Section~\ref{ob-sec:chosen}, and the setting and definitions of Section~\ref{dp-sec:statement}: \(\ell\), \(\iota\), \(\val\), \(\val_+\), coefficient rings \(\Oc\), \(G_E\), \(\cyc\), and \(n_\ell = \val_\ell(\mathcal N)\) and \(\varepsilon_\ell\) of Definition~\ref{dp-def:clearing-bound}; in this sheet \(o_\ell := \val_\ell(X_{\mathrm{odd}})\), so that the first term of \(\varepsilon_\ell\) is \(t\,o_\ell\).  For an isotypic system containing a nonzero lift generator, the trace identity of Definition~\ref{dp-def:main-summand} gives the trace of the normalized representation as the trace of the main summand twisted by \(\hat\vartheta\), plus \(\sum_{0 \le e < t'}\cyc^{-e}\).  Separating these \(t'\) characters costs a power of \(\ell\).
 
 \begin{definition}\label{def:sep}
 With \(\Delta = 2r^8\) (Section~\ref{ob-sec:weights}), let \(h_\ell := 0\) if \(\ell > \half^2\) and \(h_\ell := n_\ell\) otherwise, and \(\sep := \ell^{\half h_\ell}\).  (The proof of the generator lemma supplies \(h_\ell\) as a witness; with this witness the separation scalar is \(\sep\).)
@@ -250,7 +251,7 @@ In the Lean proof \cite{GL} (names relative to \texttt{New.Selmer}), Theorem~\re
 \begin{description}
 \item[\ref{pr:normalize}] Evaluate the coboundary at \(g_*\).  For existence, check that the coboundary of \((y - 1)^{-1}z(g_*)\) obeys the relations: multiply a relation on the right by \(U(g_*)\).
 \item[\ref{pr:model-lattice}] Hermite normal form over \(\Z\) of the \(8\)-component vectors.
-\item[\ref{pr:model-cocycles}] For \(U_1\) alone, \(U_1\) is trivial on the \(3\)-cycles.
+\item[\ref{pr:model-cocycles}] Use equivariance to identify which linear forms on the quotients of Problem~\ref{pr:model-lattice} give cocycles.  For \(U_1\) alone, \(U_1\) is trivial on the \(3\)-cycles.
 \end{description}
 
 \subsection*{\S\ref{sec:fitting}}

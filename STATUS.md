@@ -10,6 +10,10 @@ Proved here in general are the deductions: the theorem from A, B and C; Theorem 
 
 ## What changed
 
+### 1 December 2026. The data as functions of the scale
+
+*The data* now treat \(x\to\infty\) as the asymptotic parameter: the choices depend on \(x\), with \(b=\exp(x^{o(1)})\) and \(x=x_1^{o(1)}\), and \((\log x_1)^6\le\log b\) at each \(x\).  The explicit scale gaps are gone, and with them the explicit polynomial endpoints in the later chapters that only served to compare with them; a problem gives the comparisons \(x^A=o(x_1)\), \(x_1^A=o(b)\), \((\log b)^A=o(x)\).  The existence theorem constructs choices at a fixed exponent and then lets the exponent tend to zero slowly; the final deduction in *The main inequality* builds the prime number theorem bound at \(x_1\) into that choice and obtains \((R_{q_0}(x))_+\le x^{-1/2+o(1)}\).  Stirling's formula is stated with remainder \(O(1/y)\).  The same update restores content lost in earlier revisions today: dropped hypotheses, stated inputs, examples and a Sage computation.
+
 ### 1 December 2026. The principal level in The data
 
 *The data* now estimates the principal level \(M\) next to the other scales, \(20\log b\le\log M\le22\log b\), and the problem on \(\Omega\) adds \(\log(M/\Omega)\asymp\log b\), which the Stirling form of \(s_\infty\) uses. The level problem keeps \(\log N\asymp m\log b\) and \(M<N\).
