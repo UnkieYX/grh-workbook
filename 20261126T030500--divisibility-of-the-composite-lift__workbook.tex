@@ -217,7 +217,7 @@ So \(Y_{\Mk}^m\) is onto \(S_\eta\) modulo \(p^{j_p}\) up to colength \(L_p D_X\
 
 \section{The level prime and the sum of the errors}\label{sec:sum}
 
-At the level prime \(N\), which is at least \(x_1\), the gain is \(0\).  Let \(S_N\) be the module of Definition~\ref{d5-def:SN}.  By Theorem~\ref{d5-thm:level} there is an integer \(0 \le l \le mfb\, D_X\) such that the colength of \(S_N\) in \(S_\eta\) divides \(N^l\), and for every twist \(\vartheta\), every chain datum \(\Psi\) for \(\vartheta\) and every \(\varphi \in S_\ram \cap S_N\), the form \(B_{\vartheta,\Psi}\varphi\) has valuation at least \(-2mfb\).  The module \(S_N\) is defined in the space of forms on \(X_0\).  At \(p=N\) the proof of Theorem~\ref{thm:one-prime} takes its inverse image under the inclusion of the source forms, so \(S'=S_N\cap S\).
+At the level prime \(N\), which is at least \(x_1\), the gain is \(0\).  Let \(S_N\) be the module of Definition~\ref{d5-def:SN}.  By Theorem~\ref{d5-thm:level} there is an integer \(0 \le l \le mfb\, D_X\) such that the colength of \(S_N\) in \(S_\eta\) divides \(N^l\), and for every twist \(\vartheta\), every chain datum \(\Psi\) for \(\vartheta\) and every \(\varphi \in S_\ram \cap S_N\), the form \(B_{\vartheta,\Psi}\varphi\) has valuation at least \(-2mfb\).  Take \(S'=S_N\cap S_\eta\), as after Theorem~\ref{d5-thm:level}.
 
 Define the \emph{allowed loss} by
 \[
@@ -243,7 +243,7 @@ For the data of Chapter~\ref{da-chap}, \(faL^2(1+\log x_1)^2=O(UL^{-2/3})=o(U)\)
 
 \section{The theorem}\label{sec:theorem}
 
-The four kinds of primes are: \(p \ne N\) split or at least \(x_1\), with \(S_\eta\) and \(l = 0\) (Section~\ref{sec:chain}); \(p < x_1\) non-split and not exceptional, with \(S_\eta\) and \(l = 0\) (Section~\ref{sec:chain}); \(p < x_1\) exceptional, with \(S'\) (Section~\ref{sec:exceptional}); and \(p = N\), with \(S' = S_N \cap S\) and the integer \(l\) of Theorem~\ref{d5-thm:level} (Section~\ref{sec:sum}).  These four cases give the following theorem for ramified inputs.
+The four kinds of primes are: \(p \ne N\) split or at least \(x_1\), with \(S_\eta\) and \(l = 0\) (Section~\ref{sec:chain}); \(p < x_1\) non-split and not exceptional, with \(S_\eta\) and \(l = 0\) (Section~\ref{sec:chain}); \(p < x_1\) exceptional, with \(S'\) (Section~\ref{sec:exceptional}); and \(p = N\), with \(S' = S_N \cap S_\eta\) and the integer \(l\) of Theorem~\ref{d5-thm:level} (Section~\ref{sec:sum}).  These four cases give the following theorem for ramified inputs.
 
 \begin{theorem}\label{thm:one-prime}
 Let \(p\) be prime and \(\eta\colon \C \to \C_p\) a ring map.  There are an integer \(l \ge 0\) with \(l \le \loss(p)\, D_X\) and an \(\Oc_\eta\)-submodule \(S' \subseteq S\) whose colength in \(S_\eta\) divides \(p^l\), such that, for every twist \(\vartheta\), every chain datum \(\Psi\) for \(\vartheta\) with \(p \nmid \Nm Q_\vartheta\), and every \(\varphi \in S' \cap S_\ram\), the form \(B_{\vartheta,\Psi}\varphi\) has valuation at least \(\gain(p) - \loss(p)\).

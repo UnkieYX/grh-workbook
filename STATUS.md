@@ -10,6 +10,62 @@ Proved here in general are the deductions: the theorem from A, B and C; Theorem 
 
 ## What changed
 
+### 1 December 2026. The error in Theorem A
+
+*Theorem A: short forms* gives an \(O(U)\) error in the squared-norm exponent after the exact gain cancellation. The bound \(U\log b\) and the explicit index bound still serve the main inequality.
+
+### 1 December 2026. The logarithmic cost of the composite lift
+
+*The size of the composite lift* bounds the error in the squared-norm exponent by \(O(fa\log b)\). The exact level and gain cancellation and the bound \(U\) still serve Theorem A.
+
+### 1 December 2026. Summing the losses for the composite lift
+
+*Divisibility of the composite lift* bounds the total logarithmic loss by \(O(fa(\log b)^2(1+\log x_1)^2)=o(U)\). The exact gain identity, the bound \(U\) and the common local module still give the divisibility input to Theorem A.
+
+### 1 December 2026. Logarithmic loss at the level prime
+
+*The level prime and the ramified forms* bounds the logarithmic loss by \(O(fa\log b)\). The colength exponent and the valuation bound remain explicit for the divisibility of the composite lift.
+
+### 1 December 2026. Degree bounds for the invariant average
+
+*An average on polynomials in a matrix* derives both degree hypotheses from the Frobenius-cycle size condition. The congruence keeps the exact scaling factor used in the colength argument.
+
+### 1 December 2026. Rank comparison at a marked prime
+
+*A Hecke operator is nearly onto* bounds \(mr_p^2/k\) by \(O(x^{-9/2}(\log x)^2)\). The colength bound keeps the coefficient and precision used for the composite lift.
+
+### 1 December 2026. Transfer costs at a full mark
+
+*Exceptional primes: a full mark* gives the transfer error as \(O(fa/(mp))\) after the credit at the marked \(a\)-places. The valuation bound keeps the explicit loss \(2L_p\) used for the composite lift.
+
+### 1 December 2026. Formal congruences for the one-curve theta expansion
+
+*The normal form of theta derivatives at a non-split prime* states the initial terms as formal congruences. The leading coefficient problem gives the common unit for all inert exponent coefficients.
+
+### 1 December 2026. Asymptotic notation in One lift at a small non-split prime
+
+*One lift at a small non-split prime* bounds the noncollision error in the stage comparison by \(O(fb/p)\). The stage theorem keeps the explicit loss used for the composite lift and at a full mark.
+
+### 1 December 2026. The count with charges
+
+*The count: congruences, directions and factorials* recalls the use of the count through the earlier divisibility chapter. The exact counting loss gives the stage bound used at a marked prime.
+
+### 1 December 2026. Bounds in The seesaw tensor
+
+*The seesaw tensor* states the common denominator and the conjugate coefficient sum directly in the tensor theorem. Both bounds retain the powers used in the seesaw identity.
+
+### 1 December 2026. Untwisted cuts in Lattices, cuts and the ramified forms
+
+*Lattices, cuts and the ramified forms* records that the untwisted cut multiplicities are one and keeps the explicit cut count used to bound the coefficient sum of the seesaw tensor.
+
+### 1 December 2026. Chain data in The seesaw identity
+
+*The seesaw identity* displays the coefficient bound \(M^{3fmn_m^2}\) for each conjugate at the trivial twist. It gives the scalar obtained by clearing the common denominator and specifies the zero datum when the proportionality vanishes.
+
+### 1 December 2026. Asymptotic notation in The good part and the ramified forms
+
+*The good part and the ramified forms* records the good translate's logarithmic squared-norm cost as \(o(U)\). The explicit bound \(x^{99}\) serves Theorem A and the auxiliary forms, and the bound \(b^{-8}D_X\) on the dimension loss serves Theorem B.
+
 ### 1 December 2026. Odd Tate twists and congruence modules
 
 *Odd classes by Gauss sums* gives the reciprocity calculation, the Chebotarev step for the annihilator, and the detecting-set counts in the text. *Odd Tate twists* states Weibel's étale order formula and leaves the residual local calculation to the exercise. *Congruence modules* gives the weight-24 period norm ratio in the interior-coefficient normalization and places the class-group connection beside the Eisenstein congruence. *Denominators and the Stickelberger element* gives the Euclidean covolume calculation.
