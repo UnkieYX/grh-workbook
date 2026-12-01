@@ -12,7 +12,7 @@ Proved here in general are the deductions: the theorem from A, B and C; Theorem 
 
 ### 1 December 2026. Asymptotic notation in The data
 
-*The data* now treats as **fixed** every quantity that depends only on the parameters \(q_0, d\). It writes \(A \ll B\) for \(|A| \le c|B|\) with \(c\) fixed, and assumes \(x \ggg 1\) (larger than every fixed quantity) in place of an explicit constant. The relations between the scales stay explicit. Several exercises become short comparisons, for instance \(\Omega \ll x^{-11} \le 1\). The Overview's *Notation* section defines the conventions, and each chapter that uses them restates them.
+*The data* now treats as **fixed** every quantity that depends only on the parameters \(q_0, d\). It writes \(A \ll B\) for \(|A| \le c|B|\) with \(c\) fixed, and assumes \(x \ggg 1\) (large in terms of the fixed quantities) in place of an explicit constant, stated once per setting rather than in each problem. The relations between the scales stay explicit. Bounds that nothing uses were dropped (\(x^{11}\varphi(q_0)\le f\), the explicit constants in the bound for \(\log(M/\Omega)\)). Several exercises become short comparisons, for instance \(\Omega \ll x^{-11} \le 1\). The Overview's *Notation* section defines the conventions, and each chapter that uses them restates them.
 
 ### 1 December 2026. The four new chapters revised
 
