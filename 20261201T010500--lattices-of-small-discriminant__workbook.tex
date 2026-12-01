@@ -201,9 +201,9 @@ Let \(L\subseteq\mathbb A_{E,f}^{k}\) be a lattice of rank \(a\ge1\), and let \(
 \]
 \end{problem}
 
-For the remaining estimates assume that \(E\) contains a primitive \(5040\)-th root of unity. For \(k\ge1\), a finite adelic unitary \(u\) of the standard form on \(E^k\), and an \(E\)-subspace \(V\), the intersection \(V(\mathbb A_{E,f})\cap u\hat{\Oc}_E^k\) is a lattice of rank \(\dim_E V\). Write \(\dsc_u(V)\) for its discriminant. The perpendicular lattice has the same discriminant, \(\dsc_u(V^\perp)=\dsc_u(V)\). Applying the short-vector estimate in the perpendicular lattice writes \(V\) of codimension \(1\le t\le k\) as \(\bigcap_{j=1}^t X_j^\perp\) for nonzero \(X_j\in E^k\cap u\hat{\Oc}_E^k\) with
+For the remaining estimates assume that \(E\) contains a primitive \(5040\)-th root of unity. For \(k\ge1\), a finite adelic unitary \(u\) of the standard form on \(E^k\), and an \(E\)-subspace \(V\), the intersection \(V(\mathbb A_{E,f})\cap u\hat{\Oc}_E^k\) is a lattice of rank \(\dim_E V\). Write \(\dsc_u(V)\) for its discriminant. The perpendicular lattice has the same discriminant, \(\dsc_u(V^\perp)=\dsc_u(V)\). Problem~\ref{pr:cm-minima} applied to the perpendicular lattice gives \(V=\bigcap_{j=1}^t X_j^\perp\) for \(t=\operatorname{codim} V\ge1\) and nonzero \(X_j\in E^k\cap u\hat{\Oc}_E^k\) with
 \[
- \Bigl(\prod_j\lVert X_j\rVert\Bigr)^{2f}\le (8ft\,\mathrm{rd}_E)^{ft}\dsc_u(V).
+ \prod_j\lVert X_j\rVert^{2f}\le (ft\,\mathrm{rd}_E)^{ft}\dsc_u(V).
 \]
 For a nonzero \(x\in E^k\cap u\hat{\Oc}_E^k\), the Hermitian square \(x^*x=(u^{-1}x)^*(u^{-1}x)\) is a totally positive algebraic integer, since \(u^{-1}x\) is integral at the finite places. Its field norm is at least \(1\), so some archimedean value is at least \(1\) and \(\lVert x\rVert\ge1\). Applying this to differences gives separation by \(1\). Problem~\ref{pr:packing} with \(d=2fk\), \(\lambda=1\) and \(p=2f(k+1)\), followed by the tuple argument of Problem~\ref{pr:tuples}, gives the height sum needed when summing by saturation.
 
@@ -215,7 +215,7 @@ For any such \(u\) and integer \(t\ge0\), the sum over \(E\)-subspaces of codime
 \]
 \end{theorem}
 
-For the class and term estimates use an admissible filling (Definition~\ref{bp-def:filling}), as supplied by the data of Definition~\ref{da-def:data}. Put \(k=\dim X_0\), \(n=\varrho+1\), \(H=b^{n^3f}\) and \(\ts=b^{kf/4}\) as in Definition~\ref{m8-def:size}. Let \(G_f\) be the finite adelic unitary group of \(X_0\), \(\Gamma\) its group of rational points and \(K\) the source level. The classes \(c\) are the double cosets \(\Gamma\backslash G_f/K\) of Definition~\ref{bp-def:scaled}; write \([u]\) for the class of \(u\) and \(n_{\mathrm{cl}}\) for their number.
+For the class and term estimates use an admissible filling (Definition~\ref{bp-def:filling}), as supplied by the data of Definition~\ref{da-def:data}. Write \(k=\dim X_0\), \(n=\varrho+1\), \(H=b^{n^3f}\) and \(\ts=b^{kf/4}\) as in Definition~\ref{m8-def:size}. Let \(G_f\) be the finite adelic unitary group of \(X_0\), \(\Gamma\) its group of rational points and \(K\) the source level. The classes \(c\) are the double cosets \(\Gamma\backslash G_f/K\) of Definition~\ref{bp-def:scaled}; write \([u]\) for the class of \(u\) and \(n_{\mathrm{cl}}\) for their number.
 
 Let \(\Lambda_c=\mathrm{Lat}_c\cap X_0(\mathbb A_{E,f})\) as in Definition~\ref{m8-def:common}. In the coordinates of the chosen class representative this is the standard lattice with one distinguished coordinate divisible by the principal idele of \(\pi_N\) from Definition~\ref{da-def:data}. Write \(N\) for the prime of the filling and \(\pi_N\) also for that idele. The class stabilizers \(\Gamma\cap uKu^{-1}\) are trivial. Thus the right-invariant probability measure on \(\Gamma\backslash G_f\) gives equal mass to all the classes, since each has the measure of one copy of \(K\) before normalization.
 
@@ -304,7 +304,7 @@ Let \(0\le\ell\le n^3\).
 \item[\ref{pr:adelic-covolume}] Sandwich \(A\hat{\Oc}_E^a\) between \(m\hat{\Oc}_E^a\) and \(m^{-1}\hat{\Oc}_E^a\) for a positive integer \(m\). Use the Chinese remainder theorem to compare the finite quotients with their rational points.
 \item[\ref{pr:cm-minima}] Take the real dimension of the \(E\)-span of the previously chosen vectors. Inscribe a cube in the unit ball for Minkowski's bound.
 \item[\ref{pr:class-average}] Use right invariance.
-\item[\ref{pr:count}] Use Theorem~\ref{thm:frames} for (i) and Theorem~\ref{thm:lattice-sum} for (ii).
+\item[\ref{pr:count}] In (i), square the bound in Theorem~\ref{thm:frames} and compare the exponent with \(kf/4\).  In (ii), sum first over the common lattices.
 \end{description}
 
 \begin{thebibliography}{Hirschhorn}
