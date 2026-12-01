@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net 'sha256-+bcP9MhXWBQLHhjAtMWqjy5H94r29d5PS8GUELtoT1Y=' 'sha256-tBHnxm2oCQuxf8onUaBE1VxFmdXQy0krEf+DIvNKgfc=' 'sha256-wcfDXAzDdyEE+D4KzvwIO/x3Q1/+5be1mcITypHlftQ='; connect-src 'self' https://api.anthropic.com https://api.openai.com https://grh-progress-sync.ultrono.workers.dev; style-src 'self' 'unsafe-inline'; font-src 'self' https://cdn.jsdelivr.net; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src https://giscus.app">
+<meta name="color-scheme" content="light dark">
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.12" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="dcterms.date" content="2026-11-26" />
+  <title>The good part and the ramified forms</title>
+  <link rel="stylesheet" href="tex.css">
+  <style>
+      .my-links-container {
+        position: absolute;
+        top: 0;
+        right: 0;
+        padding-right: 20px;
+        padding-top: 10px;
+      }
+      .my-link {
+        margin-left: 10px;
+      }
+      .my-links-container-2 { /* new CSS class for the second row */
+        position: absolute;
+        top: 40px; /* adjust this value based on the height of your links */
+        right: 0;
+        padding-right: 20px;
+      }
+      .my-link-2 {
+        margin-left: 10px;
+      }
+
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <script>window.MathJax = {tex: {macros: {"Z":"\\mathbb{Z}","Q":"\\mathbb{Q}","R":"\\mathbb{R}","C":"\\mathbb{C}","F":"\\mathbb{F}","Gb":"\\bar G","Sram":"S_{\\mathrm{ram}}","Aut":"\\operatorname{Aut}","diag":"\\operatorname{diag}","ps":"\\mathsf p_s","Nc":"\\mathcal N","tl":["\\texttt{#1}",1]}}};</script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml-full.js" integrity="sha384-NR8saakDju74wZ6sprPPhEoWbaP3iVtXVJH12mRSiaIgxMdi33mOQj8bnF2WxzY3" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="progress.css">
+<script src="progress.js" defer></script>
+<meta name="workbook-chapter" content="52">
+<link rel="stylesheet" href="reference-preview.css">
+<script src="reference-preview.js" defer></script>
+<link rel="stylesheet" href="site-theme.css">
+<link rel="alternate" type="text/plain" href="20261126T080200--the-good-part-and-the-ramified-forms__workbook.txt">
+</head>
+<body>
+    <div class="my-links-container">
+2026-12-01 16:47:10
+      <a href="20261126T080200--the-good-part-and-the-ramified-forms__workbook.tex" class="my-link">tex</a>
+      <a href="20261126T080200--the-good-part-and-the-ramified-forms__workbook.pdf" class="my-link">pdf</a>
+      <a href="https://github.com/ultronozm/grh-workbook/commits/main/20261126T080200--the-good-part-and-the-ramified-forms__workbook.tex" class="my-link">history</a>
+
+      <a href="." class="my-link">home</a>
+    </div>
+<header id="title-block-header">
+<h1 class="title">The good part and the ramified forms</h1>
+<p class="date">November 26, 2026</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#sec:idempotents" id="toc-sec:idempotents">§52.1. Central idempotents</a></li>
+<li><a href="#sec:good" id="toc-sec:good">§52.2. The good translate</a></li>
+<li><a href="#sec:ramified" id="toc-sec:ramified">§52.3. The ramified forms</a></li>
+<li><a href="#hints" id="toc-hints">Hints</a>
+<ul>
+<li><a href="#secidempotents" id="toc-secidempotents">§52.1</a></li>
+<li><a href="#secgood" id="toc-secgood">§52.2</a></li>
+<li><a href="#secramified" id="toc-secramified">§52.3</a></li>
+</ul></li>
+</ul>
+</nav>
+<p><span id="chap" data-label="chap"></span></p>
+<h4 id="prerequisites.">Prerequisites.</h4>
+<p>Characters of finite groups: orthogonality, the central idempotents
+of the group algebra and integrality of character values <span
+class="citation" data-cites="Se">[<a href="#ref-Se">Se</a>]</span>. From
+Chapter <a href="20261126T030300--the-data__workbook.html#chap" data-reference-type="ref"
+data-reference="da-chap">36</a>: the data (Definition <a
+href="20261126T030300--the-data__workbook.html#def:data" data-reference-type="ref"
+data-reference="da-def:data">36.3.1</a>) and Problems <a
+href="20261126T030300--the-data__workbook.html#pr:degree" data-reference-type="ref"
+data-reference="da-pr:degree">36.2.2</a>, <a href="20261126T030300--the-data__workbook.html#pr:T"
+data-reference-type="ref" data-reference="da-pr:T">36.3.4</a>, <a
+href="20261126T030300--the-data__workbook.html#pr:m-big" data-reference-type="ref"
+data-reference="da-pr:m-big">36.3.3</a> and <a href="20261126T030300--the-data__workbook.html#pr:MN"
+data-reference-type="ref" data-reference="da-pr:MN">36.5.4</a>. From
+Chapter <a href="20261126T040100--spaces-forms-and-twists__workbook.html#chap" data-reference-type="ref"
+data-reference="ob-chap">37</a>: the chosen places <span
+class="math inline">\(\mathcal M\)</span>, the group <span
+class="math inline">\(\bar G\)</span>, the idempotent <span
+class="math inline">\(e_0\)</span> and the order <span
+class="math inline">\(\mathcal N\)</span> (Section <a
+href="20261126T040100--spaces-forms-and-twists__workbook.html#sec:chosen" data-reference-type="ref"
+data-reference="ob-sec:chosen">37.1</a>); the action <span
+class="math inline">\(\rho\)</span> of <span class="math inline">\(\bar
+G\)</span> on the principal forms <span
+class="math inline">\(H(Y_0)\)</span> and the target <span
+class="math inline">\(T = e_0H(Y_0)\)</span> (Section <a
+href="20261126T040100--spaces-forms-and-twists__workbook.html#sec:forms" data-reference-type="ref"
+data-reference="ob-sec:forms">37.4</a>); framed spaces
+(Section <a href="20261126T040100--spaces-forms-and-twists__workbook.html#sec:spaces" data-reference-type="ref"
+data-reference="ob-sec:spaces">37.3</a>); the gauge
+(Definition <a href="20261126T040100--spaces-forms-and-twists__workbook.html#def:gauge" data-reference-type="ref"
+data-reference="ob-def:gauge">37.5.1</a>); the source forms
+<span class="math inline">\(S\)</span>, <span class="math inline">\(D_X
+= \dim S\)</span>, the operators <span
+class="math inline">\(T_w\)</span>, the scalars <span
+class="math inline">\(z_w\)</span> and <span
+class="math inline">\(S_{\mathrm{ram}}\)</span> (Section <a
+href="20261126T040100--spaces-forms-and-twists__workbook.html#sec:source" data-reference-type="ref"
+data-reference="ob-sec:source">37.5</a>); tame characters and
+the lower chain <span class="math inline">\(\Theta_\xi\)</span>
+(Sections <a href="20261126T040100--spaces-forms-and-twists__workbook.html#sec:twists" data-reference-type="ref"
+data-reference="ob-sec:twists">37.6</a> and <a
+href="20261126T040100--spaces-forms-and-twists__workbook.html#sec:chain" data-reference-type="ref"
+data-reference="ob-sec:chain">37.9</a>, Definition <a
+href="20261126T040100--spaces-forms-and-twists__workbook.html#def:final-level" data-reference-type="ref"
+data-reference="ob-def:final-level">37.9.1</a>). From
+Chapter <a href="20261126T030600--theorem-a-short-forms__workbook.html#chap" data-reference-type="ref"
+data-reference="ta-chap">50</a>: the squared norm <span
+class="math inline">\(\lVert\cdot\rVert_\sigma^2\)</span> of Section <a
+href="20261126T030600--theorem-a-short-forms__workbook.html#sec:theorem-a" data-reference-type="ref"
+data-reference="ta-sec:theorem-a">50.3</a>. From
+Chapter <a href="20261126T080100--free-levels-and-short-bases__workbook.html#chap" data-reference-type="ref"
+data-reference="a1-chap">51</a>: free levels and their forms. We
+use the asymptotic conventions of Chapter <a href="20261126T030300--the-data__workbook.html#chap"
+data-reference-type="ref" data-reference="da-chap">36</a>, with
+<span class="math inline">\(q_0,d\)</span> and any parameters declared
+fixed held fixed.</p>
+<p>For data with <span class="math inline">\(x\ggg 1\)</span>, write
+<span class="math inline">\(U = fa\log^3 b\)</span> as in Section <a
+href="20261126T030300--the-data__workbook.html#sec:amounts" data-reference-type="ref"
+data-reference="da-sec:amounts">36.4</a>. The normalized
+translates of Theorem <a href="20261126T030600--theorem-a-short-forms__workbook.html#thm:A" data-reference-type="ref"
+data-reference="ta-thm:A">50.3.2</a> apply <span
+class="math inline">\(\#\bar G\,\rho(e_0)\rho(s)\)</span> to principal
+forms. Why does the factor <span class="math inline">\(\#\bar G\)</span>
+suffice for integrality, and how much can the operator enlarge norms?
+How much does imposing the <span class="math inline">\(f\)</span>
+ramification conditions, one at each <span
+class="math inline">\(w\mid\pi_N\)</span>, reduce the dimension of <span
+class="math inline">\(S\)</span>?</p>
+<h1 id="sec:idempotents">§52.1. Central idempotents</h1>
+<p>In this section <span class="math inline">\(G\)</span> is a finite
+group, and an element <span class="math inline">\(e = \sum_u
+e(u)\,u\)</span> of <span class="math inline">\(\mathbb{C}[G]\)</span>
+has coefficients <span class="math inline">\(e(u)\)</span>. The central
+idempotents are the sums of the idempotents <span
+class="math inline">\((\dim\mathsf V/\#G)\sum_u
+\operatorname{tr}(u^{-1}\mid\mathsf V)\,u\)</span> of distinct
+irreducible representations <span class="math inline">\(\mathsf
+V\)</span> <span class="citation"
+data-cites="Se">[<a href="#ref-Se">Se</a>]</span>. Let <span
+class="math inline">\(S_3\)</span> act on <span
+class="math inline">\(\mathbb{C}^3\)</span> by permuting coordinates,
+let <span class="math inline">\(\mathbb{C}^3_0 \subset
+\mathbb{C}^3\)</span> be the plane of vectors with coordinate sum zero,
+and let <span class="math inline">\(e\)</span> be the idempotent of
+<span class="math inline">\(\mathbb{C}^3_0\)</span>. It is a central
+idempotent, not the <span class="math inline">\(e_0\)</span> of any
+data.</p>
+<div id="pr:s3" class="problem" data-progress-ids="[&quot;20261126T080200--the-good-part-and-the-ramified-forms__workbook.tex#pr:s3&quot;]">
+<p><strong>Problem 52.1.1</strong>. <span class="math inline">\(6e\)</span>
+has coefficient <span class="math inline">\(4\)</span> at the identity,
+<span class="math inline">\(0\)</span> at the transpositions and <span
+class="math inline">\(-2\)</span> at the <span
+class="math inline">\(3\)</span>-cycles. One has <span
+class="math inline">\(e(1, 0, 0) = (\tfrac23, -\tfrac13,
+-\tfrac13)\)</span> and <span class="math inline">\(6e(1, 0, 0) = (4,
+-2, -2)\)</span>, of squared length <span
+class="math inline">\(24\)</span>. The largest <span
+class="math inline">\(3\)</span>-adic absolute value of a coefficient of
+<span class="math inline">\(e\)</span> is <span
+class="math inline">\(3\)</span>; that of <span
+class="math inline">\(6e\)</span> is <span
+class="math inline">\(1\)</span>.</p>
+<!-- used-in:start --><div class="used-in">Used in: <a href="#pr:character">Problem 52.1.2</a>, <a href="#pr:pointwise">Problem 52.2.4</a></div><!-- used-in:end -->
+</div>
+<div id="pr:character" class="problem" data-progress-ids="[&quot;20261126T080200--the-good-part-and-the-ramified-forms__workbook.tex#pr:character&quot;]">
+<p><strong>Problem 52.1.2</strong>. For a central idempotent <span
+class="math inline">\(e\)</span> of <span
+class="math inline">\(\mathbb{C}[G]\)</span>, the function <span
+class="math inline">\(u \mapsto \#G\,e(u)\)</span> is the character of a
+representation of <span class="math inline">\(G\)</span> of dimension at
+most <span class="math inline">\(\#G\)</span>. In Problem <a
+href="#pr:s3" data-reference-type="ref" data-reference="pr:s3">52.1.1</a> it
+is the character of <span class="math inline">\(\mathbb{C}^3_0 \oplus
+\mathbb{C}^3_0\)</span>, of dimension <span
+class="math inline">\(4\)</span>.</p>
+</div>
+<div id="pr:coeff-bounds" class="problem" data-progress-ids="[&quot;20261126T080200--the-good-part-and-the-ramified-forms__workbook.tex#pr:coeff-bounds&quot;]">
+<p><strong>Problem 52.1.3</strong>. Let <span
+class="math inline">\(e\)</span> be a central idempotent of <span
+class="math inline">\(\mathbb{C}[G]\)</span> and <span
+class="math inline">\(u \in G\)</span>. Then <span
+class="math inline">\(\lvert\eta(\#G\,e(u))\rvert_p \le 1\)</span> for
+every prime <span class="math inline">\(p\)</span> and every ring
+homomorphism <span
+class="math inline">\(\eta\colon\mathbb{C}\to\mathbb{C}_p\)</span>, and
+<span class="math inline">\(\lvert\sigma(e(u))\rvert \le 1\)</span> for
+every <span class="math inline">\(\sigma \in
+\operatorname{Aut}(\mathbb{C})\)</span>.</p>
+</div>
+<h1 id="sec:good">§52.2. The good translate</h1>
+<div id="def:good-translate" class="definition">
+<p><strong>Definition 52.2.1</strong>. For <span class="math inline">\(s \in
+\bar G\)</span>, write <span class="math inline">\(\mathsf p_s:= \#\bar
+G\,\rho(e_0)\rho(s)\colon H(Y_0) \to T\)</span> for the <em>good
+translate</em>.</p>
+</div>
+<p>By Definition <a href="20261126T030600--theorem-a-short-forms__workbook.html#def:normalized" data-reference-type="ref"
+data-reference="ta-def:normalized">50.3.1</a>, the
+normalized translate satisfies <span class="math inline">\(A_s\varphi =
+c_B\,c_{\mathrm{ss}}^{-1}\,\mathsf p_s(\mathcal P\varphi)\)</span> for
+every <span class="math inline">\(\varphi \in S_{\mathrm{ram}}\)</span>.
+The principal action <span class="math inline">\(\rho(s)\)</span> is
+right translation by an integral lift of <span
+class="math inline">\(s\)</span> (Section <a href="20261126T040100--spaces-forms-and-twists__workbook.html#sec:forms"
+data-reference-type="ref"
+data-reference="ob-sec:forms">37.4</a>). For a tame character
+<span class="math inline">\(\xi\)</span> and <span
+class="math inline">\(s\in\bar G\)</span>, the translation law uses an
+element <span class="math inline">\(\tilde s_\xi\)</span> of <span
+class="math inline">\(K^\circ(Y_m)\)</span> that reduces to <span
+class="math inline">\(\operatorname{diag}(s_w, 1)\)</span> at each
+chosen place <span class="math inline">\(w\)</span>, where <span
+class="math inline">\(s = (s_w)_{w \in \mathcal M}\)</span>, and to
+<span class="math inline">\(1\)</span> at every <span
+class="math inline">\(w \in Q_\xi\)</span>. It gives, for all <span
+class="math inline">\(y \in H(Y_0)\)</span> and <span
+class="math inline">\(g \in G_f(Y_m)\)</span>, <span
+class="math display">\[\Theta_\xi(\rho(s)y)(g) = (\Theta_\xi
+y)(g\,\tilde s_\xi) .\]</span> In this chapter <span
+class="math inline">\(u\)</span> denotes an element of <span
+class="math inline">\(\bar G\)</span>, and for every element of <span
+class="math inline">\(\bar G\)</span>, such as <span
+class="math inline">\(us\)</span>, the element fixed in this way is
+written with a tilde and the subscript <span
+class="math inline">\(\xi\)</span>.</p>
+<div id="pr:expansion" class="problem" data-progress-ids="[&quot;20261126T080200--the-good-part-and-the-ramified-forms__workbook.tex#pr:expansion&quot;]">
+<p><strong>Problem 52.2.1</strong>. For every tame character <span
+class="math inline">\(\xi\)</span>, <span class="math inline">\(z \in
+H(Y_0)\)</span>, <span class="math inline">\(s \in \bar G\)</span> and
+<span class="math inline">\(g \in G_f(Y_m)\)</span>, <span
+class="math display">\[(\Theta_\xi\,\mathsf p_sz)(g) = \sum_{u \in \bar
+G} \#\bar G\,e_0(u)\,(\Theta_\xi z)(g\,\widetilde{us}_\xi)
+.\]</span></p>
+</div>
+<p>In the integral basis, the gauge is <span
+class="math inline">\(\lVert\omega\rVert_g=\lVert
+g^{-1}\cdot\eta(\omega)\rVert_\infty\)</span>, with the local action of
+Definition <a href="20261126T040100--spaces-forms-and-twists__workbook.html#def:gauge" data-reference-type="ref"
+data-reference="ob-def:gauge">37.5.1</a>. We use the following
+classical fact. <em>Integral Weyl modules.</em> The Weyl module of a
+highest weight has a basis, dual to the products of minors indexed by
+semistandard tableaux, in which an invertible matrix <span
+class="math inline">\(h\)</span> with entries in a commutative ring
+<span class="math inline">\(A\)</span> and <span
+class="math inline">\(\det h \in A^\times\)</span> acts by a matrix with
+entries in <span class="math inline">\(A\)</span> <span class="citation"
+data-cites="DEP">[<a href="#ref-DEP">DEP</a>]</span>, <span class="citation"
+data-cites="Fu">[<a href="#ref-Fu">Fu</a>]</span>. <em>Status</em>:
+classical.</p>
+<div id="pr:gauge" class="problem" data-progress-ids="[&quot;20261126T080200--the-good-part-and-the-ramified-forms__workbook.tex#pr:gauge&quot;]">
+<p><strong>Problem 52.2.2</strong>. Fix a prime <span
+class="math inline">\(p\)</span>, a ring homomorphism <span
+class="math inline">\(\eta\colon \mathbb{C}\to \mathbb{C}_p\)</span>, a
+framed space <span class="math inline">\(V\)</span> and a point <span
+class="math inline">\(g\)</span> of its finite adelic group. For Weyl
+vectors <span class="math inline">\(\omega, \omega&#39;\)</span> and
+<span class="math inline">\(\lambda \in \mathbb{C}\)</span>: <span
+class="math inline">\(\lVert\lambda\omega\rVert_g =
+\lvert\eta(\lambda)\rvert_p\lVert\omega\rVert_g\)</span>, <span
+class="math inline">\(\lVert\omega + \omega&#39;\rVert_g \le
+\max(\lVert\omega\rVert_g, \lVert\omega&#39;\rVert_g)\)</span>, and
+<span class="math inline">\(\lVert\omega\rVert_{gh} =
+\lVert\omega\rVert_g\)</span> for every <span class="math inline">\(h
+\in K^\circ(V)\)</span>.</p>
+<!-- used-in:start --><div class="used-in">Used in: <a href="20261126T050800--compressions-and-false-lifts__workbook.html">Chapter 77</a></div><!-- used-in:end -->
+</div>
+<div id="pr:good-integral" class="problem" data-progress-ids="[&quot;20261126T080200--the-good-part-and-the-ramified-forms__workbook.tex#pr:good-integral&quot;]">
+<p><strong>Problem 52.2.3</strong>. Let <span
+class="math inline">\(p\)</span> be a prime, <span
+class="math inline">\(\eta\colon\mathbb{C}\to\mathbb{C}_p\)</span> a
+ring homomorphism, <span class="math inline">\(\xi\)</span> a tame
+character, <span class="math inline">\(\lambda \in \mathbb{C}\)</span>,
+<span class="math inline">\(z \in H(Y_0)\)</span> and <span
+class="math inline">\(s \in \bar G\)</span>. If <span
+class="math inline">\(\lambda\,\Theta_\xi z\)</span> is integral at
+<span class="math inline">\(\eta\)</span>, so is <span
+class="math inline">\(\lambda\,\Theta_\xi\,\mathsf p_sz\)</span>.</p>
+</div>
+<div id="pr:pointwise" class="problem" data-progress-ids="[&quot;20261126T080200--the-good-part-and-the-ramified-forms__workbook.tex#pr:pointwise&quot;]">
+<p><strong>Problem 52.2.4</strong>. Let <span class="math inline">\(z \in
+H(Y_0)\)</span>, <span class="math inline">\(s \in \bar G\)</span>,
+<span class="math inline">\(\sigma \in
+\operatorname{Aut}(\mathbb{C})\)</span> and <span
+class="math inline">\(c \in \mathbb{R}\)</span>. If <span
+class="math inline">\(\lvert\sigma(\Theta_1 z)(g)\rvert^2 \le
+e^c\)</span> for every <span class="math inline">\(g \in
+G_f(Y_m)\)</span>, then <span
+class="math inline">\(\lvert\sigma(\Theta_1\,\mathsf p_sz)(g)\rvert^2
+\le (\#\bar G)^4e^c\)</span> for every <span
+class="math inline">\(g\)</span>. In the model of Problem <a
+href="#pr:s3" data-reference-type="ref" data-reference="pr:s3">52.1.1</a>,
+with the identity in place of <span
+class="math inline">\(\Theta_1\)</span>, <span class="math inline">\(z =
+(1, 0, 0)\)</span> and <span class="math inline">\(c = 0\)</span>, for
+every <span class="math inline">\(s \in S_3\)</span> the coordinates of
+<span class="math inline">\(6e\,s(1, 0, 0)\)</span> have absolute value
+at most <span class="math inline">\(\sum_u \lvert 6e(u)\rvert = 8 \le
+(\#G)^2 = 36\)</span>, and the largest is <span
+class="math inline">\(4\)</span>.</p>
+</div>
+<p>For a standard definite space of rank <span
+class="math inline">\(n\le n_m\)</span>, write <span
+class="math inline">\(c(K)=\#(\Gamma\backslash G_f/K)\)</span> for its
+class count. If <span class="math inline">\(K\subseteq K^\circ\)</span>,
+then <span class="math inline">\(c(K)\le c(K^\circ)[K^\circ:K]\)</span>
+by counting the cosets above each full-level class. If <span
+class="math inline">\(K\)</span> contains the principal congruence
+subgroup of <span class="math inline">\(\pi_M\pi_N\)</span>, the index
+is at most <span class="math inline">\((MN)^{2fn^2}\)</span>, by
+reduction modulo <span class="math inline">\(MN\)</span>. Theorem <a
+href="20261126T080100--free-levels-and-short-bases__workbook.html#thm:class-count" data-reference-type="ref"
+data-reference="a1-thm:class-count">51.2.11</a>, with <span
+class="math inline">\(N&#39;=q_1d\)</span> in the different (Problem <a
+href="20261126T080100--free-levels-and-short-bases__workbook.html#pr:data-bound" data-reference-type="ref"
+data-reference="a1-pr:data-bound">51.3.5</a>), gives <span
+class="math display">\[\log c(K) \ll fn^2\bigl(\log
+x+\log(MN)\bigr).\]</span> Here <span
+class="math inline">\(n_m=k+m(t+1)\)</span>, <span
+class="math inline">\(m\le2\sqrt{x}\)</span>, <span
+class="math inline">\(k\le r\le 3x^5\)</span>, <span
+class="math inline">\(t=5r\)</span>, and <span
+class="math inline">\(q_1,f\ll x^{11}\log x\)</span> (Section <a
+href="20261126T030300--the-data__workbook.html#sec:data" data-reference-type="ref"
+data-reference="da-sec:data">36.3</a> and Problem <a
+href="20261126T030300--the-data__workbook.html#pr:T" data-reference-type="ref"
+data-reference="da-pr:T">36.3.4</a>). Since <span
+class="math inline">\(M&lt;N\)</span> and <span
+class="math inline">\(\log N\ll m\log b\)</span> by Problem <a
+href="20261126T030300--the-data__workbook.html#pr:MN" data-reference-type="ref"
+data-reference="da-pr:MN">36.5.4</a>, <span
+class="math inline">\(\log(MN)\ll m\log b\)</span>, and the logarithm is
+<span class="math inline">\(O(x^{45/2}\log x\log b)\)</span>. Since
+<span class="math inline">\(\log b\le x^{1/100}\)</span>, this gives
+<span class="math inline">\(c(K)\le e^{x^{30}}\)</span>.</p>
+<div id="pr:count" class="problem" data-progress-ids="[&quot;20261126T080200--the-good-part-and-the-ramified-forms__workbook.tex#pr:count&quot;]">
+<p><strong>Problem 52.2.5</strong>. There are at most <span
+class="math inline">\(e^{x^{30}}\)</span> classes at <span
+class="math inline">\(K_{\mathrm{last}}(1)\)</span>.</p>
+</div>
+<p>Problem <a href="20261126T040100--spaces-forms-and-twists__workbook.html#pr:group-order" data-reference-type="ref"
+data-reference="ob-pr:group-order">37.1.1</a> gives <span
+class="math inline">\(\log\mathcal N\le x^{32}\)</span>, while <span
+class="math inline">\(a=xb\)</span> and <span class="math inline">\(b\ge
+x_1^{10^6}\)</span> with <span class="math inline">\(x_1\ge
+x^{10^6}\)</span> by Definition <a href="20261126T030300--the-data__workbook.html#def:data"
+data-reference-type="ref"
+data-reference="da-def:data">36.3.1</a>.</p>
+<div id="pr:group-size" class="problem" data-progress-ids="[&quot;20261126T080200--the-good-part-and-the-ramified-forms__workbook.tex#pr:group-size&quot;]">
+<p><strong>Problem 52.2.6</strong>. <span class="math inline">\(\#\bar
+G\)</span> divides <span class="math inline">\(\mathcal N\)</span>, and
+<span class="math inline">\(x^{30} + 4\log\mathcal N\le x^{99} =
+o(U)\)</span>.</p>
+</div>
+<p>The squared norm is the sum of the pointwise squared Weyl norms over
+classes, with reciprocal stabilizer weights at most <span
+class="math inline">\(1\)</span> (Section <a href="20261126T030600--theorem-a-short-forms__workbook.html#sec:theorem-a"
+data-reference-type="ref"
+data-reference="ta-sec:theorem-a">50.3</a>). The pointwise
+estimate, class count, and integral action give the following
+theorem.</p>
+<div id="thm:good-part" class="theorem">
+<p><strong>Theorem 52.2.2</strong> (the good part). <em>Let <span
+class="math inline">\(z \in H(Y_0)\)</span>, <span
+class="math inline">\(s \in \bar G\)</span>, <span
+class="math inline">\(c \in \mathbb{R}\)</span> and <span
+class="math inline">\(\sigma \in
+\operatorname{Aut}(\mathbb{C})\)</span>. If <span
+class="math inline">\(\lvert\sigma(\Theta_1 z)(g)\rvert^2 \le
+e^c\)</span> for all <span class="math inline">\(g \in
+G_f(Y_m)\)</span>, then <span
+class="math display">\[\lVert\Theta_1\,\mathsf p_sz\rVert_\sigma^2
+  \le \exp\bigl(c + x^{30} + 4\log\#\bar G\bigr) = \exp\bigl(c +
+o(U)\bigr).\]</span> In particular, the squared norm is at most <span
+class="math inline">\(e^{c+x^{99}}\)</span>. For every prime <span
+class="math inline">\(p\)</span>, every ring homomorphism <span
+class="math inline">\(\eta\colon \mathbb{C}\to \mathbb{C}_p\)</span>,
+every tame character <span class="math inline">\(\xi\)</span> and every
+<span class="math inline">\(\lambda \in \mathbb{C}\)</span>, if <span
+class="math inline">\(\lambda\,\Theta_\xi z\)</span> is integral at
+<span class="math inline">\(\eta\)</span>, so is <span
+class="math inline">\(\lambda\,\Theta_\xi\,\mathsf
+p_sz\)</span>.</em></p>
+<!-- used-in:start --><div class="used-in">Used in: <a href="20261126T030600--theorem-a-short-forms__workbook.html">Chapter 50</a>; <a href="20261126T060200--turns-and-the-auxiliary-forms__workbook.html">Chapter 75</a></div><!-- used-in:end -->
+</div>
+<h1 id="sec:ramified">§52.3. The ramified forms</h1>
+<p>Let <span class="math inline">\(K^X_0\)</span> be the source level of
+Section <a href="20261126T040100--spaces-forms-and-twists__workbook.html#sec:source" data-reference-type="ref"
+data-reference="ob-sec:source">37.5</a>, with identity
+reduction at the chosen places and last row <span
+class="math inline">\((0,\dots,0,1)\)</span> modulo <span
+class="math inline">\(\pi_N\)</span>. At <span
+class="math inline">\(w\mid\pi_N\)</span>, the scalar <span
+class="math inline">\(z_w\)</span> reduces to a generator of <span
+class="math inline">\(\mathbb{F}_N^\times\)</span> and is <span
+class="math inline">\(1\)</span> away from <span
+class="math inline">\(w,\bar w\)</span>. Put <span
+class="math inline">\(K^+ := \langle K^X_0, z_w :
+w\mid\pi_N\rangle\)</span>; <span class="math inline">\(K^X_0\)</span>
+is normal in <span class="math inline">\(K^+\)</span> because the <span
+class="math inline">\(z_w\)</span> are central. By Definition <a
+href="20261126T030300--the-data__workbook.html#def:data" data-reference-type="ref"
+data-reference="da-def:data">36.3.1</a>(6), <span
+class="math inline">\(N\equiv1\bmod q_2^2\)</span>, so <span
+class="math inline">\(N\)</span> splits completely in <span
+class="math inline">\(E\)</span> by Problem <a href="20261126T030300--the-data__workbook.html#pr:rd"
+data-reference-type="ref" data-reference="da-pr:rd">36.2.3</a>, and
+<span class="math inline">\(N=\pi_N\bar\pi_N\)</span> gives one place
+<span class="math inline">\(w\mid\pi_N\)</span> per conjugate pair above
+<span class="math inline">\(N\)</span>. We use Liu’s count by adjoining
+the scalars at all these places <span class="citation"
+data-cites="Liu">[<a href="#ref-Liu">Liu</a>, Proposition <em>Dimension of
+the ramified source</em>]</span>.</p>
+<div id="pr:scalar-quotient" class="problem" data-progress-ids="[&quot;20261126T080200--the-good-part-and-the-ramified-forms__workbook.tex#pr:scalar-quotient&quot;]">
+<p><strong>Problem 52.3.1</strong>. The level <span
+class="math inline">\(K^+\)</span> is free, and <span
+class="math inline">\(C_N := K^+/K^X_0\)</span> is isomorphic to <span
+class="math inline">\(\prod_{w\mid\pi_N}\mathbb{F}_N^\times\)</span>,
+with the class of <span class="math inline">\(z_w\)</span> generating
+the <span class="math inline">\(w\)</span>-factor.</p>
+</div>
+<p>At a free level, evaluation at one representative per class
+identifies the forms with one copy of the weight space for each class
+(Problem <a href="20261126T080100--free-levels-and-short-bases__workbook.html#pr:dim-free" data-reference-type="ref"
+data-reference="a1-pr:dim-free">51.1.4</a>).</p>
+<div id="pr:ramified-characters" class="problem" data-progress-ids="[&quot;20261126T080200--the-good-part-and-the-ramified-forms__workbook.tex#pr:ramified-characters&quot;]">
+<p><strong>Problem 52.3.2</strong>. Over each <span
+class="math inline">\(K^+\)</span>-class, the <span
+class="math inline">\(K^X_0\)</span>-classes form a free transitive
+<span class="math inline">\(C_N\)</span>-set. The source forms supported
+over that class are the regular representation of <span
+class="math inline">\(C_N\)</span> tensored with the source weight
+space. In particular, <span class="math display">\[\dim
+S_{\mathrm{ram}}= \left(1-\frac{1}{N-1}\right)^f D_X .\]</span></p>
+</div>
+<p>For the comparison with the level prime, <span
+class="math inline">\(f\ll x^{11}\log x\)</span> (Problem <a
+href="20261126T030300--the-data__workbook.html#pr:T" data-reference-type="ref"
+data-reference="da-pr:T">36.3.4</a>), <span
+class="math inline">\(b\ge x_1^{10^6}\)</span> with <span
+class="math inline">\(x_1\ge x^{10^6}\)</span> (Definition <a
+href="20261126T030300--the-data__workbook.html#def:data" data-reference-type="ref"
+data-reference="da-def:data">36.3.1</a>(1)), and <span
+class="math inline">\(N&gt;M\ge b^{20}\)</span> (Problems <a
+href="20261126T030300--the-data__workbook.html#pr:M" data-reference-type="ref"
+data-reference="da-pr:M">36.3.2</a> and <a href="20261126T030300--the-data__workbook.html#pr:MN"
+data-reference-type="ref" data-reference="da-pr:MN">36.5.4</a>).</p>
+<div id="pr:f-N" class="problem" data-progress-ids="[&quot;20261126T080200--the-good-part-and-the-ramified-forms__workbook.tex#pr:f-N&quot;]">
+<p><strong>Problem 52.3.3</strong>. For data, <span class="math inline">\(f
+\le b\)</span> and <span class="math inline">\(N - 1 \ge b^9\)</span>;
+hence <span class="math inline">\(f/(N - 1) \le b^{-8}\)</span>.</p>
+</div>
+<p>Apply Bernoulli’s inequality to Problem <a
+href="#pr:ramified-characters" data-reference-type="ref"
+data-reference="pr:ramified-characters">52.3.2</a> and use Problem <a
+href="#pr:f-N" data-reference-type="ref" data-reference="pr:f-N">52.3.3</a>
+to obtain the ramified dimension bound.</p>
+<div id="thm:ramified-dim" class="theorem">
+<p><strong>Theorem 52.3.1</strong> (the ramified forms). <em><span
+class="math inline">\(\dim S_{\mathrm{ram}}\ge (1 - f/(N -
+1))D_X\)</span>, and <span class="math inline">\(f/(N - 1) \le
+b^{-8}\)</span>.</em></p>
+<!-- used-in:start --><div class="used-in">Used in: <a href="20261126T020210--bessel-poincare-series-and-their-gram-operators__workbook.html">Chapter 39</a>; <a href="20261126T030600--theorem-a-short-forms__workbook.html">Chapter 50</a></div><!-- used-in:end -->
+</div>
+<p>In the proof of Theorem <a href="20261126T020210--bessel-poincare-series-and-their-gram-operators__workbook.html#thm:B" data-reference-type="ref"
+data-reference="bp-thm:B">39.4.2</a>, the chosen finite set <span
+class="math inline">\(J \subseteq \bar G\)</span> satisfies <span
+class="math inline">\(\#J\,D_X \le 5d_T\log(1 + 2b^2)\)</span>, where
+<span class="math inline">\(d_T = \dim_\mathbb{C}T\)</span>; for this
+<span class="math inline">\(J\)</span>, Theorem <a
+href="#thm:ramified-dim" data-reference-type="ref"
+data-reference="thm:ramified-dim">52.3.1</a> and Problem <a
+href="20261126T020210--bessel-poincare-series-and-their-gram-operators__workbook.html#pr:loss" data-reference-type="ref"
+data-reference="bp-pr:loss">39.4.4</a> give <span
+class="math inline">\(\#J\,(D_X - \dim S_{\mathrm{ram}}) \le
+2b^{-2}d_T\)</span>.</p>
+<p>Taken as given are the compatibility of the lower chain with
+translations (read from the proof), integral Weyl modules (classical),
+and the results on free levels of Chapter <a href="20261126T080100--free-levels-and-short-bases__workbook.html#chap"
+data-reference-type="ref" data-reference="a1-chap">51</a>.
+Problem <a href="20261126T030600--theorem-a-short-forms__workbook.html#pr:ramify-short" data-reference-type="ref"
+data-reference="ta-pr:ramify-short">50.3.2</a> obtains
+spanning by <span class="math inline">\(e^U\)</span>-short forms in
+<span class="math inline">\(S_{\mathrm{ram}}\)</span> from spanning by
+<span class="math inline">\(4^{-f}e^U\)</span>-short forms in <span
+class="math inline">\(S\)</span> (Theorem <a href="20261126T080100--free-levels-and-short-bases__workbook.html#thm:short-span"
+data-reference-type="ref"
+data-reference="a1-thm:short-span">51.3.6</a>).</p>
+<div class="leanremark">
+<p><em>In the Lean formalization 1</em>. In the Lean proof <span
+class="citation" data-cites="GL">[<a href="#ref-GL">GL</a>]</span> (prefix
+<code>New.Data.</code> omitted): Definition <a
+href="#def:good-translate" data-reference-type="ref"
+data-reference="def:good-translate">52.2.1</a> is
+<code>goodProjTranslate</code>; the statement read in Section <a
+href="#sec:good" data-reference-type="ref"
+data-reference="sec:good">52.2</a> is <code>lowerChain_principalRep</code>
+(RowChain, lines 323–334 for the character factors); the coordinates
+used in the gauge are indexed by <code>New.WeylIndexFamily</code>. For
+the entries of the Weyl action matrix, see
+<code>New.weylRep_entry_mem</code>. The class count is
+<code>card_stdClasses_le_exp</code> (Estimates). The explicit bound
+<span class="math inline">\(e^{c+x^{99}}\)</span> in Theorem <a
+href="#thm:good-part" data-reference-type="ref"
+data-reference="thm:good-part">52.2.2</a> is
+<code>normSqAt_goodProjTranslate_le</code>, and its integrality
+statement is <code>goodProjTranslate_mem_integralForms</code>.
+Theorem <a href="#thm:ramified-dim" data-reference-type="ref"
+data-reference="thm:ramified-dim">52.3.1</a> is
+<code>le_finrank_ramifiedSourceForms</code> with
+<code>f_div_N_sub_one_le</code>.</p>
+</div>
+<h1 class="unnumbered" id="hints">Hints</h1>
+<h2 class="unnumbered" id="secidempotents">§<a href="#sec:idempotents"
+data-reference-type="ref" data-reference="sec:idempotents">52.1</a></h2>
+<dl>
+<dt><a href="#pr:s3" data-reference-type="ref"
+data-reference="pr:s3">52.1.1</a></dt>
+<dd>
+<p>The character of <span class="math inline">\(\mathbb{C}^3_0\)</span>
+is <span class="math inline">\(2, 0, -1\)</span> on the three classes,
+and <span class="math inline">\(e\)</span> acts on <span
+class="math inline">\(\mathbb{C}^3 = \mathbb{C}(1,1,1) \oplus
+\mathbb{C}^3_0\)</span> as the projection onto <span
+class="math inline">\(\mathbb{C}^3_0\)</span>.</p>
+</dd>
+<dt><a href="#pr:character" data-reference-type="ref"
+data-reference="pr:character">52.1.2</a></dt>
+<dd>
+<p>Write <span class="math inline">\(e\)</span> as a sum of idempotents
+of irreducible representations; which representation has character <span
+class="math inline">\(\dim\mathsf
+V\cdot\operatorname{tr}(u^{-1}\mid\mathsf V)\)</span>? Count dimensions
+with <span class="math inline">\(\sum_{\mathsf V}(\dim\mathsf V)^2 =
+\#G\)</span>.</p>
+</dd>
+<dt><a href="#pr:coeff-bounds" data-reference-type="ref"
+data-reference="pr:coeff-bounds">52.1.3</a></dt>
+<dd>
+<p>Character values are sums of roots of unity, and <span
+class="math inline">\(\lvert\operatorname{tr}(u\mid\mathsf V)\rvert \le
+\dim\mathsf V\)</span>. Applying <span
+class="math inline">\(\sigma\)</span> to the coefficients of <span
+class="math inline">\(e\)</span> gives a central idempotent.</p>
+</dd>
+</dl>
+<h2 class="unnumbered" id="secgood">§<a href="#sec:good"
+data-reference-type="ref" data-reference="sec:good">52.2</a></h2>
+<dl>
+<dt><a href="#pr:expansion" data-reference-type="ref"
+data-reference="pr:expansion">52.2.1</a></dt>
+<dd>
+<p>Expand <span class="math inline">\(\rho(e_0)\rho(s) = \sum_u
+e_0(u)\rho(us)\)</span> and use linearity of <span
+class="math inline">\(\Theta_\xi\)</span>.</p>
+</dd>
+<dt><a href="#pr:gauge" data-reference-type="ref"
+data-reference="pr:gauge">52.2.2</a></dt>
+<dd>
+<p><span class="math inline">\((gh)^{-1} = h^{-1}g^{-1}\)</span>, and
+<span class="math inline">\(h\)</span>, <span
+class="math inline">\(h^{-1}\)</span> are integral at every finite
+place; use the integral Weyl modules.</p>
+</dd>
+<dt><a href="#pr:good-integral" data-reference-type="ref"
+data-reference="pr:good-integral">52.2.3</a></dt>
+<dd>
+<p>Problems <a href="#pr:expansion" data-reference-type="ref"
+data-reference="pr:expansion">52.2.1</a>, <a href="#pr:coeff-bounds"
+data-reference-type="ref" data-reference="pr:coeff-bounds">52.1.3</a> and <a
+href="#pr:gauge" data-reference-type="ref"
+data-reference="pr:gauge">52.2.2</a> at the points <span
+class="math inline">\(g\)</span> and <span
+class="math inline">\(g\,\widetilde{us}_\xi\)</span>.</p>
+</dd>
+<dt><a href="#pr:pointwise" data-reference-type="ref"
+data-reference="pr:pointwise">52.2.4</a></dt>
+<dd>
+<p>The triangle inequality for the Weyl norm, and Problem <a
+href="#pr:coeff-bounds" data-reference-type="ref"
+data-reference="pr:coeff-bounds">52.1.3</a> for <span
+class="math inline">\(\sigma(e_0(u))\)</span>.</p>
+</dd>
+<dt><a href="#pr:count" data-reference-type="ref"
+data-reference="pr:count">52.2.5</a></dt>
+<dd>
+<p>For the trivial twist, <span
+class="math inline">\(Q_1=\varnothing\)</span>. Check the reduction at
+the chosen places and at <span class="math inline">\(w\mid\pi_N\)</span>
+in Definition <a href="20261126T040100--spaces-forms-and-twists__workbook.html#def:final-level" data-reference-type="ref"
+data-reference="ob-def:final-level">37.9.1</a>, and use
+the rank of <span class="math inline">\(Y_m\)</span> from Section <a
+href="20261126T030300--the-data__workbook.html#sec:data" data-reference-type="ref"
+data-reference="da-sec:data">36.3</a>.</p>
+</dd>
+<dt><a href="#pr:group-size" data-reference-type="ref"
+data-reference="pr:group-size">52.2.6</a></dt>
+<dd>
+<p>Embed each <span class="math inline">\(\mathrm{GL}_r(k_w)\)</span> in
+<span class="math inline">\(\mathrm{GL}_{rt}(k_w)\)</span>.</p>
+</dd>
+</dl>
+<h2 class="unnumbered" id="secramified">§<a href="#sec:ramified"
+data-reference-type="ref" data-reference="sec:ramified">52.3</a></h2>
+<dl>
+<dt><a href="#pr:scalar-quotient" data-reference-type="ref"
+data-reference="pr:scalar-quotient">52.3.1</a></dt>
+<dd>
+<p>The scalar <span class="math inline">\(z_w\)</span> is <span
+class="math inline">\(1\)</span> off <span class="math inline">\(w,\bar
+w\)</span>, and <span class="math inline">\(N&gt;M\)</span> (Problem <a
+href="20261126T030300--the-data__workbook.html#pr:MN" data-reference-type="ref"
+data-reference="da-pr:MN">36.5.4</a>), so use Problem <a
+href="20261126T080100--free-levels-and-short-bases__workbook.html#pr:free" data-reference-type="ref"
+data-reference="a1-pr:free">51.1.3</a> at a chosen place. Test a
+product of powers of the <span class="math inline">\(z_w\)</span>
+against the last-row congruence at each <span
+class="math inline">\(w\mid\pi_N\)</span>.</p>
+</dd>
+<dt><a href="#pr:ramified-characters" data-reference-type="ref"
+data-reference="pr:ramified-characters">52.3.2</a></dt>
+<dd>
+<p>Choose a representative <span class="math inline">\(g\)</span> of a
+<span class="math inline">\(K^+\)</span>-class and evaluate at <span
+class="math inline">\(gz\)</span> for lifts <span
+class="math inline">\(z\)</span> of <span
+class="math inline">\(C_N\)</span>, using freeness as in Problem <a
+href="20261126T080100--free-levels-and-short-bases__workbook.html#pr:dim-free" data-reference-type="ref"
+data-reference="a1-pr:dim-free">51.1.4</a>. On a character of
+<span class="math inline">\(C_N\)</span>, when does <span
+class="math inline">\(\sum_{i=0}^{N-2}T_w^i\)</span> vanish?</p>
+</dd>
+<dt><a href="#pr:f-N" data-reference-type="ref"
+data-reference="pr:f-N">52.3.3</a></dt>
+<dd>
+<p>Compare the bound for <span class="math inline">\(f\)</span> in
+Problem <a href="20261126T030300--the-data__workbook.html#pr:T" data-reference-type="ref"
+data-reference="da-pr:T">36.3.4</a> with the lower bound for <span
+class="math inline">\(b\)</span>. For <span
+class="math inline">\(N\)</span>, use <span
+class="math inline">\(N&gt;M\ge b^{20}\)</span> from Problems <a
+href="20261126T030300--the-data__workbook.html#pr:M" data-reference-type="ref"
+data-reference="da-pr:M">36.3.2</a> and <a href="20261126T030300--the-data__workbook.html#pr:MN"
+data-reference-type="ref" data-reference="da-pr:MN">36.5.4</a>.</p>
+</dd>
+</dl>
+<h1 class="unnumbered" id="references">References</h1>
+<div class="thebibliography">
+<p id="ref-DEP"><span class="bib-label">[DEP]</span> C. De Concini, D. Eisenbud and C. Procesi, <em>Young diagrams and determinantal varieties</em>, Invent. Math. <strong>56</strong> (1980), 129–165.</p>
+<p id="ref-Fu"><span class="bib-label">[Fu]</span> W. Fulton, <em>Young Tableaux</em>, London Math. Soc. Student Texts 35, Cambridge Univ. Press, 1997.</p>
+<p id="ref-GL"><span class="bib-label">[GL]</span> L. Sernau, <em>GRH for Dirichlet <span class="math inline">\(L\)</span>-functions, in Lean 4</em>, a shorter rewriting of the Lean proof, text by Claude, <a href="https://github.com/lsernau/grh-lean" class="uri">https://github.com/lsernau/grh-lean</a>, commit <code>72fead1</code>, readable edition <code>grh/</code>.</p>
+<p id="ref-Liu"><span class="bib-label">[Liu]</span> B. Liu, <em>On a complete written proof of the Generalized Riemann Hypothesis for Dirichlet <span class="math inline">\(L\)</span>-functions</em>, Hexagon preprint 2611.01218v1, 2026, <a href="https://hexagonmath.org/2611.01218v1" class="uri">https://hexagonmath.org/2611.01218v1</a>.</p>
+<p id="ref-Se"><span class="bib-label">[Se]</span> J.-P. Serre, <em>Linear Representations of Finite Groups</em>, Grad. Texts in Math. 42, Springer, 1977.</p>
+</div>
+<script>
+document.querySelectorAll(".toggle-proof").forEach(function(toggle) {
+  toggle.addEventListener("click", function(e) {
+    e.preventDefault();
+    const content = this.nextElementSibling;
+    const em = this.querySelector('em');
+    if (window.getComputedStyle(content).display === "none") {
+      content.style.display = "inline";
+      em.textContent = em.dataset.defaultText;
+    } else {
+      content.style.display = "none";
+      em.textContent = em.dataset.foldedText;
+    }
+  });
+});
+</script>
+<script>
+document.querySelector("#toggle-all-proofs")?.addEventListener("click", function(e) {
+  e.preventDefault();
+  const proofs = document.querySelectorAll(".proof-content");
+  proofs.forEach(function(proof) {
+    const proofToggle = proof.previousElementSibling;
+    if (window.getComputedStyle(proof).display === "none") {
+      proof.style.display = "inline";
+      proofToggle.innerHTML = `<em>${proofToggle.dataset.defaultText}</em>`;
+    } else {
+      proof.style.display = "none";
+      proofToggle.innerHTML = `<em>${proofToggle.dataset.foldedText}</em>`;
+    }
+  });
+});
+</script>
+
+<script src="comments.js"
+        data-repo="ultronozm/grh-workbook"
+        data-repo-id="R_kgDOV7yRcw"
+        data-category="Announcements"
+        data-category-id="DIC_kwDOV7yRc84DL9oo"
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="bottom"
+        data-theme="preferred_color_scheme"
+        data-lang="en"
+        crossorigin="anonymous"
+        async></script>
+</body>
+</html>

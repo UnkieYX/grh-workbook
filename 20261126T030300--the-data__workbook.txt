@@ -1,0 +1,327 @@
+\newcommand{\Z}{{\mathbb{Z}}}
+\newcommand{\Q}{{\mathbb{Q}}}
+\newcommand{\C}{{\mathbb{C}}}
+\newcommand{\Oc}{\mathcal O}
+\newcommand{\rd}{\mathrm{rd}}
+\newcommand{\CS}{\mathrm{CS}}
+\newcommand{\hdir}{h_{\mathrm{dir}}}
+\newcommand{\sfin}{s_{\mathrm{fin}}}
+\newcommand{\smain}{s_{\mathrm{main}}}
+\newcommand{\hmain}{h_{\mathrm{main}}}
+\newcommand{\rem}{\mathrm{rem}}
+\title{The data}
+
+\paragraph{Prerequisites.}
+Cyclotomic fields and their discriminants \cite[Ch.~2--3]{Wa}, discriminants in towers and finiteness of the class group \cite[Ch.~III, \S2 and Ch.~I, \S6]{Ne}, quadratic reciprocity \cite[Ch.~5]{IR}, and Chebyshev's bound \(\psi(u)\ll u\) \cite[Thm.~12]{RS}.  We use the quadratic character of Chapter~\ref{c2-chap}, the prime sums over CM places of Chapter~\ref{gf-chap}, the sparse sets of Chapter~\ref{sp-chap} and the chain of Chapter~\ref{cs-chap}.
+
+Fixed quantities depend only on \(q_0,d\) and any parameters declared fixed.  We write \(A\ll B\) or \(A=O(B)\) if \(\lvert A\rvert\le c\lvert B\rvert\) with \(c>0\) fixed, \(A\asymp B\) if \(A\ll B\) and \(B\ll A\), \(A=o(B)\) if \(A/B\to0\) as \(x\to\infty\), \(A\sim B\) if \(A/B=1+o(1)\), and \(x\ggg1\) if \(x\) is sufficiently large in terms of the fixed quantities.  We write \(\log\) for the natural logarithm.
+
+\medskip
+Which fields, weights and levels give a chain of \(m\asymp\sqrt x\) lifts for each large integer \(x\)?
+
+\section{The modulus and the prime \texorpdfstring{\(d\)}{d}}\label{sec:parameters}
+
+Write \(K:=\Q(\sqrt{-d})\).  How can we choose \(d\) so that every prime factor of \(q_0\) splits in \(K\)?
+
+\begin{definition}\label{def:parameters}
+\emph{Parameters} are natural numbers \(q_0,d\) with \(18480\mid q_0\), \(d\) prime, \(q_0\mid 2(d+1)\) and \(q_0\nmid d+1\).
+\end{definition}
+
+\begin{problem}\label{pr:class}
+\(d\equiv q_0/2-1\pmod{q_0}\) and \(d\equiv7\pmod8\).  For \(q_0=18480=2^4\cdot3\cdot5\cdot7\cdot11\), the least admissible \(d\) is \(9239\) and \(\varphi(q_0)=3840\).
+\end{problem}
+% End problem: 20261126T030300--the-data__workbook.tex#pr:class
+
+Write \(\chi_K(n):=\bigl(\frac nd\bigr)\) for the character of \(K\) (Section~\ref{c2-sec:inert}).  For the next problem let \(q_1\) be a multiple of \(q_0\) with the same prime divisors, as in Chapter~\ref{gf-chap}.
+
+\begin{problem}\label{pr:split}
+(i) Every prime \(p\mid q_0\) divides \((d+1)/4\) and splits in \(K\).  The same holds for primes dividing \(q_1\), which has the same prime divisors as \(q_0\).  (ii) If \(\chi_K(p)\ne1\) for a prime \(p\), then \(p\ge13\).  (iii) For \(d=9239\), the least inert prime is \(19\).
+\end{problem}
+% End problem: 20261126T030300--the-data__workbook.tex#pr:split
+
+\section{The field and its places}\label{sec:field}
+
+How many infinite places lie over each class modulo \(q_0\)?  For integers \(s\ge0\) write
+\[
+  l_0(s):=3^{\lfloor\log_3 s\rfloor+4},\qquad T(s):=3l_0(s)2^s,\qquad
+  q_1:=q_0T(s),\qquad q_2:=(q_0d)^{s+6},
+\]
+with \(\lfloor\log_3 0\rfloor:=0\).  Thus \(q_0,q_1\) have the same prime divisors and \(d\nmid q_1\).  Write \(E=E_s:=K(\zeta_{q_1})\), where \(\zeta_{q_1}\) is a primitive \(q_1\)-th root of unity.  In particular \(5040\mid q_1\), so \(E\) contains a primitive \(5040\)-th root of unity.
+
+Denote by \(\Phi\) the infinite places of \(E\) and write \(f:=\#\Phi\).  Fix an embedding \(E\hookrightarrow\C\) over \(K\).  Composition with this embedding and the action on \(\zeta_{q_1}\) identify \(\Phi\) with \(\mathrm{Gal}(E/K)\simeq(\Z/q_1\Z)^\times\) (Problems~\ref{gf-pr:cm-type} and~\ref{gf-pr:galois}).  For \((k,q_1)=1\) write \([k]\) for the place of class \(k\bmod q_1\).  For \(n\ge1\) prime to \(q_1\) the partner of \(\tau\in\Phi\) is \([-n]\tau\) (Problem~\ref{gf-pr:frobenius-partner}).  For \(q'\mid q_1\) denote reduction modulo \(q'\) by \(\mathrm{cl}_{q'}\) and write \(\Phi_a:=\mathrm{cl}_{q_0}^{-1}(1)\).
+
+\begin{problem}\label{pr:l0}
+\(l_0(s)\asymp 1+s\) and \(l_0(s)>24s\).
+\end{problem}
+% End problem: 20261126T030300--the-data__workbook.tex#pr:l0
+
+\begin{problem}\label{pr:degree}
+\([E:K]=f=\varphi(q_0)T(s)\), and every fibre of \(\mathrm{cl}_{q_0}\) has \(T(s)\) places.
+\end{problem}
+% End problem: 20261126T030300--the-data__workbook.tex#pr:degree
+
+Write \(\rd_E:=\lvert\operatorname{disc}E\rvert^{1/[E:\Q]}\).  We use \(K\subset\Q(\zeta_d)\) and \(\rd_{\Q(\zeta_n)}=n\prod_{p\mid n}p^{-1/(p-1)}\) \cite[Ex.~2.1 and Prop.~2.7]{Wa}.
+
+\begin{problem}\label{pr:rd}
+\(q_1d\mid q_2\) and \(E\subset\Q(\zeta_{q_1d})\), so \(\rd_E\le q_1d\) and every prime \(p\equiv1\pmod{q_1d}\) splits completely in \(E\).
+\end{problem}
+% End problem: 20261126T030300--the-data__workbook.tex#pr:rd
+
+\begin{problem}\label{pr:rd-lower}
+For \(s\ge1\), \(\rd_E\ge\rd_{\Q(\zeta_{2^s})}=2^{s-1}\).
+\end{problem}
+% End problem: 20261126T030300--the-data__workbook.tex#pr:rd-lower
+
+\section{Scales, ranks and signs}\label{sec:data}
+
+Which weights and levels are allowed at scale \(x\)?  For a prime \(\ell\) denote by \(q_{(\ell)}\) the prime-to-\(\ell\) part of \(q_1\).  A set \(\mathcal P\subseteq\Phi\) is \emph{sparse for the primes up to \(P\)} if for each prime \(\ell\le P\) and each \(\sigma\in\mathcal P\) there is at most one integer \(0<i<l_0(s)\) for which
+\[
+   \mathrm{cl}_{q_{(\ell)}}(\tau/\sigma)=\pm\ell^i\pmod{q_{(\ell)}}
+   \quad\text{for some }\tau\in\mathcal P .
+\]
+
+\begin{definition}\label{def:data}
+An \emph{admissible datum} for \((q_0,d)\) consists of the following choices.
+\begin{enumerate}
+\item Integers \(x,x_1,b\ge1\) with \(x\ggg1\), \((\log b)^{100}\le x\), \(x^{10^6}\le x_1\), \(x_1^{10^6}\le b\) and \((\log x_1)^6\le\log b\).  Write \(L:=\log b\) and \(a:=xb\).
+\item Integer powers \(m=2^e\) and \(r=3^{e'}\), with \(e,e'\ge1\), \(\sqrt x\le m\le2\sqrt x\) and \(x^5\le r\le3x^5\).  Write \(s:=22e\) and require \(s\le32\log x\) and \(q_1x_1\mid b\).
+\item A set \(\Phi_b\subseteq\mathrm{cl}_{q_0}^{-1}(-1)\), sparse for the primes up to \((r+1-m)5r\), with \(T(s)\le\#\Phi_b\,L\).
+\item A weight \(\kappa\colon\Phi\to\Z_{\ge0}\) given by \(\kappa(\tau)=b\) on \(\Phi_b\) and \(\kappa(\tau)=a/x_1\) elsewhere.
+\item Distinct primes \(p_0,p_1\equiv1\pmod{q_2^2}\) in \([b^{10},b^{11}]\) and \(\alpha\in\Oc_K\) with \(\alpha\bar\alpha=p_0p_1\).  Write \(M:=p_0p_1\) and \(\pi_M:=\bar\alpha\in\Oc_E\).
+\item A prime \(N\equiv1\pmod{q_2^2}\) with \(0\le\log N-L_-\le\sqrt L\), and \(\pi_N\in\Oc_E\) with \(\pi_N\bar\pi_N=N\).  For the lower endpoint write
+\[
+  L_-:=L_-(\kappa,m,M,L):=\frac mf\sum_{\tau\in\Phi}\log\kappa(\tau)
+       +(m-1)\log\frac{M\rd_E}{2\pi}-\frac{15}{2}L .
+\]
+\end{enumerate}
+\end{definition}
+
+The chain of \(m\) lifts has target rank \(r\).  Write \(k:=r+1-m\) for the source rank, \(t:=5r\) for the step and \(n_j:=k+j(t+1)\) for \(j\ge0\).  We call \(M\) the \emph{principal level} and \(N\) the \emph{level}.
+
+\begin{problem}\label{pr:chain}
+\(L=o(x)\), \(\log x_1=o(L)\) and \(q_1d=o(b)\).
+\end{problem}
+% End problem: 20261126T030300--the-data__workbook.tex#pr:chain
+
+\begin{problem}\label{pr:M}
+\(20L\le\log M\le22L\).
+\end{problem}
+% End problem: 20261126T030300--the-data__workbook.tex#pr:M
+
+\begin{problem}\label{pr:m-big}
+\(m\asymp\sqrt x\) and \(k\sim r\asymp x^5\).
+\end{problem}
+% End problem: 20261126T030300--the-data__workbook.tex#pr:m-big
+
+\begin{problem}\label{pr:T}
+\(2^s=m^{22}\asymp x^{11}\) and \(T(s)\asymp q_1\asymp f\asymp x^{11}\log x\).
+\end{problem}
+% End problem: 20261126T030300--the-data__workbook.tex#pr:T
+
+For \(0\le j<m\) write \(Y_j:=X_j\perp S_j\), where \(X_j=E^{n_j}\) has Gram matrix \(I_{n_j}\) and \(S_j\) has a basis (the \emph{string}) \(f_0,\ldots,f_{s_j-1}\), with \(s_j:=m-1-j\).  The only nonzero pairings of string vectors are \(h(f_i,f_{s_j-1-i})=1\) for distinct partners and \(h(f_i,f_i)=-N\) at the middle vector when \(s_j\) is odd.  Write \(\varrho:=m/2-1\) for the number of hyperbolic planes in \(S_0\).  The endpoint \(Y_m\) is the standard positive definite space \(E^{n_m-1}\).
+
+\begin{problem}\label{pr:signs}
+At each infinite place \(Y_j\) has rank \(r+jt\) and negative index \(\lfloor(m-j)/2\rfloor\) for \(0\le j\le m\).
+\end{problem}
+% End problem: 20261126T030300--the-data__workbook.tex#pr:signs
+
+\section{The weights and the two amounts}\label{sec:amounts}
+
+How much of the size of a derivative remains after its finite divisibility is taken into account?  Write \(\CS(d):=\gamma-L'(1,\chi_K)/L(1,\chi_K)\), where \(\gamma\) is Euler's constant, and \(\lambda_1(n):=\Lambda(n)(1-\chi_K(n))\), where \(\Lambda\) is the von Mangoldt function.  Write \(\Omega:=2\pi e^{\CS(d)}/\rd_E\) and \(u_+:=\max(u,0)\).  For real \(y\), \(\sigma\in\Phi\) and integers \(j\ge0\), write
+\[
+  \sfin(y,\sigma):=\sum_{\substack{n\le a\\(n,q_1)=1}}
+      \lambda_1(n)\Bigl(\frac yn-\kappa([-n]\sigma)\Bigr)_+,
+  \qquad s_\infty(j):=\log j!+j\log\frac M\Omega.
+\]
+The coprimality condition loses no terms of positive weight (Problem~\ref{gf-pr:coef}).  The \emph{direction amount}, the \emph{main amount} and the \emph{unit of error} are
+\[
+  \hdir:=\sum_{\tau\in\Phi}\bigl(s_\infty(\kappa(\tau))-\sfin(\kappa(\tau),\tau)\bigr),
+  \qquad \hmain:=mk\hdir,\qquad U:=faL^3 .
+\]
+
+\begin{definition}\label{def:budget}
+Write \(B:=U/(mk)\) for the \emph{denominator budget}.
+\end{definition}
+
+With \(c_1:=c_{d,1}=-1-\CS(d)\) as in Section~\ref{zr-sec:dirichlet}, write
+\[
+  \smain:=a\Bigl(\log a-\frac1f\sum_{\tau\in\Phi}\log\kappa(\tau)+c_1\Bigr),
+  \qquad \rem:=\sum_{\tau\in\Phi_a}\bigl(\sfin(a,\tau)-\smain\bigr)
+\]
+for the \emph{main prime sum} and the \emph{total remainder}.  For the prime-sum remainders \(R_q\) of \eqref{gf-eq:Rq}, the centering identity \eqref{gf-eq:rem} gives
+\[
+  \frac{\rem}{a}=\#\Phi_b\bigl(R_{q_0}(x)-R_{q_0}(x_1)\bigr)+\#\Phi_a R_1(x_1).
+\]
+
+\begin{problem}\label{pr:weights}
+\(x_1\mid a\) and \(a/x_1\le\kappa(\tau)\le b\) for every \(\tau\in\Phi\).
+\end{problem}
+% End problem: 20261126T030300--the-data__workbook.tex#pr:weights
+
+\begin{problem}\label{pr:sfin}
+For \(0\le y\le a\), \(0\le\sfin(y,\sigma)\ll y\log x_1\), with support on \(n<x_1\).
+\end{problem}
+% End problem: 20261126T030300--the-data__workbook.tex#pr:sfin
+
+\begin{problem}\label{pr:omega}
+\(\log(1/\Omega)\sim11\log x\) and \(\log(M/\Omega)\asymp L\).
+\end{problem}
+% End problem: 20261126T030300--the-data__workbook.tex#pr:omega
+
+For each integer \(n \ge 1\), write \(\log(n!) = (n+\tfrac12)\log n - n + \tfrac12\log(2\pi) + r_n\).  Robbins gives \(1/(12n+1) < r_n < 1/(12n)\) \cite[(1)--(2)]{Rob}.
+
+\begin{problem}\label{pr:jet}
+\(s_\infty(y)\asymp yL\) for integers \(1\le y\le a\), and for every integer \(y\ge1\) there is a real \(\lambda_y\) such that
+\[
+  s_\infty(y)=y\log\frac{yM}{e\Omega}+\tfrac12\log(2\pi y)+\frac{\lambda_y}{12y},
+  \qquad 0<\lambda_y<1 .
+\]
+\end{problem}
+% End problem: 20261126T030300--the-data__workbook.tex#pr:jet
+
+\begin{problem}\label{pr:hdir}
+\(\displaystyle\hdir\asymp L\sum_{\tau\in\Phi}\kappa(\tau)\), with \(\hdir\ge b\,\#\Phi_a\).
+\end{problem}
+% End problem: 20261126T030300--the-data__workbook.tex#pr:hdir
+
+\begin{problem}\label{pr:main}
+\(\hmain/(UL)\to+\infty\) as \(x\to\infty\).
+\end{problem}
+% End problem: 20261126T030300--the-data__workbook.tex#pr:main
+
+\begin{problem}\label{pr:smain}
+\(\displaystyle\smain/a=\log x_1-\frac{\#\Phi_b}{f}\log(x_1/x)+c_1\asymp\log x_1\).
+\end{problem}
+% End problem: 20261126T030300--the-data__workbook.tex#pr:smain
+
+\section{The level primes}\label{sec:level}
+
+Which splitting primes supply the norm elements for \(M\) and \(N\)?  Denote by \(h_K\) the class number of \(K\).
+
+\begin{problem}\label{pr:alpha}
+Among \(h_K+1\) distinct split primes, two have product \(\alpha\bar\alpha\) with \(\alpha\in\Oc_K\).
+\end{problem}
+% End problem: 20261126T030300--the-data__workbook.tex#pr:alpha
+
+Every prime \(p\equiv1\pmod4\) is a sum of two integer squares \cite[Prop.~8.3.1]{IR}.
+
+\begin{problem}\label{pr:piN}
+Every prime \(p\equiv1\pmod4\) is \(\pi\bar\pi\) for some \(\pi\in\Z[i]\subset\Oc_E\).
+\end{problem}
+% End problem: 20261126T030300--the-data__workbook.tex#pr:piN
+
+\begin{problem}\label{pr:Lminus}
+Items (1)--(5) of Definition~\ref{def:data} give \(0<L_-\asymp mL\).
+\end{problem}
+% End problem: 20261126T030300--the-data__workbook.tex#pr:Lminus
+
+\begin{problem}\label{pr:MN}
+\(\log N\asymp mL\) and \(M<N\).
+\end{problem}
+% End problem: 20261126T030300--the-data__workbook.tex#pr:MN
+
+\section{Existence}\label{sec:existence}
+
+Can all the choices be made at a prescribed first scale?  Fix parameters \((q_0,d)\) and \(0<\varepsilon<1/100\), and take an integer \(x\ggg1\).  Choose the first powers \(m=2^e\ge\sqrt x\) and \(r=3^{e'}\ge x^5\), and write \(s:=22e\).
+
+\begin{problem}\label{pr:least}
+\(\sqrt x\le m<2\sqrt x\), \(x^5\le r<3x^5\) and \(s\le32\log x\).
+\end{problem}
+% End problem: 20261126T030300--the-data__workbook.tex#pr:least
+
+Write \(W:=x^{\varepsilon/6}\) and choose \(x_1:=\lfloor e^W\rfloor\) and \(b\) the least multiple of \(q_1x_1\) exceeding \(e^{W^6}\).  As above, write \(L:=\log b\).
+
+\begin{problem}\label{pr:eps}
+These choices satisfy the four scale inequalities of Definition~\ref{def:data}(1).
+\end{problem}
+% End problem: 20261126T030300--the-data__workbook.tex#pr:eps
+
+Write \(Q:=q_2^2\) and \(\vartheta_1(z;Q):=\sum_{p\le z,\ p\equiv1\bmod Q}\log p\), summed over primes.  By Siegel--Walfisz \cite[Cor.~11.21]{MV}, for fixed \(A>0\) and some fixed \(c>0\),
+\[
+  \vartheta_1(z;Q)=z/\varphi(Q)+O\bigl(z e^{-c\sqrt{\log z}}\bigr)
+  \qquad (z\ge2,\ Q\le(\log z)^A).
+\]
+The prime powers in the corresponding estimate for \(\psi\) contribute \(O(\sqrt z\log z)\).
+
+\begin{problem}\label{pr:window}
+For every \(u\ge W\) there is a prime \(p\equiv1\pmod Q\) with \(u<\log p\le u+\log2\).
+\end{problem}
+% End problem: 20261126T030300--the-data__workbook.tex#pr:window
+
+\begin{problem}\label{pr:eps-bounds}
+\(L=x^\varepsilon+o(1)\) and \(\log x_1=x^{\varepsilon/6}+o(1)\).
+\end{problem}
+% End problem: 20261126T030300--the-data__workbook.tex#pr:eps-bounds
+
+To choose \(\Phi_b\), take a fixed integer \(D>66/\varepsilon\).  Then \(W\le2^s=m^{22}\le W^D\), \(l_0(s)\ll\log x\) and \(l_0(s)(kt+1)\ll x^{10}\log x=o(2^s)\).  Since \(D\) is fixed and \(l_0(s)\ll\log x\), we also have \((2l_0(s))^D\le W\) and \(3l_0(s)D2^D\le W^3\).  Thus Problem~\ref{sp-pr:count} and Theorem~\ref{sp-thm:progressions} give a set of class \(-1\), sparse up to \(kt\), with \(T(s)\le\#\Phi_b W^6\le\#\Phi_b L\).
+
+The interval \([10L,11L]\) contains \(h_K+1\) disjoint intervals of length \(\log2\) above \(W\).  Problems~\ref{pr:window}, \ref{pr:rd} and~\ref{pr:alpha} therefore supply \(p_0,p_1\) and \(\alpha\).  With these choices \(L_-/W\to+\infty\) by Problem~\ref{pr:Lminus}.  A final window starting at \(L_-\) supplies \(N\), since \(\log2\le\sqrt L\), and Problem~\ref{pr:piN} gives its norm element since \(4\mid Q\).
+
+\begin{theorem}\label{thm:existence}
+For every such \(x\) there are admissible data with first scale \(x\), \(L\le2x^\varepsilon\), \(m\ge\sqrt x\) and \(\log x_1\ge x^{\varepsilon/12}\).
+\end{theorem}
+
+\begin{leanremark}
+\raggedright In \cite{GL} (namespace \texttt{New}), \texttt{Parameters} and \texttt{Data} specify the admissible data.  The bounds are explicit in \texttt{Data.constantBound\_le}, \texttt{Data.scale\_inequalities} and \texttt{Data.log\_N\_mem\_Icc}.  The two amounts and the remainder are \texttt{Data.directionAmount}, \texttt{Data.mainAmount} and \texttt{Data.totalRemainder}.  The existence theorem is \texttt{eventually\_exists\_data\_scales} in \path{New/Reduction/OneSidedBound.lean}.
+\end{leanremark}
+
+\section*{Hints}
+
+\subsection*{\S\ref{sec:parameters}}
+\begin{description}
+\item[\ref{pr:class}] Consider the parity of \(2(d+1)/q_0\).
+\item[\ref{pr:split}] For odd \(p\mid q_0\) apply quadratic reciprocity to \(-d\bmod p\).  At \(2\) use \(d\bmod8\).  For (iii), use Euler's criterion at \(13,17,19\).
+\end{description}
+
+\subsection*{\S\ref{sec:field}}
+\begin{description}
+\item[\ref{pr:l0}] Compare \(s\ge1\) with the adjacent powers of \(3\).
+\item[\ref{pr:degree}] The primes supporting \(T(s)\) divide \(q_0\).  Count the kernel of reduction modulo \(q_0\).
+\item[\ref{pr:rd}] Compare prime exponents in \(q_1d\) and \(q_2\), and use the discriminant in a tower.
+\item[\ref{pr:rd-lower}] Use the subfield generated by a primitive \(2^s\)-th root.
+\end{description}
+
+\subsection*{\S\ref{sec:data}}
+\begin{description}
+\item[\ref{pr:chain}] Use \(L^{100}\le x\), \((\log x_1)^6\le L\) and \(q_1x_1\mid b\).
+\item[\ref{pr:m-big}] Compare \(m/r\) with \(\sqrt x/x^5\).
+\item[\ref{pr:T}] Write \(s=22\log_2m\) and use Problems~\ref{pr:l0} and~\ref{pr:degree}.
+\end{description}
+
+\subsection*{\S\ref{sec:amounts}}
+\begin{description}
+\item[\ref{pr:sfin}] Use the least weight and apply partial summation to \(\sum_{n\le z}\Lambda(n)\).
+\item[\ref{pr:omega}] Take logarithms in Problems~\ref{pr:rd} and~\ref{pr:rd-lower}.  For \(M/\Omega\), use Problems~\ref{pr:chain} and~\ref{pr:M}.
+\item[\ref{pr:jet}] Use Problem~\ref{pr:omega} and Robbins's bound for \(r_y\).
+\item[\ref{pr:hdir}] Compare the finite cost per derivative with \(\log M-L\).  For the lower bound sum over \(\Phi_b\).
+\item[\ref{pr:main}] Use \(\#\Phi_a=f/\varphi(q_0)\) and compare \(mk\) with \(xL^4\).
+\item[\ref{pr:smain}] Average \(\log(a/\kappa)\) over the two weights.  How large can \(\#\Phi_b/f\) be?
+\end{description}
+
+\subsection*{\S\ref{sec:level}}
+\begin{description}
+\item[\ref{pr:alpha}] Choose one prime ideal above each split prime and compare their ideal classes.
+\item[\ref{pr:piN}] Use \(4\mid q_1\).
+\item[\ref{pr:Lminus}] Compare \(\log(M\rd_E/2\pi)\) with \(L\) before subtracting \(15L/2\).
+\item[\ref{pr:MN}] Use the width of the window in Definition~\ref{def:data}(6) and Problem~\ref{pr:Lminus}.  For \(M<N\), compare with Problem~\ref{pr:M}.
+\end{description}
+
+\subsection*{\S\ref{sec:existence}}
+\begin{description}
+\item[\ref{pr:least}] Compare with the preceding powers of \(2\) and \(3\).
+\item[\ref{pr:eps}] Use \(0<b-e^{W^6}\le q_1x_1\) and \(\log q_1=O(\log x)\).  Keep the direction of rounding in \((\log x_1)^6\le L\).
+\item[\ref{pr:window}] Since \(s\ll\log x\), \(Q\le W^A\) for some fixed \(A\).  Compare \(\vartheta_1(2e^u;Q)\) and \(\vartheta_1(e^u;Q)\).
+\item[\ref{pr:eps-bounds}] Divide the rounding errors in \(b\) and \(x_1\) by \(e^{W^6}\) and \(e^W\), respectively.
+\end{description}
+
+{\small
+\begin{thebibliography}{GL}
+\bibitem[GL]{GL} L.~Sernau, \emph{GRH for Dirichlet \(L\)-functions, in Lean~4}, a shorter rewriting of the Lean proof, text by Claude, \url{https://github.com/lsernau/grh-lean}, commit \texttt{72fead1}, readable edition \texttt{grh/}.
+\bibitem[IR]{IR} K.~Ireland and M.~Rosen, \emph{A Classical Introduction to Modern Number Theory}, 2nd ed., Grad.\ Texts in Math.\ 84, Springer, 1990.
+\bibitem[MV]{MV} H.~L.~Montgomery and R.~C.~Vaughan, \emph{Multiplicative Number Theory~I. Classical Theory}, Cambridge Stud.\ Adv.\ Math.\ \textbf{97}, Cambridge University Press, 2007.
+\bibitem[Ne]{Ne} J.~Neukirch, \emph{Algebraic Number Theory}, Grundlehren Math.\ Wiss.\ 322, Springer, 1999.
+\bibitem[RS]{RS} J.~B.~Rosser and L.~Schoenfeld, \emph{Approximate formulas for some functions of prime numbers}, Illinois J.~Math.\ \textbf{6} (1962), 64--94.
+\bibitem[Rob]{Rob} H.~Robbins, \emph{A remark on Stirling's formula}, Amer.\ Math.\ Monthly \textbf{62} (1955), 26--29.
+\bibitem[Wa]{Wa} L.~C.~Washington, \emph{Introduction to Cyclotomic Fields}, 2nd ed., Grad.\ Texts in Math.\ 83, Springer, 1997.
+\end{thebibliography}
+}

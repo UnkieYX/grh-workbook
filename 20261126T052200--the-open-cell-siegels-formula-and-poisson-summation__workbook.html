@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net 'sha256-+bcP9MhXWBQLHhjAtMWqjy5H94r29d5PS8GUELtoT1Y=' 'sha256-UGtkKaZqpNr3iQPVF6rtotwVAuyWse0bk6ykCPP0xCc=' 'sha256-wcfDXAzDdyEE+D4KzvwIO/x3Q1/+5be1mcITypHlftQ='; connect-src 'self' https://api.anthropic.com https://api.openai.com https://grh-progress-sync.ultrono.workers.dev; style-src 'self' 'unsafe-inline'; font-src 'self' https://cdn.jsdelivr.net; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src https://giscus.app">
+<meta name="color-scheme" content="light dark">
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.12" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="dcterms.date" content="2026-11-26" />
+  <title>The open cell: Siegel’s formula and Poisson summation</title>
+  <link rel="stylesheet" href="tex.css">
+  <style>
+      .my-links-container {
+        position: absolute;
+        top: 0;
+        right: 0;
+        padding-right: 20px;
+        padding-top: 10px;
+      }
+      .my-link {
+        margin-left: 10px;
+      }
+      .my-links-container-2 { /* new CSS class for the second row */
+        position: absolute;
+        top: 40px; /* adjust this value based on the height of your links */
+        right: 0;
+        padding-right: 20px;
+      }
+      .my-link-2 {
+        margin-left: 10px;
+      }
+
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <script>window.MathJax = {tex: {macros: {"Z":"\\mathbb{Z}","Q":"\\mathbb{Q}","R":"\\mathbb{R}","C":"\\mathbb{C}","A":"\\mathbb{A}","ii":"\\mathrm{i}","Uc":"\\mathcal{U}","Dc":"\\mathcal{D}","cMc":"\\mathcal{M}","Zc":"\\mathcal{Z}","Oh":"\\hat{\\mathcal O}_E","hd":"\\operatorname{hd}","lE":"\\operatorname{le}","disc":"\\operatorname{disc}","vol":"\\operatorname{vol}","Dm":"D_{\\mathrm{main}}","Di":"D_{\\mathrm{id}}","tl":["\\texttt{#1}",1],"glsrc":["\\href{https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/#1\\#L#2}{#3}",3]}}};</script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml-full.js" integrity="sha384-NR8saakDju74wZ6sprPPhEoWbaP3iVtXVJH12mRSiaIgxMdi33mOQj8bnF2WxzY3" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="progress.css">
+<script src="progress.js" defer></script>
+<meta name="workbook-chapter" content="46">
+<link rel="stylesheet" href="reference-preview.css">
+<script src="reference-preview.js" defer></script>
+<link rel="stylesheet" href="site-theme.css">
+<link rel="alternate" type="text/plain" href="20261126T052200--the-open-cell-siegels-formula-and-poisson-summation__workbook.txt">
+</head>
+<body>
+    <div class="my-links-container">
+2026-12-01 15:03:30
+      <a href="20261126T052200--the-open-cell-siegels-formula-and-poisson-summation__workbook.tex" class="my-link">tex</a>
+      <a href="20261126T052200--the-open-cell-siegels-formula-and-poisson-summation__workbook.pdf" class="my-link">pdf</a>
+      <a href="https://github.com/ultronozm/grh-workbook/commits/main/20261126T052200--the-open-cell-siegels-formula-and-poisson-summation__workbook.tex" class="my-link">history</a>
+
+      <a href="." class="my-link">home</a>
+    </div>
+<header id="title-block-header">
+<h1 class="title">The open cell: Siegel’s formula and Poisson
+summation</h1>
+<p class="date">November 26, 2026</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#sec:last" id="toc-sec:last">§46.1. Head, last entry and residual isometry</a></li>
+<li><a href="#sec:siegel" id="toc-sec:siegel">§46.2. Siegel’s formula for one vector</a></li>
+<li><a href="#sec:poisson" id="toc-sec:poisson">§46.3. Poisson summation, one entry at a time</a></li>
+<li><a href="#hints" id="toc-hints">Hints</a>
+<ul>
+<li><a href="#seclast" id="toc-seclast">§46.1</a></li>
+<li><a href="#secsiegel" id="toc-secsiegel">§46.2</a></li>
+<li><a href="#secpoisson" id="toc-secpoisson">§46.3</a></li>
+</ul></li>
+</ul>
+</nav>
+<p><span id="chap" data-label="chap"></span></p>
+<h4 id="prerequisites.">Prerequisites.</h4>
+<p>We use the data of Chapter <a href="20261126T030300--the-data__workbook.html#chap"
+data-reference-type="ref" data-reference="da-chap">36</a>. From
+Chapter <a href="20261126T020210--bessel-poincare-series-and-their-gram-operators__workbook.html#chap" data-reference-type="ref"
+data-reference="bp-chap">39</a>: the hermitian space <span
+class="math inline">\(Y_0=\bigoplus_aEv_a\oplus X_0\oplus
+Ez\oplus\bigoplus_aEv&#39;_a\)</span> with <span
+class="math inline">\(h(z,z)=-N\)</span>, the unipotent group <span
+class="math inline">\(\mathcal{U}\)</span> (Section <a
+href="20261126T020210--bessel-poincare-series-and-their-gram-operators__workbook.html#sec:subgroup" data-reference-type="ref"
+data-reference="bp-sec:subgroup">39.1</a>), and the
+covolume <span class="math inline">\(\nu\)</span> (Definition <a
+href="20261126T020210--bessel-poincare-series-and-their-gram-operators__workbook.html#def:scaled" data-reference-type="ref"
+data-reference="bp-def:scaled">39.4.1</a>). From Chapter <a
+href="20261126T051900--unfolding-twice-gram-operators-as-sums-over-rational-points__workbook.html#chap" data-reference-type="ref"
+data-reference="m1-chap">40</a>: the degrees <span
+class="math inline">\(d_\tau\)</span> of Theorem <a
+href="20261126T051900--unfolding-twice-gram-operators-as-sums-over-rational-points__workbook.html#thm:bessel-system" data-reference-type="ref"
+data-reference="m1-thm:bessel-system">40.3.1</a>, <span
+class="math inline">\(\deg=\prod_\tau d_\tau\)</span>, and the sizes
+<span class="math inline">\(D_{\mathrm{id}}\)</span>, <span
+class="math inline">\(D_{\mathrm{main}}=D_X^2/(\deg\cdot\mathrm{mass}_r)\)</span>
+of Definition <a href="20261126T051900--unfolding-twice-gram-operators-as-sums-over-rational-points__workbook.html#def:two-sizes" data-reference-type="ref"
+data-reference="m1-def:two-sizes">40.3.2</a>. From
+Chapter <a href="20261126T052000--which-terms-survive-characters-minors-and-the-gain-at-the-level__workbook.html#chap" data-reference-type="ref"
+data-reference="m2-chap">43</a>: the <em>Bessel tuple</em> <span
+class="math inline">\((v_1,\dots,v_\varrho,z)\)</span> and the leading
+minors <span class="math inline">\(\langle\gamma\rangle_j\)</span>
+(Definition <a href="20261126T052000--which-terms-survive-characters-minors-and-the-gain-at-the-level__workbook.html#def:frame" data-reference-type="ref"
+data-reference="m2-def:frame">43.2.1</a>), <span
+class="math inline">\(\operatorname{disc}\)</span> (Definition <a
+href="20261126T052000--which-terms-survive-characters-minors-and-the-gain-at-the-level__workbook.html#def:disc" data-reference-type="ref"
+data-reference="m2-def:disc">43.2.2</a>), links, open reductions,
+fixers and link second moments (Definitions <a href="20261126T052000--which-terms-survive-characters-minors-and-the-gain-at-the-level__workbook.html#def:link"
+data-reference-type="ref"
+data-reference="m2-def:link">43.2.3</a>, <a href="20261126T052000--which-terms-survive-characters-minors-and-the-gain-at-the-level__workbook.html#def:open"
+data-reference-type="ref"
+data-reference="m2-def:open">43.2.6</a>, <a href="20261126T052000--which-terms-survive-characters-minors-and-the-gain-at-the-level__workbook.html#def:fixer"
+data-reference-type="ref"
+data-reference="m2-def:fixer">43.2.7</a>, <a
+href="20261126T052000--which-terms-survive-characters-minors-and-the-gain-at-the-level__workbook.html#def:moments" data-reference-type="ref"
+data-reference="m2-def:moments">43.3.1</a>). From Chapter <a
+href="20261126T081500--a-bessel-function-at-a-real-place__workbook.html#chap" data-reference-type="ref"
+data-reference="b1-chap">42</a>: Problem <a
+href="20261126T081500--a-bessel-function-at-a-real-place__workbook.html#pr:coefficient" data-reference-type="ref"
+data-reference="b1-pr:coefficient">42.4.4</a>. Fourier
+analysis on finite abelian groups. Hermitian forms are linear in the
+first variable, and <span
+class="math inline">\(\lvert\cdot\rvert^2\)</span> is the product with
+the complex conjugate. In this sheet <span
+class="math inline">\(y\)</span> is a vector, <span
+class="math inline">\(\omega\)</span> is an isometry, <span
+class="math inline">\(\mathrm
+e(\cdot):=e^{2\pi\mathrm{i}\,\cdot}\)</span> on <span
+class="math inline">\(\mathbb{R}\)</span>, and <span
+class="math inline">\(K&#39;\)</span> is a level (not the field <span
+class="math inline">\(K\)</span>). In the finite examples <span
+class="math inline">\(p\)</span> denotes a prime. A quantity is fixed if
+it depends only on <span class="math inline">\(q_0\)</span> and <span
+class="math inline">\(d\)</span> and on any additional parameters
+declared fixed in a statement. We write <span class="math inline">\(A
+\ll B\)</span> or <span class="math inline">\(A = O(B)\)</span> if <span
+class="math inline">\(\lvert A\rvert \le c\lvert B\rvert\)</span> for a
+fixed <span class="math inline">\(c&gt;0\)</span>, <span
+class="math inline">\(A\asymp B\)</span> if <span
+class="math inline">\(A\ll B\)</span> and <span
+class="math inline">\(B\ll A\)</span>, and <span
+class="math inline">\(x\ggg 1\)</span> if <span
+class="math inline">\(x\)</span> is sufficiently large in terms of the
+fixed parameters.</p>
+<p>How much of the link second moment comes from terms with <span
+class="math inline">\(\operatorname{disc}\ne0\)</span> over open
+reductions in a given fixer? We describe the terms above an open
+reduction, then use Siegel’s formula to sum over classes and vectors of
+a prescribed norm. Poisson summation separates the integral from the
+nonzero frequencies.</p>
+<h1 id="sec:last">§46.1. Head, last entry and residual isometry</h1>
+<p>Let <span class="math inline">\(V=\bigoplus_{a\le\varrho}Ev_a\oplus
+X\oplus Ez\oplus\bigoplus_{a\le\varrho}Ev&#39;_a\)</span> be a hermitian
+space of the shape of Section <a href="20261126T020210--bessel-poincare-series-and-their-gram-operators__workbook.html#sec:subgroup"
+data-reference-type="ref"
+data-reference="bp-sec:subgroup">39.1</a>, with <span
+class="math inline">\(X\)</span> of rank <span
+class="math inline">\(k\)</span> and totally positive definite, and
+<span class="math inline">\(h(z,z)=-N\)</span>. A <em>residual
+isometry</em> is an isometry <span class="math inline">\(\omega\)</span>
+of <span class="math inline">\(V\)</span> with <span
+class="math inline">\(\omega v_a=v_a\)</span> and <span
+class="math inline">\(\omega v&#39;_a=v&#39;_a\)</span> for all <span
+class="math inline">\(a\)</span>. It preserves the orthogonal complement
+<span class="math inline">\(X\oplus Ez\)</span> of the <span
+class="math inline">\(v_a\)</span>, <span
+class="math inline">\(v&#39;_a\)</span>.</p>
+<div id="pr:last-entry" class="problem" data-progress-ids="[&quot;20261126T052200--the-open-cell-siegels-formula-and-poisson-summation__workbook.tex#pr:last-entry&quot;]">
+<p><strong>Problem 46.1.1</strong>. Let <span
+class="math inline">\(\omega\)</span> be a residual isometry, and write
+<span class="math inline">\(\omega z=y+c_\omega z\)</span> with <span
+class="math inline">\(y\in X\)</span>, <span
+class="math inline">\(c_\omega\in E\)</span>. Then <span
+class="math inline">\(\lvert h(z,\omega z)\rvert^2=N^2\lvert
+c_\omega\rvert^2\)</span> and <span
+class="math display">\[N\,h(y,y)=\lvert h(z,\omega z)\rvert^2-N^2
+.\]</span> Hence <span class="math inline">\(\lvert\tau h(z,\omega
+z)\rvert\ge N\)</span> at every infinite place <span
+class="math inline">\(\tau\)</span>, with strict inequality at every
+<span class="math inline">\(\tau\)</span> if <span
+class="math inline">\(y\ne0\)</span> and equality at every <span
+class="math inline">\(\tau\)</span> if <span
+class="math inline">\(y=0\)</span>.</p>
+</div>
+<p>Now let <span class="math inline">\(V=Y_0\)</span>, with the Bessel
+tuple and the leading minors <span
+class="math inline">\(\langle\gamma\rangle_j\)</span>, <span
+class="math inline">\(0\le j\le\varrho+1\)</span>, of Definition <a
+href="20261126T052000--which-terms-survive-characters-minors-and-the-gain-at-the-level__workbook.html#def:frame" data-reference-type="ref"
+data-reference="m2-def:frame">43.2.1</a>, so that <span
+class="math inline">\(\langle\gamma\rangle_0=1\)</span> and <span
+class="math inline">\(\langle\gamma\rangle_{\varrho+1}\)</span> is the
+determinant of the <em>pairing matrix</em> of <span
+class="math inline">\(\gamma\)</span>, whose entries are the <em>Bessel
+pairings</em> <span class="math inline">\(h(\gamma
+v_b,v_a)\)</span>.</p>
+<div id="def:head" class="definition">
+<p><strong>Definition 46.1.1</strong>. Let <span
+class="math inline">\(\gamma\in U(Y_0)(F)\)</span> have <span
+class="math inline">\(\langle\gamma\rangle_j\ne0\)</span> for <span
+class="math inline">\(1\le j\le\varrho\)</span>. Define the
+<em>head</em> of <span class="math inline">\(\gamma\)</span> by <span
+class="math inline">\(\operatorname{hd}(\gamma):=\bigl(\langle\gamma\rangle_{a+1}/\langle\gamma\rangle_a\bigr)_{0\le
+a&lt;\varrho}\in(E^\times)^\varrho\)</span>. If also <span
+class="math inline">\(\langle\gamma\rangle_{\varrho+1}\ne0\)</span>,
+define the <em>last entry</em> of <span
+class="math inline">\(\gamma\)</span> by <span
+class="math inline">\(\operatorname{le}(\gamma):=\langle\gamma\rangle_{\varrho+1}/\langle\gamma\rangle_\varrho\)</span>.
+A <em>residual isometry of the last floor</em> is a residual isometry of
+<span class="math inline">\(Y_0\)</span>.</p>
+<!-- used-in:start --><div class="used-in">Used in: <a href="20261126T080400--the-sieve-over-the-entries__workbook.html">Chapter 47</a>; <a href="20261127T100000--overview__workbook.html">Chapter Overview</a></div><!-- used-in:end -->
+</div>
+<p>By Definition <a href="20261126T052000--which-terms-survive-characters-minors-and-the-gain-at-the-level__workbook.html#def:disc" data-reference-type="ref"
+data-reference="m2-def:disc">43.2.2</a>, <span
+class="math inline">\(\operatorname{disc}(\gamma)=\lvert\langle\gamma\rangle_\varrho\rvert^2\bigl(\lvert\operatorname{le}(\gamma)\rvert^2-N^2\bigr)\)</span>
+whenever <span class="math inline">\(\operatorname{le}(\gamma)\)</span>
+is defined. In the proof, if <span class="math inline">\(s\)</span> is
+open, then every term <span class="math inline">\(\gamma\)</span> over
+<span class="math inline">\((c,s,c&#39;)\)</span>, meaning that <span
+class="math inline">\(h_c^{-1}\gamma_fh_{c&#39;}\)</span> is integral
+with reduction <span class="math inline">\(s\)</span> (Section <a
+href="20261126T080300--size-gain-and-count-the-remaining-terms__workbook.html#sec:size" data-reference-type="ref"
+data-reference="m8-sec:size">44.2</a>), has <span
+class="math inline">\(\langle\gamma\rangle_j\ne0\)</span> for <span
+class="math inline">\(j\le\varrho\)</span>. Moreover <span
+class="math inline">\(\gamma=n^{-1}\mathfrak w\,\omega\,n&#39;\)</span>
+with <span class="math inline">\(n,n&#39;\in\mathcal{U}(F)\)</span>,
+<span class="math inline">\(\omega\)</span> a residual isometry of <span
+class="math inline">\(Y_0\)</span>, and <span
+class="math inline">\(\mathfrak w\)</span> a Weyl element that exchanges
+each line <span class="math inline">\(Ev_a\)</span> with <span
+class="math inline">\(Ev&#39;_a\)</span>, fixes <span
+class="math inline">\(X_0\oplus Ez\)</span> and depends only on <span
+class="math inline">\(\operatorname{hd}(\gamma)\)</span>. For <span
+class="math inline">\(\mathfrak w\omega\)</span>, orthogonality to both
+flags leaves <span class="math inline">\(X_0\oplus Ez\)</span>, and
+<span class="math inline">\(\mathfrak w\)</span> fixes this space, so
+the link is the graph of <span
+class="math inline">\(\omega^{-1}\)</span> by Definition <a
+href="20261126T052000--which-terms-survive-characters-minors-and-the-gain-at-the-level__workbook.html#def:link" data-reference-type="ref"
+data-reference="m2-def:link">43.2.3</a>. The two unipotents act
+trivially on the flag quotient (Section <a href="20261126T020210--bessel-poincare-series-and-their-gram-operators__workbook.html#sec:subgroup"
+data-reference-type="ref"
+data-reference="bp-sec:subgroup">39.1</a>), so they leave
+this graph unchanged. The ratio <span
+class="math inline">\(\langle\gamma\rangle_{\varrho+1}/\langle\gamma\rangle_\varrho\)</span>
+is the <span class="math inline">\((z,z)\)</span> entry of the pairing
+matrix of <span class="math inline">\(\omega\)</span>. By Problem <a
+href="#pr:last-entry" data-reference-type="ref"
+data-reference="pr:last-entry">46.1.1</a> this is nonzero, so the last entry
+is defined and equals this ratio. Thus <span
+class="math inline">\(\operatorname{disc}(\gamma)\ne0\)</span> exactly
+when the <span class="math inline">\(X_0\)</span>-part <span
+class="math inline">\(y\)</span> of <span class="math inline">\(\omega
+z\)</span> is nonzero.</p>
+<p>In the link second moment, the sum of truncated amplitudes for fixed
+<span class="math inline">\(c,s,c&#39;\)</span> and link is squared
+before summing over links, and the resulting sum carries no factor of
+<span class="math inline">\(\nu^{-2}\)</span> (Definition <a
+href="20261126T052000--which-terms-survive-characters-minors-and-the-gain-at-the-level__workbook.html#def:moments" data-reference-type="ref"
+data-reference="m2-def:moments">43.3.1</a>). Consider a
+nonzero such sum for <span
+class="math inline">\(\operatorname{disc}(\gamma)\ne0\)</span> over an
+open reduction <span class="math inline">\(s\)</span>. In the proof the
+heads and contributing last entries lie in <span
+class="math inline">\(\mathcal E^\varrho\)</span> and <span
+class="math inline">\(\mathcal E\)</span>, respectively, where <span
+class="math inline">\(\mathcal E\subset E^\times\)</span> consists of
+quotients of two nonzero algebraic integers of <span
+class="math inline">\(E\)</span>, each with squared absolute value at
+most <span class="math inline">\(b^{270(\varrho+1)^2}\)</span> at every
+infinite place. The block is the sum, over <span
+class="math inline">\(\mathfrak h\in\mathcal E^\varrho\)</span>, of the
+sums of the truncated amplitudes of the <span
+class="math inline">\(n^{-1}\mathfrak w\,\omega\,n&#39;\)</span> over
+<span class="math inline">\((c,s,c&#39;)\)</span>, for <span
+class="math inline">\(n,n&#39;\in\mathcal{U}(F)\)</span>, where <span
+class="math inline">\(\mathfrak w\)</span> is the Weyl element of <span
+class="math inline">\(\mathfrak h\)</span>. Different nonzero blocks
+give different <span class="math inline">\((c,c&#39;,s,\omega)\)</span>.
+For each contributing last entry, group the blocks by the class <span
+class="math inline">\(c\)</span> and the <span
+class="math inline">\(X_0\)</span>-part <span
+class="math inline">\(y\)</span> of <span class="math inline">\(\omega
+z\)</span>. By Problem <a href="#pr:last-entry"
+data-reference-type="ref" data-reference="pr:last-entry">46.1.1</a>, these
+vectors satisfy <span class="math inline">\(N
+h(y,y)=\lvert\operatorname{le}\rvert^2-N^2\)</span>. A bound for the
+contribution over each pair <span class="math inline">\((c,y)\)</span>
+reduces the estimate to a weighted sum over such pairs.</p>
+<h1 id="sec:siegel">§46.2. Siegel’s formula for one vector</h1>
+<p>At a split finite place the norm in rank <span
+class="math inline">\(k\)</span> is the pairing of a vector and a
+covector. At infinity it is the squared Euclidean norm on <span
+class="math inline">\(\mathbb{C}^k\)</span>.</p>
+<div id="pr:split-norm" class="problem" data-progress-ids="[&quot;20261126T052200--the-open-cell-siegels-formula-and-poisson-summation__workbook.tex#pr:split-norm&quot;]">
+<p><strong>Problem 46.2.1</strong>. Let <span
+class="math inline">\(q\)</span> be a prime power and <span
+class="math inline">\(\beta\in\mathbb F_q^\times\)</span>. The equation
+<span class="math inline">\(x\cdot y=\beta\)</span> on <span
+class="math inline">\(\mathbb F_q^k\times\mathbb F_q^k\)</span> has
+<span class="math inline">\((q^k-1)q^{k-1}\)</span> solutions.</p>
+</div>
+<div id="pr:real-density" class="problem" data-progress-ids="[&quot;20261126T052200--the-open-cell-siegels-formula-and-poisson-summation__workbook.tex#pr:real-density&quot;]">
+<p><strong>Problem 46.2.2</strong>. For <span
+class="math inline">\(\beta&gt;0\)</span>, the volume of <span
+class="math inline">\(\{y\in\mathbb{C}^k:|y|^2\le\beta\}\)</span> is
+<span class="math inline">\(\pi^k\beta^k/k!\)</span>. The density in the
+norm value is <span
+class="math inline">\(\pi^k\beta^{k-1}/(k-1)!\)</span>.</p>
+</div>
+<p>Let <span class="math inline">\(F=E^+\)</span> and choose one
+embedding <span class="math inline">\(\tau\colon E\to\mathbb{C}\)</span>
+at each of the <span class="math inline">\(f\)</span> infinite places.
+Write <span class="math inline">\(\hat{\mathcal O}_E\)</span> for the
+finite adelic integers of <span class="math inline">\(E\)</span>. Use
+additive measures of adelic covolume one on vectors over <span
+class="math inline">\(E\)</span> and norm values over <span
+class="math inline">\(F\)</span>, with ordinary area on each <span
+class="math inline">\(\mathbb{C}\)</span> and Lebesgue measure on each
+<span class="math inline">\(\mathbb{R}\)</span> at infinity. Write <span
+class="math inline">\(\mathcal D_f(\phi,\beta)\)</span> for the finite
+integral of <span class="math inline">\(\phi\)</span> on the norm fiber
+<span class="math inline">\(u^*u=\beta\)</span>, with the quotient of
+the vector and norm-value measures.</p>
+<p>As in the genus average of <a href="20261125T015500--siegel-weil-in-the-smallest-case__workbook.html#eq:siegel"
+data-reference-type="eqref"
+data-reference="sw-eq:siegel">(1)</a>, we use Weil’s formula
+in rank <span class="math inline">\(k&gt;2\)</span>, weighting each
+class by the reciprocal of its automorphism order and using the quotient
+measure and stabilizer normalization <span class="citation"
+data-cites="We65">[<a href="#ref-We65">We65</a>, Theorem 2; §52, Theorem 5 and
+(41); §53, (43)]</span>.</p>
+<div id="thm:siegel" class="theorem">
+<p><strong>Theorem 46.2.1</strong> (Siegel’s formula for one vector). <em>Let
+<span class="math inline">\(E/F\)</span> be a CM extension with a split
+finite place and <span class="math inline">\(k&gt;2\)</span>. Let <span
+class="math inline">\(K&#39;\)</span> be a compact open subgroup of the
+finite adelic unitary group of <span
+class="math inline">\(y^*y\)</span>, and let <span
+class="math inline">\(\phi\)</span> be a <span
+class="math inline">\(K&#39;\)</span>-invariant, locally constant,
+compactly supported function on <span
+class="math inline">\(\mathbb{A}_{E,f}^k\)</span>. For totally positive
+<span class="math inline">\(\beta\in F\)</span>, <span
+class="math display">\[\begin{multline*}
+\sum_{[g]}\frac{1}{\#\mathrm{Aut}(g)}
+     \sum_{\substack{y\in E^k\\ y^*y=\beta}}\phi(g^{-1}y)\\
+=\Bigl(\sum_{[g]}\frac{1}{\#\mathrm{Aut}(g)}\Bigr)
+   \prod_\tau\frac{\pi^k(\tau\beta)^{k-1}}{(k-1)!}\,
+   \mathcal D_f(\phi,\beta),
+\end{multline*}\]</span> where <span class="math inline">\([g]\)</span>
+runs over the classes at level <span
+class="math inline">\(K&#39;\)</span>, and <span
+class="math inline">\(\mathrm{Aut}(g)\)</span> is the rational
+stabilizer of <span class="math inline">\(gK&#39;\)</span>.</em></p>
+</div>
+<p>Definiteness gives convergence of the theta integral. At a split
+place the general linear group is transitive on pairs of nonzero vectors
+and covectors of a prescribed pairing, including zero, by choosing an
+adapted basis.</p>
+<p>For the data, <span class="math inline">\(E/F\)</span> is unramified
+at finite places, since inertia fixes at least one of the two factors of
+coprime discriminants in <span
+class="math inline">\(E=K(\zeta_{q_1})\)</span> and hence omits complex
+conjugation. Here <span
+class="math inline">\(K=\mathbb{Q}(\sqrt{-d})\)</span> and <span
+class="math inline">\(q_1=q_0T(s)\)</span> are as in Section <a
+href="20261126T030300--the-data__workbook.html#sec:field" data-reference-type="ref"
+data-reference="da-sec:field">36.2</a>. Write <span
+class="math inline">\(d_E,d_F\)</span> for the discriminants of <span
+class="math inline">\(E,F\)</span>. The finite vector measure gives
+<span class="math inline">\(\hat{\mathcal O}_E\)</span> volume <span
+class="math inline">\(2^f|d_E|^{-1/2}\)</span> per coordinate, by the
+covolume of <span class="math inline">\(\mathcal O_E\)</span> in <span
+class="math inline">\(\mathbb{C}^f\)</span>. For finite Fourier
+inversion in the norm value, use the phase <span
+class="math inline">\(\psi_f(\zeta(u^*u-\beta)/2)\)</span> for <span
+class="math inline">\(\zeta\in\mathbb{A}_{F,f}\)</span>, where <span
+class="math inline">\(\psi_f\)</span> is the standard finite character
+of <span class="math inline">\(E\)</span>. The trace <span
+class="math inline">\(E/F\)</span> cancels the factor <span
+class="math inline">\(1/2\)</span>. The measure dual to the finite
+norm-value measure gives the finite codifferent of <span
+class="math inline">\(F\)</span> volume <span
+class="math inline">\(|d_F|^{1/2}=|d_E|^{1/4}\)</span>, since the
+codifferent has real covolume <span
+class="math inline">\(|d_F|^{-1/2}\)</span>. With the measure giving the
+finite codifferent volume one, multiply the Fourier integral by <span
+class="math inline">\(|d_E|^{1/4}\)</span>.</p>
+<p>For the block estimate, take <span
+class="math inline">\(K&#39;\)</span> to be the source level, with
+identity reduction at the chosen places and the last row fixed modulo
+<span class="math inline">\(\pi_N\)</span> (Section <a
+href="20261126T040100--spaces-forms-and-twists__workbook.html#sec:source" data-reference-type="ref"
+data-reference="ob-sec:source">37.5</a>). Its class
+representatives are <span class="math inline">\(h_c\)</span> and its
+class stabilizers are trivial (Definitions <a href="20261126T020210--bessel-poincare-series-and-their-gram-operators__workbook.html#def:scaled"
+data-reference-type="ref"
+data-reference="bp-def:scaled">39.4.1</a> and <a
+href="20261126T020210--bessel-poincare-series-and-their-gram-operators__workbook.html#def:filling" data-reference-type="ref"
+data-reference="bp-def:filling">39.4.3</a>). Write <span
+class="math inline">\(M=p_0p_1\)</span> for the principal level. Fix a
+fixer as in Definition <a href="20261126T052000--which-terms-survive-characters-minors-and-the-gain-at-the-level__workbook.html#def:fixer" data-reference-type="ref"
+data-reference="m2-def:fixer">43.2.7</a> and a contributing last
+entry <span class="math inline">\(t\)</span>, and take a
+conjugation-stable finite set <span class="math inline">\(T\)</span> of
+finite places such that the head entries are units off <span
+class="math inline">\(T\)</span>, <span
+class="math inline">\(M^{-1},N^{-1}\)</span> and the lattice basis and
+its inverse are integral off <span class="math inline">\(T\)</span>, and
+the class-translated residual isometries of the selected blocks are
+integral off <span class="math inline">\(T\)</span>. Write <span
+class="math inline">\(\mathsf K_0\)</span> for the level-<span
+class="math inline">\(M\)</span> congruence subgroup at <span
+class="math inline">\(T\)</span>. The proof uses an intermediate group
+<span class="math inline">\(\mathsf Z\)</span> containing <span
+class="math inline">\(\mathsf K_0\)</span> and the lifts at <span
+class="math inline">\(T\)</span> of the relevant reductions in the
+fixer. Write <span class="math inline">\(m_{\mathsf Z}\)</span> for its
+mass ratio, the product of the volumes of <span
+class="math inline">\(\mathsf Z\)</span> and <span
+class="math inline">\(\mathsf K_0\)</span> divided by the square of the
+unipotent volume.</p>
+<p>For a pair of heads <span class="math inline">\(\mathfrak h,\mathfrak
+h&#39;\)</span>, write <span class="math inline">\(R_t(\mathfrak
+h,\mathfrak h&#39;)\)</span> for the archimedean Gram kernel of their
+normalized orbital integrals, and <span
+class="math inline">\(F_t(\mathfrak h,\mathfrak h&#39;;e)\)</span> for
+the pairing of the scaled finite orbital integrals at the point <span
+class="math inline">\(e\)</span> of the last-vector quadric <span
+class="math inline">\(e\in X_0\oplus Ez\)</span>, <span
+class="math inline">\(h(e,e)=-N\)</span>, integrated over <span
+class="math inline">\(U(X_0)\)</span> at <span
+class="math inline">\(T\)</span>. The local calculation supplies a
+compactly supported, locally constant function <span
+class="math inline">\(\Psi_t\)</span> on the whole local vector space
+<span class="math inline">\(X_0\oplus Ez\)</span> at <span
+class="math inline">\(T\)</span>, invariant under <span
+class="math inline">\(\mathsf K_0\cap U(X_0)\)</span>. Its restriction
+to the last-vector quadric is the positive part of <span
+class="math inline">\(\operatorname{Re}\sum_{\mathfrak h,\mathfrak
+h&#39;}R_t(\mathfrak h,\mathfrak h&#39;)F_t(\mathfrak h,\mathfrak
+h&#39;;e)\)</span>. At <span class="math inline">\(\beta_t=(t\bar
+t-N^2)/N\)</span>, the test function is <span
+class="math display">\[\phi_t(u)=\mathbf 1_{\{u\text{ integral off
+}T\}}\,
+                \Psi_t\bigl(u_T-tz/N\bigr),\]</span> where the argument
+is taken in the lattice basis. The source level <span
+class="math inline">\(K&#39;\)</span> preserves integrality off <span
+class="math inline">\(T\)</span>, and at <span
+class="math inline">\(T\)</span> it acts through <span
+class="math inline">\(\mathsf K_0\cap U(X_0)\)</span>, fixing <span
+class="math inline">\(z\)</span>. Thus <span
+class="math inline">\(\phi_t\)</span> is <span
+class="math inline">\(K&#39;\)</span>-invariant.</p>
+<p>Write <span class="math inline">\(A_t=\prod_\tau(\lvert\tau
+t\rvert^2-N^2)^{k-1}\)</span>, <span
+class="math inline">\(D_{\mathrm{fin}}=\#\bar
+R_0\,M^{f\varrho(2k+2\varrho+1)}\)</span>, where <span
+class="math inline">\(\bar R_0\)</span> is the reduction of the integral
+Bessel subgroup (Definition <a href="20261126T020210--bessel-poincare-series-and-their-gram-operators__workbook.html#def:bessel-rep"
+data-reference-type="ref"
+data-reference="bp-def:bessel-rep">39.4.2</a>), and <span
+class="math inline">\(r_{\mathrm{norm}}&gt;0\)</span> for the
+normalizing constant of the orbital integrals, whose value is given
+below. For a block <span class="math inline">\(\mathcal B\)</span> write
+<span class="math inline">\(B_{\mathcal B}\)</span> for its sum of
+truncated amplitudes. The block comparison, summed over <span
+class="math inline">\((c,y)\)</span> at this <span
+class="math inline">\(t\)</span>, is the input <span
+class="math display">\[\frac{A_t m_{\mathsf Z}
+r_{\mathrm{norm}}^2}{D_{\mathrm{fin}}}
+   \sum_{\mathcal B\text{ at }t}\lVert B_{\mathcal B}\rVert^2
+\le \sum_c\ \sum_{h(y,y)=\beta_t} \phi_t(h_c^{-1}y).\]</span> Here the
+block sum may be over any finite set of distinct blocks satisfying the
+conditions above. We apply Theorem <a href="#thm:siegel"
+data-reference-type="ref" data-reference="thm:siegel">46.2.1</a> to the right
+side. The finite densities off <span class="math inline">\(T\)</span>
+contribute the factor <span class="math inline">\(1+b^{-6}\)</span> in
+the upper bound.</p>
+<h1 id="sec:poisson">§46.3. Poisson summation, one entry at a time</h1>
+<p>In the proof, each double-coset sum of Section <a href="#sec:last"
+data-reference-type="ref" data-reference="sec:last">46.1</a> is a
+Kloosterman sum at finitely many finite places times an orbital integral
+at the infinite places. For a function <span
+class="math inline">\(\mathfrak f\)</span> on <span
+class="math inline">\(\mathbb{Z}/p\)</span> let <span
+class="math inline">\(\hat{\mathfrak f}(l):=p^{-1}\sum_j\mathfrak
+f(j)\,\mathrm e(-lj/p)\)</span>, so that <span
+class="math inline">\(\mathfrak f(j)=\sum_l\hat{\mathfrak f}(l)\,\mathrm
+e(lj/p)\)</span>.</p>
+<div id="pr:fourier-five" class="problem" data-progress-ids="[&quot;20261126T052200--the-open-cell-siegels-formula-and-poisson-summation__workbook.tex#pr:fourier-five&quot;]">
+<p><strong>Problem 46.3.1</strong>. On <span
+class="math inline">\(\mathbb{Z}/5\)</span>, <span
+class="math inline">\(\mathfrak f(j)=2+\cos(2\pi j/5)\)</span> has <span
+class="math inline">\(\hat{\mathfrak
+f}=(2,\tfrac12,0,0,\tfrac12)\)</span>. So <span
+class="math inline">\(\mathfrak f(0)=3\)</span>, while the zero
+frequency alone gives <span class="math inline">\(2\)</span>.</p>
+</div>
+<div id="pr:poisson-finite" class="problem" data-progress-ids="[&quot;20261126T052200--the-open-cell-siegels-formula-and-poisson-summation__workbook.tex#pr:poisson-finite&quot;]">
+<p><strong>Problem 46.3.2</strong>. Let <span class="math inline">\(\mathfrak
+f\)</span> be a function on a finite abelian group <span
+class="math inline">\(\mathcal G\)</span>, and <span
+class="math inline">\(\hat{\mathfrak f}(\psi&#39;):=(\#\mathcal
+G)^{-1}\sum_{j\in\mathcal G}\mathfrak
+f(j)\overline{\psi&#39;(j)}\)</span> for the characters <span
+class="math inline">\(\psi&#39;\)</span> of <span
+class="math inline">\(\mathcal G\)</span>. Then <span
+class="math inline">\(\lvert\mathfrak
+f(j)\rvert\le\sum_{\psi&#39;}\lvert\hat{\mathfrak
+f}(\psi&#39;)\rvert\)</span> for every <span
+class="math inline">\(j\)</span>, and <span
+class="math inline">\(\hat{\mathfrak f}(\psi_0)\)</span> is the mean of
+<span class="math inline">\(\mathfrak f\)</span>, for the trivial
+character <span class="math inline">\(\psi_0\)</span>. If <span
+class="math inline">\(\mathfrak f\)</span> is real and <span
+class="math inline">\(\sum_{\psi&#39;\ne\psi_0}\lvert\hat{\mathfrak
+f}(\psi&#39;)\rvert\le c\)</span>, then <span
+class="math inline">\(\mathfrak f(j)\le\hat{\mathfrak
+f}(\psi_0)+c\)</span>.</p>
+</div>
+<p>For <span class="math inline">\(j\in\mathbb{Z}/p\)</span> let <span
+class="math inline">\(\mathrm{Kl}(j):=\sum_{l\in(\mathbb{Z}/p)^\times}\mathrm
+e\bigl((l+jl^{-1})/p\bigr)\)</span>, a Kloosterman sum.</p>
+<div id="pr:kloosterman" class="problem" data-progress-ids="[&quot;20261126T052200--the-open-cell-siegels-formula-and-poisson-summation__workbook.tex#pr:kloosterman&quot;]">
+<p><strong>Problem 46.3.3</strong>. For <span
+class="math inline">\(p=5\)</span> the values <span
+class="math inline">\(\mathrm{Kl}(0),\dots,\mathrm{Kl}(4)\)</span> are
+<span class="math display">\[-1,\quad \tfrac{3-\sqrt5}2,\quad
+-1-\sqrt5,\quad \sqrt5-1,\quad \tfrac{3+\sqrt5}2,\]</span> and <span
+class="math inline">\(\sum_j\lvert\mathrm{Kl}(j)\rvert^2=20\)</span>.</p>
+</div>
+<div id="pr:kloosterman-sum" class="problem" data-progress-ids="[&quot;20261126T052200--the-open-cell-siegels-formula-and-poisson-summation__workbook.tex#pr:kloosterman-sum&quot;]">
+<p><strong>Problem 46.3.4</strong>. Prove <span
+class="math inline">\(\sum_{j\in\mathbb{Z}/p}\lvert\mathrm{Kl}(j)\rvert^2=p(p-1)\)</span>
+and <span class="math inline">\(\bigl(\sum_{j\in\mathbb{Z}/p}\mathrm
+e(j(l^{-1}-l&#39;^{-1})/p)\bigr)_{l,l&#39;\in(\mathbb{Z}/p)^\times}=pI_{p-1}\)</span>.</p>
+</div>
+<p>The next problem compares operator norms at zero and nonzero
+frequency.</p>
+<div id="pr:three" class="problem" data-progress-ids="[&quot;20261126T052200--the-open-cell-siegels-formula-and-poisson-summation__workbook.tex#pr:three&quot;]">
+<p><strong>Problem 46.3.5</strong>. Let <span class="math inline">\(\mathfrak
+A_l:=\bigl(\mathrm
+e(ljj&#39;/3)\bigr)_{j,j&#39;\in\mathbb{Z}/3}\)</span>. Then <span
+class="math inline">\(\mathfrak A_1\mathfrak A_1^*=3\cdot1\)</span>, and
+<span class="math inline">\(\mathfrak A_0\mathfrak A_0^*\)</span> is the
+matrix with all entries <span class="math inline">\(3\)</span>. The
+squared operator norms of <span class="math inline">\(\mathfrak
+A_1\)</span> and <span class="math inline">\(\mathfrak A_0\)</span> are
+<span class="math inline">\(3\)</span> and <span
+class="math inline">\(9\)</span>, respectively. For each integer <span
+class="math inline">\(k\ge1\)</span>, the squared operator norms of
+<span class="math inline">\(\mathfrak A_1^{\otimes k}\)</span> and <span
+class="math inline">\(\mathfrak A_0^{\otimes k}\)</span> are <span
+class="math inline">\(3^k\)</span> and <span
+class="math inline">\(9^k\)</span>, respectively.</p>
+</div>
+<p>In the proof, the rank <span class="math inline">\(k\)</span> of
+<span class="math inline">\(X_0\)</span> enters the exponent in the
+estimate for nonzero frequencies. At each infinite place the bound at a
+nonzero frequency decays at least like the <span
+class="math inline">\((k-(\varrho+1)^7)\)</span>-th power of its inverse
+size. We do not derive these local bounds here.</p>
+<div id="pr:schur" class="problem" data-progress-ids="[&quot;20261126T052200--the-open-cell-siegels-formula-and-poisson-summation__workbook.tex#pr:schur&quot;]">
+<p><strong>Problem 46.3.6</strong>. The entrywise product of two positive
+semidefinite matrices of the same size is positive semidefinite.</p>
+<!-- used-in:start --><div class="used-in">Used in: <a href="20261126T080400--the-sieve-over-the-entries__workbook.html">Chapter 47</a></div><!-- used-in:end -->
+</div>
+<p>In the proof, the form on pairs of heads with a common last entry is
+the entrywise product of positive semidefinite kernels, one at each
+infinite place and one at the finite places. By Problem <a
+href="#pr:schur" data-reference-type="ref"
+data-reference="pr:schur">46.3.6</a> the product kernel is positive
+semidefinite on these heads. At each stage the sum of the kernel over
+all pairs with a common entry is real and nonnegative. This
+nonnegativity allows one-sided Poisson summation.</p>
+<p>At the zero frequency the integral over a common entry gives the
+preceding form. By Theorem <a href="20261126T051900--unfolding-twice-gram-operators-as-sums-over-rational-points__workbook.html#thm:bessel-system"
+data-reference-type="ref"
+data-reference="m1-thm:bessel-system">40.3.1</a>(b),
+<span class="math inline">\(\|W_\tau\|_2^2=\#I_\tau\)</span>, so its
+full correlation has squared <span
+class="math inline">\(L^2\)</span>-norm <span
+class="math inline">\((\#I_\tau)^2/d_\tau\)</span> by Problem <a
+href="20261126T081500--a-bessel-function-at-a-real-place__workbook.html#pr:coefficient" data-reference-type="ref"
+data-reference="b1-pr:coefficient">42.4.4</a>. For the
+truncated function, the local sieve estimate gives the normalized
+length-zero form the upper bound <span
+class="math inline">\((1+b^{-10})/d_\tau\)</span>.</p>
+<div id="thm:poisson" class="theorem">
+<p><strong>Theorem 46.3.1</strong> (one-sided Poisson summation). <em>Let
+<span class="math inline">\(E\)</span> be a totally complex number field
+with chosen complex embeddings, <span
+class="math inline">\(\psi\)</span> the standard character of <span
+class="math inline">\(\mathbb{A}_E/E\)</span>, and <span
+class="math inline">\(du\)</span> the Haar measure on <span
+class="math inline">\(\mathbb{A}_E\)</span> for which <span
+class="math inline">\(E\)</span> has covolume <span
+class="math inline">\(1\)</span>. Let <span
+class="math inline">\(\mathfrak
+f\colon\mathbb{A}_E\to\mathbb{R}\)</span> be nonnegative and integrable,
+and lower semicontinuous at each point of a finite set <span
+class="math inline">\(\mathcal{Z}\subset E\)</span>, and put <span
+class="math inline">\(\hat{\mathfrak f}(l):=\int\mathfrak
+f(u)\psi(-lu)\,du\)</span>. If <span
+class="math inline">\(\sum_{l\in\mathcal{Z}&#39;}\lvert\hat{\mathfrak
+f}(l)\rvert\le c_{\mathfrak f}\)</span> for every finite <span
+class="math inline">\(\mathcal{Z}&#39;\subset E\)</span>, then <span
+class="math inline">\(\sum_{u\in\mathcal{Z}}\mathfrak f(u)\le
+c_{\mathfrak f}\)</span>.</em></p>
+<!-- used-in:start --><div class="used-in">Used in: <a href="20261126T080400--the-sieve-over-the-entries__workbook.html">Chapter 47</a></div><!-- used-in:end -->
+</div>
+<p><em>Status</em>: an inequality form of Poisson summation on <span
+class="math inline">\(\mathbb{A}_E/E\)</span> <span class="citation"
+data-cites="Ta">[<a href="#ref-Ta">Ta</a>]</span>, for functions that need
+not be continuous. In the proof a bump on the compact quotient is pulled
+back to the adeles and multiplied by the test function before
+integration.</p>
+<p>For <span class="math inline">\(0\le i\le\varrho\)</span>, write
+<span class="math inline">\(\mathcal J_i\)</span> for the product of the
+archimedean band-limit forms and the finite floor form divided by <span
+class="math inline">\(m_{\mathsf Z}\)</span>. At length <span
+class="math inline">\(\varrho+1\)</span>, <span
+class="math inline">\(\mathcal J_{\varrho+1}\)</span> is the archimedean
+Gram kernel times the last-entry density divided by the same <span
+class="math inline">\(m_{\mathsf Z}\)</span>. For <span
+class="math inline">\(\mathfrak h\in\mathcal E^i\)</span>, let <span
+class="math inline">\(\mathfrak h[i:u]\)</span> have the first <span
+class="math inline">\(i\)</span> entries of <span
+class="math inline">\(\mathfrak h\)</span> in the local coordinates, the
+next entry <span class="math inline">\(u\)</span> in the local
+coordinates, and the subsequent entries from the padding by rational
+<span class="math inline">\(1\)</span>. A zero archimedean component is
+read as <span class="math inline">\(1\)</span>, and a finite tuple
+outside the units is read as the identity. The function used in Poisson
+summation at entry <span class="math inline">\(i\)</span> is <span
+class="math display">\[u\longmapsto
+\operatorname{Re}\sum_{\mathfrak h,\mathfrak h&#39;\in\mathcal E^i}
+    \mathcal J_{i+1}\bigl(\mathfrak h[i:u],\mathfrak
+h&#39;[i:u]\bigr).\]</span> One error is the sum over nonzero Poisson
+frequencies. The other comes from pairs with unequal last entries in the
+zero-frequency sum at length <span class="math inline">\(i\)</span>,
+bounded using the difference of the inverses of those entries. We use
+the existence of these normalized local forms as an input. Chapter <a
+href="20261126T080400--the-sieve-over-the-entries__workbook.html#chap" data-reference-type="ref"
+data-reference="m6-chap">47</a> derives the recurrence and the
+frequency bound from their stated properties.</p>
+<div id="thm:sieve" class="theorem">
+<p><strong>Theorem 46.3.2</strong> (the sieve). <em>For the data, choose
+<span class="math inline">\(\mathcal{D}\subseteq\mathcal{M}_0\)</span>
+and a nonzero vector in the span of the Bessel tuple modulo <span
+class="math inline">\(w\)</span> or <span class="math inline">\(\bar
+w\)</span> for each <span
+class="math inline">\(w\in\mathcal{D}\)</span>, as in Definition <a
+href="20261126T052000--which-terms-survive-characters-minors-and-the-gain-at-the-level__workbook.html#def:fixer" data-reference-type="ref"
+data-reference="m2-def:fixer">43.2.7</a>. Use the product of the
+local kernels for this fixer, with the weights of the successive prefix
+products for the finite set <span class="math inline">\(\mathcal
+E\)</span> of possible entries from Section <a href="#sec:last"
+data-reference-type="ref" data-reference="sec:last">46.1</a>. Complete each
+rational tuple with entries <span class="math inline">\(1\)</span>, then
+read it at the finite places of the sieve and in the scaled Bessel tuple
+at each infinite place. There are real numbers <span
+class="math inline">\(\Sigma_0,\dots,\Sigma_{\varrho+1}\)</span>, the
+real parts of the sums of the form over all pairs of length-<span
+class="math inline">\(i\)</span> heads in <span
+class="math inline">\(\mathcal E^i\)</span> whose last entries agree
+(for <span class="math inline">\(i=0\)</span>, the real part of the form
+at the empty pair), and <span
+class="math inline">\(\lambda_0,\dots,\lambda_\varrho\ge0\)</span>, the
+sums of the weights of the heads of length <span
+class="math inline">\(i\)</span> with entries in <span
+class="math inline">\(\mathcal E\)</span>. They satisfy, for <span
+class="math inline">\(0\le i\le\varrho\)</span>, <span
+class="math display">\[\Sigma_0\le c_{\mathrm{bot}},\qquad
+\Sigma_{i+1}\le
+c_i\bigl(\Sigma_i+2c_{\mathrm{fr}}\lambda_i^2\bigr),\qquad
+\lambda_i^2\le c_{\mathrm{wt}}\prod_{i&#39;&lt;i}c_{i&#39;} ,\]</span>
+and for every <span class="math inline">\(U\subseteq\mathcal E\)</span>,
+<span class="math inline">\(\Sigma_{\varrho+1}\)</span> bounds the real
+part of the sum of the top form over all <span
+class="math inline">\(t\in U\)</span> and all ordered pairs of heads in
+<span class="math inline">\(\mathcal E^\varrho\)</span> completed by
+<span class="math inline">\(t\)</span>. Here <span
+class="math inline">\(c_i&gt;0\)</span> is the constant of Poisson
+summation in the entry <span class="math inline">\(i\)</span>: <span
+class="math inline">\(\operatorname{vol}(\hat{\mathcal O}_E)\)</span>
+divided by the Jacobian, at the infinite places, of the rescaling that
+the proof applies to that entry. Further <span
+class="math inline">\(c_{\mathrm{bot}}=\prod_\tau\bigl((1+b^{-10})/d_\tau\bigr)\cdot(1+b^{-6})\,b^{-6k\#\mathcal{D}}\)</span>,
+<span
+class="math inline">\(c_{\mathrm{fr}}=b^{2002(\varrho+1)^9f}c_{\mathrm{dec}}\)</span>,
+and <span
+class="math inline">\(c_{\mathrm{wt}}=b^{400(\varrho+1)^9f}\)</span>.
+Here <span class="math inline">\(c_{\mathrm{dec}}&gt;0\)</span> is the
+decay constant of the proof.</em></p>
+<!-- used-in:start --><div class="used-in">Used in: <a href="#pr:induction">Problem 46.3.7</a>, <a href="#thm:open">Theorem 46.3.3</a>; <a href="20261126T080400--the-sieve-over-the-entries__workbook.html">Chapter 47</a></div><!-- used-in:end -->
+</div>
+<p>Write <span class="math inline">\(C_S:=\lvert
+d_E\rvert^{1/4}\operatorname{vol}(\hat{\mathcal
+O}_E)^k\bigl(\pi^k/((k-1)!N^k)\bigr)^f\)</span>. The constant of
+Siegel’s step is <span
+class="math inline">\(C_*=C_S\,n_{\mathrm{cl}}D_{\mathrm{fin}}\)</span>,
+with <span class="math inline">\(n_{\mathrm{cl}}\)</span> the number of
+classes. Put <span class="math inline">\(n=\varrho+1\)</span> and <span
+class="math inline">\(P_i=\prod_{j&lt;i}c_j\)</span>. Let <span
+class="math inline">\(R_{\tau a}\)</span> be the factor by which entry
+<span class="math inline">\(a\)</span>, numbered from <span
+class="math inline">\(0\)</span>, is rescaled at <span
+class="math inline">\(\tau\)</span>, <span
+class="math inline">\(d_B=\prod_\tau\#I_\tau\)</span> the number of
+Bessel coordinates and <span
+class="math inline">\(c_G=\operatorname{vol}(U(k))^2/(\operatorname{vol}(U(k+2\varrho+1))\operatorname{vol}(U(k-1)))\)</span>
+the compact-group volume ratio in the open-cell orbital integral. The
+normalization and its cancellation are <span
+class="math display">\[\begin{align}
+r_{\mathrm{norm}}
+   &amp;=\frac{c_G^{f/2}}{d_B}\prod_{\tau,\ a&lt;n}R_{\tau
+a}^{\,k-1+2(\varrho-a)},\\
+C:=\frac{C_* P_n}{r_{\mathrm{norm}}^2}
+   &amp;= C_*\,\frac{\operatorname{vol}(\hat{\mathcal O}_E)^n}{c_G^f}
+          \left(\frac{d_B}{\prod_{\tau,\ a&lt;n}R_{\tau
+a}^{\,k+2(\varrho-a)}}\right)^2 .
+\end{align}\]</span> The bound <span
+class="math inline">\(C\le(1+b^{-9})D_{\mathrm{main}}\,\deg\,\nu^2\)</span>
+is the admissibility comparison of this product with the rank-<span
+class="math inline">\(r\)</span> mass in <span
+class="math inline">\(D_{\mathrm{main}}\)</span> (Definition <a
+href="20261126T051900--unfolding-twice-gram-operators-as-sums-over-rational-points__workbook.html#def:two-sizes" data-reference-type="ref"
+data-reference="m1-def:two-sizes">40.3.2</a>). For any
+finite set of blocks of the link second moment over open reductions in
+the fixer and terms with <span
+class="math inline">\(\operatorname{disc}\ne0\)</span>, the sum of their
+squared norms is at most <span
+class="math inline">\((1+b^{-6})C\,\Sigma_{\varrho+1}/P_{\varrho+1}\)</span>.</p>
+<p>Write <span
+class="math inline">\(Y:=b^{-6k\#\mathcal{D}}D_{\mathrm{main}}\nu^2\)</span>.
+The matching of the constants in the proof gives <span
+class="math display">\[Cc_{\mathrm{bot}}\le (1+b^{-9})^2(1+b^{-6})Y,
+\qquad 2(\varrho+1)C c_{\mathrm{wt}}c_{\mathrm{fr}}\le b^{-10}Y
+.\]</span> The first bound uses <span
+class="math inline">\((1+b^{-10})^f\le 1+b^{-9}\)</span>, since <span
+class="math inline">\(f\le b/1000\)</span>. For the second, the decay
+input gives <span class="math inline">\(C c_{\mathrm{dec}}\le
+b^{n^9f}d_BD_{\mathrm{id}}\,\nu^2\)</span> with <span
+class="math inline">\(d_B\le b^{2kf}\)</span>. Since <span
+class="math inline">\(2n c_{\mathrm{wt}}c_{\mathrm{fr}}\le
+b^{2403n^9f}c_{\mathrm{dec}}\)</span>, use <span
+class="math display">\[2404n^9f+2kf+10+6k\#\mathcal{D}\le 11kf\]</span>
+from <span class="math inline">\(512000n^9\le k\)</span> and <span
+class="math inline">\(\#\mathcal{D}\le f\)</span>, then <span
+class="math inline">\(b^{11kf}D_{\mathrm{id}}\le
+D_{\mathrm{main}}\)</span> following Definition <a
+href="20261126T051900--unfolding-twice-gram-operators-as-sums-over-rational-points__workbook.html#def:two-sizes" data-reference-type="ref"
+data-reference="m1-def:two-sizes">40.3.2</a>.</p>
+<div id="pr:induction" class="problem" data-progress-ids="[&quot;20261126T052200--the-open-cell-siegels-formula-and-poisson-summation__workbook.tex#pr:induction&quot;]">
+<p><strong>Problem 46.3.7</strong>. Under Theorem <a href="#thm:sieve"
+data-reference-type="ref" data-reference="thm:sieve">46.3.2</a>, show that
+<span class="math inline">\(\Sigma_i/P_i\le c_{\mathrm{bot}}+2i
+c_{\mathrm{wt}}c_{\mathrm{fr}}\)</span> for <span
+class="math inline">\(0\le i\le\varrho+1\)</span>.</p>
+</div>
+<div id="pr:constants" class="problem" data-progress-ids="[&quot;20261126T052200--the-open-cell-siegels-formula-and-poisson-summation__workbook.tex#pr:constants&quot;]">
+<p><strong>Problem 46.3.8</strong>. For <span
+class="math inline">\(b\ge1000\)</span>, deduce <span
+class="math display">\[(1+b^{-6})C\,\Sigma_{\varrho+1}/P_{\varrho+1}\le
+(1+6b^{-6})Y\le (1+b^{-4})Y .\]</span></p>
+</div>
+<div id="thm:open" class="theorem">
+<p><strong>Theorem 46.3.3</strong>. <em>For the data, choose <span
+class="math inline">\(\mathcal{D}\subseteq\mathcal{M}_0\)</span> and
+vectors as in Theorem <a href="#thm:sieve" data-reference-type="ref"
+data-reference="thm:sieve">46.3.2</a>. The link second moment of the terms
+<span class="math inline">\(\gamma\)</span> with <span
+class="math inline">\(\operatorname{disc}(\gamma)\ne0\)</span>, over
+open reductions in the fixer of these vectors, is at most <span
+class="math display">\[(1+O(b^{-6}))\,b^{-6k\#\mathcal{D}}\,D_{\mathrm{main}}\,\nu^2
+.\]</span> The relative excess may be bounded by <span
+class="math inline">\(b^{-4}\)</span>.</em></p>
+<!-- used-in:start --><div class="used-in">Used in: <a href="20261126T052300--positive-type-and-the-bootstrap-the-second-moment__workbook.html">Chapter 48</a></div><!-- used-in:end -->
+</div>
+<p><em>Status</em>: read from the proof. It applies to any admissible
+filling over a CM field with Weil data and a family of sided vectors at
+all the chosen places above the first prime. For the data, extend the
+family outside <span class="math inline">\(\mathcal{D}\)</span> by the
+first <em>member of the Bessel tuple</em>, <span
+class="math inline">\(v_1\)</span>, at each unused place; the fixer
+tests only the vectors in <span
+class="math inline">\(\mathcal{D}\)</span>.</p>
+<div class="leanremark">
+<p><em>In the Lean formalization 1</em>. The explicit bound with <span
+class="math inline">\(1+b^{-4}\)</span> in Theorem <a href="#thm:open"
+data-reference-type="ref" data-reference="thm:open">46.3.3</a> specializes
+<code>New.Filling.linkSecondMoment_isOpenElement_le</code> in the Lean
+proof <span class="citation"
+data-cites="GL">[<a href="#ref-GL">GL</a>]</span>. Theorem <a
+href="#thm:siegel" data-reference-type="ref"
+data-reference="thm:siegel">46.2.1</a> uses the covolume-one measures in the
+class average of <code>New.classSum_eq_mul_normDensity</code>,
+Theorem <a href="#thm:poisson" data-reference-type="ref"
+data-reference="thm:poisson">46.3.1</a> is
+<code>New.IsDualFamily.sum_le_of_fourier</code>, and Theorem <a
+href="#thm:sieve" data-reference-type="ref"
+data-reference="thm:sieve">46.3.2</a> corresponds to
+<code>New.Filling.sieve</code>. Problem <a href="#pr:induction"
+data-reference-type="ref" data-reference="pr:induction">46.3.7</a> gives the
+numerical induction in <code>densitySum_le</code>. For <span
+class="math inline">\(V=Y_0\)</span>, the norm equation in Problem <a
+href="#pr:last-entry" data-reference-type="ref"
+data-reference="pr:last-entry">46.1.1</a> is
+<code>mul_star_dotProduct_eq_last_frameProducts</code>. See also <a
+href="https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/Spanning/MainTerm/GlobalToLocal.lean#L297">the
+strict inequality</a>. Problem <a href="#pr:schur"
+data-reference-type="ref" data-reference="pr:schur">46.3.6</a> is used as
+<code>posSemidef_prod_mul</code>, and the matching of the constants is
+<code>sieve_constant_le</code>. The block as a sum over heads is
+<code>exists_amplitudeSum_eq_sum_cosetAmplitude</code>, and the
+Kloosterman factorization is
+<code>IsFillingData.cosetAmplitude_eq_kloostermanSum_smul</code>. For
+the data see <a
+href="https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/Spanning/Unfolding/FillingAdmissible.lean#L743">admissibility
+of the filling</a> and <a
+href="https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/Derivatives/Field/WeilData.lean#L420">the
+Weil data</a>. For the single-vector identity see <a
+href="https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/Spanning/Bessel/SchurBound.lean#L237">the
+squared coefficient integral</a> and <a
+href="https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/Spanning/Bessel/FillingData.lean#L403">its
+normalization</a>. The other statements marked “in the proof” are at
+these places of <span class="citation"
+data-cites="GL">[<a href="#ref-GL">GL</a>]</span>, commit
+<code>72fead1</code>: <a
+href="https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/Spanning/MainTerm/EnergyEstimate.lean#L90">minors
+of open terms</a>, <a
+href="https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/Lib/DiscreteSeries/Bruhat/BigCell.lean#L289">the
+normal form</a> and <a
+href="https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/Lib/DiscreteSeries/Bruhat/BigCell.lean#L90">its
+minors</a>, <a
+href="https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/Spanning/MainTerm/EnergyEstimate.lean#L666">distinct
+blocks</a>, <a
+href="https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/Spanning/MainTerm/EnergyEstimate.lean#L479">Siegel’s
+step for the blocks</a>, <a
+href="https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/Spanning/MainTerm/SiegelTopBound.lean#L738">Siegel’s
+formula as an upper bound</a>, <a
+href="https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/Spanning/MainTerm/SieveSystem.lean#L147">the
+product of kernels</a>, <a
+href="https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/Spanning/MainTerm/GlobalSieve.lean#L580">nonnegative
+densities</a>, <a
+href="https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/Spanning/MainTerm/SieveSystem.lean#L66">the
+zero frequency</a>, <a
+href="https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/Spanning/MainTerm/GlobalSieve.lean#L1177">the
+decay</a>, <a
+href="https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/Spanning/MainTerm/GlobalSieve.lean#L731">the
+recurrence</a>, <a
+href="https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/Spanning/Unfolding/Setup.lean#L113"><span
+class="math inline">\(\varrho\ge 10^5\)</span></a>, <a
+href="https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/Spanning/Unfolding/Setup.lean#L128"><span
+class="math inline">\(f\le b/1000\)</span></a>, and <a
+href="https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/Spanning/Unfolding/Setup.lean#L515"><span
+class="math inline">\(b^{11kf}D_{\mathrm{id}}\le
+D_{\mathrm{main}}\)</span></a>.</p>
+<p>The finite test function and block comparison use
+<code>SiegelTopBound.lean</code>, lines 249, 382, 423, 516, 738 and 846.
+The local forms at each length are assembled in
+<code>GlobalSieve.lean</code>, line 540, and the <a
+href="https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/Spanning/MainTerm/GlobalSieve.lean#L800">decay
+constant</a> is used in Theorem <a href="#thm:sieve"
+data-reference-type="ref" data-reference="thm:sieve">46.3.2</a>. The
+normalization and its bounds use <code>Setup.lean</code>, line 531, and
+<code>EnergyEstimate.lean</code>, lines 140, 150, 183 and 273.</p>
+</div>
+<h1 class="unnumbered" id="hints">Hints</h1>
+<h2 class="unnumbered" id="seclast">§<a href="#sec:last"
+data-reference-type="ref" data-reference="sec:last">46.1</a></h2>
+<dl>
+<dt><a href="#pr:last-entry" data-reference-type="ref"
+data-reference="pr:last-entry">46.1.1</a></dt>
+<dd>
+<p>Expand <span class="math inline">\(h(\omega z,\omega
+z)=h(z,z)\)</span>, using <span class="math inline">\(y\perp
+z\)</span>.</p>
+</dd>
+</dl>
+<h2 class="unnumbered" id="secsiegel">§<a href="#sec:siegel"
+data-reference-type="ref" data-reference="sec:siegel">46.2</a></h2>
+<dl>
+<dt><a href="#pr:split-norm" data-reference-type="ref"
+data-reference="pr:split-norm">46.2.1</a></dt>
+<dd>
+<p>For fixed <span class="math inline">\(x\ne0\)</span> the pairing is a
+surjective linear functional of <span
+class="math inline">\(y\)</span>.</p>
+</dd>
+<dt><a href="#pr:real-density" data-reference-type="ref"
+data-reference="pr:real-density">46.2.2</a></dt>
+<dd>
+<p>Scale the Euclidean unit ball and differentiate in <span
+class="math inline">\(\beta\)</span>.</p>
+</dd>
+</dl>
+<h2 class="unnumbered" id="secpoisson">§<a href="#sec:poisson"
+data-reference-type="ref" data-reference="sec:poisson">46.3</a></h2>
+<dl>
+<dt><a href="#pr:poisson-finite" data-reference-type="ref"
+data-reference="pr:poisson-finite">46.3.2</a></dt>
+<dd>
+<p>Fourier inversion and the triangle inequality.</p>
+</dd>
+<dt><a href="#pr:kloosterman-sum" data-reference-type="ref"
+data-reference="pr:kloosterman-sum">46.3.4</a></dt>
+<dd>
+<p>Expand <span
+class="math inline">\(\lvert\mathrm{Kl}(j)\rvert^2\)</span> and sum over
+<span class="math inline">\(j\)</span> first.</p>
+</dd>
+<dt><a href="#pr:three" data-reference-type="ref"
+data-reference="pr:three">46.3.5</a></dt>
+<dd>
+<p>The rows of <span class="math inline">\(\mathfrak A_1\)</span> are
+the characters of <span class="math inline">\(\mathbb{Z}/3\)</span>; the
+operator norm is multiplicative under tensor products.</p>
+</dd>
+<dt><a href="#pr:schur" data-reference-type="ref"
+data-reference="pr:schur">46.3.6</a></dt>
+<dd>
+<p>The entrywise product is a principal submatrix of the Kronecker
+product; compare <span class="citation"
+data-cites="HJ">[<a href="#ref-HJ">HJ</a>, Thm. 7.5.3]</span>.</p>
+</dd>
+<dt><a href="#pr:induction" data-reference-type="ref"
+data-reference="pr:induction">46.3.7</a></dt>
+<dd>
+<p>Divide the recurrence by <span
+class="math inline">\(P_{i+1}\)</span>.</p>
+</dd>
+<dt><a href="#pr:constants" data-reference-type="ref"
+data-reference="pr:constants">46.3.8</a></dt>
+<dd>
+<p>Compare <span class="math inline">\(b^{-9}\)</span> and <span
+class="math inline">\(b^{-10}\)</span> with <span
+class="math inline">\(b^{-6}\)</span>.</p>
+</dd>
+</dl>
+<h1 class="unnumbered" id="references">References</h1>
+<div class="thebibliography">
+<p id="ref-GL"><span class="bib-label">[GL]</span> L. Sernau, <em>GRH for Dirichlet <span class="math inline">\(L\)</span>-functions, in Lean 4</em>, a shorter rewriting of the Lean proof, text by Claude, <a href="https://github.com/lsernau/grh-lean" class="uri">https://github.com/lsernau/grh-lean</a>, commit <code>72fead1</code>, readable edition <code>grh/</code>.</p>
+<p id="ref-HJ"><span class="bib-label">[HJ]</span> R. A. Horn and C. R. Johnson, <em>Matrix Analysis</em>, 2nd ed., Cambridge Univ. Press, 2013.</p>
+<p id="ref-Ta"><span class="bib-label">[Ta]</span> J. T. Tate, <em>Fourier analysis in number fields and Hecke’s zeta-functions</em>, in J. W. S. Cassels and A. Fröhlich (eds.), <em>Algebraic Number Theory</em>, Academic Press, 1967, Ch. XV.</p>
+<p id="ref-We65"><span class="bib-label">[We65]</span> A. Weil, <em>Sur la formule de Siegel dans la théorie des groupes classiques</em>, Acta Math. <strong>113</strong> (1965), 1–87.</p>
+</div>
+<script>
+document.querySelectorAll(".toggle-proof").forEach(function(toggle) {
+  toggle.addEventListener("click", function(e) {
+    e.preventDefault();
+    const content = this.nextElementSibling;
+    const em = this.querySelector('em');
+    if (window.getComputedStyle(content).display === "none") {
+      content.style.display = "inline";
+      em.textContent = em.dataset.defaultText;
+    } else {
+      content.style.display = "none";
+      em.textContent = em.dataset.foldedText;
+    }
+  });
+});
+</script>
+<script>
+document.querySelector("#toggle-all-proofs")?.addEventListener("click", function(e) {
+  e.preventDefault();
+  const proofs = document.querySelectorAll(".proof-content");
+  proofs.forEach(function(proof) {
+    const proofToggle = proof.previousElementSibling;
+    if (window.getComputedStyle(proof).display === "none") {
+      proof.style.display = "inline";
+      proofToggle.innerHTML = `<em>${proofToggle.dataset.defaultText}</em>`;
+    } else {
+      proof.style.display = "none";
+      proofToggle.innerHTML = `<em>${proofToggle.dataset.foldedText}</em>`;
+    }
+  });
+});
+</script>
+
+<script src="comments.js"
+        data-repo="ultronozm/grh-workbook"
+        data-repo-id="R_kgDOV7yRcw"
+        data-category="Announcements"
+        data-category-id="DIC_kwDOV7yRc84DL9oo"
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="bottom"
+        data-theme="preferred_color_scheme"
+        data-lang="en"
+        crossorigin="anonymous"
+        async></script>
+</body>
+</html>

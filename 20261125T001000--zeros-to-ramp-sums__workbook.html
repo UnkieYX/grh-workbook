@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net 'sha256-+bcP9MhXWBQLHhjAtMWqjy5H94r29d5PS8GUELtoT1Y=' 'sha256-nAD4yOU2hmsnaL+EMi1jkmKV/txP7ibRdFiHTbDQeIo=' 'sha256-wcfDXAzDdyEE+D4KzvwIO/x3Q1/+5be1mcITypHlftQ='; connect-src 'self' https://api.anthropic.com https://api.openai.com https://grh-progress-sync.ultrono.workers.dev; style-src 'self' 'unsafe-inline'; font-src 'self' https://cdn.jsdelivr.net; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src https://giscus.app">
+<meta name="color-scheme" content="light dark">
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.12" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="dcterms.date" content="2026-11-26" />
+  <title>From zeros to a one-sided bound</title>
+  <link rel="stylesheet" href="tex.css">
+  <style>
+      .my-links-container {
+        position: absolute;
+        top: 0;
+        right: 0;
+        padding-right: 20px;
+        padding-top: 10px;
+      }
+      .my-link {
+        margin-left: 10px;
+      }
+      .my-links-container-2 { /* new CSS class for the second row */
+        position: absolute;
+        top: 40px; /* adjust this value based on the height of your links */
+        right: 0;
+        padding-right: 20px;
+      }
+      .my-link-2 {
+        margin-left: 10px;
+      }
+
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <script>window.MathJax = {tex: {macros: {"Z":"\\mathbb{Z}","Q":"\\mathbb{Q}","C":"\\mathbb{C}","R":"\\mathbb{R}","Re":"\\operatorname{Re}","Im":"\\operatorname{Im}","one":"\\mathbf{1}","Bx":"\\mathcal{B}"}}};</script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml-full.js" integrity="sha384-NR8saakDju74wZ6sprPPhEoWbaP3iVtXVJH12mRSiaIgxMdi33mOQj8bnF2WxzY3" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="progress.css">
+<script src="progress.js" defer></script>
+<meta name="workbook-chapter" content="1">
+<link rel="stylesheet" href="reference-preview.css">
+<script src="reference-preview.js" defer></script>
+<link rel="stylesheet" href="site-theme.css">
+<link rel="alternate" type="text/plain" href="20261125T001000--zeros-to-ramp-sums__workbook.txt">
+</head>
+<body>
+    <div class="my-links-container">
+2026-11-30 00:45:22
+      <a href="20261125T001000--zeros-to-ramp-sums__workbook.tex" class="my-link">tex</a>
+      <a href="20261125T001000--zeros-to-ramp-sums__workbook.pdf" class="my-link">pdf</a>
+      <a href="https://github.com/ultronozm/grh-workbook/commits/main/20261125T001000--zeros-to-ramp-sums__workbook.tex" class="my-link">history</a>
+
+      <a href="." class="my-link">home</a>
+    </div>
+<header id="title-block-header">
+<h1 class="title">From zeros to a one-sided bound <a class="stable-tag" href="tag/2222.html" title="Stable tag: cite as Tag 2222">Tag 2222</a></h1>
+<p class="date">November 26, 2026</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#sec:ramp" id="toc-sec:ramp">§1.1. The ramp sum</a></li>
+<li><a href="#sec:landau" id="toc-sec:landau">§1.2. One side suffices</a></li>
+<li><a href="#sec:dirichlet" id="toc-sec:dirichlet">§1.3. Reduction to inert primes</a></li>
+<li><a href="#hints" id="toc-hints">Hints</a>
+<ul>
+<li><a href="#secramp" id="toc-secramp">§1.1</a></li>
+<li><a href="#seclandau" id="toc-seclandau">§1.2</a></li>
+<li><a href="#secdirichlet" id="toc-secdirichlet">§1.3</a></li>
+</ul></li>
+</ul>
+</nav>
+<p><span id="chap" data-label="chap"></span></p>
+<h4 id="prerequisites.">Prerequisites.</h4>
+<p>The zeta function and Dirichlet <span
+class="math inline">\(L\)</span>-functions as in <span class="citation"
+data-cites="Dav">[<a href="#ref-Dav">Dav</a>]</span>: orthogonality of
+characters and <span class="math inline">\(L(1, \chi) \ne 0\)</span> for
+nonprincipal <span class="math inline">\(\chi\)</span> (Ch. 4), the
+Hadamard product (Ch. 12), nonvanishing on <span
+class="math inline">\(\operatorname{Re}s = 1\)</span> (Ch. 13 and 14),
+the explicit formula for Chebyshev’s function <span
+class="math inline">\(\psi(x)\)</span> and its contour shift (Ch. 17),
+their analogues for <span class="math inline">\(L(s, \chi)\)</span>
+(Ch. 12 and 19), and the prime number theorem in progressions to a fixed
+modulus (Ch. 20). Chebyshev’s bound <span class="math inline">\(\psi(x)
+\ll x\)</span> <span class="citation"
+data-cites="MV">[<a href="#ref-MV">MV</a>]</span>. Mellin transforms.
+Landau’s theorem is stated in §<a href="#sec:landau"
+data-reference-type="ref" data-reference="sec:landau">1.2</a>. Section <a
+href="#sec:dirichlet" data-reference-type="ref"
+data-reference="sec:dirichlet">1.3</a> uses the auxiliary-prime theorem
+stated as Theorem <a href="20261125T001100--inert-primes-and-estimate-b__workbook.html#thm:choice" data-reference-type="ref"
+data-reference="ib-thm:choice">2.2.2</a> in Chapter <a
+href="20261125T001100--inert-primes-and-estimate-b__workbook.html#chap" data-reference-type="ref"
+data-reference="ib-chap">2</a>. Chapter <a href="20261124T214600--the-isotropic-plane__workbook.html#chap"
+data-reference-type="ref" data-reference="ip-chap">16</a> is used
+only for motivation, in §<a href="#sec:ramp" data-reference-type="ref"
+data-reference="sec:ramp">1.1</a>.</p>
+<p>A comparison of divisibility with size, as in Chebyshev’s method,
+gives upper bounds for weighted sums over primes. Can an upper bound for
+a sum over primes prove the Riemann hypothesis? This chapter shows that
+it can, for a suitable weight. After the zeta function, Theorem <a
+href="#thm:dirichlet" data-reference-type="ref"
+data-reference="thm:dirichlet">1.3.1</a> gives the criterion for Dirichlet
+<span class="math inline">\(L\)</span>-functions in the form used in the
+proof: a one-sided bound for a sum over primes inert in an imaginary
+quadratic field. The upper bound itself is not treated here.</p>
+<h1 id="sec:ramp">§1.1. The ramp sum <a class="stable-tag" href="tag/2223.html" title="Stable tag: cite as Tag 2223">Tag 2223</a></h1>
+<p>Write <span class="math inline">\(v_+ := \max(v, 0)\)</span> for real
+<span class="math inline">\(v\)</span>, and let <span
+class="math inline">\(\Lambda\)</span> be the von Mangoldt function. We
+define the <em>ramp</em> at <span class="math inline">\(x\)</span> to be
+the function <span class="math inline">\(n \mapsto (x/n - 1)_+\)</span>:
+it is large for small <span class="math inline">\(n\)</span>, decreases,
+and vanishes for <span class="math inline">\(n \ge x\)</span>. Let <span id="eq:G"
+class="math display">\[\begin{equation}
+\label{eq:G}\tag{1}
+  S(x) := \sum_{n \ge 1} \Lambda(n) \Bigl(\frac{x}{n} - 1\Bigr)_+ ,
+  \qquad
+  G(x) := S(x) - x \log x + (1 + \gamma) x ,
+\end{equation}\]</span> where <span
+class="math inline">\(\gamma\)</span> is Euler’s constant, and let <span
+class="math inline">\(\psi(x) := \sum_{n \le x} \Lambda(n)\)</span> be
+Chebyshev’s function. Euler’s constant enters through the Laurent
+expansion <span class="math inline">\(\zeta(s) = 1/(s-1) + \gamma +
+O(s-1)\)</span> at <span class="math inline">\(s = 1\)</span>,
+equivalently <span class="math display">\[-\frac{\zeta&#39;}{\zeta}(s) =
+\frac{1}{s-1} - \gamma + O(s-1) .\]</span> The two subtracted terms are
+the main term of <span class="math inline">\(S\)</span>: they are what
+makes the transform <span class="math inline">\(F\)</span> of <span
+class="math inline">\(G\)</span> regular at <span
+class="math inline">\(s = 1\)</span> (Problems <a href="#pr:F"
+data-reference-type="ref" data-reference="pr:F">1.1.3</a> and <a
+href="#pr:F-poles" data-reference-type="ref"
+data-reference="pr:F-poles">1.1.4</a>).</p>
+<div id="pr:ramp-mellin" class="problem" data-progress-ids="[&quot;2224&quot;,&quot;20261125T001000--zeros-to-ramp-sums__workbook.tex#pr:ramp-mellin&quot;]"><a class="stable-tag" href="tag/2224.html" title="Stable tag: cite as Tag 2224">Tag 2224</a>
+<p><strong>Problem 1.1.1</strong>. For <span class="math inline">\(n \ge
+1\)</span> and <span class="math inline">\(\operatorname{Re}s &gt;
+1\)</span>, <span class="math inline">\(\int_1^\infty (x/n - 1)_+ \,
+x^{-s-1} \, d x = n^{-s}/\bigl(s(s-1)\bigr)\)</span>.</p>
+</div>
+<div id="pr:S-integral" class="problem" data-progress-ids="[&quot;2225&quot;,&quot;20261125T001000--zeros-to-ramp-sums__workbook.tex#pr:S-integral&quot;]"><a class="stable-tag" href="tag/2225.html" title="Stable tag: cite as Tag 2225">Tag 2225</a>
+<p><strong>Problem 1.1.2</strong>. <span class="math inline">\(S(x) = x
+\int_1^x \psi(t) \, t^{-2} \, d t\)</span>. Hence <span
+class="math inline">\(G(x) \ll x \log x\)</span> for <span
+class="math inline">\(x \ge 2\)</span>.</p>
+</div>
+<div id="pr:F" class="problem" data-progress-ids="[&quot;2226&quot;,&quot;20261125T001000--zeros-to-ramp-sums__workbook.tex#pr:F&quot;]"><a class="stable-tag" href="tag/2226.html" title="Stable tag: cite as Tag 2226">Tag 2226</a>
+<p><strong>Problem 1.1.3</strong>. For <span
+class="math inline">\(\operatorname{Re}s &gt; 1\)</span>, <span id="eq:F"
+class="math display">\[\begin{equation}
+\label{eq:F}\tag{2}
+  F(s) := \int_1^\infty G(x)\, x^{-s-1} \, d x
+  = -\frac{\zeta&#39;}{\zeta}(s) \, \frac{1}{s(s-1)} - \frac{1}{(s-1)^2}
++ \frac{1 + \gamma}{s - 1} .
+\end{equation}\]</span></p>
+</div>
+<div id="pr:F-poles" class="problem" data-progress-ids="[&quot;2227&quot;,&quot;20261125T001000--zeros-to-ramp-sums__workbook.tex#pr:F-poles&quot;]"><a class="stable-tag" href="tag/2227.html" title="Stable tag: cite as Tag 2227">Tag 2227</a>
+<p><strong>Problem 1.1.4</strong>. <span class="math inline">\(F\)</span> is
+meromorphic in <span class="math inline">\(\mathbb{C}\)</span> and
+regular at <span class="math inline">\(s = 1\)</span>. Its poles in
+<span class="math inline">\(\operatorname{Re}s &gt; 0\)</span> are the
+zeros <span class="math inline">\(\rho\)</span> of <span
+class="math inline">\(\zeta\)</span> in the critical strip <span
+class="math inline">\(0 \le \operatorname{Re}s \le 1\)</span>, and a
+zero of multiplicity <span class="math inline">\(m\)</span> gives
+residue <span class="math inline">\(-m/\bigl(\rho(\rho -
+1)\bigr)\)</span>.</p>
+</div>
+<p>The functional equation gives <span
+class="math inline">\(\frac{\zeta&#39;}{\zeta}(0) = \log 2\pi\)</span>
+<span class="citation" data-cites="Dav">[<a href="#ref-Dav">Dav</a>,
+Ch. 12]</span>.</p>
+<div id="pr:residue-zero" class="problem" data-progress-ids="[&quot;2228&quot;,&quot;20261125T001000--zeros-to-ramp-sums__workbook.tex#pr:residue-zero&quot;]"><a class="stable-tag" href="tag/2228.html" title="Stable tag: cite as Tag 2228">Tag 2228</a>
+<p><strong>Problem 1.1.5</strong>. The residue of <span
+class="math inline">\(F(s) x^s\)</span> at <span class="math inline">\(s
+= 0\)</span> is <span class="math inline">\(\log 2\pi\)</span>.</p>
+</div>
+<p>Problems <a href="#pr:F" data-reference-type="ref"
+data-reference="pr:F">1.1.3</a>–<a href="#pr:residue-zero"
+data-reference-type="ref" data-reference="pr:residue-zero">1.1.5</a> and a
+contour shift as in <span class="citation"
+data-cites="Dav">[<a href="#ref-Dav">Dav</a>, Ch. 17]</span>, applied to
+<span class="math inline">\(-\frac{\zeta&#39;}{\zeta}(s)\,
+x^s/(s(s-1))\)</span>, the part of <span class="math inline">\(F(s)
+x^s\)</span> that comes from <span class="math inline">\(S\)</span>,
+where now every integral converges absolutely because of the factor
+<span class="math inline">\(1/(s(s-1))\)</span>, give the following.</p>
+<div id="thm:explicit" class="theorem"><a class="stable-tag" href="tag/2229.html" title="Stable tag: cite as Tag 2229">Tag 2229</a>
+<p><strong>Theorem 1.1.1</strong>. <em>For <span class="math inline">\(x
+&gt; 1\)</span>, <span class="math display">\[G(x) = \log 2\pi -
+\sum_\rho \frac{x^\rho}{\rho(\rho - 1)} + O(x^{-2}) ,\]</span> where
+<span class="math inline">\(\rho\)</span> runs over the zeros of <span
+class="math inline">\(\zeta\)</span> in the critical strip with
+multiplicity, and the sum converges absolutely.</em></p>
+<!-- used-in:start --><div class="used-in">Used in: <a href="#pr:one-pair">Problem 1.1.6</a></div><!-- used-in:end -->
+</div>
+<div id="pr:one-pair" class="problem" data-progress-ids="[&quot;222C&quot;,&quot;20261125T001000--zeros-to-ramp-sums__workbook.tex#pr:one-pair&quot;]"><a class="stable-tag" href="tag/222C.html" title="Stable tag: cite as Tag 222C">Tag 222C</a>
+<p><strong>Problem 1.1.6</strong>. Let <span class="math inline">\(\rho =
+\beta + i\gamma_0\)</span> be a nonreal zero of <span
+class="math inline">\(\zeta\)</span>, and let <span
+class="math inline">\(c := -1/\bigl(\rho(\rho-1)\bigr)\)</span>. The
+joint term <span class="math inline">\(c x^\rho + \bar c
+x^{\bar\rho}\)</span> of <span class="math inline">\(\rho\)</span> and
+<span class="math inline">\(\bar\rho\)</span> in Theorem <a
+href="#thm:explicit" data-reference-type="ref"
+data-reference="thm:explicit">1.1.1</a> exceeds <span
+class="math inline">\(\lvert c \rvert x^\beta\)</span> for all <span
+class="math inline">\(x\)</span> in a set whose image under <span
+class="math inline">\(\log\)</span> has density <span
+class="math inline">\(1/3\)</span> in <span class="math inline">\([0,
+\infty)\)</span>, and it is less than <span
+class="math inline">\(-\lvert c \rvert x^\beta\)</span> on another such
+set.</p>
+</div>
+<p>If <span class="math inline">\(\beta &gt; \frac12\)</span>, the
+contribution of this conjugate pair exceeds <span
+class="math inline">\(\sqrt x\)</span> along one sequence tending to
+infinity and falls below <span class="math inline">\(-\sqrt x\)</span>
+along another. The method of the proof bounds <span
+class="math inline">\(G\)</span> only from above. As in Chebyshev’s
+argument, a nonzero integer divisible by many primes must be large, so
+comparing its divisibility with its size gives an upper bound for a
+weighted sum over primes, never a lower bound. The next section shows
+that an upper bound alone excludes the zeros: if <span
+class="math inline">\(G(x) \le x^\theta\)</span> for all large <span
+class="math inline">\(x\)</span>, then <span
+class="math inline">\(\zeta\)</span> has no zeros in <span
+class="math inline">\(\operatorname{Re}s &gt; \theta\)</span>
+(Theorem <a href="#thm:one-sided" data-reference-type="ref"
+data-reference="thm:one-sided">1.2.3</a>).</p>
+<p>The ramp is forced by the arithmetic. Theorem <a href="20261124T214600--the-isotropic-plane__workbook.html#thm:main"
+data-reference-type="ref" data-reference="ip-thm:main">16.3.1</a>
+gives, at primes <span class="math inline">\(p \equiv 3 \pmod
+8\)</span>, lower bounds for <span class="math inline">\(p\)</span>-adic
+valuations of the form <span class="math inline">\(\sum_{i \text{ odd}}
+(\lfloor a/p^i \rfloor - w)_+\)</span>. Up to an error of <span
+class="math inline">\(1\)</span> for each odd <span
+class="math inline">\(i\)</span> with <span class="math inline">\(p^i
+\le a\)</span>, and with <span class="math inline">\(a = wx\)</span>,
+the summand is <span class="math inline">\((a/p^i - w)_+ = w(x/p^i -
+1)_+\)</span>, which is <span class="math inline">\(w\)</span> times the
+ramp at <span class="math inline">\(x\)</span>. Bounds of this form at
+every inert prime, summed with weights <span class="math inline">\(\log
+p\)</span>, give the ramp sum over odd powers of primes inert in an
+imaginary quadratic field; Chapter <a href="20261125T001100--inert-primes-and-estimate-b__workbook.html#chap"
+data-reference-type="ref" data-reference="ib-chap">2</a> says
+what this sum counts.</p>
+<h1 id="sec:landau">§1.2. One side suffices <a class="stable-tag" href="tag/222D.html" title="Stable tag: cite as Tag 222D">Tag 222D</a></h1>
+<p>Let <span class="math inline">\(A \colon [1, \infty) \to
+\mathbb{R}\)</span> be measurable and bounded on compact sets, with
+<span class="math inline">\(A(x) \ge 0\)</span> for <span
+class="math inline">\(x \ge X_0\)</span>. Let <span
+class="math inline">\(\sigma_c\)</span> be the infimum of the real <span
+class="math inline">\(\sigma\)</span> with <span
+class="math inline">\(\int_1^\infty \lvert A(x) \rvert x^{-\sigma-1} \,
+d x &lt; \infty\)</span>, and suppose that <span
+class="math inline">\(-\infty &lt; \sigma_c &lt; \infty\)</span>. Then
+<span class="math inline">\(H(s) := \int_1^\infty A(x) x^{-s-1} \, d
+x\)</span> is holomorphic in <span
+class="math inline">\(\operatorname{Re}s &gt; \sigma_c\)</span>.</p>
+<div id="pr:landau-taylor" class="problem" data-progress-ids="[&quot;23ES&quot;,&quot;20261125T001000--zeros-to-ramp-sums__workbook.tex#pr:landau-taylor&quot;]"><a class="stable-tag" href="tag/23ES.html" title="Stable tag: cite as Tag 23ES">Tag 23ES</a>
+<p><strong>Problem 1.2.1</strong>. Let <span class="math inline">\(b &lt;
+c\)</span> be real numbers with <span class="math inline">\(c &gt;
+\sigma_c\)</span>. If the Taylor series of <span
+class="math inline">\(H\)</span> at <span
+class="math inline">\(c\)</span> converges at <span
+class="math inline">\(b\)</span>, then <span
+class="math inline">\(\int_1^\infty \lvert A(x) \rvert x^{-b-1} \, d x
+&lt; \infty\)</span>.</p>
+</div>
+<p>If <span class="math inline">\(H\)</span> had a holomorphic
+continuation to a neighborhood of <span
+class="math inline">\(\sigma_c\)</span>, its Taylor series at a point
+<span class="math inline">\(c\)</span> slightly to the right of <span
+class="math inline">\(\sigma_c\)</span> would converge at some <span
+class="math inline">\(b &lt; \sigma_c\)</span>. Thus we have proved the
+following theorem of Landau <span class="citation"
+data-cites="Lan">[<a href="#ref-Lan">Lan</a>]</span>; see also <span
+class="citation" data-cites="MV">[<a href="#ref-MV">MV</a>,
+Lemma 15.1]</span>.</p>
+<div id="thm:landau" class="theorem"><a class="stable-tag" href="tag/23ET.html" title="Stable tag: cite as Tag 23ET">Tag 23ET</a>
+<p><strong>Theorem 1.2.1</strong>. <em>The function <span
+class="math inline">\(H\)</span> has no holomorphic continuation to a
+neighborhood of <span class="math inline">\(\sigma_c\)</span>.</em></p>
+</div>
+<div id="pr:below" class="problem" data-progress-ids="[&quot;222E&quot;,&quot;20261125T001000--zeros-to-ramp-sums__workbook.tex#pr:below&quot;]"><a class="stable-tag" href="tag/222E.html" title="Stable tag: cite as Tag 222E">Tag 222E</a>
+<p><strong>Problem 1.2.2</strong>. In this situation <span
+class="math inline">\(H(\sigma)\)</span> is bounded below for real <span
+class="math inline">\(\sigma \in (\sigma_c, \sigma_c + 1]\)</span>.</p>
+</div>
+<p>An upper bound for a function whose transform has positive residues
+at its real poles excludes poles to the right of the bound. Let <span
+class="math inline">\(A \colon [1, \infty) \to \mathbb{R}\)</span> be
+measurable and bounded on compact sets, let <span
+class="math inline">\(\beta &gt; 0\)</span>, and suppose that <span
+class="math inline">\(\int_1^\infty \lvert A(x) \rvert x^{-\sigma-1} \,
+d x &lt; \infty\)</span> for some real <span
+class="math inline">\(\sigma\)</span>. Suppose that <span
+class="math inline">\(\int_1^\infty A(x) x^{-s-1} \, d x\)</span>
+continues to a meromorphic function <span
+class="math inline">\(\Phi\)</span> on <span
+class="math inline">\(\operatorname{Re}s &gt; \beta\)</span> whose poles
+are simple, and that the residue of <span
+class="math inline">\(\Phi\)</span> at every real pole is positive.</p>
+<div id="pr:polar" class="problem" data-progress-ids="[&quot;23EV&quot;,&quot;20261125T001000--zeros-to-ramp-sums__workbook.tex#pr:polar&quot;]"><a class="stable-tag" href="tag/23EV.html" title="Stable tag: cite as Tag 23EV">Tag 23EV</a>
+<p><strong>Problem 1.2.3</strong>. Suppose that <span
+class="math inline">\(A(x) \le x^\beta\)</span> for all large <span
+class="math inline">\(x\)</span>. Let <span
+class="math inline">\(\sigma_c\)</span> be the infimum of the real <span
+class="math inline">\(\sigma\)</span> with <span
+class="math inline">\(\int_1^\infty \lvert x^\beta - A(x) \rvert
+x^{-\sigma-1} \, d x &lt; \infty\)</span>, and let <span
+class="math inline">\(H(s) := \int_1^\infty (x^\beta - A(x)) x^{-s-1} \,
+d x\)</span> for <span class="math inline">\(\operatorname{Re}s &gt;
+\sigma_c\)</span>. If <span class="math inline">\(\sigma_c &gt;
+\beta\)</span>, then <span class="math inline">\(\sigma_c\)</span> is a
+pole of <span class="math inline">\(\Phi\)</span>, and <span
+class="math inline">\(H(\sigma) \to -\infty\)</span> as <span
+class="math inline">\(\sigma \downarrow \sigma_c\)</span>. Hence <span
+class="math inline">\(\sigma_c \le \beta\)</span>.</p>
+</div>
+<div id="thm:landau-polar" class="theorem"><a class="stable-tag" href="tag/22YZ.html" title="Stable tag: cite as Tag 22YZ">Tag 22YZ</a>
+<p><strong>Theorem 1.2.2</strong>. <em>In this situation, if <span
+class="math inline">\(A(x) \le x^\beta\)</span> for all large <span
+class="math inline">\(x\)</span>, then <span
+class="math inline">\(\Phi\)</span> has no poles in <span
+class="math inline">\(\operatorname{Re}s &gt; \beta\)</span>.</em></p>
+</div>
+<p>The first application is to <span class="math inline">\(A =
+G\)</span>, with <span class="math inline">\(\Phi = F\)</span>. By
+Problem <a href="#pr:F-poles" data-reference-type="ref"
+data-reference="pr:F-poles">1.1.4</a> the poles of <span
+class="math inline">\(F\)</span> in <span
+class="math inline">\(\operatorname{Re}s &gt; 0\)</span> are simple, and
+at a real zero <span class="math inline">\(\beta_0 \in (0, 1)\)</span>
+of multiplicity <span class="math inline">\(m\)</span> the residue <span
+class="math inline">\(-m/\bigl(\beta_0(\beta_0 - 1)\bigr)\)</span> is
+positive. This is the only information about real zeros of <span
+class="math inline">\(\zeta\)</span> that the argument uses.</p>
+<div id="thm:one-sided" class="theorem"><a class="stable-tag" href="tag/222J.html" title="Stable tag: cite as Tag 222J">Tag 222J</a>
+<p><strong>Theorem 1.2.3</strong>. <em>Let <span class="math inline">\(0
+&lt; \theta &lt; 1\)</span>. If <span class="math inline">\(G(x) \le
+x^\theta\)</span> for all large <span class="math inline">\(x\)</span>,
+then <span class="math inline">\(\zeta\)</span> has no zeros in <span
+class="math inline">\(\operatorname{Re}s &gt; \theta\)</span>.</em></p>
+<!-- used-in:start --><div class="used-in">Used in: <a href="20261125T003000--the-chain-and-the-square-root__workbook.html">Chapter 8</a></div><!-- used-in:end -->
+</div>
+<p>Theorem <a href="#thm:one-sided" data-reference-type="ref"
+data-reference="thm:one-sided">1.2.3</a> uses no information about real
+zeros of <span class="math inline">\(\zeta\)</span> beyond the sign of
+the residue. For the weight <span class="math inline">\((1 -
+n/x)_+\)</span> in place of the ramp, take <span
+class="math inline">\(A(x) := \sum_{n \le x} \Lambda(n)(1 - n/x) -
+x/2\)</span>; its transform is <span
+class="math inline">\(-\frac{\zeta&#39;}{\zeta}(s)/\bigl(s(s+1)\bigr) -
+1/\bigl(2(s-1)\bigr)\)</span>, regular at <span class="math inline">\(s
+= 1\)</span>. A real zero <span class="math inline">\(\beta_0 \in (0,
+1)\)</span> of multiplicity <span class="math inline">\(m\)</span> would
+be a pole with residue <span
+class="math inline">\(-m/\bigl(\beta_0(\beta_0 + 1)\bigr) &lt;
+0\)</span>, so for this weight Theorem <a href="#thm:landau-polar"
+data-reference-type="ref" data-reference="thm:landau-polar">1.2.2</a>
+applies only once real zeros are excluded, which the following problem
+does.</p>
+<div id="pr:zeta-negative" class="problem" data-progress-ids="[&quot;222G&quot;,&quot;20261125T001000--zeros-to-ramp-sums__workbook.tex#pr:zeta-negative&quot;]"><a class="stable-tag" href="tag/222G.html" title="Stable tag: cite as Tag 222G">Tag 222G</a>
+<p><strong>Problem 1.2.4</strong>. <span
+class="math inline">\(\zeta(\sigma) &lt; 0\)</span> for <span
+class="math inline">\(0 &lt; \sigma &lt; 1\)</span>.</p>
+</div>
+<div id="pr:rh-from" class="problem" data-progress-ids="[&quot;222N&quot;,&quot;20261125T001000--zeros-to-ramp-sums__workbook.tex#pr:rh-from&quot;]"><a class="stable-tag" href="tag/222N.html" title="Stable tag: cite as Tag 222N">Tag 222N</a>
+<p><strong>Problem 1.2.5</strong>. If for every <span
+class="math inline">\(\varepsilon &gt; 0\)</span> one has <span
+class="math inline">\(G(x) \le x^{1/2 + \varepsilon}\)</span> for all
+large <span class="math inline">\(x\)</span>, then the Riemann
+hypothesis holds.</p>
+</div>
+<p>The mechanism behind Theorem <a href="#thm:one-sided"
+data-reference-type="ref" data-reference="thm:one-sided">1.2.3</a> is
+visible in a model. A zero <span class="math inline">\(\rho\)</span>
+with <span class="math inline">\(\operatorname{Re}\rho &gt;
+\theta\)</span> puts poles of <span class="math inline">\(F\)</span> at
+<span class="math inline">\(\rho\)</span> and <span
+class="math inline">\(\bar\rho\)</span>; the upper bound for <span
+class="math inline">\(G\)</span> makes <span
+class="math inline">\(x^\theta - G\)</span> nonnegative for large <span
+class="math inline">\(x\)</span>, and for a nonnegative function
+Theorem <a href="#thm:landau" data-reference-type="ref"
+data-reference="thm:landau">1.2.1</a> forces a singularity at a real point
+at least as far to the right.</p>
+<div id="pr:two-poles" class="problem" data-progress-ids="[&quot;2388&quot;,&quot;20261125T001000--zeros-to-ramp-sums__workbook.tex#pr:two-poles&quot;]"><a class="stable-tag" href="tag/2388.html" title="Stable tag: cite as Tag 2388">Tag 2388</a>
+<p><strong>Problem 1.2.6</strong>. Let <span
+class="math inline">\(0&lt;\alpha&lt;1\)</span> and <span
+class="math inline">\(t&gt;0\)</span>. For <span
+class="math inline">\(\operatorname{Re}s&gt;\alpha\)</span>, <span
+class="math display">\[\int_1^\infty x^{\alpha-1}\bigl(1 + \cos(t\log
+x)\bigr)x^{-s}\,dx = \frac1{s-\alpha} + \frac{1/2}{s-\alpha-it} +
+\frac{1/2}{s-\alpha+it} .\]</span> The function <span
+class="math inline">\(x^{\alpha-1}(1 + \cos(t\log x))\)</span> is
+nonnegative, and its transform has, besides the poles <span
+class="math inline">\(\alpha \pm it\)</span>, a pole at the real point
+<span class="math inline">\(\alpha\)</span>. Without the summand <span
+class="math inline">\(1\)</span> the real pole disappears, and the
+function takes both signs.</p>
+</div>
+<h1 id="sec:dirichlet">§1.3. Reduction to inert primes <a class="stable-tag" href="tag/222U.html" title="Stable tag: cite as Tag 222U">Tag 222U</a></h1>
+<p>The arithmetic of the proof bounds sums over primes inert in an
+imaginary quadratic field, not over all primes. This section shows that
+such a bound suffices: a one-sided bound for the ramp sum of <span
+class="math inline">\(\Lambda(n)(1 - \chi_K(n))\)</span> over <span
+class="math inline">\(n \equiv 1 \pmod q\)</span>, where <span
+class="math inline">\(\chi_K\)</span> is the character of a quadratic
+field <span class="math inline">\(K\)</span>, excludes zeros of <span
+class="math inline">\(L(s, \nu)\)</span> for every character <span
+class="math inline">\(\nu\)</span> modulo <span
+class="math inline">\(q\)</span>, provided the twists <span
+class="math inline">\(L(s, \nu\chi_K)\)</span> do not vanish in the
+region concerned. For a prime <span class="math inline">\(d \equiv 3
+\pmod 4\)</span>, the Legendre symbol <span
+class="math inline">\(\chi_d(n) = (n/d)\)</span> is the character of
+<span class="math inline">\(K = \mathbb{Q}(\sqrt{-d})\)</span>, and at a
+prime <span class="math inline">\(p\)</span> the weight <span
+class="math inline">\(1 - \chi_d(p)\)</span> is <span
+class="math inline">\(2\)</span> if <span
+class="math inline">\(p\)</span> is inert, <span
+class="math inline">\(1\)</span> if <span class="math inline">\(p =
+d\)</span>, and <span class="math inline">\(0\)</span> if <span
+class="math inline">\(p\)</span> splits. For the Dirichlet characters
+<span class="math inline">\(\nu\)</span> modulo <span
+class="math inline">\(q\)</span>, this weight brings in the twisted
+<span class="math inline">\(L\)</span>-functions <span
+class="math inline">\(L(s, \nu\chi_d)\)</span>, whose orders of
+vanishing are subtracted from the untwisted ones in the residues below.
+Chapter <a href="20261125T001100--inert-primes-and-estimate-b__workbook.html#chap" data-reference-type="ref"
+data-reference="ib-chap">2</a> chooses <span
+class="math inline">\(d\)</span> so that they do not vanish where it
+matters.</p>
+<p>For a primitive nonprincipal Dirichlet character <span
+class="math inline">\(\chi\)</span> let <span
+class="math inline">\(c_\chi := \frac{L&#39;}{L}(1, \chi)\)</span> and
+<span id="eq:Gchi" class="math display">\[\begin{equation}
+\label{eq:Gchi}\tag{3}
+  G_\chi(x) := \sum_{n \ge 1} \Lambda(n) \chi(n) \Bigl(\frac{x}{n} -
+1\Bigr)_+ + c_\chi x .
+\end{equation}\]</span> Let <span class="math inline">\(d\)</span> be an
+odd prime, <span class="math inline">\(\chi_d(n) := (n/d)\)</span> the
+Legendre symbol, and <span class="math inline">\(q \ge 1\)</span> an
+integer prime to <span class="math inline">\(d\)</span>. Let <span
+class="math inline">\(\varphi\)</span> be Euler’s function. For <span
+class="math inline">\(n \ge 1\)</span> let <span
+class="math display">\[\lambda(n) := \Lambda(n)\bigl(1 - \chi_d(n)\bigr)
+\ \text{if } n \equiv 1 \ (\mathrm{mod}\ q),
+  \qquad \lambda(n) := 0 \ \text{otherwise}.\]</span> The analytic
+definitions below apply to every odd prime <span
+class="math inline">\(d\)</span>. For a Dirichlet character <span
+class="math inline">\(\nu\)</span> modulo <span
+class="math inline">\(q\)</span>, let <span class="math inline">\(L(s,
+\nu)\)</span> be the meromorphic continuation of <span
+class="math inline">\(\sum_{n \ge 1} \nu(n) n^{-s}\)</span> from <span
+class="math inline">\(\operatorname{Re}s &gt; 1\)</span>; its Euler
+product there runs over the primes <span class="math inline">\(p \nmid
+q\)</span>. Let <span class="math inline">\(E_\nu := L(\,\cdot\,,
+\nu)\)</span> if <span class="math inline">\(\nu\)</span> is not
+principal, and if <span class="math inline">\(\nu\)</span> is principal
+let <span class="math inline">\(E_\nu\)</span> be the entire
+continuation of <span class="math inline">\((s - 1)L(s, \nu)\)</span>,
+with <span class="math inline">\(E_\nu(1) = \prod_{p \mid q}(1 -
+p^{-1})\)</span>. Let <span class="math inline">\(m_\nu(\rho) \ge
+0\)</span> be the order of vanishing of <span
+class="math inline">\(E_\nu\)</span> at <span
+class="math inline">\(\rho\)</span>. The product <span
+class="math inline">\(\nu\chi_d\)</span> is a character modulo <span
+class="math inline">\(qd\)</span>; it is not principal, and we write
+<span class="math inline">\(E_{\nu\chi_d} := L(\,\cdot\,,
+\nu\chi_d)\)</span> and <span
+class="math inline">\(m_{\nu\chi_d}\)</span> for its order. Let <span
+class="math display">\[D_{d,q}(s) := \frac{1}{\varphi(q)} \Bigl(
+\sum_{\nu} \Bigl( \frac{E_{\nu\chi_d}&#39;}{E_{\nu\chi_d}}(s) -
+\frac{E_\nu&#39;}{E_\nu}(s) \Bigr) - 1 \Bigr),\]</span> the sum over the
+characters <span class="math inline">\(\nu\)</span> modulo <span
+class="math inline">\(q\)</span>. The <span
+class="math inline">\(E\)</span>’s do not vanish on <span
+class="math inline">\(\operatorname{Re}s \ge 1\)</span>, so <span
+class="math inline">\(D_{d,q}\)</span> is holomorphic there. The
+characters modulo <span class="math inline">\(q\)</span> are closed
+under complex conjugation, and <span
+class="math inline">\(\chi_d\)</span> is real, so the summands at <span
+class="math inline">\(s = 1\)</span> indexed by <span
+class="math inline">\(\nu\)</span> and <span
+class="math inline">\(\bar\nu\)</span> are complex conjugates. Thus
+<span class="math inline">\(c_{d,q} := D_{d,q}(1)\)</span> is real. For
+real <span class="math inline">\(x &gt; 0\)</span> let <span id="eq:R"
+class="math display">\[\begin{equation}
+\label{eq:R}\tag{4}
+  R_{d,q}(x) := \frac1x \sum_{n \ge 1} \lambda(n) \Bigl( \frac{x}{n} - 1
+\Bigr)_+ - \frac{\log x}{\varphi(q)} - c_{d,q} .
+\end{equation}\]</span> The simplest case is <span
+class="math inline">\(q = 1\)</span>, where <span
+class="math inline">\(\lambda(n) = \Lambda(n)(1 - \chi_d(n))\)</span>
+for all <span class="math inline">\(n\)</span> and <span
+class="math inline">\(E_{\mathbf{1}}(s) = (s - 1)\zeta(s)\)</span> for
+<span class="math inline">\(s \ne 1\)</span>, with <span
+class="math inline">\(E_{\mathbf{1}}(1) = 1\)</span>.</p>
+<div id="pr:coef" class="problem" data-progress-ids="[&quot;222V&quot;,&quot;20261125T001000--zeros-to-ramp-sums__workbook.tex#pr:coef&quot;]"><a class="stable-tag" href="tag/222V.html" title="Stable tag: cite as Tag 222V">Tag 222V</a>
+<p><strong>Problem 1.3.1</strong>. <span class="math inline">\(\lambda(n) =
+\varphi(q)^{-1} \sum_\nu \bigl(\nu(n) - \nu(n)\chi_d(n)\bigr)
+\Lambda(n)\)</span>, and <span class="math inline">\(0 \le \lambda(n)
+\le 2\Lambda(n)\)</span>. For <span class="math inline">\(q = 1\)</span>
+and <span class="math inline">\(d = 7\)</span> the nonzero values for
+<span class="math inline">\(n \le 11\)</span> are <span
+class="math inline">\(\lambda(3) = 2\log 3\)</span>, <span
+class="math inline">\(\lambda(5) = 2\log 5\)</span> and <span
+class="math inline">\(\lambda(7) = \log 7\)</span>.</p>
+</div>
+<div id="pr:dirichlet-series" class="problem" data-progress-ids="[&quot;22Z2&quot;,&quot;20261125T001000--zeros-to-ramp-sums__workbook.tex#pr:dirichlet-series&quot;]"><a class="stable-tag" href="tag/22Z2.html" title="Stable tag: cite as Tag 22Z2">Tag 22Z2</a>
+<p><strong>Problem 1.3.2</strong>. For <span
+class="math inline">\(\operatorname{Re}s &gt; 1\)</span>, <span
+class="math inline">\(\sum_{n \ge 1} \lambda(n) n^{-s} =
+s/\bigl(\varphi(q)(s-1)\bigr) + D_{d,q}(s)\)</span>.</p>
+</div>
+<div id="pr:R-transform" class="problem" data-progress-ids="[&quot;22Z3&quot;,&quot;20261125T001000--zeros-to-ramp-sums__workbook.tex#pr:R-transform&quot;]"><a class="stable-tag" href="tag/22Z3.html" title="Stable tag: cite as Tag 22Z3">Tag 22Z3</a>
+<p><strong>Problem 1.3.3</strong>. For <span
+class="math inline">\(\operatorname{Re}s &gt; 1\)</span>, <span
+class="math inline">\(\int_1^\infty R_{d,q}(x)\, x^{-s} \, d x =
+\bigl(D_{d,q}(s)/s - c_{d,q}\bigr)/(s - 1)\)</span>.</p>
+</div>
+<div id="pr:product" class="problem" data-progress-ids="[&quot;222X&quot;,&quot;20261125T001000--zeros-to-ramp-sums__workbook.tex#pr:product&quot;]"><a class="stable-tag" href="tag/222X.html" title="Stable tag: cite as Tag 222X">Tag 222X</a>
+<p><strong>Problem 1.3.4</strong>. (i) The function <span
+class="math inline">\(\Phi(s) := \bigl(D_{d,q}(s)/s - c_{d,q}\bigr)/(s -
+1)\)</span> is meromorphic on <span
+class="math inline">\(\mathbb{C}\)</span> and regular at <span
+class="math inline">\(s = 1\)</span>. At every <span
+class="math inline">\(\rho \ne 0, 1\)</span> it has at most a simple
+pole, with residue <span class="math display">\[\frac{1}{\varphi(q)\,
+\rho(1 - \rho)} \sum_\nu \bigl( m_\nu(\rho) - m_{\nu\chi_d}(\rho) \bigr)
+.\]</span> (ii) If no <span class="math inline">\(L(s,
+\nu\chi_d)\)</span> vanishes at a real <span
+class="math inline">\(\sigma \in (0, 1)\)</span>, the residue at <span
+class="math inline">\(\sigma\)</span> is <span class="math inline">\(\ge
+0\)</span>, and it is <span class="math inline">\(&gt; 0\)</span> if
+some <span class="math inline">\(L(s, \nu)\)</span> vanishes there. A
+zero of order <span class="math inline">\(m\)</span> of one <span
+class="math inline">\(L(s, \nu\chi_d)\)</span> at a point <span
+class="math inline">\(\rho \ne 0, 1\)</span> where no other <span
+class="math inline">\(E\)</span> vanishes gives the residue <span
+class="math inline">\(-m/\bigl(\varphi(q)\rho(1-\rho)\bigr)\)</span>.</p>
+<!-- used-in:start --><div class="used-in">Used in: <a href="20261125T001100--inert-primes-and-estimate-b__workbook.html">Chapter 2</a></div><!-- used-in:end -->
+</div>
+<div id="pr:c-value" class="problem" data-progress-ids="[&quot;22Z4&quot;,&quot;20261125T001000--zeros-to-ramp-sums__workbook.tex#pr:c-value&quot;]"><a class="stable-tag" href="tag/22Z4.html" title="Stable tag: cite as Tag 22Z4">Tag 22Z4</a>
+<p><strong>Problem 1.3.5</strong>. <span class="math inline">\(c_{d,1} = -1
+- \gamma + \frac{L&#39;}{L}(1, \chi_d)\)</span>.</p>
+</div>
+<div id="pr:G-difference" class="problem" data-progress-ids="[&quot;22Z5&quot;,&quot;20261125T001000--zeros-to-ramp-sums__workbook.tex#pr:G-difference&quot;]"><a class="stable-tag" href="tag/22Z5.html" title="Stable tag: cite as Tag 22Z5">Tag 22Z5</a>
+<p><strong>Problem 1.3.6</strong>. For <span class="math inline">\(x \ge
+1\)</span>, <span class="math inline">\(x R_{d,1}(x) = G(x) -
+G_{\chi_d}(x)\)</span>, with <span class="math inline">\(G\)</span> as
+in <a href="#eq:G" data-reference-type="eqref"
+data-reference="eq:G">(1)</a> and <span
+class="math inline">\(G_{\chi_d}\)</span> as in <a href="#eq:Gchi"
+data-reference-type="eqref" data-reference="eq:Gchi">(3)</a>.</p>
+<!-- used-in:start --><div class="used-in">Used in: <a href="20261125T001100--inert-primes-and-estimate-b__workbook.html">Chapter 2</a></div><!-- used-in:end -->
+</div>
+<p>Let <span class="math inline">\(E_{d,q}(t) := \sum_{n \le t}
+\lambda(n) - t/\varphi(q)\)</span>. The prime number theorem in the
+reduced classes modulo <span class="math inline">\(qd\)</span> gives,
+for every <span class="math inline">\(A &gt; 0\)</span>, <span
+class="math inline">\(E_{d,q}(t) = O_{d,q,A}(t(\log t)^{-A})\)</span> as
+<span class="math inline">\(t \to \infty\)</span> <span class="citation"
+data-cites="Dav">[<a href="#ref-Dav">Dav</a>, Ch. 20]</span>.</p>
+<div id="pr:R-limit" class="problem" data-progress-ids="[&quot;22Z6&quot;,&quot;20261125T001000--zeros-to-ramp-sums__workbook.tex#pr:R-limit&quot;]"><a class="stable-tag" href="tag/22Z6.html" title="Stable tag: cite as Tag 22Z6">Tag 22Z6</a>
+<p><strong>Problem 1.3.7</strong>. (i) For <span class="math inline">\(x
+\ge 1\)</span>, <span class="math inline">\(R_{d,q}(x) = \int_1^x
+E_{d,q}(t)t^{-2} \, d t - c_{d,q}\)</span>, and the integral converges
+as <span class="math inline">\(x \to \infty\)</span>. (ii) <span
+class="math inline">\(R_{d,q}(x) \to 0\)</span>; hence <span
+class="math inline">\(R_{d,q}(x) = -\int_x^\infty E_{d,q}(t)t^{-2} \, d
+t\)</span> for <span class="math inline">\(x \ge 1\)</span>, and <span
+class="math inline">\(R_{d,q}(x) = O_{d,q,A}((\log x)^{-A})\)</span> for
+every <span class="math inline">\(A &gt; 0\)</span>.</p>
+<!-- used-in:start --><div class="used-in">Used in: <a href="20261125T005000--galois-fourier-and-averaging__workbook.html">Chapter 3</a>; <a href="20261126T031100--theorem-c-and-the-main-inequality__workbook.html">Chapter 38</a>; <a href="20261127T100000--overview__workbook.html">Chapter Overview</a></div><!-- used-in:end -->
+</div>
+<p>For <span class="math inline">\(\beta, t_0 \in \mathbb{R}\)</span>
+let <span id="eq:box" class="math display">\[\begin{equation}
+\label{eq:box}\tag{5}
+  \mathcal{B}(\beta, t_0) := \{ s \in \mathbb{C}: \operatorname{Re}s \ge
+\beta,\ \lvert \operatorname{Im}s \rvert \le t_0 \} .
+\end{equation}\]</span> The next problem is the analogue of Theorem <a
+href="#thm:one-sided" data-reference-type="ref"
+data-reference="thm:one-sided">1.2.3</a> for the <span
+class="math inline">\(L(s, \nu)\)</span>, at one prime <span
+class="math inline">\(d\)</span> whose twists do not vanish on a
+box.</p>
+<div id="pr:fixed-d" class="problem" data-progress-ids="[&quot;22Z7&quot;,&quot;20261125T001000--zeros-to-ramp-sums__workbook.tex#pr:fixed-d&quot;]"><a class="stable-tag" href="tag/22Z7.html" title="Stable tag: cite as Tag 22Z7">Tag 22Z7</a>
+<p><strong>Problem 1.3.8</strong>. Let <span class="math inline">\(d \equiv
+7 \pmod 8\)</span> be prime, <span class="math inline">\(q \ge
+1\)</span> prime to <span class="math inline">\(d\)</span>, <span
+class="math inline">\(\beta &gt; 0\)</span> and <span
+class="math inline">\(t_0 \ge 0\)</span>. Suppose that <span
+class="math inline">\(L(s, \nu\chi_d) \ne 0\)</span> on <span
+class="math inline">\(\mathcal{B}(\beta, t_0)\)</span> for every <span
+class="math inline">\(\nu\)</span> modulo <span
+class="math inline">\(q\)</span>, and that <span
+class="math inline">\(R_{d,q}(x) \le x^{\beta - 1}\)</span> for all
+large real <span class="math inline">\(x\)</span>. Then for every
+character <span class="math inline">\(\nu\)</span> modulo <span
+class="math inline">\(q\)</span>, <span class="math inline">\(L(s,
+\nu)\)</span> has no zeros in the part of <span
+class="math inline">\(\mathcal{B}(\beta, t_0)\)</span> with <span
+class="math inline">\(\operatorname{Re}s &gt; \beta\)</span>.</p>
+<!-- used-in:start --><div class="used-in">Used in: <a href="20261125T001100--inert-primes-and-estimate-b__workbook.html">Chapter 2</a></div><!-- used-in:end -->
+</div>
+<p>Let <span class="math inline">\(q_0\)</span> be a positive multiple
+of <span class="math inline">\(8\)</span>, and let <span
+class="math inline">\(d_0 \equiv 7 \pmod 8\)</span> be prime to <span
+class="math inline">\(q_0\)</span>. Every prime <span
+class="math inline">\(d \equiv d_0 \pmod{q_0}\)</span> is then <span
+class="math inline">\(\equiv 7 \pmod 8\)</span> and prime to <span
+class="math inline">\(q_0\)</span>. Theorem <a href="20261125T001100--inert-primes-and-estimate-b__workbook.html#thm:choice"
+data-reference-type="ref"
+data-reference="ib-thm:choice">2.2.2</a> of Chapter <a
+href="20261125T001100--inert-primes-and-estimate-b__workbook.html#chap" data-reference-type="ref"
+data-reference="ib-chap">2</a> supplies the twist nonvanishing
+that Problem <a href="#pr:fixed-d" data-reference-type="ref"
+data-reference="pr:fixed-d">1.3.8</a> requires: for <span
+class="math inline">\(\beta &gt; 1/2\)</span> and <span
+class="math inline">\(t_0 \in \mathbb{R}\)</span> there is a prime <span
+class="math inline">\(d \equiv d_0 \pmod{q_0}\)</span> such that <span
+class="math inline">\(L(s, \nu\chi_d) \ne 0\)</span> on <span
+class="math inline">\(\mathcal{B}(\beta, t_0)\)</span> for every
+character <span class="math inline">\(\nu\)</span> modulo <span
+class="math inline">\(q_0\)</span>. The next theorem assumes the bound
+for <span class="math inline">\(R_{d,q_0}\)</span> for every prime <span
+class="math inline">\(d\)</span> in this class. Given <span
+class="math inline">\(\rho\)</span> with <span
+class="math inline">\(\operatorname{Re}\rho &gt; \beta\)</span>,
+Theorem <a href="20261125T001100--inert-primes-and-estimate-b__workbook.html#thm:choice" data-reference-type="ref"
+data-reference="ib-thm:choice">2.2.2</a> with <span
+class="math inline">\(t_0 = \lvert \operatorname{Im}\rho \rvert\)</span>
+chooses <span class="math inline">\(d\)</span> in the class, and
+Problem <a href="#pr:fixed-d" data-reference-type="ref"
+data-reference="pr:fixed-d">1.3.8</a> applies to it with the same <span
+class="math inline">\(t_0\)</span>.</p>
+<div id="thm:dirichlet" class="theorem"><a class="stable-tag" href="tag/222Y.html" title="Stable tag: cite as Tag 222Y">Tag 222Y</a>
+<p><strong>Theorem 1.3.1</strong>. <em>Let <span class="math inline">\(q_0
+\ge 1\)</span> with <span class="math inline">\(8 \mid q_0\)</span>, let
+<span class="math inline">\(d_0 \ge 0\)</span> be an integer with <span
+class="math inline">\(d_0 \equiv 7 \pmod 8\)</span> and <span
+class="math inline">\(\gcd(d_0, q_0) = 1\)</span>, and let <span
+class="math inline">\(\beta &gt; 1/2\)</span>. Suppose that for every
+prime <span class="math inline">\(d \equiv d_0 \pmod{q_0}\)</span> there
+is <span class="math inline">\(Y \in \mathbb{R}\)</span> such that <span
+class="math inline">\(R_{d,q_0}(x) \le x^{\beta - 1}\)</span> for every
+real <span class="math inline">\(x \ge Y\)</span>. Then for every
+character <span class="math inline">\(\nu\)</span> modulo <span
+class="math inline">\(q_0\)</span>, <span class="math inline">\(L(s,
+\nu)\)</span> has no zeros in <span
+class="math inline">\(\operatorname{Re}s &gt; \beta\)</span>.</em></p>
+<!-- used-in:start --><div class="used-in">Used in: <a href="#pr:rh-dirichlet">Problem 1.3.9</a>; <a href="20261125T001100--inert-primes-and-estimate-b__workbook.html">Chapter 2</a>; <a href="20261126T031100--theorem-c-and-the-main-inequality__workbook.html">Chapter 38</a></div><!-- used-in:end -->
+</div>
+<p>For <span class="math inline">\(q = 1\)</span>, by Problem <a
+href="#pr:G-difference" data-reference-type="ref"
+data-reference="pr:G-difference">1.3.6</a>, a bound <span
+class="math inline">\(R_{d,1}(x) \le x^{\theta - 1}\)</span> reads <span
+class="math inline">\(G(x) - G_{\chi_d}(x) \le x^\theta\)</span>;
+compare Theorem <a href="#thm:one-sided" data-reference-type="ref"
+data-reference="thm:one-sided">1.2.3</a>.</p>
+<div id="pr:rh-dirichlet" class="problem" data-progress-ids="[&quot;22Z8&quot;,&quot;20261125T001000--zeros-to-ramp-sums__workbook.tex#pr:rh-dirichlet&quot;]"><a class="stable-tag" href="tag/22Z8.html" title="Stable tag: cite as Tag 22Z8">Tag 22Z8</a>
+<p><strong>Problem 1.3.9</strong>. Let <span class="math inline">\(M \ge
+1\)</span>. If for every <span class="math inline">\(\beta &gt;
+1/2\)</span> the hypothesis of Theorem <a href="#thm:dirichlet"
+data-reference-type="ref" data-reference="thm:dirichlet">1.3.1</a> holds for
+<span class="math inline">\(q_0 = 8M\)</span> and <span
+class="math inline">\(d_0 = 8M - 1\)</span>, then for every character
+<span class="math inline">\(\chi\)</span> modulo <span
+class="math inline">\(M\)</span>, <span class="math inline">\(L(s,
+\chi)\)</span> has no zeros in <span
+class="math inline">\(\operatorname{Re}s &gt; 1/2\)</span>.</p>
+</div>
+<div class="leanremark">
+<p><em>In the Lean formalization 1</em>. In the Lean proof <span
+class="citation" data-cites="GL">[<a href="#ref-GL">GL</a>]</span> (readable
+edition), Theorem <a href="#thm:dirichlet" data-reference-type="ref"
+data-reference="thm:dirichlet">1.3.1</a> is
+<code>New.LFunction_ne_zero_of_primeRemainder_le</code> in
+<code>New/Reduction/Zeros/Criterion.lean</code>; for <span
+class="math inline">\(x &gt; 0\)</span>, <span
+class="math inline">\(R_{d,q}(x)\)</span> is
+<code>New.primeRemainder</code> at <span class="math inline">\(d, q,
+x\)</span> in <code>New/Reduction/Zeros/PrimeError.lean</code>. The
+finite-interval identity of Problem <a href="#pr:R-limit"
+data-reference-type="ref" data-reference="pr:R-limit">1.3.7</a>(i) is
+<code>New.primeRemainder_eq_integral_countError_sub</code> in
+<code>New/Reduction/Zeros/PrimeNumberTheorem.lean</code>. Theorem <a
+href="#thm:landau-polar" data-reference-type="ref"
+data-reference="thm:landau-polar">1.2.2</a> is
+<code>New.IsPolar.landau</code> in
+<code>Lib/Analytic/Landau.lean</code>, stated in the variable <span
+class="math inline">\(v = \log x\)</span> for <span
+class="math inline">\(E(v) := e^{-v} A(e^v)\)</span>, so that the
+transform is <span class="math inline">\(\int_0^\infty E(v) e^{(1-s)v}
+\, d v\)</span> and the bound reads <span class="math inline">\(E(v) \le
+e^{(\beta-1)v}\)</span>; the predicate <code>New.IsPolar</code> says
+that the poles in <span class="math inline">\(\operatorname{Re}s &gt;
+0\)</span> are at most simple, with residues given by a function <span
+class="math inline">\(r\)</span>, and the conclusion is <span
+class="math inline">\(r(\rho) = 0\)</span>. Problem <a
+href="#pr:landau-taylor" data-reference-type="ref"
+data-reference="pr:landau-taylor">1.2.1</a> and Theorem <a
+href="#thm:landau" data-reference-type="ref"
+data-reference="thm:landau">1.2.1</a> are
+<code>New.mem_integrableExpSet_of_summable_taylor</code> and
+<code>New.exists_Ioi_subset_integrableExpSet_of_analyticAt</code> in the
+same file, in the variable <span class="math inline">\(\log
+x\)</span>.</p>
+</div>
+<h1 class="unnumbered" id="hints">Hints</h1>
+<h2 class="unnumbered" id="secramp">§<a href="#sec:ramp"
+data-reference-type="ref" data-reference="sec:ramp">1.1</a></h2>
+<dl>
+<dt><a href="#pr:S-integral" data-reference-type="ref"
+data-reference="pr:S-integral">1.1.2</a></dt>
+<dd>
+<p>Integrate each step of <span class="math inline">\(\psi\)</span>. For
+the bound use Chebyshev’s estimate.</p>
+</dd>
+<dt><a href="#pr:F" data-reference-type="ref"
+data-reference="pr:F">1.1.3</a></dt>
+<dd>
+<p>Use Problem <a href="#pr:ramp-mellin" data-reference-type="ref"
+data-reference="pr:ramp-mellin">1.1.1</a> termwise, and compute the
+transforms of <span class="math inline">\(x \log x\)</span> and <span
+class="math inline">\(x\)</span>.</p>
+</dd>
+<dt><a href="#pr:F-poles" data-reference-type="ref"
+data-reference="pr:F-poles">1.1.4</a></dt>
+<dd>
+<p>Use the expansion of <span
+class="math inline">\(-\zeta&#39;/\zeta\)</span> at <span
+class="math inline">\(s = 1\)</span> and expand <span
+class="math inline">\(1/(s(s-1))\)</span> there.</p>
+</dd>
+</dl>
+<h2 class="unnumbered" id="seclandau">§<a href="#sec:landau"
+data-reference-type="ref" data-reference="sec:landau">1.2</a></h2>
+<dl>
+<dt><a href="#pr:landau-taylor" data-reference-type="ref"
+data-reference="pr:landau-taylor">1.2.1</a></dt>
+<dd>
+<p>The bounded initial interval contributes an entire function. On the
+tail, the exponential series for <span
+class="math inline">\(x^{c-b}\)</span> has nonnegative terms, so
+Tonelli’s theorem applies.</p>
+</dd>
+<dt><a href="#pr:below" data-reference-type="ref"
+data-reference="pr:below">1.2.2</a></dt>
+<dd>
+<p>Split the integral at <span class="math inline">\(X_0\)</span>.</p>
+</dd>
+<dt><a href="#pr:polar" data-reference-type="ref"
+data-reference="pr:polar">1.2.3</a></dt>
+<dd>
+<p>If <span class="math inline">\(\sigma_c &gt; \beta\)</span>, then
+<span class="math inline">\(x^\beta - A(x)\)</span> satisfies the
+hypotheses at the start of this section; <span
+class="math inline">\(\sigma_c &lt; \infty\)</span> by the convergence
+assumption on <span class="math inline">\(A\)</span>. By Theorem <a
+href="#thm:landau" data-reference-type="ref"
+data-reference="thm:landau">1.2.1</a>, <span
+class="math inline">\(\sigma_c\)</span> is a singularity of <span
+class="math inline">\(H\)</span>, and <span class="math inline">\(H(s) =
+1/(s-\beta) - \Phi(s)\)</span> is meromorphic in <span
+class="math inline">\(\operatorname{Re}s &gt; \beta\)</span>. Compare
+the sign of its residue at <span class="math inline">\(\sigma_c\)</span>
+with Problem <a href="#pr:below" data-reference-type="ref"
+data-reference="pr:below">1.2.2</a>.</p>
+</dd>
+<dt><a href="#pr:zeta-negative" data-reference-type="ref"
+data-reference="pr:zeta-negative">1.2.4</a></dt>
+<dd>
+<p>Consider <span class="math inline">\((1 - 2^{1-\sigma})\zeta(\sigma)
+= \sum_{n \ge 1} (-1)^{n-1} n^{-\sigma}\)</span>.</p>
+</dd>
+<dt><a href="#pr:rh-from" data-reference-type="ref"
+data-reference="pr:rh-from">1.2.5</a></dt>
+<dd>
+<p>Use Theorem <a href="#thm:one-sided" data-reference-type="ref"
+data-reference="thm:one-sided">1.2.3</a> and the symmetry <span
+class="math inline">\(\rho \mapsto 1 - \rho\)</span>.</p>
+</dd>
+<dt><a href="#pr:two-poles" data-reference-type="ref"
+data-reference="pr:two-poles">1.2.6</a></dt>
+<dd>
+<p><span class="math inline">\(2\cos(t\log x) = x^{it} +
+x^{-it}\)</span>.</p>
+</dd>
+</dl>
+<h2 class="unnumbered" id="secdirichlet">§<a href="#sec:dirichlet"
+data-reference-type="ref" data-reference="sec:dirichlet">1.3</a></h2>
+<dl>
+<dt><a href="#pr:coef" data-reference-type="ref"
+data-reference="pr:coef">1.3.1</a></dt>
+<dd>
+<p>Orthogonality of the characters modulo <span
+class="math inline">\(q\)</span>; a number <span class="math inline">\(n
+\equiv 1 \pmod q\)</span> is prime to <span
+class="math inline">\(q\)</span>.</p>
+</dd>
+<dt><a href="#pr:dirichlet-series" data-reference-type="ref"
+data-reference="pr:dirichlet-series">1.3.2</a></dt>
+<dd>
+<p>Problem <a href="#pr:coef" data-reference-type="ref"
+data-reference="pr:coef">1.3.1</a> and <span
+class="math inline">\(-\frac{L&#39;}{L}(s, \chi) = \sum_n
+\chi(n)\Lambda(n) n^{-s}\)</span>; for the principal <span
+class="math inline">\(\nu\)</span>, <span
+class="math inline">\(E_\nu&#39;/E_\nu\)</span> and <span
+class="math inline">\(L&#39;/L\)</span> differ by <span
+class="math inline">\(1/(s-1)\)</span>.</p>
+</dd>
+<dt><a href="#pr:R-transform" data-reference-type="ref"
+data-reference="pr:R-transform">1.3.3</a></dt>
+<dd>
+<p>Apply Problem <a href="#pr:ramp-mellin" data-reference-type="ref"
+data-reference="pr:ramp-mellin">1.1.1</a> to the sum in <span
+class="math inline">\(xR_{d,q}(x)\)</span>, then use Problem <a
+href="#pr:dirichlet-series" data-reference-type="ref"
+data-reference="pr:dirichlet-series">1.3.2</a>.</p>
+</dd>
+<dt><a href="#pr:product" data-reference-type="ref"
+data-reference="pr:product">1.3.4</a></dt>
+<dd>
+<p>(i) A zero of order <span class="math inline">\(m\)</span> of an
+entire function at <span class="math inline">\(\rho\)</span> is a simple
+pole of its logarithmic derivative, with residue <span
+class="math inline">\(m\)</span>.</p>
+</dd>
+<dt><a href="#pr:c-value" data-reference-type="ref"
+data-reference="pr:c-value">1.3.5</a></dt>
+<dd>
+<p>For <span class="math inline">\(q = 1\)</span> the untwisted factor
+is <span class="math inline">\((s-1)\zeta(s) = 1 + \gamma(s - 1) +
+\cdots\)</span>.</p>
+</dd>
+<dt><a href="#pr:G-difference" data-reference-type="ref"
+data-reference="pr:G-difference">1.3.6</a></dt>
+<dd>
+<p>Use Problem <a href="#pr:c-value" data-reference-type="ref"
+data-reference="pr:c-value">1.3.5</a> to compare the main terms.</p>
+</dd>
+<dt><a href="#pr:R-limit" data-reference-type="ref"
+data-reference="pr:R-limit">1.3.7</a></dt>
+<dd>
+<p>(i) Partial summation, as in Problem <a href="#pr:S-integral"
+data-reference-type="ref" data-reference="pr:S-integral">1.1.2</a>, and the
+estimate for <span class="math inline">\(E_{d,q}\)</span>. (ii) If <span
+class="math inline">\(R_{d,q} \to \ell\)</span>, compare the behaviour
+of the two sides of Problem <a href="#pr:R-transform"
+data-reference-type="ref" data-reference="pr:R-transform">1.3.3</a> as
+<span class="math inline">\(s \downarrow 1\)</span>, using Problem <a
+href="#pr:product" data-reference-type="ref"
+data-reference="pr:product">1.3.4</a>. Then subtract the limit from (i) and
+apply the estimate for <span class="math inline">\(E_{d,q}\)</span> to
+the tail.</p>
+</dd>
+<dt><a href="#pr:fixed-d" data-reference-type="ref"
+data-reference="pr:fixed-d">1.3.8</a></dt>
+<dd>
+<p>Theorem <a href="#thm:landau-polar" data-reference-type="ref"
+data-reference="thm:landau-polar">1.2.2</a> for <span
+class="math inline">\(A(x) := x R_{d,q}(x)\)</span>, with Problems <a
+href="#pr:R-transform" data-reference-type="ref"
+data-reference="pr:R-transform">1.3.3</a> and <a href="#pr:product"
+data-reference-type="ref" data-reference="pr:product">1.3.4</a>. Check the
+sign of the residue at real <span class="math inline">\(\sigma\)</span>
+in <span class="math inline">\((\beta, 1)\)</span>, at <span
+class="math inline">\(1\)</span> and in <span class="math inline">\((1,
+\infty)\)</span> separately.</p>
+</dd>
+<dt><a href="#pr:rh-dirichlet" data-reference-type="ref"
+data-reference="pr:rh-dirichlet">1.3.9</a></dt>
+<dd>
+<p>A character modulo <span class="math inline">\(M\)</span> induces one
+modulo <span class="math inline">\(8M\)</span>; the two <span
+class="math inline">\(L\)</span>-functions differ by finitely many Euler
+factors.</p>
+</dd>
+</dl>
+<h1 class="unnumbered" id="references">References</h1>
+<div class="thebibliography">
+<p id="ref-Dav"><span class="bib-label">[Dav]</span> H. Davenport, <em>Multiplicative Number Theory</em>, 3rd ed., revised by H. L. Montgomery, Grad. Texts in Math. <strong>74</strong>, Springer, 2000.</p>
+<p id="ref-GL"><span class="bib-label">[GL]</span> L. Sernau, <em>GRH for Dirichlet <span class="math inline">\(L\)</span>-functions, in Lean 4</em>, a shorter rewriting of the Lean proof, text by Claude, <a href="https://github.com/lsernau/grh-lean" class="uri">https://github.com/lsernau/grh-lean</a>, commit <code>72fead1</code>, readable edition <code>grh/</code>.</p>
+<p id="ref-Lan"><span class="bib-label">[Lan]</span> E. Landau, <em>Über einen Satz von Tschebyschef</em>, Math. Ann. <strong>61</strong> (1905), 527–550.</p>
+<p id="ref-MV"><span class="bib-label">[MV]</span> H. L. Montgomery and R. C. Vaughan, <em>Multiplicative Number Theory I. Classical Theory</em>, Cambridge Stud. Adv. Math. <strong>97</strong>, Cambridge University Press, 2007.</p>
+</div>
+<script>
+document.querySelectorAll(".toggle-proof").forEach(function(toggle) {
+  toggle.addEventListener("click", function(e) {
+    e.preventDefault();
+    const content = this.nextElementSibling;
+    const em = this.querySelector('em');
+    if (window.getComputedStyle(content).display === "none") {
+      content.style.display = "inline";
+      em.textContent = em.dataset.defaultText;
+    } else {
+      content.style.display = "none";
+      em.textContent = em.dataset.foldedText;
+    }
+  });
+});
+</script>
+<script>
+document.querySelector("#toggle-all-proofs")?.addEventListener("click", function(e) {
+  e.preventDefault();
+  const proofs = document.querySelectorAll(".proof-content");
+  proofs.forEach(function(proof) {
+    const proofToggle = proof.previousElementSibling;
+    if (window.getComputedStyle(proof).display === "none") {
+      proof.style.display = "inline";
+      proofToggle.innerHTML = `<em>${proofToggle.dataset.defaultText}</em>`;
+    } else {
+      proof.style.display = "none";
+      proofToggle.innerHTML = `<em>${proofToggle.dataset.foldedText}</em>`;
+    }
+  });
+});
+</script>
+
+<script src="comments.js"
+        data-repo="ultronozm/grh-workbook"
+        data-repo-id="R_kgDOV7yRcw"
+        data-category="Announcements"
+        data-category-id="DIC_kwDOV7yRc84DL9oo"
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="bottom"
+        data-theme="preferred_color_scheme"
+        data-lang="en"
+        crossorigin="anonymous"
+        async></script>
+</body>
+</html>

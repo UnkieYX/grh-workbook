@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net 'sha256-+bcP9MhXWBQLHhjAtMWqjy5H94r29d5PS8GUELtoT1Y=' 'sha256-lji+4PyFOFziWHUItcnw2xl8Cs7u1034PYPiph9uURM=' 'sha256-wcfDXAzDdyEE+D4KzvwIO/x3Q1/+5be1mcITypHlftQ='; connect-src 'self' https://api.anthropic.com https://api.openai.com https://grh-progress-sync.ultrono.workers.dev; style-src 'self' 'unsafe-inline'; font-src 'self' https://cdn.jsdelivr.net; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src https://giscus.app">
+<meta name="color-scheme" content="light dark">
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.12" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="dcterms.date" content="2026-11-26" />
+  <title>The data</title>
+  <link rel="stylesheet" href="tex.css">
+  <style>
+      .my-links-container {
+        position: absolute;
+        top: 0;
+        right: 0;
+        padding-right: 20px;
+        padding-top: 10px;
+      }
+      .my-link {
+        margin-left: 10px;
+      }
+      .my-links-container-2 { /* new CSS class for the second row */
+        position: absolute;
+        top: 40px; /* adjust this value based on the height of your links */
+        right: 0;
+        padding-right: 20px;
+      }
+      .my-link-2 {
+        margin-left: 10px;
+      }
+
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <script>window.MathJax = {tex: {macros: {"Z":"{\\mathbb{Z}}","Q":"{\\mathbb{Q}}","C":"{\\mathbb{C}}","Oc":"\\mathcal O","rd":"\\mathrm{rd}","CS":"\\mathrm{CS}","hdir":"h_{\\mathrm{dir}}","sfin":"s_{\\mathrm{fin}}","smain":"s_{\\mathrm{main}}","hmain":"h_{\\mathrm{main}}","rem":"\\mathrm{rem}"}}};</script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml-full.js" integrity="sha384-NR8saakDju74wZ6sprPPhEoWbaP3iVtXVJH12mRSiaIgxMdi33mOQj8bnF2WxzY3" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="progress.css">
+<script src="progress.js" defer></script>
+<meta name="workbook-chapter" content="36">
+<link rel="stylesheet" href="reference-preview.css">
+<script src="reference-preview.js" defer></script>
+<link rel="stylesheet" href="site-theme.css">
+<link rel="alternate" type="text/plain" href="20261126T030300--the-data__workbook.txt">
+</head>
+<body>
+    <div class="my-links-container">
+2026-12-01 18:20:59
+      <a href="20261126T030300--the-data__workbook.tex" class="my-link">tex</a>
+      <a href="20261126T030300--the-data__workbook.pdf" class="my-link">pdf</a>
+      <a href="https://github.com/ultronozm/grh-workbook/commits/main/20261126T030300--the-data__workbook.tex" class="my-link">history</a>
+
+      <a href="." class="my-link">home</a>
+    </div>
+<header id="title-block-header">
+<h1 class="title">The data</h1>
+<p class="date">November 26, 2026</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#sec:parameters" id="toc-sec:parameters">§36.1. The modulus and the prime \(d\)</a></li>
+<li><a href="#sec:field" id="toc-sec:field">§36.2. The field and its places</a></li>
+<li><a href="#sec:data" id="toc-sec:data">§36.3. Scales, ranks and signs</a></li>
+<li><a href="#sec:amounts" id="toc-sec:amounts">§36.4. The weights and the two amounts</a></li>
+<li><a href="#sec:level" id="toc-sec:level">§36.5. The level primes</a></li>
+<li><a href="#sec:existence" id="toc-sec:existence">§36.6. Existence</a></li>
+<li><a href="#hints" id="toc-hints">Hints</a>
+<ul>
+<li><a href="#secparameters" id="toc-secparameters">§36.1</a></li>
+<li><a href="#secfield" id="toc-secfield">§36.2</a></li>
+<li><a href="#secdata" id="toc-secdata">§36.3</a></li>
+<li><a href="#secamounts" id="toc-secamounts">§36.4</a></li>
+<li><a href="#seclevel" id="toc-seclevel">§36.5</a></li>
+<li><a href="#secexistence" id="toc-secexistence">§36.6</a></li>
+</ul></li>
+</ul>
+</nav>
+<p><span id="chap" data-label="chap"></span></p>
+<h4 id="prerequisites.">Prerequisites.</h4>
+<p>Cyclotomic fields and their discriminants <span class="citation"
+data-cites="Wa">[<a href="#ref-Wa">Wa</a>, Ch. 2–3]</span>, discriminants in
+towers and finiteness of the class group <span class="citation"
+data-cites="Ne">[<a href="#ref-Ne">Ne</a>, Ch. III, §2 and Ch. I,
+§6]</span>, quadratic reciprocity <span class="citation"
+data-cites="IR">[<a href="#ref-IR">IR</a>, Ch. 5]</span>, and Chebyshev’s
+bound <span class="math inline">\(\psi(u)\ll u\)</span> <span
+class="citation" data-cites="RS">[<a href="#ref-RS">RS</a>, Thm. 12]</span>.
+We use the quadratic character of Chapter <a href="20261125T001100--inert-primes-and-estimate-b__workbook.html#chap"
+data-reference-type="ref" data-reference="c2-chap">2</a>, the
+prime sums over CM places of Chapter <a href="20261125T005000--galois-fourier-and-averaging__workbook.html#chap"
+data-reference-type="ref" data-reference="gf-chap">3</a>, the
+sparse sets of Chapter <a href="20261125T005500--columns-from-a-sphere__workbook.html#chap" data-reference-type="ref"
+data-reference="sp-chap">4</a> and the chain of Chapter <a
+href="20261125T003000--the-chain-and-the-square-root__workbook.html#chap" data-reference-type="ref"
+data-reference="cs-chap">8</a>.</p>
+<p>Fixed quantities depend only on <span
+class="math inline">\(q_0,d\)</span> and any parameters declared fixed.
+We write <span class="math inline">\(A\ll B\)</span> or <span
+class="math inline">\(A=O(B)\)</span> if <span
+class="math inline">\(\lvert A\rvert\le c\lvert B\rvert\)</span> with
+<span class="math inline">\(c&gt;0\)</span> fixed, <span
+class="math inline">\(A\asymp B\)</span> if <span
+class="math inline">\(A\ll B\)</span> and <span
+class="math inline">\(B\ll A\)</span>, <span
+class="math inline">\(A=o(B)\)</span> if <span
+class="math inline">\(A/B\to0\)</span> as <span
+class="math inline">\(x\to\infty\)</span>, <span
+class="math inline">\(A\sim B\)</span> if <span
+class="math inline">\(A/B=1+o(1)\)</span>, and <span
+class="math inline">\(x\ggg1\)</span> if <span
+class="math inline">\(x\)</span> is sufficiently large in terms of the
+fixed quantities. We write <span class="math inline">\(\log\)</span> for
+the natural logarithm.</p>
+<p>Which fields, weights and levels give a chain of <span
+class="math inline">\(m\asymp\sqrt x\)</span> lifts for each large
+integer <span class="math inline">\(x\)</span>?</p>
+<h1 id="sec:parameters">§36.1. The modulus and the prime <span
+class="math inline">\(d\)</span></h1>
+<p>Write <span
+class="math inline">\(K:={\mathbb{Q}}(\sqrt{-d})\)</span>. How can we
+choose <span class="math inline">\(d\)</span> so that every prime factor
+of <span class="math inline">\(q_0\)</span> splits in <span
+class="math inline">\(K\)</span>?</p>
+<div id="def:parameters" class="definition">
+<p><strong>Definition 36.1.1</strong>. <em>Parameters</em> are natural
+numbers <span class="math inline">\(q_0,d\)</span> with <span
+class="math inline">\(18480\mid q_0\)</span>, <span
+class="math inline">\(d\)</span> prime, <span
+class="math inline">\(q_0\mid 2(d+1)\)</span> and <span
+class="math inline">\(q_0\nmid d+1\)</span>.</p>
+<!-- used-in:start --><div class="used-in">Used in: <a href="20261125T005000--galois-fourier-and-averaging__workbook.html">Chapter 3</a>; <a href="20261126T031100--theorem-c-and-the-main-inequality__workbook.html">Chapter 38</a></div><!-- used-in:end -->
+</div>
+<div id="pr:class" class="problem" data-progress-ids="[&quot;20261126T030300--the-data__workbook.tex#pr:class&quot;]">
+<p><strong>Problem 36.1.1</strong>. <span class="math inline">\(d\equiv
+q_0/2-1\pmod{q_0}\)</span> and <span
+class="math inline">\(d\equiv7\pmod8\)</span>. For <span
+class="math inline">\(q_0=18480=2^4\cdot3\cdot5\cdot7\cdot11\)</span>,
+the least admissible <span class="math inline">\(d\)</span> is <span
+class="math inline">\(9239\)</span> and <span
+class="math inline">\(\varphi(q_0)=3840\)</span>.</p>
+<!-- used-in:start --><div class="used-in">Used in: <a href="20261126T031100--theorem-c-and-the-main-inequality__workbook.html">Chapter 38</a>; <a href="20261126T030500--divisibility-of-the-composite-lift__workbook.html">Chapter 58</a>; <a href="20261126T051000--the-bound-is-attained-at-many-places__workbook.html">Chapter 81</a>; <a href="20261126T051800--the-local-loss-and-the-sparse-places__workbook.html">Chapter 85</a></div><!-- used-in:end -->
+</div>
+<p>Write <span class="math inline">\(\chi_K(n):=\bigl(\frac
+nd\bigr)\)</span> for the character of <span
+class="math inline">\(K\)</span> (Section <a href="20261125T001100--inert-primes-and-estimate-b__workbook.html#sec:inert"
+data-reference-type="ref"
+data-reference="c2-sec:inert">2.1</a>). For the next problem
+let <span class="math inline">\(q_1\)</span> be a multiple of <span
+class="math inline">\(q_0\)</span> with the same prime divisors, as in
+Chapter <a href="20261125T005000--galois-fourier-and-averaging__workbook.html#chap" data-reference-type="ref"
+data-reference="gf-chap">3</a>.</p>
+<div id="pr:split" class="problem" data-progress-ids="[&quot;20261126T030300--the-data__workbook.tex#pr:split&quot;]">
+<p><strong>Problem 36.1.2</strong>. (i) Every prime <span
+class="math inline">\(p\mid q_0\)</span> divides <span
+class="math inline">\((d+1)/4\)</span> and splits in <span
+class="math inline">\(K\)</span>. The same holds for primes dividing
+<span class="math inline">\(q_1\)</span>, which has the same prime
+divisors as <span class="math inline">\(q_0\)</span>. (ii) If <span
+class="math inline">\(\chi_K(p)\ne1\)</span> for a prime <span
+class="math inline">\(p\)</span>, then <span
+class="math inline">\(p\ge13\)</span>. (iii) For <span
+class="math inline">\(d=9239\)</span>, the least inert prime is <span
+class="math inline">\(19\)</span>.</p>
+<!-- used-in:start --><div class="used-in">Used in: <a href="20261126T030200--the-bound-is-attained__workbook.html">Chapter 19</a>; <a href="20261126T080600--frames-and-couplings-the-normal-form-at-all-places__workbook.html">Chapter 62</a>; <a href="20261126T051800--the-local-loss-and-the-sparse-places__workbook.html">Chapter 85</a></div><!-- used-in:end -->
+</div>
+<h1 id="sec:field">§36.2. The field and its places</h1>
+<p>How many infinite places lie over each class modulo <span
+class="math inline">\(q_0\)</span>? For integers <span
+class="math inline">\(s\ge0\)</span> write <span
+class="math display">\[l_0(s):=3^{\lfloor\log_3 s\rfloor+4},\qquad
+T(s):=3l_0(s)2^s,\qquad
+  q_1:=q_0T(s),\qquad q_2:=(q_0d)^{s+6},\]</span> with <span
+class="math inline">\(\lfloor\log_3 0\rfloor:=0\)</span>. Thus <span
+class="math inline">\(q_0,q_1\)</span> have the same prime divisors and
+<span class="math inline">\(d\nmid q_1\)</span>. Write <span
+class="math inline">\(E=E_s:=K(\zeta_{q_1})\)</span>, where <span
+class="math inline">\(\zeta_{q_1}\)</span> is a primitive <span
+class="math inline">\(q_1\)</span>-th root of unity. In particular <span
+class="math inline">\(5040\mid q_1\)</span>, so <span
+class="math inline">\(E\)</span> contains a primitive <span
+class="math inline">\(5040\)</span>-th root of unity.</p>
+<p>Denote by <span class="math inline">\(\Phi\)</span> the infinite
+places of <span class="math inline">\(E\)</span> and write <span
+class="math inline">\(f:=\#\Phi\)</span>. Fix an embedding <span
+class="math inline">\(E\hookrightarrow{\mathbb{C}}\)</span> over <span
+class="math inline">\(K\)</span>. Composition with this embedding and
+the action on <span class="math inline">\(\zeta_{q_1}\)</span> identify
+<span class="math inline">\(\Phi\)</span> with <span
+class="math inline">\(\mathrm{Gal}(E/K)\simeq({\mathbb{Z}}/q_1{\mathbb{Z}})^\times\)</span>
+(Problems <a href="20261125T005000--galois-fourier-and-averaging__workbook.html#pr:cm-type" data-reference-type="ref"
+data-reference="gf-pr:cm-type">3.1.2</a> and <a
+href="20261125T005000--galois-fourier-and-averaging__workbook.html#pr:galois" data-reference-type="ref"
+data-reference="gf-pr:galois">3.1.1</a>). For <span
+class="math inline">\((k,q_1)=1\)</span> write <span
+class="math inline">\([k]\)</span> for the place of class <span
+class="math inline">\(k\bmod q_1\)</span>. For <span
+class="math inline">\(n\ge1\)</span> prime to <span
+class="math inline">\(q_1\)</span> the partner of <span
+class="math inline">\(\tau\in\Phi\)</span> is <span
+class="math inline">\([-n]\tau\)</span> (Problem <a
+href="20261125T005000--galois-fourier-and-averaging__workbook.html#pr:frobenius-partner" data-reference-type="ref"
+data-reference="gf-pr:frobenius-partner">3.1.4</a>).
+For <span class="math inline">\(q&#39;\mid q_1\)</span> denote reduction
+modulo <span class="math inline">\(q&#39;\)</span> by <span
+class="math inline">\(\mathrm{cl}_{q&#39;}\)</span> and write <span
+class="math inline">\(\Phi_a:=\mathrm{cl}_{q_0}^{-1}(1)\)</span>.</p>
+<div id="pr:l0" class="problem" data-progress-ids="[&quot;20261126T030300--the-data__workbook.tex#pr:l0&quot;]">
+<p><strong>Problem 36.2.1</strong>. <span class="math inline">\(l_0(s)\asymp
+1+s\)</span> and <span class="math inline">\(l_0(s)&gt;24s\)</span>.</p>
+<!-- used-in:start --><div class="used-in">Used in: <a href="20261126T051800--the-local-loss-and-the-sparse-places__workbook.html">Chapter 85</a></div><!-- used-in:end -->
+</div>
+<div id="pr:degree" class="problem" data-progress-ids="[&quot;20261126T030300--the-data__workbook.tex#pr:degree&quot;]">
+<p><strong>Problem 36.2.2</strong>. <span
+class="math inline">\([E:K]=f=\varphi(q_0)T(s)\)</span>, and every fibre
+of <span class="math inline">\(\mathrm{cl}_{q_0}\)</span> has <span
+class="math inline">\(T(s)\)</span> places.</p>
+<!-- used-in:start --><div class="used-in">Used in: <a href="20261126T040100--spaces-forms-and-twists__workbook.html">Chapter 37</a>; <a href="20261126T031100--theorem-c-and-the-main-inequality__workbook.html">Chapter 38</a>; <a href="20261126T080200--the-good-part-and-the-ramified-forms__workbook.html">Chapter 52</a>; Chapter 56: <a href="20261126T051400--lattices-cuts-and-the-ramified-forms__workbook.html#pr:cut-count">Problem 56.3.5</a>; <a href="20261126T060100--a-hecke-operator-is-nearly-onto__workbook.html">Chapter 64</a>; <a href="20261126T050900--hecke-values-as-norms-of-lifts__workbook.html">Chapter 80</a> <details><summary>and 2 more</summary><div><a href="20261126T070000--clearing-a-projection-two-classes__workbook.html">Chapter 84</a>; <a href="20261126T081300--from-a-representation-to-a-selmer-datum__workbook.html">Chapter 94</a></div></details></div><!-- used-in:end -->
+</div>
+<p>Write <span
+class="math inline">\(\mathrm{rd}_E:=\lvert\operatorname{disc}E\rvert^{1/[E:{\mathbb{Q}}]}\)</span>.
+We use <span
+class="math inline">\(K\subset{\mathbb{Q}}(\zeta_d)\)</span> and <span
+class="math inline">\(\mathrm{rd}_{{\mathbb{Q}}(\zeta_n)}=n\prod_{p\mid
+n}p^{-1/(p-1)}\)</span> <span class="citation"
+data-cites="Wa">[<a href="#ref-Wa">Wa</a>, Ex. 2.1 and
+Prop. 2.7]</span>.</p>
+<div id="pr:rd" class="problem" data-progress-ids="[&quot;20261126T030300--the-data__workbook.tex#pr:rd&quot;]">
+<p><strong>Problem 36.2.3</strong>. <span class="math inline">\(q_1d\mid
+q_2\)</span> and <span
+class="math inline">\(E\subset{\mathbb{Q}}(\zeta_{q_1d})\)</span>, so
+<span class="math inline">\(\mathrm{rd}_E\le q_1d\)</span> and every
+prime <span class="math inline">\(p\equiv1\pmod{q_1d}\)</span> splits
+completely in <span class="math inline">\(E\)</span>.</p>
+<!-- used-in:start --><div class="used-in">Used in: <a href="20261126T040100--spaces-forms-and-twists__workbook.html">Chapter 37</a>; <a href="20261126T052000--which-terms-survive-characters-minors-and-the-gain-at-the-level__workbook.html">Chapter 43</a>; <a href="20261126T030600--theorem-a-short-forms__workbook.html">Chapter 50</a>; <a href="20261126T080100--free-levels-and-short-bases__workbook.html">Chapter 51</a>; <a href="20261126T080200--the-good-part-and-the-ramified-forms__workbook.html">Chapter 52</a>; <a href="20261126T051600--the-level-prime-and-the-ramified-forms__workbook.html">Chapter 67</a> <details><summary>and 4 more</summary><div><a href="20261126T050700--squares-and-the-triangle__workbook.html">Chapter 74</a>; <a href="20261126T060200--turns-and-the-auxiliary-forms__workbook.html">Chapter 75</a>; <a href="20261126T070000--clearing-a-projection-two-classes__workbook.html">Chapter 84</a>; <a href="20261126T060500--auxiliary-primes-even-classes-at-no-cost__workbook.html">Chapter 87</a></div></details></div><!-- used-in:end -->
+</div>
+<div id="pr:rd-lower" class="problem" data-progress-ids="[&quot;20261126T030300--the-data__workbook.tex#pr:rd-lower&quot;]">
+<p><strong>Problem 36.2.4</strong>. For <span
+class="math inline">\(s\ge1\)</span>, <span
+class="math inline">\(\mathrm{rd}_E\ge\mathrm{rd}_{{\mathbb{Q}}(\zeta_{2^s})}=2^{s-1}\)</span>.</p>
+</div>
+<h1 id="sec:data">§36.3. Scales, ranks and signs</h1>
+<p>Which weights and levels are allowed at scale <span
+class="math inline">\(x\)</span>? For a prime <span
+class="math inline">\(\ell\)</span> denote by <span
+class="math inline">\(q_{(\ell)}\)</span> the prime-to-<span
+class="math inline">\(\ell\)</span> part of <span
+class="math inline">\(q_1\)</span>. A set <span
+class="math inline">\(\mathcal P\subseteq\Phi\)</span> is <em>sparse for
+the primes up to <span class="math inline">\(P\)</span></em> if for each
+prime <span class="math inline">\(\ell\le P\)</span> and each <span
+class="math inline">\(\sigma\in\mathcal P\)</span> there is at most one
+integer <span class="math inline">\(0&lt;i&lt;l_0(s)\)</span> for which
+<span
+class="math display">\[\mathrm{cl}_{q_{(\ell)}}(\tau/\sigma)=\pm\ell^i\pmod{q_{(\ell)}}
+   \quad\text{for some }\tau\in\mathcal P .\]</span></p>
+<div id="def:data" class="definition">
+<p><strong>Definition 36.3.1</strong>. An <em>admissible datum</em> for <span
+class="math inline">\((q_0,d)\)</span> consists of the following
+choices.</p>
+<ol>
+<li><p>Integers <span class="math inline">\(x,x_1,b\ge1\)</span> with
+<span class="math inline">\(x\ggg1\)</span>, <span
+class="math inline">\((\log b)^{100}\le x\)</span>, <span
+class="math inline">\(x^{10^6}\le x_1\)</span>, <span
+class="math inline">\(x_1^{10^6}\le b\)</span> and <span
+class="math inline">\((\log x_1)^6\le\log b\)</span>. Write <span
+class="math inline">\(L:=\log b\)</span> and <span
+class="math inline">\(a:=xb\)</span>.</p></li>
+<li><p>Integer powers <span class="math inline">\(m=2^e\)</span> and
+<span class="math inline">\(r=3^{e&#39;}\)</span>, with <span
+class="math inline">\(e,e&#39;\ge1\)</span>, <span
+class="math inline">\(\sqrt x\le m\le2\sqrt x\)</span> and <span
+class="math inline">\(x^5\le r\le3x^5\)</span>. Write <span
+class="math inline">\(s:=22e\)</span> and require <span
+class="math inline">\(s\le32\log x\)</span> and <span
+class="math inline">\(q_1x_1\mid b\)</span>.</p></li>
+<li><p>A set <span
+class="math inline">\(\Phi_b\subseteq\mathrm{cl}_{q_0}^{-1}(-1)\)</span>,
+sparse for the primes up to <span
+class="math inline">\((r+1-m)5r\)</span>, with <span
+class="math inline">\(T(s)\le\#\Phi_b\,L\)</span>.</p></li>
+<li><p>A weight <span
+class="math inline">\(\kappa\colon\Phi\to{\mathbb{Z}}_{\ge0}\)</span>
+given by <span class="math inline">\(\kappa(\tau)=b\)</span> on <span
+class="math inline">\(\Phi_b\)</span> and <span
+class="math inline">\(\kappa(\tau)=a/x_1\)</span> elsewhere.</p></li>
+<li><p>Distinct primes <span
+class="math inline">\(p_0,p_1\equiv1\pmod{q_2^2}\)</span> in <span
+class="math inline">\([b^{10},b^{11}]\)</span> and <span
+class="math inline">\(\alpha\in\mathcal O_K\)</span> with <span
+class="math inline">\(\alpha\bar\alpha=p_0p_1\)</span>. Write <span
+class="math inline">\(M:=p_0p_1\)</span> and <span
+class="math inline">\(\pi_M:=\bar\alpha\in\mathcal
+O_E\)</span>.</p></li>
+<li><p>A prime <span class="math inline">\(N\equiv1\pmod{q_2^2}\)</span>
+with <span class="math inline">\(0\le\log N-L_-\le\sqrt L\)</span>, and
+<span class="math inline">\(\pi_N\in\mathcal O_E\)</span> with <span
+class="math inline">\(\pi_N\bar\pi_N=N\)</span>. For the lower endpoint
+write <span class="math display">\[L_-:=L_-(\kappa,m,M,L):=\frac
+mf\sum_{\tau\in\Phi}\log\kappa(\tau)
+       +(m-1)\log\frac{M\mathrm{rd}_E}{2\pi}-\frac{15}{2}L
+.\]</span></p></li>
+</ol>
+<!-- used-in:start --><div class="used-in">Used in: <a href="#pr:Lminus">Problem 36.5.3</a>, <a href="#pr:eps">Problem 36.6.2</a>; <a href="20261125T005000--galois-fourier-and-averaging__workbook.html">Chapter 3</a>; <a href="20261126T040100--spaces-forms-and-twists__workbook.html">Chapter 37</a>; <a href="20261126T031100--theorem-c-and-the-main-inequality__workbook.html">Chapter 38</a>: <a href="20261126T031100--theorem-c-and-the-main-inequality__workbook.html#pr:Rx">Problem 38.2.1</a> <details><summary>and 38 more</summary><div>Chapter 39: <a href="20261126T020210--bessel-poincare-series-and-their-gram-operators__workbook.html#def:scaled">Definition 39.4.1</a>; <a href="20261126T051900--unfolding-twice-gram-operators-as-sums-over-rational-points__workbook.html">Chapter 40</a>; <a href="20261126T081500--a-bessel-function-at-a-real-place__workbook.html">Chapter 42</a>; <a href="20261126T052000--which-terms-survive-characters-minors-and-the-gain-at-the-level__workbook.html">Chapter 43</a>; <a href="20261126T080300--size-gain-and-count-the-remaining-terms__workbook.html">Chapter 44</a>: <a href="20261126T080300--size-gain-and-count-the-remaining-terms__workbook.html#def:calibre">Definition 44.2.4</a>; <a href="20261201T010500--lattices-of-small-discriminant__workbook.html">Chapter 45</a>; <a href="20261126T080400--the-sieve-over-the-entries__workbook.html">Chapter 47</a>; <a href="20261126T052300--positive-type-and-the-bootstrap-the-second-moment__workbook.html">Chapter 48</a>; <a href="20261126T052100--good-forms-and-the-count-of-the-target__workbook.html">Chapter 49</a>; <a href="20261126T030600--theorem-a-short-forms__workbook.html">Chapter 50</a>; <a href="20261126T080100--free-levels-and-short-bases__workbook.html">Chapter 51</a>; <a href="20261126T080200--the-good-part-and-the-ramified-forms__workbook.html">Chapter 52</a>; <a href="20261126T051300--two-lifts-at-a-time__workbook.html">Chapter 55</a>; Chapter 56: <a href="20261126T051400--lattices-cuts-and-the-ramified-forms__workbook.html#pr:cut-count">Problem 56.3.5</a>; <a href="20261126T030500--divisibility-of-the-composite-lift__workbook.html">Chapter 58</a>: <a href="20261126T030500--divisibility-of-the-composite-lift__workbook.html#pr:final">Problem 58.5.4</a>; <a href="20261126T050200--one-lift-at-a-small-non-split-prime__workbook.html">Chapter 60</a>: <a href="20261126T050200--one-lift-at-a-small-non-split-prime__workbook.html#pr:ramified-correction">Problem 60.3.2</a>; <a href="20261126T051700--exceptional-primes-a-full-mark__workbook.html">Chapter 63</a>: <a href="20261126T051700--exceptional-primes-a-full-mark__workbook.html#pr:no-b-place">Problem 63.1.6</a>; <a href="20261126T060100--a-hecke-operator-is-nearly-onto__workbook.html">Chapter 64</a>; <a href="20261126T051600--the-level-prime-and-the-ramified-forms__workbook.html">Chapter 67</a>; <a href="20261126T050300--the-size-of-the-composite-lift__workbook.html">Chapter 68</a>; <a href="20261126T030700--the-determinant-of-a-chain__workbook.html">Chapter 70</a>; <a href="20261126T050500--equal-multiplicities__workbook.html">Chapter 72</a>; <a href="20261126T050700--squares-and-the-triangle__workbook.html">Chapter 74</a>; <a href="20261126T060200--turns-and-the-auxiliary-forms__workbook.html">Chapter 75</a>; <a href="20261126T030800--the-cost-of-one-lift__workbook.html">Chapter 76</a>; Chapter 77: <a href="20261126T050800--compressions-and-false-lifts__workbook.html#def:hecke-product">Definition 77.3.1</a>; <a href="20261201T010100--products-span__workbook.html">Chapter 79</a>; <a href="20261126T050900--hecke-values-as-norms-of-lifts__workbook.html">Chapter 80</a>; <a href="20261126T051000--the-bound-is-attained-at-many-places__workbook.html">Chapter 81</a>: <a href="20261126T051000--the-bound-is-attained-at-many-places__workbook.html#def:near">Definition 81.4.1</a>; <a href="20261126T051100--test-forms-and-the-height-of-a-hecke-ratio__workbook.html">Chapter 82</a>; <a href="20261126T030900--denominators-of-projections-to-lifts__workbook.html">Chapter 83</a>; <a href="20261126T070000--clearing-a-projection-two-classes__workbook.html">Chapter 84</a>; <a href="20261126T051800--the-local-loss-and-the-sparse-places__workbook.html">Chapter 85</a></div></details></div><!-- used-in:end -->
+</div>
+<p>The chain of <span class="math inline">\(m\)</span> lifts has target
+rank <span class="math inline">\(r\)</span>. Write <span
+class="math inline">\(k:=r+1-m\)</span> for the source rank, <span
+class="math inline">\(t:=5r\)</span> for the step and <span
+class="math inline">\(n_j:=k+j(t+1)\)</span> for <span
+class="math inline">\(j\ge0\)</span>. We call <span
+class="math inline">\(M\)</span> the <em>principal level</em> and <span
+class="math inline">\(N\)</span> the <em>level</em>.</p>
+<div id="pr:chain" class="problem" data-progress-ids="[&quot;20261126T030300--the-data__workbook.tex#pr:chain&quot;]">
+<p><strong>Problem 36.3.1</strong>. <span
+class="math inline">\(L=o(x)\)</span>, <span class="math inline">\(\log
+x_1=o(L)\)</span> and <span
+class="math inline">\(q_1d=o(b)\)</span>.</p>
+<!-- used-in:start --><div class="used-in">Used in: <a href="20261126T080300--size-gain-and-count-the-remaining-terms__workbook.html">Chapter 44</a></div><!-- used-in:end -->
+</div>
+<div id="pr:M" class="problem" data-progress-ids="[&quot;20261126T030300--the-data__workbook.tex#pr:M&quot;]">
+<p><strong>Problem 36.3.2</strong>. <span class="math inline">\(20L\le\log
+M\le22L\)</span>.</p>
+<!-- used-in:start --><div class="used-in">Used in: <a href="20261126T040100--spaces-forms-and-twists__workbook.html">Chapter 37</a>; Chapter 50: <a href="20261126T030600--theorem-a-short-forms__workbook.html#def:normalized">Definition 50.3.1</a>; <a href="20261126T080200--the-good-part-and-the-ramified-forms__workbook.html">Chapter 52</a>; <a href="20261201T010100--products-span__workbook.html">Chapter 79</a>; <a href="20261126T051000--the-bound-is-attained-at-many-places__workbook.html">Chapter 81</a>; <a href="20261126T051800--the-local-loss-and-the-sparse-places__workbook.html">Chapter 85</a></div><!-- used-in:end -->
+</div>
+<div id="pr:m-big" class="problem" data-progress-ids="[&quot;20261126T030300--the-data__workbook.tex#pr:m-big&quot;]">
+<p><strong>Problem 36.3.3</strong>. <span class="math inline">\(m\asymp\sqrt
+x\)</span> and <span class="math inline">\(k\sim r\asymp
+x^5\)</span>.</p>
+<!-- used-in:start --><div class="used-in">Used in: <a href="20261126T040100--spaces-forms-and-twists__workbook.html">Chapter 37</a>; <a href="20261126T052000--which-terms-survive-characters-minors-and-the-gain-at-the-level__workbook.html">Chapter 43</a>; <a href="20261126T080300--size-gain-and-count-the-remaining-terms__workbook.html">Chapter 44</a>; <a href="20261126T080100--free-levels-and-short-bases__workbook.html">Chapter 51</a>; <a href="20261126T080200--the-good-part-and-the-ramified-forms__workbook.html">Chapter 52</a>; <a href="20261126T051700--exceptional-primes-a-full-mark__workbook.html">Chapter 63</a> <details><summary>and 7 more</summary><div><a href="20261126T060100--a-hecke-operator-is-nearly-onto__workbook.html">Chapter 64</a>; <a href="20261126T051600--the-level-prime-and-the-ramified-forms__workbook.html">Chapter 67</a>; <a href="20261126T050700--squares-and-the-triangle__workbook.html">Chapter 74</a>; <a href="20261126T030800--the-cost-of-one-lift__workbook.html">Chapter 76</a>; Chapter 78: <a href="20261126T060300--the-comparison-operator__workbook.html#pr:tower-rank">Problem 78.4.4</a>; <a href="20261126T051000--the-bound-is-attained-at-many-places__workbook.html">Chapter 81</a>; <a href="20261126T051100--test-forms-and-the-height-of-a-hecke-ratio__workbook.html">Chapter 82</a></div></details></div><!-- used-in:end -->
+</div>
+<div id="pr:T" class="problem" data-progress-ids="[&quot;20261126T030300--the-data__workbook.tex#pr:T&quot;]">
+<p><strong>Problem 36.3.4</strong>. <span
+class="math inline">\(2^s=m^{22}\asymp x^{11}\)</span> and <span
+class="math inline">\(T(s)\asymp q_1\asymp f\asymp x^{11}\log
+x\)</span>.</p>
+<!-- used-in:start --><div class="used-in">Used in: <a href="20261126T040100--spaces-forms-and-twists__workbook.html">Chapter 37</a>; <a href="20261126T080300--size-gain-and-count-the-remaining-terms__workbook.html">Chapter 44</a>; <a href="20261126T052100--good-forms-and-the-count-of-the-target__workbook.html">Chapter 49</a>; <a href="20261126T080100--free-levels-and-short-bases__workbook.html">Chapter 51</a>; <a href="20261126T080200--the-good-part-and-the-ramified-forms__workbook.html">Chapter 52</a>; <a href="20261126T051700--exceptional-primes-a-full-mark__workbook.html">Chapter 63</a> <details><summary>and 8 more</summary><div><a href="20261126T060100--a-hecke-operator-is-nearly-onto__workbook.html">Chapter 64</a>; <a href="20261126T050700--squares-and-the-triangle__workbook.html">Chapter 74</a>; <a href="20261126T060200--turns-and-the-auxiliary-forms__workbook.html">Chapter 75</a>; <a href="20261126T050900--hecke-values-as-norms-of-lifts__workbook.html">Chapter 80</a>; <a href="20261126T051000--the-bound-is-attained-at-many-places__workbook.html">Chapter 81</a>; <a href="20261126T030900--denominators-of-projections-to-lifts__workbook.html">Chapter 83</a>; <a href="20261126T070000--clearing-a-projection-two-classes__workbook.html">Chapter 84</a>; <a href="20261126T060500--auxiliary-primes-even-classes-at-no-cost__workbook.html">Chapter 87</a></div></details></div><!-- used-in:end -->
+</div>
+<p>For <span class="math inline">\(0\le j&lt;m\)</span> write <span
+class="math inline">\(Y_j:=X_j\perp S_j\)</span>, where <span
+class="math inline">\(X_j=E^{n_j}\)</span> has Gram matrix <span
+class="math inline">\(I_{n_j}\)</span> and <span
+class="math inline">\(S_j\)</span> has a basis (the <em>string</em>)
+<span class="math inline">\(f_0,\ldots,f_{s_j-1}\)</span>, with <span
+class="math inline">\(s_j:=m-1-j\)</span>. The only nonzero pairings of
+string vectors are <span
+class="math inline">\(h(f_i,f_{s_j-1-i})=1\)</span> for distinct
+partners and <span class="math inline">\(h(f_i,f_i)=-N\)</span> at the
+middle vector when <span class="math inline">\(s_j\)</span> is odd.
+Write <span class="math inline">\(\varrho:=m/2-1\)</span> for the number
+of hyperbolic planes in <span class="math inline">\(S_0\)</span>. The
+endpoint <span class="math inline">\(Y_m\)</span> is the standard
+positive definite space <span
+class="math inline">\(E^{n_m-1}\)</span>.</p>
+<div id="pr:signs" class="problem" data-progress-ids="[&quot;20261126T030300--the-data__workbook.tex#pr:signs&quot;]">
+<p><strong>Problem 36.3.5</strong>. At each infinite place <span
+class="math inline">\(Y_j\)</span> has rank <span
+class="math inline">\(r+jt\)</span> and negative index <span
+class="math inline">\(\lfloor(m-j)/2\rfloor\)</span> for <span
+class="math inline">\(0\le j\le m\)</span>.</p>
+<!-- used-in:start --><div class="used-in">Used in: Chapter 56: <a href="20261126T051400--lattices-cuts-and-the-ramified-forms__workbook.html#pr:cut-count">Problem 56.3.5</a>; Chapter 57: <a href="20261126T051500--the-seesaw-tensor-translated-vacua-gluing-and-the-unit__workbook.html#pr:pair-exponent">Problem 57.5.1</a></div><!-- used-in:end -->
+</div>
+<h1 id="sec:amounts">§36.4. The weights and the two amounts</h1>
+<p>How much of the size of a derivative remains after its finite
+divisibility is taken into account? Write <span
+class="math inline">\(\mathrm{CS}(d):=\gamma-L&#39;(1,\chi_K)/L(1,\chi_K)\)</span>,
+where <span class="math inline">\(\gamma\)</span> is Euler’s constant,
+and <span
+class="math inline">\(\lambda_1(n):=\Lambda(n)(1-\chi_K(n))\)</span>,
+where <span class="math inline">\(\Lambda\)</span> is the von Mangoldt
+function. Write <span class="math inline">\(\Omega:=2\pi
+e^{\mathrm{CS}(d)}/\mathrm{rd}_E\)</span> and <span
+class="math inline">\(u_+:=\max(u,0)\)</span>. For real <span
+class="math inline">\(y\)</span>, <span
+class="math inline">\(\sigma\in\Phi\)</span> and integers <span
+class="math inline">\(j\ge0\)</span>, write <span
+class="math display">\[s_{\mathrm{fin}}(y,\sigma):=\sum_{\substack{n\le
+a\\(n,q_1)=1}}
+      \lambda_1(n)\Bigl(\frac yn-\kappa([-n]\sigma)\Bigr)_+,
+  \qquad s_\infty(j):=\log j!+j\log\frac M\Omega.\]</span> The
+coprimality condition loses no terms of positive weight (Problem <a
+href="20261125T005000--galois-fourier-and-averaging__workbook.html#pr:coef" data-reference-type="ref"
+data-reference="gf-pr:coef">3.1.6</a>). The <em>direction
+amount</em>, the <em>main amount</em> and the <em>unit of error</em> are
+<span
+class="math display">\[h_{\mathrm{dir}}:=\sum_{\tau\in\Phi}\bigl(s_\infty(\kappa(\tau))-s_{\mathrm{fin}}(\kappa(\tau),\tau)\bigr),
+  \qquad h_{\mathrm{main}}:=mkh_{\mathrm{dir}},\qquad U:=faL^3
+.\]</span></p>
+<div id="def:budget" class="definition">
+<p><strong>Definition 36.4.1</strong>. Write <span
+class="math inline">\(B:=U/(mk)\)</span> for the <em>denominator
+budget</em>.</p>
+<!-- used-in:start --><div class="used-in">Used in: <a href="20261126T040200--theorem-c__workbook.html">Chapter 69</a>; <a href="20261126T030800--the-cost-of-one-lift__workbook.html">Chapter 76</a>; <a href="20261126T050900--hecke-values-as-norms-of-lifts__workbook.html">Chapter 80</a>; <a href="20261126T051100--test-forms-and-the-height-of-a-hecke-ratio__workbook.html">Chapter 82</a>; <a href="20261126T030900--denominators-of-projections-to-lifts__workbook.html">Chapter 83</a>; <a href="20261126T051800--the-local-loss-and-the-sparse-places__workbook.html">Chapter 85</a> <details><summary>and 1 more</summary><div><a href="20261126T031000--twists-with-few-congruences__workbook.html">Chapter 89</a></div></details></div><!-- used-in:end -->
+</div>
+<p>With <span
+class="math inline">\(c_1:=c_{d,1}=-1-\mathrm{CS}(d)\)</span> as in
+Section <a href="20261125T001000--zeros-to-ramp-sums__workbook.html#sec:dirichlet" data-reference-type="ref"
+data-reference="zr-sec:dirichlet">1.3</a>, write <span
+class="math display">\[s_{\mathrm{main}}:=a\Bigl(\log
+a-\frac1f\sum_{\tau\in\Phi}\log\kappa(\tau)+c_1\Bigr),
+  \qquad
+\mathrm{rem}:=\sum_{\tau\in\Phi_a}\bigl(s_{\mathrm{fin}}(a,\tau)-s_{\mathrm{main}}\bigr)\]</span>
+for the <em>main prime sum</em> and the <em>total remainder</em>. For
+the prime-sum remainders <span class="math inline">\(R_q\)</span> of <a
+href="20261125T005000--galois-fourier-and-averaging__workbook.html#eq:Rq" data-reference-type="eqref"
+data-reference="gf-eq:Rq">(1)</a>, the centering identity <a
+href="20261125T005000--galois-fourier-and-averaging__workbook.html#eq:rem" data-reference-type="eqref"
+data-reference="gf-eq:rem">(2)</a> gives <span
+class="math display">\[\frac{\mathrm{rem}}{a}=\#\Phi_b\bigl(R_{q_0}(x)-R_{q_0}(x_1)\bigr)+\#\Phi_a
+R_1(x_1).\]</span></p>
+<div id="pr:weights" class="problem" data-progress-ids="[&quot;20261126T030300--the-data__workbook.tex#pr:weights&quot;]">
+<p><strong>Problem 36.4.1</strong>. <span class="math inline">\(x_1\mid
+a\)</span> and <span class="math inline">\(a/x_1\le\kappa(\tau)\le
+b\)</span> for every <span
+class="math inline">\(\tau\in\Phi\)</span>.</p>
+<!-- used-in:start --><div class="used-in">Used in: <a href="20261126T030500--divisibility-of-the-composite-lift__workbook.html">Chapter 58</a>; <a href="20261126T050200--one-lift-at-a-small-non-split-prime__workbook.html">Chapter 60</a>; <a href="20261126T050300--the-size-of-the-composite-lift__workbook.html">Chapter 68</a></div><!-- used-in:end -->
+</div>
+<div id="pr:sfin" class="problem" data-progress-ids="[&quot;20261126T030300--the-data__workbook.tex#pr:sfin&quot;]">
+<p><strong>Problem 36.4.2</strong>. For <span class="math inline">\(0\le
+y\le a\)</span>, <span class="math inline">\(0\le
+s_{\mathrm{fin}}(y,\sigma)\ll y\log x_1\)</span>, with support on <span
+class="math inline">\(n&lt;x_1\)</span>.</p>
+<!-- used-in:start --><div class="used-in">Used in: <a href="20261126T051100--test-forms-and-the-height-of-a-hecke-ratio__workbook.html">Chapter 82</a></div><!-- used-in:end -->
+</div>
+<div id="pr:omega" class="problem" data-progress-ids="[&quot;20261126T030300--the-data__workbook.tex#pr:omega&quot;]">
+<p><strong>Problem 36.4.3</strong>. <span
+class="math inline">\(\log(1/\Omega)\sim11\log x\)</span> and <span
+class="math inline">\(\log(M/\Omega)\asymp L\)</span>.</p>
+<!-- used-in:start --><div class="used-in">Used in: <a href="20261126T050300--the-size-of-the-composite-lift__workbook.html">Chapter 68</a>; <a href="20261126T050900--hecke-values-as-norms-of-lifts__workbook.html">Chapter 80</a>: <a href="20261126T050900--hecke-values-as-norms-of-lifts__workbook.html#pr:jet-mono">Problem 80.4.1</a></div><!-- used-in:end -->
+</div>
+<p>For each integer <span class="math inline">\(n \ge 1\)</span>, write
+<span class="math inline">\(\log(n!) = (n+\tfrac12)\log n - n +
+\tfrac12\log(2\pi) + r_n\)</span>. Robbins gives <span
+class="math inline">\(1/(12n+1) &lt; r_n &lt; 1/(12n)\)</span> <span
+class="citation" data-cites="Rob">[<a href="#ref-Rob">Rob</a>]</span>.</p>
+<div id="pr:jet" class="problem" data-progress-ids="[&quot;20261126T030300--the-data__workbook.tex#pr:jet&quot;]">
+<p><strong>Problem 36.4.4</strong>. <span
+class="math inline">\(s_\infty(y)\asymp yL\)</span> for integers <span
+class="math inline">\(1\le y\le a\)</span>, and for every integer <span
+class="math inline">\(y\ge1\)</span> there is a real <span
+class="math inline">\(\lambda_y\)</span> such that <span
+class="math display">\[s_\infty(y)=y\log\frac{yM}{e\Omega}+\tfrac12\log(2\pi
+y)+\frac{\lambda_y}{12y},
+  \qquad 0&lt;\lambda_y&lt;1 .\]</span></p>
+</div>
+<div id="pr:hdir" class="problem" data-progress-ids="[&quot;20261126T030300--the-data__workbook.tex#pr:hdir&quot;]">
+<p><strong>Problem 36.4.5</strong>. <span
+class="math inline">\(\displaystyle h_{\mathrm{dir}}\asymp
+L\sum_{\tau\in\Phi}\kappa(\tau)\)</span>, with <span
+class="math inline">\(h_{\mathrm{dir}}\ge b\,\#\Phi_a\)</span>.</p>
+</div>
+<div id="pr:main" class="problem" data-progress-ids="[&quot;20261126T030300--the-data__workbook.tex#pr:main&quot;]">
+<p><strong>Problem 36.4.6</strong>. <span
+class="math inline">\(h_{\mathrm{main}}/(UL)\to+\infty\)</span> as <span
+class="math inline">\(x\to\infty\)</span>.</p>
+<!-- used-in:start --><div class="used-in">Used in: <a href="20261126T031100--theorem-c-and-the-main-inequality__workbook.html">Chapter 38</a>; <a href="20261126T040200--theorem-c__workbook.html">Chapter 69</a>; <a href="20261126T030800--the-cost-of-one-lift__workbook.html">Chapter 76</a>; <a href="20261127T100000--overview__workbook.html">Chapter Overview</a></div><!-- used-in:end -->
+</div>
+<div id="pr:smain" class="problem" data-progress-ids="[&quot;20261126T030300--the-data__workbook.tex#pr:smain&quot;]">
+<p><strong>Problem 36.4.7</strong>. <span
+class="math inline">\(\displaystyle s_{\mathrm{main}}/a=\log
+x_1-\frac{\#\Phi_b}{f}\log(x_1/x)+c_1\asymp\log x_1\)</span>.</p>
+</div>
+<h1 id="sec:level">§36.5. The level primes</h1>
+<p>Which splitting primes supply the norm elements for <span
+class="math inline">\(M\)</span> and <span
+class="math inline">\(N\)</span>? Denote by <span
+class="math inline">\(h_K\)</span> the class number of <span
+class="math inline">\(K\)</span>.</p>
+<div id="pr:alpha" class="problem" data-progress-ids="[&quot;20261126T030300--the-data__workbook.tex#pr:alpha&quot;]">
+<p><strong>Problem 36.5.1</strong>. Among <span
+class="math inline">\(h_K+1\)</span> distinct split primes, two have
+product <span class="math inline">\(\alpha\bar\alpha\)</span> with <span
+class="math inline">\(\alpha\in\mathcal O_K\)</span>.</p>
+</div>
+<p>Every prime <span class="math inline">\(p\equiv1\pmod4\)</span> is a
+sum of two integer squares <span class="citation"
+data-cites="IR">[<a href="#ref-IR">IR</a>, Prop. 8.3.1]</span>.</p>
+<div id="pr:piN" class="problem" data-progress-ids="[&quot;20261126T030300--the-data__workbook.tex#pr:piN&quot;]">
+<p><strong>Problem 36.5.2</strong>. Every prime <span
+class="math inline">\(p\equiv1\pmod4\)</span> is <span
+class="math inline">\(\pi\bar\pi\)</span> for some <span
+class="math inline">\(\pi\in{\mathbb{Z}}[i]\subset\mathcal
+O_E\)</span>.</p>
+</div>
+<div id="pr:Lminus" class="problem" data-progress-ids="[&quot;20261126T030300--the-data__workbook.tex#pr:Lminus&quot;]">
+<p><strong>Problem 36.5.3</strong>. Items (1)–(5) of Definition <a
+href="#def:data" data-reference-type="ref"
+data-reference="def:data">36.3.1</a> give <span
+class="math inline">\(0&lt;L_-\asymp mL\)</span>.</p>
+</div>
+<div id="pr:MN" class="problem" data-progress-ids="[&quot;20261126T030300--the-data__workbook.tex#pr:MN&quot;]">
+<p><strong>Problem 36.5.4</strong>. <span class="math inline">\(\log N\asymp
+mL\)</span> and <span class="math inline">\(M&lt;N\)</span>.</p>
+<!-- used-in:start --><div class="used-in">Used in: <a href="20261126T040100--spaces-forms-and-twists__workbook.html">Chapter 37</a>; <a href="20261126T030600--theorem-a-short-forms__workbook.html">Chapter 50</a>: <a href="20261126T030600--theorem-a-short-forms__workbook.html#def:normalized">Definition 50.3.1</a>; <a href="20261126T080200--the-good-part-and-the-ramified-forms__workbook.html">Chapter 52</a>; <a href="20261126T030500--divisibility-of-the-composite-lift__workbook.html">Chapter 58</a>; <a href="20261126T051600--the-level-prime-and-the-ramified-forms__workbook.html">Chapter 67</a> <details><summary>and 1 more</summary><div><a href="20261126T050300--the-size-of-the-composite-lift__workbook.html">Chapter 68</a></div></details></div><!-- used-in:end -->
+</div>
+<h1 id="sec:existence">§36.6. Existence</h1>
+<p>Can all the choices be made at a prescribed first scale? Fix
+parameters <span class="math inline">\((q_0,d)\)</span> and <span
+class="math inline">\(0&lt;\varepsilon&lt;1/100\)</span>, and take an
+integer <span class="math inline">\(x\ggg1\)</span>. Choose the first
+powers <span class="math inline">\(m=2^e\ge\sqrt x\)</span> and <span
+class="math inline">\(r=3^{e&#39;}\ge x^5\)</span>, and write <span
+class="math inline">\(s:=22e\)</span>.</p>
+<div id="pr:least" class="problem" data-progress-ids="[&quot;20261126T030300--the-data__workbook.tex#pr:least&quot;]">
+<p><strong>Problem 36.6.1</strong>. <span class="math inline">\(\sqrt x\le
+m&lt;2\sqrt x\)</span>, <span class="math inline">\(x^5\le
+r&lt;3x^5\)</span> and <span class="math inline">\(s\le32\log
+x\)</span>.</p>
+</div>
+<p>Write <span class="math inline">\(W:=x^{\varepsilon/6}\)</span> and
+choose <span class="math inline">\(x_1:=\lfloor e^W\rfloor\)</span> and
+<span class="math inline">\(b\)</span> the least multiple of <span
+class="math inline">\(q_1x_1\)</span> exceeding <span
+class="math inline">\(e^{W^6}\)</span>. As above, write <span
+class="math inline">\(L:=\log b\)</span>.</p>
+<div id="pr:eps" class="problem" data-progress-ids="[&quot;20261126T030300--the-data__workbook.tex#pr:eps&quot;]">
+<p><strong>Problem 36.6.2</strong>. These choices satisfy the four scale
+inequalities of Definition <a href="#def:data" data-reference-type="ref"
+data-reference="def:data">36.3.1</a>(1).</p>
+</div>
+<p>Write <span class="math inline">\(Q:=q_2^2\)</span> and <span
+class="math inline">\(\vartheta_1(z;Q):=\sum_{p\le z,\ p\equiv1\bmod
+Q}\log p\)</span>, summed over primes. By Siegel–Walfisz <span
+class="citation" data-cites="MV">[<a href="#ref-MV">MV</a>,
+Cor. 11.21]</span>, for fixed <span
+class="math inline">\(A&gt;0\)</span> and some fixed <span
+class="math inline">\(c&gt;0\)</span>, <span
+class="math display">\[\vartheta_1(z;Q)=z/\varphi(Q)+O\bigl(z
+e^{-c\sqrt{\log z}}\bigr)
+  \qquad (z\ge2,\ Q\le(\log z)^A).\]</span> The prime powers in the
+corresponding estimate for <span class="math inline">\(\psi\)</span>
+contribute <span class="math inline">\(O(\sqrt z\log z)\)</span>.</p>
+<div id="pr:window" class="problem" data-progress-ids="[&quot;20261126T030300--the-data__workbook.tex#pr:window&quot;]">
+<p><strong>Problem 36.6.3</strong>. For every <span
+class="math inline">\(u\ge W\)</span> there is a prime <span
+class="math inline">\(p\equiv1\pmod Q\)</span> with <span
+class="math inline">\(u&lt;\log p\le u+\log2\)</span>.</p>
+<!-- used-in:start --><div class="used-in">Used in: <a href="20261126T031100--theorem-c-and-the-main-inequality__workbook.html">Chapter 38</a></div><!-- used-in:end -->
+</div>
+<div id="pr:eps-bounds" class="problem" data-progress-ids="[&quot;20261126T030300--the-data__workbook.tex#pr:eps-bounds&quot;]">
+<p><strong>Problem 36.6.4</strong>. <span
+class="math inline">\(L=x^\varepsilon+o(1)\)</span> and <span
+class="math inline">\(\log x_1=x^{\varepsilon/6}+o(1)\)</span>.</p>
+</div>
+<p>To choose <span class="math inline">\(\Phi_b\)</span>, take a fixed
+integer <span class="math inline">\(D&gt;66/\varepsilon\)</span>. Then
+<span class="math inline">\(W\le2^s=m^{22}\le W^D\)</span>, <span
+class="math inline">\(l_0(s)\ll\log x\)</span> and <span
+class="math inline">\(l_0(s)(kt+1)\ll x^{10}\log x=o(2^s)\)</span>.
+Since <span class="math inline">\(D\)</span> is fixed and <span
+class="math inline">\(l_0(s)\ll\log x\)</span>, we also have <span
+class="math inline">\((2l_0(s))^D\le W\)</span> and <span
+class="math inline">\(3l_0(s)D2^D\le W^3\)</span>. Thus Problem <a
+href="20261125T005500--columns-from-a-sphere__workbook.html#pr:count" data-reference-type="ref"
+data-reference="sp-pr:count">4.3.6</a> and Theorem <a
+href="20261125T005500--columns-from-a-sphere__workbook.html#thm:progressions" data-reference-type="ref"
+data-reference="sp-thm:progressions">4.3.1</a> give a
+set of class <span class="math inline">\(-1\)</span>, sparse up to <span
+class="math inline">\(kt\)</span>, with <span
+class="math inline">\(T(s)\le\#\Phi_b W^6\le\#\Phi_b L\)</span>.</p>
+<p>The interval <span class="math inline">\([10L,11L]\)</span> contains
+<span class="math inline">\(h_K+1\)</span> disjoint intervals of length
+<span class="math inline">\(\log2\)</span> above <span
+class="math inline">\(W\)</span>. Problems <a href="#pr:window"
+data-reference-type="ref" data-reference="pr:window">36.6.3</a>, <a
+href="#pr:rd" data-reference-type="ref" data-reference="pr:rd">36.2.3</a>
+and <a href="#pr:alpha" data-reference-type="ref"
+data-reference="pr:alpha">36.5.1</a> therefore supply <span
+class="math inline">\(p_0,p_1\)</span> and <span
+class="math inline">\(\alpha\)</span>. With these choices <span
+class="math inline">\(L_-/W\to+\infty\)</span> by Problem <a
+href="#pr:Lminus" data-reference-type="ref"
+data-reference="pr:Lminus">36.5.3</a>. A final window starting at <span
+class="math inline">\(L_-\)</span> supplies <span
+class="math inline">\(N\)</span>, since <span
+class="math inline">\(\log2\le\sqrt L\)</span>, and Problem <a
+href="#pr:piN" data-reference-type="ref" data-reference="pr:piN">36.5.2</a>
+gives its norm element since <span class="math inline">\(4\mid
+Q\)</span>.</p>
+<div id="thm:existence" class="theorem">
+<p><strong>Theorem 36.6.1</strong>. <em>For every such <span
+class="math inline">\(x\)</span> there are admissible data with first
+scale <span class="math inline">\(x\)</span>, <span
+class="math inline">\(L\le2x^\varepsilon\)</span>, <span
+class="math inline">\(m\ge\sqrt x\)</span> and <span
+class="math inline">\(\log x_1\ge x^{\varepsilon/12}\)</span>.</em></p>
+<!-- used-in:start --><div class="used-in">Used in: <a href="20261126T031100--theorem-c-and-the-main-inequality__workbook.html">Chapter 38</a>; <a href="20261127T100000--overview__workbook.html">Chapter Overview</a></div><!-- used-in:end -->
+</div>
+<div class="leanremark">
+<p><em>In the Lean formalization 1</em>. In <span class="citation"
+data-cites="GL">[<a href="#ref-GL">GL</a>]</span> (namespace
+<code>New</code>), <code>Parameters</code> and <code>Data</code> specify
+the admissible data. The bounds are explicit in
+<code>Data.constantBound_le</code>, <code>Data.scale_inequalities</code>
+and <code>Data.log_N_mem_Icc</code>. The two amounts and the remainder
+are <code>Data.directionAmount</code>, <code>Data.mainAmount</code> and
+<code>Data.totalRemainder</code>. The existence theorem is
+<code>eventually_exists_data_scales</code> in
+<code>New/Reduction/OneSidedBound.lean</code>.</p>
+</div>
+<h1 class="unnumbered" id="hints">Hints</h1>
+<h2 class="unnumbered" id="secparameters">§<a href="#sec:parameters"
+data-reference-type="ref" data-reference="sec:parameters">36.1</a></h2>
+<dl>
+<dt><a href="#pr:class" data-reference-type="ref"
+data-reference="pr:class">36.1.1</a></dt>
+<dd>
+<p>Consider the parity of <span
+class="math inline">\(2(d+1)/q_0\)</span>.</p>
+</dd>
+<dt><a href="#pr:split" data-reference-type="ref"
+data-reference="pr:split">36.1.2</a></dt>
+<dd>
+<p>For odd <span class="math inline">\(p\mid q_0\)</span> apply
+quadratic reciprocity to <span class="math inline">\(-d\bmod p\)</span>.
+At <span class="math inline">\(2\)</span> use <span
+class="math inline">\(d\bmod8\)</span>. For (iii), use Euler’s criterion
+at <span class="math inline">\(13,17,19\)</span>.</p>
+</dd>
+</dl>
+<h2 class="unnumbered" id="secfield">§<a href="#sec:field"
+data-reference-type="ref" data-reference="sec:field">36.2</a></h2>
+<dl>
+<dt><a href="#pr:l0" data-reference-type="ref"
+data-reference="pr:l0">36.2.1</a></dt>
+<dd>
+<p>Compare <span class="math inline">\(s\ge1\)</span> with the adjacent
+powers of <span class="math inline">\(3\)</span>.</p>
+</dd>
+<dt><a href="#pr:degree" data-reference-type="ref"
+data-reference="pr:degree">36.2.2</a></dt>
+<dd>
+<p>The primes supporting <span class="math inline">\(T(s)\)</span>
+divide <span class="math inline">\(q_0\)</span>. Count the kernel of
+reduction modulo <span class="math inline">\(q_0\)</span>.</p>
+</dd>
+<dt><a href="#pr:rd" data-reference-type="ref"
+data-reference="pr:rd">36.2.3</a></dt>
+<dd>
+<p>Compare prime exponents in <span class="math inline">\(q_1d\)</span>
+and <span class="math inline">\(q_2\)</span>, and use the discriminant
+in a tower.</p>
+</dd>
+<dt><a href="#pr:rd-lower" data-reference-type="ref"
+data-reference="pr:rd-lower">36.2.4</a></dt>
+<dd>
+<p>Use the subfield generated by a primitive <span
+class="math inline">\(2^s\)</span>-th root.</p>
+</dd>
+</dl>
+<h2 class="unnumbered" id="secdata">§<a href="#sec:data"
+data-reference-type="ref" data-reference="sec:data">36.3</a></h2>
+<dl>
+<dt><a href="#pr:chain" data-reference-type="ref"
+data-reference="pr:chain">36.3.1</a></dt>
+<dd>
+<p>Use <span class="math inline">\(L^{100}\le x\)</span>, <span
+class="math inline">\((\log x_1)^6\le L\)</span> and <span
+class="math inline">\(q_1x_1\mid b\)</span>.</p>
+</dd>
+<dt><a href="#pr:m-big" data-reference-type="ref"
+data-reference="pr:m-big">36.3.3</a></dt>
+<dd>
+<p>Compare <span class="math inline">\(m/r\)</span> with <span
+class="math inline">\(\sqrt x/x^5\)</span>.</p>
+</dd>
+<dt><a href="#pr:T" data-reference-type="ref"
+data-reference="pr:T">36.3.4</a></dt>
+<dd>
+<p>Write <span class="math inline">\(s=22\log_2m\)</span> and use
+Problems <a href="#pr:l0" data-reference-type="ref"
+data-reference="pr:l0">36.2.1</a> and <a href="#pr:degree"
+data-reference-type="ref" data-reference="pr:degree">36.2.2</a>.</p>
+</dd>
+</dl>
+<h2 class="unnumbered" id="secamounts">§<a href="#sec:amounts"
+data-reference-type="ref" data-reference="sec:amounts">36.4</a></h2>
+<dl>
+<dt><a href="#pr:sfin" data-reference-type="ref"
+data-reference="pr:sfin">36.4.2</a></dt>
+<dd>
+<p>Use the least weight and apply partial summation to <span
+class="math inline">\(\sum_{n\le z}\Lambda(n)\)</span>.</p>
+</dd>
+<dt><a href="#pr:omega" data-reference-type="ref"
+data-reference="pr:omega">36.4.3</a></dt>
+<dd>
+<p>Take logarithms in Problems <a href="#pr:rd"
+data-reference-type="ref" data-reference="pr:rd">36.2.3</a> and <a
+href="#pr:rd-lower" data-reference-type="ref"
+data-reference="pr:rd-lower">36.2.4</a>. For <span
+class="math inline">\(M/\Omega\)</span>, use Problems <a
+href="#pr:chain" data-reference-type="ref"
+data-reference="pr:chain">36.3.1</a> and <a href="#pr:M"
+data-reference-type="ref" data-reference="pr:M">36.3.2</a>.</p>
+</dd>
+<dt><a href="#pr:jet" data-reference-type="ref"
+data-reference="pr:jet">36.4.4</a></dt>
+<dd>
+<p>Use Problem <a href="#pr:omega" data-reference-type="ref"
+data-reference="pr:omega">36.4.3</a> and Robbins’s bound for <span
+class="math inline">\(r_y\)</span>.</p>
+</dd>
+<dt><a href="#pr:hdir" data-reference-type="ref"
+data-reference="pr:hdir">36.4.5</a></dt>
+<dd>
+<p>Compare the finite cost per derivative with <span
+class="math inline">\(\log M-L\)</span>. For the lower bound sum over
+<span class="math inline">\(\Phi_b\)</span>.</p>
+</dd>
+<dt><a href="#pr:main" data-reference-type="ref"
+data-reference="pr:main">36.4.6</a></dt>
+<dd>
+<p>Use <span class="math inline">\(\#\Phi_a=f/\varphi(q_0)\)</span> and
+compare <span class="math inline">\(mk\)</span> with <span
+class="math inline">\(xL^4\)</span>.</p>
+</dd>
+<dt><a href="#pr:smain" data-reference-type="ref"
+data-reference="pr:smain">36.4.7</a></dt>
+<dd>
+<p>Average <span class="math inline">\(\log(a/\kappa)\)</span> over the
+two weights. How large can <span
+class="math inline">\(\#\Phi_b/f\)</span> be?</p>
+</dd>
+</dl>
+<h2 class="unnumbered" id="seclevel">§<a href="#sec:level"
+data-reference-type="ref" data-reference="sec:level">36.5</a></h2>
+<dl>
+<dt><a href="#pr:alpha" data-reference-type="ref"
+data-reference="pr:alpha">36.5.1</a></dt>
+<dd>
+<p>Choose one prime ideal above each split prime and compare their ideal
+classes.</p>
+</dd>
+<dt><a href="#pr:piN" data-reference-type="ref"
+data-reference="pr:piN">36.5.2</a></dt>
+<dd>
+<p>Use <span class="math inline">\(4\mid q_1\)</span>.</p>
+</dd>
+<dt><a href="#pr:Lminus" data-reference-type="ref"
+data-reference="pr:Lminus">36.5.3</a></dt>
+<dd>
+<p>Compare <span
+class="math inline">\(\log(M\mathrm{rd}_E/2\pi)\)</span> with <span
+class="math inline">\(L\)</span> before subtracting <span
+class="math inline">\(15L/2\)</span>.</p>
+</dd>
+<dt><a href="#pr:MN" data-reference-type="ref"
+data-reference="pr:MN">36.5.4</a></dt>
+<dd>
+<p>Use the width of the window in Definition <a href="#def:data"
+data-reference-type="ref" data-reference="def:data">36.3.1</a>(6) and
+Problem <a href="#pr:Lminus" data-reference-type="ref"
+data-reference="pr:Lminus">36.5.3</a>. For <span
+class="math inline">\(M&lt;N\)</span>, compare with Problem <a
+href="#pr:M" data-reference-type="ref" data-reference="pr:M">36.3.2</a>.</p>
+</dd>
+</dl>
+<h2 class="unnumbered" id="secexistence">§<a href="#sec:existence"
+data-reference-type="ref" data-reference="sec:existence">36.6</a></h2>
+<dl>
+<dt><a href="#pr:least" data-reference-type="ref"
+data-reference="pr:least">36.6.1</a></dt>
+<dd>
+<p>Compare with the preceding powers of <span
+class="math inline">\(2\)</span> and <span
+class="math inline">\(3\)</span>.</p>
+</dd>
+<dt><a href="#pr:eps" data-reference-type="ref"
+data-reference="pr:eps">36.6.2</a></dt>
+<dd>
+<p>Use <span class="math inline">\(0&lt;b-e^{W^6}\le q_1x_1\)</span> and
+<span class="math inline">\(\log q_1=O(\log x)\)</span>. Keep the
+direction of rounding in <span class="math inline">\((\log x_1)^6\le
+L\)</span>.</p>
+</dd>
+<dt><a href="#pr:window" data-reference-type="ref"
+data-reference="pr:window">36.6.3</a></dt>
+<dd>
+<p>Since <span class="math inline">\(s\ll\log x\)</span>, <span
+class="math inline">\(Q\le W^A\)</span> for some fixed <span
+class="math inline">\(A\)</span>. Compare <span
+class="math inline">\(\vartheta_1(2e^u;Q)\)</span> and <span
+class="math inline">\(\vartheta_1(e^u;Q)\)</span>.</p>
+</dd>
+<dt><a href="#pr:eps-bounds" data-reference-type="ref"
+data-reference="pr:eps-bounds">36.6.4</a></dt>
+<dd>
+<p>Divide the rounding errors in <span class="math inline">\(b\)</span>
+and <span class="math inline">\(x_1\)</span> by <span
+class="math inline">\(e^{W^6}\)</span> and <span
+class="math inline">\(e^W\)</span>, respectively.</p>
+</dd>
+</dl>
+<h1 class="unnumbered" id="references">References</h1>
+<div class="thebibliography">
+<p id="ref-GL"><span class="bib-label">[GL]</span> L. Sernau, <em>GRH for Dirichlet <span class="math inline">\(L\)</span>-functions, in Lean 4</em>, a shorter rewriting of the Lean proof, text by Claude, <a href="https://github.com/lsernau/grh-lean" class="uri">https://github.com/lsernau/grh-lean</a>, commit <code>72fead1</code>, readable edition <code>grh/</code>.</p>
+<p id="ref-IR"><span class="bib-label">[IR]</span> K. Ireland and M. Rosen, <em>A Classical Introduction to Modern Number Theory</em>, 2nd ed., Grad. Texts in Math. 84, Springer, 1990.</p>
+<p id="ref-MV"><span class="bib-label">[MV]</span> H. L. Montgomery and R. C. Vaughan, <em>Multiplicative Number Theory I. Classical Theory</em>, Cambridge Stud. Adv. Math. <strong>97</strong>, Cambridge University Press, 2007.</p>
+<p id="ref-Ne"><span class="bib-label">[Ne]</span> J. Neukirch, <em>Algebraic Number Theory</em>, Grundlehren Math. Wiss. 322, Springer, 1999.</p>
+<p id="ref-RS"><span class="bib-label">[RS]</span> J. B. Rosser and L. Schoenfeld, <em>Approximate formulas for some functions of prime numbers</em>, Illinois J. Math. <strong>6</strong> (1962), 64–94.</p>
+<p id="ref-Rob"><span class="bib-label">[Rob]</span> H. Robbins, <em>A remark on Stirling’s formula</em>, Amer. Math. Monthly <strong>62</strong> (1955), 26–29.</p>
+<p id="ref-Wa"><span class="bib-label">[Wa]</span> L. C. Washington, <em>Introduction to Cyclotomic Fields</em>, 2nd ed., Grad. Texts in Math. 83, Springer, 1997.</p>
+</div>
+<script>
+document.querySelectorAll(".toggle-proof").forEach(function(toggle) {
+  toggle.addEventListener("click", function(e) {
+    e.preventDefault();
+    const content = this.nextElementSibling;
+    const em = this.querySelector('em');
+    if (window.getComputedStyle(content).display === "none") {
+      content.style.display = "inline";
+      em.textContent = em.dataset.defaultText;
+    } else {
+      content.style.display = "none";
+      em.textContent = em.dataset.foldedText;
+    }
+  });
+});
+</script>
+<script>
+document.querySelector("#toggle-all-proofs")?.addEventListener("click", function(e) {
+  e.preventDefault();
+  const proofs = document.querySelectorAll(".proof-content");
+  proofs.forEach(function(proof) {
+    const proofToggle = proof.previousElementSibling;
+    if (window.getComputedStyle(proof).display === "none") {
+      proof.style.display = "inline";
+      proofToggle.innerHTML = `<em>${proofToggle.dataset.defaultText}</em>`;
+    } else {
+      proof.style.display = "none";
+      proofToggle.innerHTML = `<em>${proofToggle.dataset.foldedText}</em>`;
+    }
+  });
+});
+</script>
+
+<script src="comments.js"
+        data-repo="ultronozm/grh-workbook"
+        data-repo-id="R_kgDOV7yRcw"
+        data-category="Announcements"
+        data-category-id="DIC_kwDOV7yRc84DL9oo"
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="bottom"
+        data-theme="preferred_color_scheme"
+        data-lang="en"
+        crossorigin="anonymous"
+        async></script>
+</body>
+</html>

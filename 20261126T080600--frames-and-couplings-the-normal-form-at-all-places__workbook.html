@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net 'sha256-+bcP9MhXWBQLHhjAtMWqjy5H94r29d5PS8GUELtoT1Y=' 'sha256-6xb2FYJAqM8ZGL3jmuam5oOOY/5A4Ll+MaeTdAcL2FA=' 'sha256-wcfDXAzDdyEE+D4KzvwIO/x3Q1/+5be1mcITypHlftQ='; connect-src 'self' https://api.anthropic.com https://api.openai.com https://grh-progress-sync.ultrono.workers.dev; style-src 'self' 'unsafe-inline'; font-src 'self' https://cdn.jsdelivr.net; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src https://giscus.app">
+<meta name="color-scheme" content="light dark">
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.12" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="dcterms.date" content="2026-11-26" />
+  <title>Frames and couplings: the normal form at all places</title>
+  <link rel="stylesheet" href="tex.css">
+  <style>
+      .my-links-container {
+        position: absolute;
+        top: 0;
+        right: 0;
+        padding-right: 20px;
+        padding-top: 10px;
+      }
+      .my-link {
+        margin-left: 10px;
+      }
+      .my-links-container-2 { /* new CSS class for the second row */
+        position: absolute;
+        top: 40px; /* adjust this value based on the height of your links */
+        right: 0;
+        padding-right: 20px;
+      }
+      .my-link-2 {
+        margin-left: 10px;
+      }
+
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <script>window.MathJax = {tex: {macros: {"Z":"\\mathbb Z","Q":"\\mathbb Q","C":"\\mathbb C","Oc":"\\mathcal O","Op":"\\mathcal O_{\\C_p}","val":"\\operatorname{val}","ii":"\\mathrm i","tth":"\\mathrm{th}","cjet":"c_{\\mathrm{jet}}","cper":"c_{\\mathrm{per}}","Thm":"\\mathrm{Th}"}}};</script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml-full.js" integrity="sha384-NR8saakDju74wZ6sprPPhEoWbaP3iVtXVJH12mRSiaIgxMdi33mOQj8bnF2WxzY3" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="progress.css">
+<script src="progress.js" defer></script>
+<meta name="workbook-chapter" content="62">
+<link rel="stylesheet" href="reference-preview.css">
+<script src="reference-preview.js" defer></script>
+<link rel="stylesheet" href="site-theme.css">
+<link rel="alternate" type="text/plain" href="20261126T080600--frames-and-couplings-the-normal-form-at-all-places__workbook.txt">
+</head>
+<body>
+    <div class="my-links-container">
+2026-12-01 16:26:03
+      <a href="20261126T080600--frames-and-couplings-the-normal-form-at-all-places__workbook.tex" class="my-link">tex</a>
+      <a href="20261126T080600--frames-and-couplings-the-normal-form-at-all-places__workbook.pdf" class="my-link">pdf</a>
+      <a href="https://github.com/ultronozm/grh-workbook/commits/main/20261126T080600--frames-and-couplings-the-normal-form-at-all-places__workbook.tex" class="my-link">history</a>
+
+      <a href="." class="my-link">home</a>
+    </div>
+<header id="title-block-header">
+<h1 class="title">Frames and couplings: the normal form at all
+places</h1>
+<p class="date">November 26, 2026</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#sec:model" id="toc-sec:model">§62.1. A frame for two places</a></li>
+<li><a href="#sec:check" id="toc-sec:check">§62.2. The two-place theta product</a></li>
+<li><a href="#sec:couplings" id="toc-sec:couplings">§62.3. From powers to couplings</a></li>
+<li><a href="#sec:standard" id="toc-sec:standard">§62.4. The jet series of a standard datum</a></li>
+<li><a href="#hints" id="toc-hints">Hints</a></li>
+</ul>
+</nav>
+<p><span id="chap" data-label="chap"></span></p>
+<h4 id="prerequisites.">Prerequisites.</h4>
+<p>Use <span class="math inline">\(K=\mathbb Q(\sqrt{-d})\)</span>,
+<span class="math inline">\(E=K(\zeta_{q_1})\)</span> and the embeddings
+<span class="math inline">\(\Phi\)</span> over <span
+class="math inline">\(K\)</span> from Section <a href="20261126T030300--the-data__workbook.html#sec:field"
+data-reference-type="ref"
+data-reference="da-sec:field">36.2</a>, labeled by <span
+class="math inline">\((\mathbb Z/q_1)^\times\)</span> through their
+action on <span class="math inline">\(\zeta_{q_1}\)</span>. We read
+coefficients through <span class="math inline">\(\eta\colon\mathbb
+C\to\mathbb C_p\)</span>, with <span
+class="math inline">\(\operatorname{val}(p)=1\)</span> and <span
+class="math inline">\(\mathcal O_\eta=\{c\in\mathbb
+C:\operatorname{val}(\eta(c))\ge0\}\)</span> (Chapter <a href="20261126T040100--spaces-forms-and-twists__workbook.html#chap"
+data-reference-type="ref" data-reference="ob-chap">37</a>). A
+series is integral if its coefficients lie in <span
+class="math inline">\(\mathcal O_{\mathbb C_p}\)</span>, the ring of
+integers of <span class="math inline">\(\mathbb C_p\)</span>.</p>
+<h1 id="sec:model">§62.1. A frame for two places</h1>
+<div id="def:resolution" class="definition">
+<p><strong>Definition 62.1.1</strong>. A <em>resolution of the identity</em>
+on <span class="math inline">\(E^n\)</span> is a finite family of
+vectors <span class="math inline">\(w_i\in E^n\)</span> and
+multiplicities <span class="math inline">\(c_i\in\mathbb
+Z_{\ge0}\)</span> with <span class="math display">\[\sum_i
+c_i\,\tau(w_{i,a})\,\overline{\sigma(w_{i,b})}=[\tau=\sigma][a=b]
+  \qquad (\tau,\sigma\in\Phi,\ 1\le a,b\le n).\]</span> Its associated
+linear forms are <span
+class="math inline">\(\mu_i(z):=\sum_{\tau,a}\eta(\overline{\tau(w_{i,a})})z_{\tau,a}\)</span>.
+We call the family of forms with those multiplicities a <em>frame</em>.
+A resolution is integral above <span class="math inline">\(p\)</span> if
+the coordinates of every <span class="math inline">\(w_i\)</span> are
+integral at all places above <span class="math inline">\(p\)</span>.</p>
+</div>
+<p>For the model take <span class="math inline">\(E_0=\mathbb
+Q(\sqrt{-7},\mathrm i)\)</span>, with its two embeddings over <span
+class="math inline">\(\mathbb Q(\sqrt{-7})\)</span> sending <span
+class="math inline">\(\mathrm i\)</span> to <span
+class="math inline">\(\mathrm i\)</span> and <span
+class="math inline">\(-\mathrm i\)</span>, in that order. Label them
+<span class="math inline">\(1,-1\bmod 4\)</span>, so for odd <span
+class="math inline">\(a\)</span> the map <span
+class="math inline">\([a]\)</span> multiplies the labels by <span
+class="math inline">\(a\)</span> modulo <span
+class="math inline">\(4\)</span>. Take <span
+class="math inline">\(n=1\)</span>, <span
+class="math inline">\(w_1=1/2\)</span>, <span
+class="math inline">\(w_2=\mathrm i/2\)</span>, <span
+class="math inline">\(c_1=c_2=2\)</span> and variables <span
+class="math inline">\(z_1,z_2\)</span>. Write <span
+class="math inline">\(\mathrm i\)</span> also for its image through
+<span class="math inline">\(\eta\)</span>.</p>
+<div id="pr:frame" class="problem" data-progress-ids="[&quot;20261126T080600--frames-and-couplings-the-normal-form-at-all-places__workbook.tex#pr:frame&quot;]">
+<p><strong>Problem 62.1.1</strong>. The matrix <span
+class="math inline">\(A=\frac12\left(\begin{smallmatrix}1&amp;\mathrm
+i\\1&amp;-\mathrm i\end{smallmatrix}\right)\)</span> satisfies <span
+class="math inline">\(2AA^*=I_2\)</span>. The two vectors with
+multiplicities <span class="math inline">\(2,2\)</span> give a
+resolution integral above every odd prime, with forms <span
+class="math inline">\(\mu_1=(z_1+z_2)/2\)</span> and <span
+class="math inline">\(\mu_2=\mathrm i(z_2-z_1)/2\)</span>.</p>
+</div>
+<div id="pr:five" class="problem" data-progress-ids="[&quot;20261126T080600--frames-and-couplings-the-normal-form-at-all-places__workbook.tex#pr:five&quot;]">
+<p><strong>Problem 62.1.2</strong>. At <span
+class="math inline">\(5\)</span>, inert in <span
+class="math inline">\(\mathbb Q(\sqrt{-7})\)</span>, the map <span
+class="math inline">\([-5]\)</span> exchanges the two places and the
+weighted sum <span class="math inline">\(2(\mu_1^6+\mu_2^6)\)</span>
+reduces to <span class="math inline">\(z_1^5z_2+z_2^5z_1\)</span> modulo
+<span class="math inline">\(5\)</span>.</p>
+</div>
+<div id="pr:three-seven" class="problem" data-progress-ids="[&quot;20261126T080600--frames-and-couplings-the-normal-form-at-all-places__workbook.tex#pr:three-seven&quot;]">
+<p><strong>Problem 62.1.3</strong>. At <span
+class="math inline">\(7\)</span>, ramified in <span
+class="math inline">\(\mathbb Q(\sqrt{-7})\)</span>, the map <span
+class="math inline">\([-1]\)</span> exchanges the two places and the
+degree-two sum is <span
+class="math inline">\(2(\mu_1^2+\mu_2^2)=2z_1z_2\)</span>.</p>
+</div>
+<h1 id="sec:check">§62.2. The two-place theta product</h1>
+<p>Take the curve <span class="math inline">\(y_{\mathrm
+W}^2+xy_{\mathrm W}=x^3-x^2-2x-1\)</span>, with CM by the integers of
+<span class="math inline">\(\mathbb Q(\sqrt{-7})\)</span> <span
+class="citation" data-cites="ATAEC">[<a href="#ref-ATAEC">ATAEC</a>, App. A,
+§3]</span>, and its point <span class="math inline">\(t=(2,-1)\)</span>
+of order two. In the coordinate <span class="math inline">\(u\)</span>
+for the differential <span class="math inline">\(dx/(2y_{\mathrm
+W}+x)\)</span>, write <span
+class="math inline">\(\wp_0(u):=\wp(u+t)-\wp(t)\)</span>. The
+Weierstrass uniformization gives <span
+class="math inline">\(\wp(t)=7/4\)</span> and <span
+class="math inline">\(g_2=35/4\)</span>, so <span
+class="math inline">\(\wp_0&#39;&#39;=6\wp_0^2+21\wp_0+14\)</span>, with
+<span class="math inline">\(\wp_0(0)=\wp_0&#39;(0)=0\)</span>. Let <span
+class="math inline">\(g_0\)</span> be the series with <span
+class="math inline">\(g_0(0)=g_0&#39;(0)=0\)</span> and <span
+class="math inline">\(g_0&#39;&#39;=2+\wp_0\)</span>. Set <span
+class="math inline">\(\mathrm{th}_0:=\exp(-g_0)\)</span> and <span
+class="math inline">\(\mathrm{Th}(z_1,z_2):=\mathrm{th}_0(\mu_1(z))^2\mathrm{th}_0(\mu_2(z))^2\)</span>.</p>
+<div id="pr:jets" class="problem" data-progress-ids="[&quot;20261126T080600--frames-and-couplings-the-normal-form-at-all-places__workbook.tex#pr:jets&quot;]">
+<p><strong>Problem 62.2.1</strong>. Through degree four the product <span
+class="math inline">\(\mathrm{Th}\)</span> is <span
+class="math display">\[1-2z_1z_2+\tfrac98
+z_1^2z_2^2-\tfrac7{48}(z_1^4+z_2^4).\]</span> The two coefficients <span
+class="math inline">\([z_1^5z_2]\mathrm{Th}=[z_1z_2^5]\mathrm{Th}=133/960\)</span>
+are the only degree-six coefficients of negative valuation at <span
+class="math inline">\(5\)</span>, and <span
+class="math inline">\(\partial_1^6\mathrm{Th}(0)=0\)</span>.
+Equivalently, <span
+class="math inline">\(5[\mathrm{Th}]_6\equiv4(z_1^5z_2+z_2^5z_1)\pmod5\)</span>,
+where <span class="math inline">\([\mathrm{Th}]_6\)</span> is its
+degree-six part.</p>
+</div>
+<h1 id="sec:couplings">§62.3. From powers to couplings</h1>
+<p>Let <span class="math inline">\(p\)</span> be non-split in <span
+class="math inline">\(K\)</span>. All primes dividing <span
+class="math inline">\(q_1\)</span> split in <span
+class="math inline">\(K\)</span> by Problem <a href="20261126T030300--the-data__workbook.html#pr:split"
+data-reference-type="ref"
+data-reference="da-pr:split">36.1.2</a>(i), so <span
+class="math inline">\(p\nmid q_1\)</span>. The set <span
+class="math inline">\(I_p^\circ\)</span> consists of the positive odd
+integers for <span class="math inline">\(p\)</span> inert and all
+nonnegative integers for <span class="math inline">\(p=d\)</span>
+(Section <a href="20261125T013700--pairings-on-a-formal-group-of-height-two__workbook.html#sec:count" data-reference-type="ref"
+data-reference="pf-sec:count">17.5</a>). For <span
+class="math inline">\(e\in I_p^\circ\)</span> let <span
+class="math inline">\(\tau_e:=[-p^e]\tau\)</span> and <span
+class="math inline">\(\Gamma_e:=\sum_{\tau,a}z_{\tau,a}^{p^e}z_{\tau_e,a}\)</span>.
+Use coefficientwise congruences modulo <span
+class="math inline">\(\pi_p\)</span>, where <span
+class="math inline">\(\pi_p=p\)</span> at inert primes and <span
+class="math inline">\(\pi_p=\pi_d=\eta(\sqrt{-d})\)</span> at <span
+class="math inline">\(p=d\)</span>. Since <span
+class="math inline">\(K\)</span> and <span class="math inline">\(\mathbb
+Q(\zeta_{q_1})\)</span> have coprime discriminants, <span
+class="math inline">\(\mathcal O_E=\mathcal O_K[\zeta_{q_1}]\)</span>
+<span class="citation" data-cites="Ne">[<a href="#ref-Ne">Ne</a>,
+Prop. I.2.11]</span>.</p>
+<div id="pr:frobenius" class="problem" data-progress-ids="[&quot;20261126T080600--frames-and-couplings-the-normal-form-at-all-places__workbook.tex#pr:frobenius&quot;]">
+<p><strong>Problem 62.3.1</strong>. For <span class="math inline">\(b\in
+E\)</span> integral above <span class="math inline">\(p\)</span>, <span
+class="math inline">\(\tau\in\Phi\)</span> and <span
+class="math inline">\(e\in I_p^\circ\)</span>, one has <span
+class="math inline">\(\eta(\overline{\tau(b)})^{p^e}\equiv\eta(\tau_e(b))\pmod{\pi_p}\)</span>.</p>
+</div>
+<div id="pr:coupling-congruence" class="problem" data-progress-ids="[&quot;20261126T080600--frames-and-couplings-the-normal-form-at-all-places__workbook.tex#pr:coupling-congruence&quot;]">
+<p><strong>Problem 62.3.2</strong>. For a resolution integral above <span
+class="math inline">\(p\)</span> and <span class="math inline">\(e\in
+I_p^\circ\)</span>, <span class="math display">\[\sum_i
+c_i\,\eta(\tau_e(w_{i,a}))\mu_i(z)=z_{\tau_e,a},
+  \qquad
+  \sum_i c_i(\mu_i^{p^e+1})^{p^j}\equiv\Gamma_e^{p^j}\pmod{\pi_p}
+  \quad(j\ge0).\]</span> At <span class="math inline">\(p=d\)</span>,
+the case <span class="math inline">\(e=0\)</span> gives the degree-two
+coupling <span
+class="math inline">\(\Gamma_0=\sum_{\tau,a}z_{\tau,a}z_{[-1]\tau,a}\)</span>.</p>
+</div>
+<p>Use <span class="math inline">\(\mathrm{th},g,y\)</span> for the
+curve of lattice <span class="math inline">\(\Omega_0\mathcal
+O_K\)</span> in Definition <a href="20261126T050200--one-lift-at-a-small-non-split-prime__workbook.html#def:jet-series"
+data-reference-type="ref"
+data-reference="d2-def:jet-series">60.4.3</a>, read through
+<span class="math inline">\(\eta\)</span>. Here <span
+class="math inline">\(y=\tfrac12(\wp&#39;(z+t)-a_1(\wp(z+t)-\wp(t)))\)</span>
+is the local parameter at the half-period <span
+class="math inline">\(t\)</span>, with <span
+class="math inline">\(a_1^2=12\wp(t)\)</span> (Section <a
+href="20261126T070800--the-normal-form-of-theta-derivatives-at-a-non-split-prime__workbook.html#sec:curve" data-reference-type="ref"
+data-reference="nf-sec:curve">61.1</a>). Write <span
+class="math inline">\(\mathcal O_{\mathbb C_p}[[y(\mu_i(z)):i]]\)</span>
+for the substitutions of <span
+class="math inline">\(y(\mu_i(z))\)</span> into integral series. The
+one-curve input of Section <a href="20261126T070800--the-normal-form-of-theta-derivatives-at-a-non-split-prime__workbook.html#sec:curve"
+data-reference-type="ref"
+data-reference="nf-sec:curve">61.1</a> gives integral series
+<span class="math inline">\(\widetilde W,\mathcal E\)</span> with <span
+class="math inline">\(\mathcal E(0)=0\)</span>, an integral array <span
+class="math inline">\(\lambda\)</span>, and a scale <span
+class="math inline">\(\varpi\)</span> of valuation <span
+class="math inline">\(1/(p-1)-\gamma_p\)</span>, where <span
+class="math inline">\(\gamma_p=p/(p^2-1)\)</span> at inert <span
+class="math inline">\(p\)</span> and <span
+class="math inline">\(1/(2d-2)\)</span> at <span
+class="math inline">\(p=d\)</span> (Problem <a href="20261126T050100--the-count-congruences-directions-and-factorials__workbook.html#pr:gamma-sum"
+data-reference-type="ref"
+data-reference="d1-pr:gamma-sum">59.1.1</a>), with <span
+class="math display">\[\mathrm{th}(\varpi z)=\widetilde
+W(z)\exp(c_\varpi\mathcal E(z)),\qquad
+  \mathcal E(z)\equiv\sum_{e\in
+I_p^\circ}\sum_{j\ge0}\lambda_{ej}(z^{p^e}z)^{p^j}\pmod{\pi_p}.\]</span>
+For <span class="math inline">\(c_\varpi=\varpi^{p+1}/p\)</span>,
+Problem <a href="20261126T050100--the-count-congruences-directions-and-factorials__workbook.html#pr:gamma-sum" data-reference-type="ref"
+data-reference="d1-pr:gamma-sum">59.1.1</a> gives <span
+class="math inline">\(\operatorname{val}(c_\varpi\pi_p)=1/(p-1)\)</span>.</p>
+<div id="pr:exponent" class="problem" data-progress-ids="[&quot;20261126T080600--frames-and-couplings-the-normal-form-at-all-places__workbook.tex#pr:exponent&quot;]">
+<p><strong>Problem 62.3.3</strong>. For a resolution integral above <span
+class="math inline">\(p\)</span>, <span class="math display">\[\sum_i
+c_i\mathcal E(\mu_i(z))\equiv
+     \sum_{e\in
+I_p^\circ}\sum_{j\ge0}\lambda_{ej}\Gamma_e^{p^j}\pmod{\pi_p}.\]</span>
+The difference of the two sides after multiplication by <span
+class="math inline">\(c_\varpi\)</span> has integral exponential.</p>
+</div>
+<p>At the scale <span class="math inline">\(\varpi\)</span>, <span
+class="math inline">\(y(\varpi z)\)</span> has integral coefficients
+(Section <a href="20261126T070800--the-normal-form-of-theta-derivatives-at-a-non-split-prime__workbook.html#sec:curve" data-reference-type="ref"
+data-reference="nf-sec:curve">61.1</a>).</p>
+<div id="pr:products" class="problem" data-progress-ids="[&quot;20261126T080600--frames-and-couplings-the-normal-form-at-all-places__workbook.tex#pr:products&quot;]">
+<p><strong>Problem 62.3.4</strong>. For a resolution integral above <span
+class="math inline">\(p\)</span> and <span
+class="math inline">\(H\in\mathcal O_{\mathbb
+C_p}[[y(\mu_i(z)):i]]\)</span>, set <span
+class="math inline">\(F=\bigl(\prod_i\mathrm{th}(\mu_i(z))^{c_i}\bigr)H\)</span>.
+Then <span class="math inline">\(F(\varpi z)\exp\bigl(-c_\varpi\sum_i
+c_i\mathcal E(\mu_i(z))\bigr)\)</span> is integral.</p>
+</div>
+<p>Problems <a href="#pr:exponent" data-reference-type="ref"
+data-reference="pr:exponent">62.3.3</a> and <a href="#pr:products"
+data-reference-type="ref" data-reference="pr:products">62.3.4</a> give the
+normal form for theta products.</p>
+<div id="thm:products" class="theorem">
+<p><strong>Theorem 62.3.1</strong> (Theta products). <em>Fix the field
+parameters, a non-split prime <span class="math inline">\(p\)</span> and
+<span class="math inline">\(\eta\)</span>. There are <span
+class="math inline">\(\varpi\)</span> with <span
+class="math inline">\(\operatorname{val}\varpi=1/(p-1)-\gamma_p\)</span>
+and an integral array <span class="math inline">\(\lambda\)</span>, with
+<span class="math inline">\(\lambda_{e0}\)</span> a unit for every odd
+<span class="math inline">\(e\)</span> at inert <span
+class="math inline">\(p\)</span>, such that for every <span
+class="math inline">\(n\ge0\)</span>, every resolution on <span
+class="math inline">\(E^n\)</span> integral above <span
+class="math inline">\(p\)</span>, and every <span
+class="math inline">\(H\in\mathcal O_{\mathbb
+C_p}[[y(\mu_i(z)):i]]\)</span>, the product <span
+class="math inline">\(\bigl(\prod_i\mathrm{th}(\mu_i(z))^{c_i}\bigr)H\)</span>
+has the normal form for <span
+class="math inline">\((I_p^\circ,([-p^e]\cdot)_e,\varpi,\lambda)\)</span>.</em></p>
+<!-- used-in:start --><div class="used-in">Used in: <a href="20261125T013700--pairings-on-a-formal-group-of-height-two__workbook.html">Chapter 17</a></div><!-- used-in:end -->
+</div>
+<h1 id="sec:standard">§62.4. The jet series of a standard datum</h1>
+<p>On <span class="math inline">\(V=E^n\)</span> with identity Gram
+matrix (Section <a href="20261126T040100--spaces-forms-and-twists__workbook.html#sec:spaces" data-reference-type="ref"
+data-reference="ob-sec:spaces">37.3</a>), a standard datum of
+denominator <span class="math inline">\(\delta\)</span> is an <span
+class="math inline">\(\mathcal O_\eta\)</span>-linear combination of
+translates by <span class="math inline">\(y\)</span> of the integral
+vacuum with <span class="math inline">\(\delta y\)</span> integral above
+<span class="math inline">\(p\)</span> (Definition <a
+href="20261126T050200--one-lift-at-a-small-non-split-prime__workbook.html#def:standard" data-reference-type="ref"
+data-reference="d2-def:standard">60.4.1</a>). The jet scale
+is <span
+class="math inline">\(c_{\mathrm{jet}}=c_{\mathrm{per}}\sqrt{2\pi/\sqrt
+d}/\Omega_0\)</span> (Definition <a href="20261126T050200--one-lift-at-a-small-non-split-prime__workbook.html#def:jet-series"
+data-reference-type="ref"
+data-reference="d2-def:jet-series">60.4.3</a>).</p>
+<p><em>Input (theta product of a standard datum)</em> <span
+class="citation" data-cites="GL">[<a href="#ref-GL">GL</a>]</span>. For any
+prime <span class="math inline">\(p\)</span>, fix a standard datum <span
+class="math inline">\(\varphi\)</span> of denominator <span
+class="math inline">\(0\ne\delta\in\mathcal O_K\)</span>. The jet series
+of <span class="math inline">\(\varphi\)</span> at scale <span
+class="math inline">\(\bar\delta\sqrt{2\pi/\sqrt d}/\Omega_0\)</span>,
+read through <span class="math inline">\(\eta\)</span>, is <span
+class="math display">\[\left(\prod_i\mathrm{th}(\mu_i(z))^{c_i}\right)^{\delta\bar\delta}
+H,
+  \qquad H\in\mathcal O_{\mathbb C_p}[[y(\mu_i(z)):i]],\]</span> for a
+resolution on <span class="math inline">\(E^n\)</span>, where <span
+class="math inline">\(\delta\bar\delta\)</span> is a positive integer.
+The resolution is integral above <span class="math inline">\(p\)</span>,
+and the forms <span
+class="math inline">\(\eta(c_{\mathrm{per}})\mu_i\)</span> have integral
+coefficients. For <span class="math inline">\(p\nmid q_1\)</span>, <span
+class="math inline">\(\lvert\eta(c_{\mathrm{per}})\rvert=1\)</span>. The
+product formula uses Fourier inversion for theta functions <span
+class="citation" data-cites="GL Mu">[<a href="#ref-GL">GL</a>;
+<a href="#ref-Mu">Mu</a>]</span>.</p>
+<div id="pr:rescale" class="problem" data-progress-ids="[&quot;20261126T080600--frames-and-couplings-the-normal-form-at-all-places__workbook.tex#pr:rescale&quot;]">
+<p><strong>Problem 62.4.1</strong>. If <span class="math inline">\(F\)</span>
+has the normal form with <span
+class="math inline">\(\varpi,\lambda\)</span>, and <span
+class="math inline">\(c&#39;\in\mathcal O_{\mathbb C_p}\)</span>, then
+<span class="math inline">\(F(c&#39;z)\)</span> has the normal form for
+the same partners, exponents and <span
+class="math inline">\(\varpi\)</span>, with coefficients <span
+class="math inline">\((c&#39;)^{(p^e+1)p^j}\lambda_{ej}\)</span>.</p>
+</div>
+<p>For a datum of denominator <span class="math inline">\(1\)</span> at
+a non-split prime, Theorem <a href="#thm:products"
+data-reference-type="ref" data-reference="thm:products">62.3.1</a> and
+Problem <a href="#pr:rescale" data-reference-type="ref"
+data-reference="pr:rescale">62.4.1</a> with <span
+class="math inline">\(c&#39;=\eta(cc_{\mathrm{per}})\)</span> give the
+normal form used as input (IV) of Section <a href="20261126T050200--one-lift-at-a-small-non-split-prime__workbook.html#sec:kernel"
+data-reference-type="ref"
+data-reference="d2-sec:kernel">60.4</a>.</p>
+<div id="thm:normal-form" class="theorem">
+<p><strong>Theorem 62.4.1</strong> (Normal form). <em>Let <span
+class="math inline">\(\chi_K(p)\ne1\)</span>, <span
+class="math inline">\(\varphi\)</span> be a standard datum of
+denominator <span class="math inline">\(1\)</span> and <span
+class="math inline">\(c\in\mathbb C\)</span> with <span
+class="math inline">\(\lvert\eta c\rvert\le1\)</span>. The jet series of
+<span class="math inline">\(\varphi\)</span> at scale <span
+class="math inline">\(cc_{\mathrm{jet}}\)</span>, read in <span
+class="math inline">\(\mathbb C_p\)</span> through <span
+class="math inline">\(\eta\)</span>, has the normal form of Section <a
+href="20261125T013700--pairings-on-a-formal-group-of-height-two__workbook.html#sec:count" data-reference-type="ref"
+data-reference="pf-sec:count">17.5</a> for the exponents <span
+class="math inline">\(I_p^\circ\)</span>, the partner rule <span
+class="math inline">\(([-p^e]\cdot)_e\)</span>, some <span
+class="math inline">\(\varpi\)</span> with <span
+class="math inline">\(\operatorname{val}\varpi=1/(p-1)-\gamma_p\)</span>,
+and some integral array of coefficients.</em></p>
+<!-- used-in:start --><div class="used-in">Used in: <a href="20261125T013700--pairings-on-a-formal-group-of-height-two__workbook.html">Chapter 17</a>; <a href="20261126T050200--one-lift-at-a-small-non-split-prime__workbook.html">Chapter 60</a></div><!-- used-in:end -->
+</div>
+<p>The differentiation identities of Section <a href="20261126T070800--the-normal-form-of-theta-derivatives-at-a-non-split-prime__workbook.html#sec:curve"
+data-reference-type="ref"
+data-reference="nf-sec:curve">61.1</a> are <span
+class="math inline">\(\mathrm{th}&#39;=-g&#39;\mathrm{th}\)</span> and
+<span class="math inline">\(g&#39;&#39;=g&#39;&#39;(0)+x\)</span>, where
+<span class="math inline">\(x\in\mathcal O_{\mathbb C_p}[[y]]\)</span>,
+<span class="math inline">\(d g&#39;&#39;(0)\in\mathcal O_{\mathbb
+C_p}\)</span>, and <span class="math inline">\(\mathcal O_{\mathbb
+C_p}[[y]]\)</span> is closed under differentiation.</p>
+<div id="pr:jet-ring" class="problem" data-progress-ids="[&quot;20261126T080600--frames-and-couplings-the-normal-form-at-all-places__workbook.tex#pr:jet-ring&quot;]">
+<p><strong>Problem 62.4.2</strong>. Let <span
+class="math inline">\((\nu_i)_i\)</span> be a finite family of linear
+forms with coefficients in <span class="math inline">\(\mathcal
+O_{\mathbb C_p}\)</span>. The ring generated by <span
+class="math inline">\(\mathcal O_{\mathbb
+C_p}[[y(d\nu_i(z)):i]]\)</span> and the series <span
+class="math inline">\(\mathrm{th}(d\nu_i(z)),g&#39;(d\nu_i(z))\)</span>
+is closed under partial differentiation and has integral constant
+terms.</p>
+</div>
+<p>At scale <span class="math inline">\(\bar\delta
+dc_{\mathrm{jet}}\)</span>, the product formula uses the forms <span
+class="math inline">\(d\nu_i\)</span> with <span
+class="math inline">\(\nu_i=\eta(c_{\mathrm{per}})\mu_i\)</span>. Taking
+constant terms of iterated partial derivatives in Problem <a
+href="#pr:jet-ring" data-reference-type="ref"
+data-reference="pr:jet-ring">62.4.2</a> gives the integrality used in input
+(I) of Section <a href="20261126T050200--one-lift-at-a-small-non-split-prime__workbook.html#sec:kernel" data-reference-type="ref"
+data-reference="d2-sec:kernel">60.4</a>.</p>
+<div id="thm:integral" class="theorem">
+<p><strong>Theorem 62.4.2</strong> (Integrality). <em>If <span
+class="math inline">\(\delta\ne0\)</span> and <span
+class="math inline">\(\varphi\)</span> is standard of denominator <span
+class="math inline">\(\delta\)</span>, every jet of its jet series at
+scale <span class="math inline">\(\bar\delta dc_{\mathrm{jet}}\)</span>,
+along a polynomial with coefficients in <span
+class="math inline">\(\mathcal O_\eta\)</span>, is integral at <span
+class="math inline">\(\eta\)</span>.</em></p>
+<!-- used-in:start --><div class="used-in">Used in: <a href="20261126T050200--one-lift-at-a-small-non-split-prime__workbook.html">Chapter 60</a></div><!-- used-in:end -->
+</div>
+<div class="leanremark">
+<p><em>In the Lean formalization 1</em>. The resolution and forms are
+<code>IsResolution</code> and <code>daggerForms</code> in <span
+class="citation" data-cites="GL">[<a href="#ref-GL">GL</a>]</span>, with
+namespace <code>New.</code> omitted. The product formula is
+<code>Parameters.exists_jetSeries_map_eq_thetaProd_pow_mul</code>. The
+theorems correspond to <code>Parameters.exists_hasNormalForm</code>,
+<code>Parameters.exists_hasNormalForm_jetSeries</code> and
+<code>Parameters.norm_jet_jetSeries_le_one</code>.</p>
+<p>The theta product input uses StandardDataProducts, line 485, Scale,
+line 113, and TightFrames, line 341.</p>
+</div>
+<h1 class="unnumbered" id="hints">Hints</h1>
+<dl>
+<dt><a href="#pr:frame" data-reference-type="ref"
+data-reference="pr:frame">62.1.1</a></dt>
+<dd>
+<p>Use the column embeddings to compute <span
+class="math inline">\(AA^*\)</span>.</p>
+</dd>
+<dt><a href="#pr:five" data-reference-type="ref"
+data-reference="pr:five">62.1.2</a></dt>
+<dd>
+<p>Apply the binomial theorem modulo <span
+class="math inline">\(5\)</span>.</p>
+</dd>
+<dt><a href="#pr:three-seven" data-reference-type="ref"
+data-reference="pr:three-seven">62.1.3</a></dt>
+<dd>
+<p>Compare the two squares.</p>
+</dd>
+<dt><a href="#pr:jets" data-reference-type="ref"
+data-reference="pr:jets">62.2.1</a></dt>
+<dd>
+<p>Find <span class="math inline">\(g_0\)</span> through degree six from
+<span class="math inline">\(\wp_0&#39;&#39;\)</span>, then expand the
+logarithm of the product.</p>
+</dd>
+<dt><a href="#pr:frobenius" data-reference-type="ref"
+data-reference="pr:frobenius">62.3.1</a></dt>
+<dd>
+<p>Compare the maps on <span class="math inline">\(\zeta_{q_1}\)</span>
+and <span class="math inline">\(\sqrt{-d}\)</span>, after clearing
+denominators prime to <span class="math inline">\(p\)</span>. On <span
+class="math inline">\(\mathcal O_K/p\)</span> at an inert prime the odd
+Frobenius acts by conjugation. At <span
+class="math inline">\(p=d\)</span> both images of <span
+class="math inline">\(\sqrt{-d}\)</span> vanish modulo <span
+class="math inline">\(\pi_d\)</span>.</p>
+</dd>
+<dt><a href="#pr:coupling-congruence" data-reference-type="ref"
+data-reference="pr:coupling-congruence">62.3.2</a></dt>
+<dd>
+<p>Contract the resolution identity with <span
+class="math inline">\(z\)</span>. Use Frobenius modulo <span
+class="math inline">\(\pi_p\)</span>, where <span
+class="math inline">\(p=0\)</span> and <span
+class="math inline">\(c_i^{p^j}=c_i\)</span>.</p>
+</dd>
+<dt><a href="#pr:exponent" data-reference-type="ref"
+data-reference="pr:exponent">62.3.3</a></dt>
+<dd>
+<p>Substitute the forms into the one-curve congruence. Use Legendre’s
+formula for the exponential of the difference.</p>
+</dd>
+<dt><a href="#pr:products" data-reference-type="ref"
+data-reference="pr:products">62.3.4</a></dt>
+<dd>
+<p>Apply the one-curve factorization and scaled-parameter clause after
+substitution of each integral form.</p>
+</dd>
+<dt><a href="#pr:rescale" data-reference-type="ref"
+data-reference="pr:rescale">62.4.1</a></dt>
+<dd>
+<p>Use homogeneity as in Problem <a href="20261125T013700--pairings-on-a-formal-group-of-height-two__workbook.html#pr:coupling"
+data-reference-type="ref"
+data-reference="pf-pr:coupling">17.5.1</a>(i).</p>
+</dd>
+<dt><a href="#pr:jet-ring" data-reference-type="ref"
+data-reference="pr:jet-ring">62.4.2</a></dt>
+<dd>
+<p>Use the chain rule and Problem <a href="20261126T070800--the-normal-form-of-theta-derivatives-at-a-non-split-prime__workbook.html#pr:jet-ring"
+data-reference-type="ref"
+data-reference="nf-pr:jet-ring">61.1.4</a>.</p>
+</dd>
+</dl>
+<h1 class="unnumbered" id="references">References</h1>
+<div class="thebibliography">
+<p id="ref-ATAEC"><span class="bib-label">[ATAEC]</span> J. H. Silverman, <em>Advanced Topics in the Arithmetic of Elliptic Curves</em>, Springer, 1994.</p>
+<p id="ref-GL"><span class="bib-label">[GL]</span> L. Sernau, <em>GRH for Dirichlet <span class="math inline">\(L\)</span>-functions, in Lean 4</em>, <a href="https://github.com/lsernau/grh-lean" class="uri">https://github.com/lsernau/grh-lean</a>, commit <code>72fead1</code>, readable edition <code>grh/</code>.</p>
+<p id="ref-Mu"><span class="bib-label">[Mu]</span> D. Mumford, <em>On the equations defining abelian varieties. I</em>, Invent. Math. <strong>1</strong> (1966), 287–354.</p>
+<p id="ref-Ne"><span class="bib-label">[Ne]</span> J. Neukirch, <em>Algebraic Number Theory</em>, Springer, 1999.</p>
+</div>
+<script>
+document.querySelectorAll(".toggle-proof").forEach(function(toggle) {
+  toggle.addEventListener("click", function(e) {
+    e.preventDefault();
+    const content = this.nextElementSibling;
+    const em = this.querySelector('em');
+    if (window.getComputedStyle(content).display === "none") {
+      content.style.display = "inline";
+      em.textContent = em.dataset.defaultText;
+    } else {
+      content.style.display = "none";
+      em.textContent = em.dataset.foldedText;
+    }
+  });
+});
+</script>
+<script>
+document.querySelector("#toggle-all-proofs")?.addEventListener("click", function(e) {
+  e.preventDefault();
+  const proofs = document.querySelectorAll(".proof-content");
+  proofs.forEach(function(proof) {
+    const proofToggle = proof.previousElementSibling;
+    if (window.getComputedStyle(proof).display === "none") {
+      proof.style.display = "inline";
+      proofToggle.innerHTML = `<em>${proofToggle.dataset.defaultText}</em>`;
+    } else {
+      proof.style.display = "none";
+      proofToggle.innerHTML = `<em>${proofToggle.dataset.foldedText}</em>`;
+    }
+  });
+});
+</script>
+
+<script src="comments.js"
+        data-repo="ultronozm/grh-workbook"
+        data-repo-id="R_kgDOV7yRcw"
+        data-category="Announcements"
+        data-category-id="DIC_kwDOV7yRc84DL9oo"
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="bottom"
+        data-theme="preferred_color_scheme"
+        data-lang="en"
+        crossorigin="anonymous"
+        async></script>
+</body>
+</html>

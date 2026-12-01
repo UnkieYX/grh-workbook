@@ -1,0 +1,247 @@
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Oc}{\mathcal O}
+\newcommand{\Nm}{\operatorname{Nm}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Tw}{\mathrm{Tw}}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\Gb}{\bar G}
+\newcommand{\Yt}{\widetilde Y}
+\newcommand{\Rm}{\mathfrak R}
+\newcommand{\dd}{\mathfrak d}
+\newcommand{\ns}{n^\sharp}
+\newcommand{\nb}{n^\flat}
+\newcommand{\tl}[1]{\texttt{#1}}
+\title{Turns and the auxiliary forms}
+
+\paragraph{Prerequisites.}
+From Chapter~\ref{da-chap}: the data (Definition~\ref{da-def:data}).  From Chapter~\ref{ob-chap}: the chosen places \(\cM\), the group \(\Gb\), its action \(\rho\) on \(H(Y_0)\) and the idempotent \(e_0\), the target \(T = H_g(Y_0)\), the weights \(\kappa_j\) and the gap \(\Delta\), \(m\)-fold twists \(\vartheta\) with their moduli \(Q_\vartheta\) (we write \(\Tw\) for the set of \(m\)-fold twists), the characters \(\mu_j^0\), \((\omega_w)\) and \(\upsilon\), the lower chain \(\Theta_\vartheta\), partial Hecke values and critical pairs (Definition~\ref{ob-def:pair}), and the target lattice (Definition~\ref{ob-def:target-lattice}).  From Chapter~\ref{ta-chap}, Section~\ref{ta-sec:theorem-a}: integrality of forms at a ring homomorphism \(\eta\colon\C\to\C_p\), the squared norms \(\lvert\sigma F(g)\rvert^2\) and \(\lVert F\rVert_\sigma^2\).  From Theorem~\ref{a2-thm:good-part}: the good-part input.  From Chapter~\ref{c3-chap}: matched functions (Definition~\ref{c3-def:matched}), Theorem~\ref{c3-thm:exchange}, and the nonvanishing of \(L^S(z,\nu)\) for real \(z \ge 1\), finite \(S\) and a character \(\nu\) with a tame part and a weight not identically zero, stated in Section~\ref{c3-sec:integrals}.  From Chapter~\ref{c4-chap}: the relation \(\doteq\) (Definition~\ref{c4-def:doteq}).  From Chapter~\ref{dch-chap}: Problem~\ref{dch-pr:abs-ratio}.  Finite Fourier analysis on a finite commutative ring.
+A quantity is fixed if it depends only on \(q_0\) and \(d\) and on any additional parameters declared fixed in a statement.  We write \(A \ll B\) or \(A = O(B)\) if \(\lvert A\rvert \le c\lvert B\rvert\) for a fixed \(c>0\), \(A\asymp B\) if \(A\ll B\) and \(B\ll A\), and \(x\ggg 1\) if \(x\) is sufficiently large in terms of the fixed parameters.  We write \(A=o(B)\) if for every fixed \(\varepsilon>0\) we have \(\lvert A\rvert\le\varepsilon\lvert B\rvert\) for \(x\ggg 1\).
+
+\medskip
+Theorem~C (Chapter~\ref{tc-chap}) uses auxiliary forms to extend a
+linearly independent family to a basis of \(T\).  Their twisted lifts
+are integral away from \(\Nm Q_\vartheta\) after multiplication by one
+scalar \(\gamma(\vartheta)\) for each twist.  Each square in a grid of
+Hermitian spaces contributes one factor to the modulus of that scalar.
+Throughout we assume \(x\ggg 1\).
+
+\section{Two grids and their paths}\label{sec:paths}
+
+Let \(m\) be even.  The nodes \((i,j)\), \(0\le i,j\le m\), index two grids of Hermitian spaces over \(E\).  The signs are those of the archimedean frames of Section~\ref{ob-sec:spaces}, with all added blocks positive.  The space \(Y^i_j\) of the first grid has rank \(r + (i + j)t\) and \(\lfloor (m-j)/2\rfloor\) negative signs, and \(Y^0_j = Y_j\).  The space \(\Yt^i_j\) of the second grid has rank \(r + 1 + i(t-1) + j(t+1)\) and \(\lfloor (m-i+1)/2 \rfloor\) negative signs, \(\Yt^0_0 = Y_0 \oplus\) a positive line, and on the diagonal, after a choice of basis identification, \(\Yt^j_j = Y^j_j \oplus\) a line of sign \((-1)^j\).  Call the step \((i, j) \to (i, j+1)\) \emph{up} and the step \((i+1, j) \to (i, j)\) \emph{left}.  An edge matrix has columns at the end with the smaller coordinate and rows at the other end.  Its entries are in \(\Rm_\vartheta := \Oc_E/\mathfrak m_\vartheta\), where
+\[
+  \mathfrak m_\vartheta := (\pi_M)^b\prod_{w \in Q_\vartheta} w .
+\]
+Each edge carries a theta lift or a transposed theta lift with the point mass at its matrix as finite datum.  At an end of rank \(d\), the character of an up edge between \(j\) and \(j+1\) is \(\mu^0_{j+1}\vartheta^{j+1}\upsilon^{\lfloor d/2\rfloor}\), and that of a left edge between \(i+1\) and \(i\) is \(\mu^0_{i+1}\upsilon^{\lceil d/2\rceil}\), without twist.  \emph{Status}: read from the proof.
+
+A \emph{path} (in this sheet) goes from \((m, 0)\) to \((0, m)\) by \(m\) steps left (\(L\)) and \(m\) steps up (\(U\)); we write it as a word in \(L, U\).  Each path meets the diagonal once, since \(i-j\) decreases by one at each step.  Its nodes with \(i > j\) carry the spaces \(\Yt^i_j\), those with \(i < j\) the spaces \(Y^i_j\), and its node \((l, l)\) on the diagonal both \(\Yt^l_l\) and \(Y^l_l\): the part of the path before it is its half in the second grid, the part after it its half in the first.  For periods the two halves are read from their outer ends \(\Yt^m_0\) and \(Y_m\) towards the diagonal.  In the first grid the maps are then transposed theta lifts along up edges and theta lifts along left edges, acting on conjugate forms; in the second grid they are theta lifts along up edges and transposed theta lifts along left edges.  Throughout, forms at a node have the archimedean type fixed by the proof: conjugate forms in the first grid and forms in the second.  The \emph{first} path is \(L^mU^m\), through \((0,0)\); the \emph{last} is \(U^mL^m\), through \((m,m)\).  A unit square \((i,j)\) is named by its lower left corner.  If a path contains \(LU\) with the node \((i, j)\) between the two steps, replacing \(LU\) by \(UL\) is the \emph{turn} at \((i, j)\); it replaces the node \((i, j)\) by \((i+1, j+1)\).
+
+\begin{problem}\label{pr:nodes}
+All spaces on the last path, \(\Yt^m_j\) and \(Y^i_m\), are positive definite, and for \(0 \le j < m\), \(\Yt^{j+1}_j\) and \(Y^{j+1}_j\) have the same rank and the same number of negative signs.
+\end{problem}
+% End problem: 20261126T060200--turns-and-the-auxiliary-forms__workbook.tex#pr:nodes
+
+A turn is diagonal if \(i=j\).  It then moves the diagonal
+node from \((j,j)\) to \((j+1,j+1)\).
+
+\begin{problem}\label{pr:grid-order}
+In \(L^mU^m\), label the steps \(L_{m-1},\ldots,L_0\) and
+\(U_0,\ldots,U_{m-1}\) in their order of occurrence.  Moving
+\(U_0,\ldots,U_{m-1}\) in succession leftward across all the
+\(L\)-steps gives a sequence of turns to \(U^mL^m\).
+The crossing of \(L_i\) with \(U_j\) is the turn at \((i,j)\),
+so every square is used once and exactly \(m\) turns are diagonal.
+\end{problem}
+% End problem: 20261126T060200--turns-and-the-auxiliary-forms__workbook.tex#pr:grid-order
+
+\section{One turn}\label{sec:one-turn}
+
+For a turn at \((i, j)\), call \((i,j)\) the \emph{lost} node, \((i+1,j+1)\) the \emph{gained} node, and \((i, j+1)\) and \((i+1, j)\) the \emph{kept} nodes.  Off the diagonal the square uses the first grid if \(i < j\) and the second if \(i > j\), with the copy of a kept node on the diagonal from that grid; a diagonal turn uses the square at \((j, j)\) in the first grid, \(Y^{j+1}_j\) having the rank and signature of \(\Yt^{j+1}_j\) (Problem~\ref{pr:nodes}).
+
+\begin{definition}\label{def:turn-ratio}
+For nonnegative integers \(i, j\), set \(\nu := \mu^0_{i+1}\mu^0_{j+1}\).  For \(\vartheta \in \Tw\) define the \emph{turn ratio} by
+\[
+  \rho'_{ij}(\vartheta) := \prod_{z=1}^{t} \frac{\lvert L^{\cM \cup Q_\vartheta}\bigl(z, (\nu\vartheta^{j+1})^{-1}\bigr)\rvert}{\lvert L^{\cM}(z, \nu^{-1})\rvert} ,
+\]
+a quotient by \(0\) being \(0\).
+\end{definition}
+
+Here \(\vartheta^{j+1}\) uses the second index.  We use the ratios for \(0 \le i, j < m\).
+
+Here \(t=5r\), \(3\Delta\ge t\), \((2m+1)\Delta=o(b)\), and \(n_m\le\Delta/2\) by the scales in Definition~\ref{da-def:data} and \(\Delta=2r^8\) in Section~\ref{ob-sec:weights}.  Also \(2m<q_2\) by Problems~\ref{da-pr:T} and~\ref{da-pr:rd}.  Recall that \(\mu_l^0\) has weight \(-\kappa_l\) and residue characters \(\omega_w^l\) of order dividing \(q_2\), with each \(\omega_w\) of order \(q_2\) at the chosen places (Section~\ref{ob-sec:characters}).
+
+\begin{problem}\label{pr:turn-pair}
+Let \(0 \le i, j < m\).  The character \(\mu^0_{i+1}\mu^0_{j+1}\) has weight \(-(\kappa_{i+1} + \kappa_{j+1})\), with \(t \le \kappa_{i+1}(\tau) + \kappa_{j+1}(\tau) \le 4b\) for every \(\tau\), and tame part \((\omega_w^{i+j+2})\), nontrivial exactly at the \(w \in \cM\).  So each \(P_z := (\mu^0_{i+1}\mu^0_{j+1}, z)\), \(1 \le z \le t\), is a ramified critical pair, \(\rho'_{ij}(\vartheta) = \prod_{z=1}^t R_{P_z}(\vartheta^{j+1}, 1)\), and \(\rho'_{ij}(1) = 1\).
+\end{problem}
+% End problem: 20261126T060200--turns-and-the-auxiliary-forms__workbook.tex#pr:turn-pair
+
+\begin{problem}\label{pr:turn-ranks}
+For \(0 \le i, j < m\), consider the square at \((i, j)\) in either grid, with its lost, gained and kept nodes as in this section.  The gained node has rank \(2t\) more than the lost one; the ranks of the two kept nodes add up to those of the lost and the gained node, and so do their numbers of negative signs; if \(n_0\) is the sum of the ranks of the kept nodes and \(q_-\) the sum of their negative signs, then \(2q_- + 2 \le n_0 \le 2(\kappa_{i+1}(\tau) + \kappa_{j+1}(\tau)) + 2q_-\) for every \(\tau\).  These are the rank and signature conditions of Theorem~\ref{c3-thm:exchange} for \(V^0\) the sum of the kept nodes, \(V^\sharp\) the gained and \(V^\flat\) the lost node, \(\ns - \nb = 2t\), \(h = t\) and \(\mu = \kappa_{i+1} + \kappa_{j+1}\).
+\end{problem}
+% End problem: 20261126T060200--turns-and-the-auxiliary-forms__workbook.tex#pr:turn-ranks
+
+Let \(\nu = \mu^0_{i+1}\mu^0_{j+1}\).  The characters of the two edges at the lost node, taken at any two end ranks with sum \(n_0\), multiply to \(\nu\vartheta^{j+1}\upsilon^{n_0/2}\).  Let \(\chi\) be the inverse of the product of the two characters modulo \(\mathfrak m_\vartheta\) given by their tame parts.  The exchange character \((\nu\vartheta^{j+1})^{-1}\) has weight \(\kappa_{i+1} + \kappa_{j+1}\) and induces \(\chi\).
+
+\emph{The square law of a turn} (read from the proof).  Fix \(0 \le i, j < m\) and one of the two grids.  Take the \emph{source} kept node to be \((i, j+1)\) in the first grid and \((i+1, j)\) in the second, and the other kept node as \emph{target}.  There are \(C_\square \in \C\) (possibly \(0\)), a bijection \(\sigma\) from the coordinates of the lost and gained nodes to those of the source and target, and \(c\colon\Tw\to\C^\times\) with \(c\doteq\rho'_{ij}\), meaning \(\lvert c(\vartheta)\rvert^2=C(\Nm Q_\vartheta)^e\rho'_{ij}(\vartheta)^2\) for a real \(C\) and an integer \(e\) independent of \(\vartheta\) (Definition~\ref{c4-def:doteq}).  The data satisfy the following property.  For every \(\vartheta\), every form \(f\) at the source and every linear functional \(f^\vee\) on the forms at the target, let \(L'(\mathbf y)\) be \(f^\vee\) of the transposed lift and then the lift of \(f\) through the lost node, using the two row blocks of \(\mathbf y\), and \(L(\mathbf x)\) be \(f^\vee\) of the lift and then the transposed lift of \(f\) through the gained node, using the two column blocks of \(\mathbf x\); the matrices have entries in \(\Rm_\vartheta\), \(\mathbf y\) with rows at the kept nodes and columns at the lost node, \(\mathbf x\) with rows at the gained node and columns at the kept nodes.  Then \(L'(\mathbf y k) = \chi(\det k)L'(\mathbf y)\) and \(L(h\mathbf x) = \chi(\det h)L(\mathbf x)\) for invertible \(k\), \(h\), and
+\[
+  \sum_{\mathbf y} \Psi(\mathbf y)L'(\mathbf y) = \frac{C_\square}{c(\vartheta)}\sum_{\mathbf x} \Phi(\mathbf x)L(\mathbf x)
+\]
+for every pair \((\Phi,\Psi)\) supported on the inverse last rows and first columns of invertible \(k\), respectively, with \(\Phi((k^{-1})_{\mathcal A})=\chi(\det k)\Psi(k_{\mathcal B})\) (Definition~\ref{c3-def:matched}).  The square law uses Theorem~\ref{c3-thm:exchange}, with the conditions of Problem~\ref{pr:turn-ranks}, the critical pair of Problem~\ref{pr:turn-pair}, and the four edges of the square.
+
+\begin{problem}\label{pr:completion}
+Let \(A\) be a finite commutative ring, \(\chi\) a character of \(A^\times\), \(n = \nb + \ns\), and \(\Psi\) a complex-valued function on \(n \times \nb\) matrices over \(A\) that vanishes off the first \(\nb\) columns \(k_{\mathcal B}\) of the \(k \in \GL_n(A)\) and satisfies \(\chi(\det h)\Psi(\mathbf y h) = \Psi(\mathbf y)\) for \(h \in \GL_{\nb}(A)\).  Then \(\chi(\det k)\Psi(k_{\mathcal B})\) depends only on the last \(\ns\) rows of \(k^{-1}\), and the function \(\Phi\) equal to it there and to \(0\) elsewhere is matched with \(\Psi\) for \((\sigma, \chi)\) (Definition~\ref{c3-def:matched}), where \(\sigma\) identifies the blocks of sizes \(\nb\), \(\ns\) with the first and the last coordinates of \(A^n\).
+\end{problem}
+% End problem: 20261126T060200--turns-and-the-auxiliary-forms__workbook.tex#pr:completion
+
+Let \(\mathbf e\) be an additive character of a finite commutative ring \(\Rm\) such that \(x \mapsto \mathbf e(ax)\) is nontrivial for every \(a \ne 0\); such characters exist on \(\Rm_\vartheta\), the product of the rings \(\Oc_E/w^b\), \(w \in \cM\), and \(\Oc_E/w\), \(w \in Q_\vartheta\).  For a function \(F\) on columns \(v \in \Rm^u\) put \(\hat F(v') := \sum_{v \in \Rm^u}\mathbf e(v'v)F(v)\), for rows \(v' \in \Rm^{1\times u}\).
+
+\emph{The line of a diagonal turn} (read from the proof).  At a diagonal turn at \((j, j)\), the old column \(v\) is on the added line of \(\Yt^j_j\) and the new row \(v'\) on the added line of \(\Yt^{j+1}_{j+1}\); put \(u := r + (2j+1)t\), the rank of \(Y^{j+1}_j\).  Let \(\mathfrak a_\vartheta\) be the product of a chosen finite idele generating \(\mathfrak m_\vartheta\) and a fixed finite idele of the Weil data, and \(\mathfrak u_\vartheta := \bar{\mathfrak a}_\vartheta/\mathfrak a_\vartheta\).  The proof writes the theta kernel of the old line, with column \(v\) and archimedean polynomial \(\mathsf P\) (and the finite translation \((1, \mathfrak u_\vartheta^j)\) on the line), as \(c_{\mathrm{line}}(\vartheta)\sum_{v' \in \Rm_\vartheta^{1\times u}}\mathbf e_\vartheta(v'v)\) times the kernel of the new line with row \(v'\) and polynomial \(\mathsf T\mathsf P\) (and \((1, \mathfrak u_\vartheta^{j+1})\) on the line), the sum being taken over these products; here \(\mathsf T\) is a map of archimedean polynomials common to all twists, \(\mathbf e_\vartheta\) an additive character of \(\Rm_\vartheta\), and \(\lvert c_{\mathrm{line}}(\vartheta)\rvert^2(\#\Rm_\vartheta)^u = 1\).  The denominator in the transfer of a diagonal turn is \(c/c_{\mathrm{line}}\), with \(c\) from the square law in the first grid at \((j, j)\).
+
+\begin{problem}\label{pr:line}
+Over \(\F_3\) with \(\mathbf e(x) = e^{2\pi \mathrm i x/3}\) and \(u = 1\), the transform of the indicator \(F\) of \(\{1\}\) is \(\hat F(v') = \mathbf e(v')\), with \(\sum\lvert\hat F\rvert^2 = 3\), and transforming back, \(\sum_{v'}\mathbf e(v'v)\hat F(v') = 3F(-v)\), for \(v, v' \in \F_3\).  For a finite commutative ring \(\Rm\) with an additive character \(\mathbf e\) as above, every integer \(u \ge 0\) and every \(F\colon \Rm^u \to \C\), \(\sum_{v' \in \Rm^{1\times u}}\lvert\hat F(v')\rvert^2 = (\#\Rm)^u\sum_{v \in \Rm^u}\lvert F(v)\rvert^2\).
+\end{problem}
+% End problem: 20261126T060200--turns-and-the-auxiliary-forms__workbook.tex#pr:line
+
+\begin{problem}\label{pr:line-scalar}
+\(\#\Rm_\vartheta = \bigl(\prod_{w \in \cM} q_w\bigr)^b\,\Nm Q_\vartheta\) for every \(\vartheta\).  Fix \(0 \le j < m\), with \(c\) and \(c_{\mathrm{line}}\) as in the line of a diagonal turn.  Then \(c_{\mathrm{line}}^{-1} \doteq 1\) and \(c/c_{\mathrm{line}} \doteq \rho'_{jj}\).
+\end{problem}
+% End problem: 20261126T060200--turns-and-the-auxiliary-forms__workbook.tex#pr:line-scalar
+
+\begin{problem}\label{pr:roots}
+Let \(u, \mathcal C\) be nonnegative integers, \(\Rm\) and \(\mathbf e\) as above, and \(\Psi'(v)\) be a complex-valued function of \(v \in \Rm^u\).  If each value is a sum of at most \(\mathcal C\) roots of unity, then for each row \(v'\) and each root of unity \(\zeta\), \(\zeta\sum_{v \in \Rm^u}\mathbf e(v'v)\Psi'(v)\) is a sum of at most \((\#\Rm)^u\mathcal C\) roots of unity.
+\end{problem}
+% End problem: 20261126T060200--turns-and-the-auxiliary-forms__workbook.tex#pr:roots
+
+\section{The transfer from the first path to the last}\label{sec:transfer}
+
+Fix \(\vartheta \in \Tw\).  A \emph{tuple} on a path assigns to each of its edges a matrix over \(\Rm_\vartheta\) of the size of the edge, directed as in Section~\ref{sec:paths}.  A family \(\mathbf g\) of invertible matrices over \(\Rm_\vartheta\), one at each node, is \emph{admissible} if it lies in the level of the node at the two ends \(Y^0_m = Y_m\) and \(\Yt^m_0\) (trivial modulo \(\mathfrak m_\vartheta\) at \(Y_m\), the kernel of reduction modulo \((\pi_M)^b\) at \(\Yt^m_0\)), and if \(\mathbf g\) at \(\Yt^a_a\) is \(\mathbf g\) at \(Y^a_a\) extended by \(1\) on the line.  These families act on the right on tuples by \((S\cdot\mathbf g)_e := \mathbf g_{e^+}^{-1}S_e\mathbf g_{e^-}\), where \(e^-\) and \(e^+\) are the ends of \(e\) with the smaller and the larger coordinate.  For \(\mathcal C \in \mathbb N\), a \emph{path datum} of bound \(\mathcal C\) (in this sheet) is a function \(\dd\) of the tuples with: \(\dd(S\cdot\mathbf g)\prod_e \chi_e(\det \mathbf g_{e^+}/\det \mathbf g_{e^-}) = \dd(S)\) for admissible \(\mathbf g\), \(\chi_e\) the character of the edge modulo \(\mathfrak m_\vartheta\); \(\dd(S) = 0\) unless the matrices on the up edges have left inverses; and every value is a sum of at most \(\mathcal C\) roots of unity.
+
+In this sheet \(\Gamma\) denotes a path.  For a family \(\dd = (\dd_\vartheta)\) of complex-valued functions of the tuples on \(\Gamma\), with diagonal node \((l, l)\), and a real point \(g\) of \(U(\Yt^l_l)\), define the \emph{period} to be the following function of triples \((\vartheta, \varphi', \varphi)\), where \(\varphi'\) is a conjugate form on \(Y_m\) and \(\varphi\) a form on \(\Yt^m_0\), of arbitrary finite levels.  For each tuple \(S\), the maps along the two halves give \(F_S\) on \(Y^l_l\) and \(\widetilde F_S\) on \(\Yt^l_l\); the period is the sum over \(S\) of \(\dd_\vartheta(S)\) times the integral over the adelic quotient of \(U(Y^l_l)\) of \(F_S(x)\,\widetilde F_S\bigl(\mathrm{diag}(x, \mathfrak u_\vartheta^l)(g, 1)\bigr)\), with the diagonal-turn idele \(\mathfrak u_\vartheta = \bar{\mathfrak a}_\vartheta/\mathfrak a_\vartheta\) acting by its \(l\)-th power on the added line at the finite places.  For a function \(\mathcal X\) of triples (in this sheet) we write \(\dd \propto_\Gamma \mathcal X\) if for every \(g\) the period is \(\mathfrak c\,\mathcal X\) for some \(\mathfrak c \in \C\) independent of the triple.
+
+For \(k\colon\Tw\to\mathbb N\) and \(c\colon\Tw\to\C^\times\), we say that \(\Gamma'\) \emph{transfers to} \(\Gamma\) with factors \((k, c)\) if for every bound \(\mathcal C\colon\Tw\to\mathbb N\) and all path data \(\dd'_\vartheta\) on \(\Gamma'\) of bound \(\mathcal C(\vartheta)\) there are path data \(\dd_\vartheta\) on \(\Gamma\) of bound \(k(\vartheta)\mathcal C(\vartheta)\) such that for every \(\mathcal X\), \(\dd \propto_\Gamma \mathcal X\) implies \(\dd' \propto_{\Gamma'} \mathcal X/c\).
+
+\emph{One turn.}  A turn at \((i,j)\) transfers the old path to the new
+one with factors \((k_{ij},c_{ij})\), where \(c_{ij}\doteq\rho'_{ij}\)
+and
+\[
+  k_{ij}(\vartheta)=
+  \begin{cases}
+    1 & i\ne j,\\
+    (\#\Rm_\vartheta)^{r+(2j+1)t} & i=j.
+  \end{cases}
+\]
+For the coefficient count, see \cite[Composition and terminal measure]{Liu}.  Hold the preserved matrices fixed and write \(S_{\mathrm{old}}(Y,v)\) for the old tuple with its two square blocks stacked in \(Y\) and, on the diagonal, its line column \(v\).  For \(X=(k^{-1})_{\mathcal A}\) and \(Y=k_{\mathcal B}\), the new coefficient at \(X\) (with row \(v'\) on the diagonal) is
+\[
+  \chi(\det k)
+  \begin{cases}
+    \dd'(S_{\mathrm{old}}(Y)) & i\ne j,\\
+    \displaystyle\sum_{v\in\Rm_\vartheta^u}\mathbf e_\vartheta(v'v)\,\dd'(S_{\mathrm{old}}(Y,v)) & i=j.
+  \end{cases}
+\]
+It is zero off these \(X\).  At the lost node, old covariance gives the factor \(\chi(\det h)^{-1}\) under \(Y\mapsto Yh\), as required by Problem~\ref{pr:completion}.  The matching rule gives the same inverse-character factor under \(X\mapsto hX\) at the gained node.  Covariance at the kept nodes follows from their inverse changes of basis on the two matrix arguments, with the same characters on opposite edges.  On the diagonal the change of line variables preserves \(v'v\).  If a row block of \(Y\) has a left inverse, subtracting its lift through \(Y\) makes that block of each column of \(k_{\mathcal A}\) zero.  The remaining block gives a left inverse for the opposite column block of \(X\).  This applies to the opposite up edge, and the extra row \(v'\) on the diagonal preserves that left inverse by extending it by zero.  The coefficient bounds follow from Problem~\ref{pr:roots}.  The old period is compared with the new
+one by the square law off the diagonal and the line identity followed
+by the square law on the diagonal, where \(c_{jj}=c/c_{\mathrm{line}}\)
+(Problem~\ref{pr:line-scalar}).
+
+\begin{problem}\label{pr:compose}
+If \(\Gamma_1\) transfers to \(\Gamma_2\) with factors \((k,c)\)
+and \(\Gamma_2\) to \(\Gamma_3\) with \((k',c')\), then
+\(\Gamma_1\) transfers to \(\Gamma_3\) with \((kk',cc')\).
+Hence the first path transfers to the last with factors
+\[
+  \left((\#\Rm_\vartheta)^{mr+m^2t},\,
+  \prod_{0\le i,j<m}c_{ij}\right),
+\]
+with \(\prod_{i,j<m}c_{ij}\doteq\prod_{i,j<m}\rho'_{ij}\).
+\end{problem}
+% End problem: 20261126T060200--turns-and-the-auxiliary-forms__workbook.tex#pr:compose
+
+\emph{The two ends} (read from the proof).  There are path data on the first path, a real point, a constant and a linear map \(\mathcal E\) (in this sheet) from the forms on \(\Yt^m_0\) of principal level \((\pi_M)^b\) onto \(H(Y_0)\), chosen before the twist and the forms, such that the integral of a conjugate form \(\varphi'\) on \(Y_m\) against the lower chain of \(\mathcal E\varphi\) at the twist \(\vartheta\), before the passage to algebraic forms, is the constant times the period of these data.  On the last path every space is definite (Problem~\ref{pr:nodes}), and the proof expresses its period through a finite sum, over the tuples, of class integrals of a pairing of two chains of algebraic forms.  After the transfer of Problem~\ref{pr:compose}, write \(\Xi_\vartheta\) for the terminal period with the outer form \(\varphi\) and the form supported on the class of \(g\) with dual value \(v\).  We use the period estimates from the proof.  For a choice of \(c\doteq\prod_{i,j<m}\rho'_{ij}\), the pairing of \(v\) with \((c(\vartheta)/c(1))(\Theta_\vartheta\mathcal E\varphi)(g)\) is a fixed scalar times \(\Xi_\vartheta\).  There is a positive integer \(D\le\exp(x^{99}b^2)\), independent of the twist, such that \(D\Xi_\vartheta\) is integral at \(\eta\) for each \(\eta:\C\to\C_p\) at a prime \(p\nmid\Nm Q_\vartheta\) when the two outer forms have gauge at most \(1\) at \(\eta\).  At the trivial twist, if the squared norms of the conjugate values of the outer form \(\varphi\) are at most \(B_\varphi\), then
+\[
+  \lvert\sigma(\Xi_1)\rvert\le
+  \exp(x^{200}b^2)\,\lVert\sigma v\rVert\sqrt{B_\varphi},
+\]
+with the dual Weyl norm on \(v\).  In the dual pairing the clearing factor is \(hD\), with \(h\) the hook number of the dual Weyl module.  The proof uses \(hD\exp(x^{200}b^2)\le\exp(x^{201}b^2)\) to obtain the following input.
+
+\emph{Short lifts} (read from the proof).  There is \(c\colon\Tw\to\C^\times\) with \(c \doteq \prod_{0 \le i, j < m}\rho'_{ij}\) such that \(H(Y_0)\) is spanned by forms \(z\) satisfying both conditions.
+\begin{enumerate}
+\item[(a)] For every \(\vartheta \in \Tw\), every prime \(p \nmid \Nm Q_\vartheta\) and every ring homomorphism \(\eta\colon\C\to\C_p\), the form \((c(\vartheta)/c(1))\,\Theta_\vartheta z\) is integral at \(\eta\).
+\item[(b)] For every \(\sigma \in \operatorname{Aut}(\C)\) and every \(g \in G_f(Y_m)\),
+  \(\lvert\sigma(\Theta_1z)(g)\rvert^2 \le \exp(x^{202}b^2)\).
+\end{enumerate}
+
+\section{Auxiliary forms}\label{sec:aux}
+
+\begin{definition}\label{def:aux}
+Let \(\gamma\colon\Tw\to\C\).  A form \(y \in T\) is \emph{auxiliary for \(\gamma\)} if
+(i) for every prime \(\ell\), every field isomorphism \(\iota\colon\C\to\overline{\mathbb Q}_\ell\) (Section~\ref{sd-sec:heights}) and every \(\vartheta \in \Tw\) with \(\gcd(\ell, \Nm Q_\vartheta) = 1\), the form \(\gamma(\vartheta)\Theta_\vartheta y\) lies in the target lattice \(\mathfrak L_{\vartheta,\iota}\) of Definition~\ref{ob-def:target-lattice}, that is, has gauge at most \(1\) at every finite adelic argument (Definition~\ref{ob-def:gauge}); and
+(ii) \(\lVert y\rVert_\sigma^2 \le \exp(2x_1^2b^2)\) for every \(\sigma \in \operatorname{Aut}(\C)\), with \(\lVert\cdot\rVert_\sigma\) the length of Definition~\ref{ob-def:target-lattice}, computed from \(\Theta_1 y\).
+\end{definition}
+
+For \(c\) from the short-lift statement, write \(\gamma := c/c(1)\).
+
+\begin{problem}\label{pr:gamma}
+\(\gamma(\vartheta) \ne 0\) for all \(\vartheta\), \(\gamma(1) = 1\), and there is \(e_\gamma \in \Z\) with \(\lvert\gamma(\vartheta)\rvert = (\Nm Q_\vartheta)^{e_\gamma/2}\prod_{0 \le i, j < m}\rho'_{ij}(\vartheta)\) for all \(\vartheta \in \Tw\).
+\end{problem}
+% End problem: 20261126T060200--turns-and-the-auxiliary-forms__workbook.tex#pr:gamma
+
+\begin{problem}\label{pr:onto}
+The map \(z \mapsto \#\Gb\,\rho(e_0)z\) sends \(H(Y_0)\) onto \(T\), with \(\rho\) the action of the chosen-place group \(\Gb\) and \(\rho(e_0)\) its projection onto good forms (Sections~\ref{ob-sec:chosen} and~\ref{ob-sec:forms}).  The image of a spanning set of \(H(Y_0)\) spans \(T\).
+\end{problem}
+% End problem: 20261126T060200--turns-and-the-auxiliary-forms__workbook.tex#pr:onto
+
+For \(z\in H(Y_0)\), the good-part input (Theorem~\ref{a2-thm:good-part}) gives that if \(\lambda\Theta_\vartheta z\) is integral at \(\eta\), then so is \(\lambda\Theta_\vartheta(\#\Gb\,\rho(e_0)z)\).  If \(\lvert\sigma(\Theta_1z)(g)\rvert^2\le e^{B_0}\) for every \(g\in G_f(Y_m)\), then \(\lVert\Theta_1(\#\Gb\,\rho(e_0)z)\rVert_\sigma^2\le e^{x^{99}+B_0}\).  By the remark after Definition~\ref{ob-def:target-lattice}, \(\lVert y\rVert_\sigma^2\) is the weighted sum \(\lVert\Theta_1 y\rVert_\sigma^2\) of Section~\ref{ta-sec:theorem-a}.
+
+\begin{problem}\label{pr:exponent}
+\(x^{99}+x^{202}b^2=o(x_1^2b^2)\).  In particular, \(x^{99}+x^{202}b^2\le 2x_1^2b^2\).
+\end{problem}
+% End problem: 20261126T060200--turns-and-the-auxiliary-forms__workbook.tex#pr:exponent
+
+\begin{problem}\label{pr:aux-forms}
+If \(z\) satisfies (a) and (b) of the statement on short lifts, then \(\#\Gb\,\rho(e_0)z\) is auxiliary for \(\gamma\).
+\end{problem}
+% End problem: 20261126T060200--turns-and-the-auxiliary-forms__workbook.tex#pr:aux-forms
+
+Problems~\ref{pr:gamma}--\ref{pr:aux-forms}, the statement on short lifts and the good-part input (Theorem~\ref{a2-thm:good-part}) prove the following.
+
+\begin{theorem}\label{thm:aux}
+There are an integer \(e_\gamma\) and a function \(\gamma\colon\Tw\to\C\), with \(\gamma(\vartheta) \ne 0\) for every \(\vartheta\), \(\gamma(1) = 1\) and
+\[
+  \lvert\gamma(\vartheta)\rvert = (\Nm Q_\vartheta)^{e_\gamma/2}\prod_{0 \le i, j < m}\rho'_{ij}(\vartheta) \qquad (\vartheta \in \Tw),
+\]
+such that \(T\) is spanned over \(\C\) by the forms that are auxiliary for \(\gamma\).
+\end{theorem}
+
+
+\begin{leanremark}
+\raggedright \begin{sloppypar}
+In the Lean proof \cite{GL} (\tl{grh/\allowbreak src/\allowbreak New/}; the namespace \tl{New.\allowbreak Data} is omitted), Theorem~\ref{thm:aux} is \tl{exists\_\allowbreak span\_\allowbreak isAuxiliaryForm\_\allowbreak eq\_\allowbreak top} and Definition~\ref{def:aux} is \tl{IsAuxiliaryForm}, both in \tl{Determinant/\allowbreak Twist/\allowbreak LongForms.lean}, where \tl{integral\_\allowbreak forms\_\allowbreak long} (Theorem~C) uses them with \tl{HasSmallRatios.\allowbreak heightLe\_\allowbreak inv\_\allowbreak rpow\_\allowbreak mul\_\allowbreak prod\_\allowbreak turnRatio}; \(\rho'_{ij}\) is \tl{turnRatio} in \tl{Determinant/\allowbreak AuxiliaryForms/\allowbreak Turns.lean}.  In the list below, bare filenames are relative to \tl{Determinant/\allowbreak AuxiliaryForms/} under \tl{grh/\allowbreak src/\allowbreak New/}, and paths beginning with \tl{Lib/} are relative to \tl{grh/\allowbreak src/}.  Ranks and signatures: \tl{card\_\allowbreak gridIndex}, \tl{negCount\_\allowbreak gridSigns} (\tl{UpperBound/\allowbreak Objects/\allowbreak Parameters.lean}).  Spaces, moduli and edges: \tl{gridSpace}, \tl{gridSpace\_\allowbreak diag}, \tl{gridModulus}, \tl{gridChar}, \tl{edgeChar}, \tl{liftMove}, \tl{transposedMove}, \tl{GridForm}, \tl{New.\allowbreak GridPath.\allowbreak formMap}, \tl{nodeLevel}, \tl{tuplesOn}; tuples, admissible families, path data, periods and proportionality: \tl{tupleAction}, \tl{edgeCharProd}, \tl{IsAdmissibleFamily}, \tl{IsPathDatum}, \tl{diagonalPeriodForm}, \tl{gridPeriod}, \tl{IsProportional} (\tl{PathData.lean}).  Paths are \tl{New.TwoGridPath} in \tl{GridPaths.lean}.  In \tl{Turns.lean}: the character product \tl{gridChar\_\allowbreak mul\_\allowbreak gridChar\_\allowbreak eq\_\allowbreak rankTwist}, the square law \tl{exists\_\allowbreak squareLaw\_\allowbreak grid\_\allowbreak hasAbsUpToNormPower} (from \tl{New.\allowbreak Exchange.\allowbreak one\_\allowbreak square\_\allowbreak identity\_\allowbreak of\_\allowbreak isEdgeFamily} in \tl{Determinant/\allowbreak Exchange/\allowbreak OneSquare.lean}), the critical pair \tl{squarePair}, \tl{isRamified\_\allowbreak squarePair}, the finite characters \tl{edgeChar\_\allowbreak columnEdge\_\allowbreak mul\_\allowbreak rowEdge}, the matched transform \tl{Corner.\allowbreak IsTurn.\allowbreak exists\_\allowbreak isPathDatum} (with \tl{New.\allowbreak Exchange.\allowbreak areMatched\_\allowbreak matchOf} in \tl{Determinant/\allowbreak Chain/\allowbreak SquareLaw.lean}), the relation \tl{TransfersPeriods}, the off-diagonal turn \tl{exists\_\allowbreak transfersPeriods\_\allowbreak off\_\allowbreak diagonal}.  In \tl{DiagonalTurns.lean}: \tl{exists\_\allowbreak columnLineKernel\_\allowbreak eq} (evaluated through \tl{subdiagMap}), \tl{columnPeriod\_\allowbreak eq\_\allowbreak mul\_\allowbreak rowPeriod}, \tl{exists\_\allowbreak transfersPeriods\_\allowbreak diagonal}.  The two ends: \tl{exists\_\allowbreak isPathDatum\_\allowbreak first} (\tl{FirstPath.lean}), \tl{lastPathPeriod}, \tl{lastPathChain}, \tl{lastPathPairing}, \tl{isProportional\_\allowbreak lastPathPeriod} (\tl{LastPath.lean}), \tl{exists\_\allowbreak integral\_\allowbreak lowerChainUpTo\_\allowbreak eq\_\allowbreak lastPathPeriod} (\tl{SpanningForms.lean}).  The finite translation \(\mathfrak u_\vartheta\) is \tl{New.\allowbreak Modulus.\allowbreak flipScalar} (\tl{Lib/\allowbreak Weil/\allowbreak DualPair/\allowbreak Flip.lean}).  The estimates and the reading of values: \tl{exists\_\allowbreak mul\_\allowbreak lastPathPeriod\_\allowbreak mem\_\allowbreak embValRing}, \tl{norm\_\allowbreak lastPathPeriod\_\allowbreak le}, \tl{exists\_\allowbreak dualPairing\_\allowbreak eq\_\allowbreak mul\_\allowbreak lastPathPeriod}, \tl{exists\_\allowbreak lowerChain\_\allowbreak integral\_\allowbreak and\_\allowbreak weylNormSq\_\allowbreak le}, \tl{span\_\allowbreak isShort\_\allowbreak eq\_\allowbreak top\_\allowbreak gridLevelForms}; short lifts: \tl{exists\_\allowbreak span\_\allowbreak short\_\allowbreak lifts\_\allowbreak eq\_\allowbreak top} (all in \tl{SpanningForms.lean}).
+\end{sloppypar}
+\end{leanremark}
+
+\section*{Hints}
+\begin{description}
+\item[\ref{pr:nodes}] The formulas for the numbers of negative signs.  For the last statement compare \(r + 1 + (j+1)(t-1) + j(t+1)\) with \(r + (2j+1)t\).
+\item[\ref{pr:grid-order}] Before moving \(U_j\), read the height of
+the \(L\)-steps and their order from right to left across the grid.
+\item[\ref{pr:turn-pair}] Use \(\kappa_l(\tau)=\kappa(\tau)+(l+\frac12)\Delta\) and \(\kappa(\tau)\le b\).  For \(\rho'_{ij}(1)=1\), use the nonvanishing in Section~\ref{c3-sec:integrals}.
+\item[\ref{pr:turn-ranks}] Use the rank and signature formulas of Section~\ref{sec:paths} and compare the largest rank with \(2n_m\).
+\item[\ref{pr:completion}] If \(k\), \(k'\) have the same last rows of the inverse, describe all \(k'\) with the same last rows of the inverse as \(k\).
+\item[\ref{pr:line}] Expand \(\lvert\hat F\rvert^2\) and use orthogonality of the characters \(v \mapsto \mathbf e(av)\).
+\item[\ref{pr:line-scalar}] Use the Chinese remainder theorem and multiply the squared moduli.
+\item[\ref{pr:roots}] Count the columns in the Fourier sum.
+\item[\ref{pr:compose}] Apply the second transfer with bound
+\(k\mathcal C\).  In Problem~\ref{pr:grid-order}, sum the line
+dimensions at the diagonal turns.
+\item[\ref{pr:gamma}] Problems~\ref{dch-pr:abs-ratio} and~\ref{pr:turn-pair}, with \(\nu(\vartheta)=\Nm Q_\vartheta\).
+\item[\ref{pr:onto}] \(T = e_0H(Y_0)\) and \(e_0\) is an idempotent.
+\item[\ref{pr:exponent}] \(x^{10^6} \le x_1 \le b\).
+\item[\ref{pr:aux-forms}] Theorem~\ref{a2-thm:good-part} with \(s = 1\), \(\xi = \vartheta\) and \(\lambda = \gamma(\vartheta)\), then Problem~\ref{pr:exponent}.  Compose \(\iota\mid\ell\) with \(\overline{\mathbb Q}_\ell\subset\C_\ell\) (Section~\ref{sd-sec:heights}).
+\end{description}
+
+\begin{thebibliography}{GL}
+\bibitem[GL]{GL} L.~Sernau, \emph{GRH for Dirichlet \(L\)-functions, in Lean~4}, a shorter rewriting of the Lean proof, text by Claude, \url{https://github.com/lsernau/grh-lean}, commit \texttt{72fead1}, readable edition \texttt{grh/}.
+\bibitem[Liu]{Liu} B.~Liu, \emph{On a complete written proof of the Generalized Riemann Hypothesis for Dirichlet \(L\)-functions}, Hexagon preprint 2611.01218v1, 2026, \url{https://hexagonmath.org/2611.01218v1}.
+\end{thebibliography}
