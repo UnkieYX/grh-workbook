@@ -50,7 +50,7 @@
 \paragraph{Prerequisites.}
 Cyclotomic fields and their discriminants \cite[Ch.~2--3]{Wa}, discriminants in towers and finiteness of the class group \cite[Ch.~III, \S2 and Ch.~I, \S6]{Ne}, quadratic reciprocity \cite[Ch.~5]{IR}, and Chebyshev's bound \(\psi(u)\ll u\) \cite[Thm.~12]{RS}.  We use the quadratic character of Chapter~\ref{c2-chap}, the prime sums over CM places of Chapter~\ref{gf-chap}, the sparse sets of Chapter~\ref{sp-chap} and the chain of Chapter~\ref{cs-chap}.
 
-Throughout, \(x\to\infty\) through an infinite set of integers, and the objects below may depend on \(x\) unless declared fixed.  The parameters \(q_0,d\) are fixed.  Statements hold for all sufficiently large \(x\).
+Throughout, \(x\to\infty\) through an infinite set \(X\) of integers, and the objects below may depend on \(x\) unless declared fixed.  The parameters \(q_0,d\) are fixed.
 We write \(\log\) for the natural logarithm.  We write \(A=O(B)\) or \(A\ll B\) if \(\lvert A\rvert\le C\lvert B\rvert\) with \(C>0\) depending only on \(q_0,d\) and any parameters declared fixed, \(A\asymp B\) if \(A\ll B\) and \(B\ll A\), \(A=o(B)\) if \(A/B\to0\), and \(A\sim B\) if \(A/B=1+o(1)\), and \(x\ggg1\) for \(x\) sufficiently large.
 
 \medskip
@@ -112,7 +112,7 @@ Which weights and levels are allowed at scale \(x\)?  For a prime \(\ell\) denot
 \]
 
 \begin{definition}\label{def:data}
-Data for \((q_0,d)\) consist of the following choices for each \(x\), with \(q_1,q_2,E,\Phi\) evaluated at \(s=22e\) from item~(2).
+For fixed parameters \((q_0,d)\), data on \(X\) consist of choices satisfying items (1)--(6) for each \(x\in X\) and item (7) as \(x\to\infty\) in \(X\).  At each \(x\), evaluate \(q_1,q_2,E,\Phi\) at \(s=22e\) from item~(2).
 \begin{enumerate}
 \item Integers \(x,x_1,b\ge2\) with \(q_1x_1\mid b\) and \((\log x_1)^6\le\log b\).  Write \(L:=\log b\) and \(a:=xb\).
 \item Integer powers \(m=2^e\) and \(r=3^{e'}\), with \(e,e'\ge1\), \(\sqrt x\le m\le2\sqrt x\) and \(x^5\le r\le3x^5\).  Write \(s:=22e\) and require \(s\le32\log x\).
@@ -128,7 +128,9 @@ Data for \((q_0,d)\) consist of the following choices for each \(x\), with \(q_1
 \end{enumerate}
 \end{definition}
 
-The chain of \(m\) lifts has target rank \(r\).  Write \(k:=r+1-m\) for the source rank, \(t:=5r\) for the step and \(n_j:=k+j(t+1)\) for \(j\ge0\).  We call \(M\) the \emph{principal level} and \(N\) the \emph{level}.
+Estimates for the data hold for all sufficiently large \(x\in X\), with the threshold allowed to depend on the choices on \(X\).
+
+Write \(k:=r+1-m\), \(t:=5r\) and \(n_j:=k+j(t+1)\) for \(j\ge0\).  The initial spaces \(X_0\) and \(Y_0\) below have ranks \(k\) and \(r\), respectively.  We call \(M\) the \emph{principal level} and \(N\) the \emph{level}.
 
 \begin{problem}\label{pr:chain}
 For every fixed \(A>0\),
@@ -244,7 +246,7 @@ Every prime \(p\equiv1\pmod4\) is \(\pi\bar\pi\) for some \(\pi\in\Z[i]\subset\O
 For any choices satisfying items (1)--(5) of Definition~\ref{def:data}, if \(\log(xq_1d)\le L\), then \(6mL\le L_-\le25mL\).
 \end{problem}
 
-The lower endpoint of the window for \(\log N\) bounds the saving \(a\log N\) from below in Problem~\ref{sz-pr:level-pays}.  For the admissible fillings of Section~\ref{bp-sec:gram}, both endpoints enter the bounds \(b^{11kf}\le\mathcal D_{\mathrm{main}}/\mathcal D_{\mathrm{id}}\le(M/b^6)^{kf}\) for the ratio of the main to the identity second moment following Definition~\ref{mo-def:two-sizes}.
+The lower endpoint of the window for \(\log N\) bounds the saving \(a\log N\) from below in Problem~\ref{sz-pr:level-pays}.  Both endpoints are used in the second-moment comparison following Definition~\ref{mo-def:two-sizes}, for the admissible fillings of Section~\ref{bp-sec:gram}.
 
 \begin{problem}\label{pr:MN}
 \(\log N\asymp mL\) and \(M<N\).
@@ -352,7 +354,7 @@ In \path{New/Reduction/Data/FieldsAndPlaces.lean}, \path{Parameters.placeOfInt} 
 \item[\ref{pr:eps}] Use \(W^6\le W^7\).
 \item[\ref{pr:eps-bounds}] Divide the rounding errors in \(b\) and \(x_1\) by \(e^{W^7}\) and \(e^W\), respectively, using \(\log q_1=O(\log x)\).
 \item[\ref{pr:window}] For (i), use \(s\ll\log x\) in \(Q=q_2^2\).  For (ii), compare \(\vartheta_1(2e^u;Q)\) and \(\vartheta_1(e^u;Q)\).
-\item[\ref{thm:existence}(ii)] For \(\varepsilon=1/n\), enlarge the threshold to \(\max(x_0'(1/n),e^{n^2})\) before diagonalizing.
+\item[\ref{thm:existence}(ii)] For \(n\ge101\), take strictly increasing integer thresholds \(X_n\ge\max(x_0'(1/n),\exp(n^2))\).  Use \(\varepsilon(x)=1/n\) on \(X_n\le x<X_{n+1}\) and check both limits in item~(7).
 \end{description}
 
 {\small
