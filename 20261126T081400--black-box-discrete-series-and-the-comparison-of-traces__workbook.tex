@@ -7,9 +7,7 @@
 \externaldocument[ps-]{20261125T010500--poincare-series-and-near-orthogonality__workbook}
 \externaldocument[ob-]{20261126T040100--spaces-forms-and-twists__workbook}
 \externaldocument[m1-]{20261126T051900--unfolding-twice-gram-operators-as-sums-over-rational-points__workbook}
-\externaldocument[b1-]{20261126T081500--a-bessel-function-at-a-real-place__workbook}
 \externaldocument[bp-]{20261126T020210--bessel-poincare-series-and-their-gram-operators__workbook}
-\externaldocument[c2-]{20261126T050500--equal-multiplicities__workbook}
 
 \newcounter{chap}
 \input{chapters}\chapnumber{20261126T081400}
@@ -44,7 +42,7 @@
 \maketitle
 \refstepcounter{chap}\label{chap}
 
-Two steps of the proof use the same formula for a matrix coefficient at the real places. To form the full Bessel functions of Theorem~\ref{m1-thm:bessel-system}, the proof shifts the coefficient, read in the \emph{sign frame} (the infinite-place basis of Section~\ref{ob-sec:spaces}, in which the Gram matrix is diagonal with the prescribed signs), by a chosen position. At each subgroup element it multiplies the shifted coefficient by the inverse subgroup action on a fixed unit vector, including the inverse Bessel character. It averages over the Bessel subgroup and scales the result. The proof of Theorem~\ref{c2-thm:equal-traces} uses conjugacy-class integrals of the corresponding kernels to compare Hecke traces for spaces with different real signatures. Here we state the inputs for both steps and work out the coefficient and its integrals for two-by-two matrices.
+Two steps of the proof use the same matrix coefficient at the real places.  The Bessel functions of Theorem~\ref{m1-thm:bessel-system} use a weighted average of a translate of the coefficient over the Bessel subgroup.  The coefficient is evaluated in a sign frame, an infinite-place basis in which the Gram matrix is diagonal with the prescribed signs (Section~\ref{ob-sec:spaces}).  The comparison of Hecke traces for spaces with different real signatures uses conjugacy-class integrals of the corresponding kernel.  Here we state the inputs for both steps and work out the coefficient and its integrals for two-by-two matrices.
 
 \paragraph{Prerequisites.}
 Schur orthogonality for compact groups and Weyl's character formula for \(U(n)\).
@@ -52,14 +50,14 @@ Problem~\ref{ps-pr:formal-degree} gives the formal degree on the upper half-plan
 
 \section{One real group}\label{sec:real}
 
-In this chapter let \(n\ge 1\) and let \(\varepsilon=(\varepsilon_i)_{i=1}^n\) have \(p\) plus and \(q\) minus signs. Put \(J=\diag(\varepsilon)\), \(G=U(J)\) and \(K=G\cap U(n)\cong U(p)\times U(q)\).
-Let \(l\) have distinct integer entries congruent to \(n-1\) modulo \(2\), and put \(\lambda=l/2\). The positive roots are the coordinate differences \(e_i-e_j\) for \(l_i>l_j\), with \(e_i\) the \(i\)-th coordinate vector. Write \(\rho\) for their half sum and \(\rho_c\) for the half sum over \(\varepsilon_i=\varepsilon_j\). For a nonnegative integer \(h\), we say that \(l\) has gap at least \(h\) if \(|\lambda_i-\lambda_j|\ge h\) for every opposite-sign pair.
+Let \(n\ge 1\) and let \(\varepsilon=(\varepsilon_i)_{i=1}^n\) have \(p\) plus and \(q\) minus signs.  Write \(J=\diag(\varepsilon)\), \(G=U(J)\) and \(K=G\cap U(n)\cong U(p)\times U(q)\).
+Let \(l\) have distinct integer entries congruent to \(n-1\) modulo \(2\), and write \(\lambda=l/2\).  The positive roots are the coordinate differences \(e_i-e_j\) for \(l_i>l_j\), with \(e_i\) the \(i\)-th coordinate vector.  Write \(\rho\) for their half sum and \(\rho_c\) for the half sum over \(\varepsilon_i=\varepsilon_j\).  For a nonnegative integer \(h\), we say that \(l\) has gap at least \(h\) if \(|\lambda_i-\lambda_j|\ge h\) for every opposite-sign pair.
 
 \begin{theorem}[Discrete series]\label{thm:ds}
-There is an irreducible unitary representation \(\pi_l\) of \(G\) with square-integrable matrix coefficients and Harish-Chandra parameter \(\lambda\). In the restriction to \(K\), the irreducible constituent of highest weight \(\Lambda=\lambda+\rho-2\rho_c\) occurs once and is called the lowest \(K\)-type. The other constituents have highest weights obtained from \(\Lambda\) by adding positive roots. For a unit highest-weight vector \(u\) in that constituent, put \(\cc_l(g)=\langle u,\pi_l(g)u\rangle\), so \(\cc_l(1)=1\).
+There is an irreducible unitary representation \(\pi_l\) of \(G\) with square-integrable matrix coefficients and Harish-Chandra parameter \(\lambda\).  In the restriction to \(K\), the irreducible constituent of highest weight \(\Lambda=\lambda+\rho-2\rho_c\) occurs once and is called the lowest \(K\)-type.  The other constituents have highest weights obtained from \(\Lambda\) by adding positive roots.  For a unit highest-weight vector \(u\) in that constituent, write \(\cc_l(g)=\langle u,\pi_l(g)u\rangle\), so \(\cc_l(1)=1\).
 \end{theorem}
 
-\noindent Existence is classical \cite[Theorem~16]{HC}. For the \(K\)-types see \cite[Theorem~(8.5)]{AS}, \cite[\S2.2]{BV}. For an account of the parametrization see Knapp \cite{Knapp}. The proof uses the integral construction in Theorem~\ref{thm:fj} for parameters of gap at least \(500n^3+10n^5\) in the trace comparison.
+\noindent Existence is classical \cite[Theorem~16]{HC}.  For the \(K\)-types see \cite[Theorem~(8.5)]{AS}, \cite[\S2.2]{BV}.  For an account of the parametrization see Knapp \cite{Knapp}.
 
 Write \(\ch_l\) for the character of the irreducible \(U(n)\)-representation of highest weight \(\lambda-\rho\), with the order on coordinates determined by \(l\). In the compact-dual Haar normalization, \(dg\) on \(G\) has the same density at the identity as probability Haar measure on \(U(n)\) when the tangent vectors are identified by \(X\mapsto JX\). Write \(dk\) for probability Haar measure on \(K\).
 
@@ -183,8 +181,6 @@ Let \(\pi\) be an irreducible unitary representation of a finite group \(G_0\), 
 For the action of \(S_3\) permuting the coordinates on the sum-zero subspace of \(\C^3\), the averages on the left of Problem~\ref{pr:finite-orbital} are \(2,-1,0\) at the identity, a three-cycle and a transposition, respectively.
 \end{problem}
 
-The comparison section gives the vanishing and trace identities for framed spaces.
-
 \section{The comparison}\label{sec:comparison}
 
 Let \(E\) be a CM field with a fixed CM type and \(V\) a framed space of rank \(n\ge2\) as in Section~\ref{ob-sec:spaces}. The frames identify the finite adelic unitary groups of all such spaces with the group \(G_f\) for the identity form. For each infinite place \(\tau\), choose a doubled parameter \(l_\tau\) for the signs of \(V\) of gap at least \(500n^3+10n^5\). Use the product of the corresponding kernels \(\ee_{l_\tau}=d_{l_\tau}\overline{\cc_{l_\tau}}\) on the real factors.
@@ -206,7 +202,7 @@ With \(E\), \(V\) and \(l_\tau\) as in the setup for this section, suppose that
 Then the operators induced by \(a\) through right translation have equal traces on the spaces of forms for \(V\) and \(V'\). The spaces are defined as for principal forms in Section~\ref{ob-sec:forms}, using level \(K_f\) and the real kernels of the parameters \(l_\tau\) for the respective signs.
 \end{theorem}
 
-\noindent The method is classical \cite{AC,FK,Lab}; for the use of a cuspidal component see Harris--Labesse \cite[Proposition~1.10.5]{HL}. The statement with the discrete-series kernels and the split cuspidality condition above is read from the proof. Chapter~\ref{c2-chap} checks the comparison hypotheses for the good forms.
+\noindent The method is classical \cite{AC,FK,Lab}.  For the use of a cuspidal component see Harris--Labesse \cite[Proposition~1.10.5]{HL}.  The statement with the discrete-series kernels and the split cuspidality condition above is read from the proof.
 
 \begin{theorem}[Landherr's theorem]\label{thm:landherr}
 Hermitian spaces for a quadratic extension of number fields that are isometric at each completion of the base field are isometric over the extension.
@@ -218,14 +214,11 @@ Hermitian spaces for a quadratic extension of number fields that are isometric a
 Use the Bessel subgroup and character of Section~\ref{bp-sec:subgroup} at a real place. A Bessel functional is a continuous linear form on the completed tensor product of two smooth representations, equivariant for the generic Bessel character. The subgroup acts on the smaller representation through the quotient by its unipotent radical. For an irreducible pair of smooth admissible Fr\'echet representations of moderate growth with finite-length modules of \(K\)-finite vectors, the space of Bessel functionals has dimension at most one. For fixed tempered Langlands parameters for the two groups, exactly one pair across the relevant pure inner forms has a nonzero Bessel functional.
 \end{theorem}
 
-\noindent The statements are context from the literature \cite[Theorem~A]{JSZ}, \cite{BP,Xue}. In codimension one for discrete series see also He \cite{He}. In Chapter~\ref{b1-chap}, Theorem~\ref{b1-thm:period} gives the lower bound for the Bessel period used in normalizing the real Bessel functions.
-
-\medskip
-The problems check the normalization, degree, decay and character sign on the two-by-two groups and conjugation averaging on a finite group. We took as given the discrete-series parametrization and lowest type, Schur orthogonality and formal degree, the principal-minor formula, the general decay estimate, the character formulas, Selberg vanishing, trace comparison, Landherr's theorem and the statements about Bessel models.
+\noindent For these statements see \cite[Theorem~A]{JSZ}, \cite{BP,Xue}.  In codimension one for discrete series see also He \cite{He}.
 
 \begin{leanremark}
 \raggedright
-In \cite{GL}, the parameter is \tl{HCParam}. The condition \tl{HCParam.HasLargeGap} asks for gap at least \(500n^3+A\) with \(A\) a nonnegative integer. The integral coefficient is \tl{HCParam.dsCoeff}. For Schur orthogonality and the degree formula see \tl{dsCoeff\_schur\_orthogonality} and \tl{Orbital.formalDegree\_eq\_weylDimensionPoly}. For the decay and the sum over permutations see \tl{DiscreteSeries.norm\_dsCoeff\_le\_pow} and \tl{Orbital.neg\_one\_pow\_mul\_sum\_integral\_dsKernel}. Vanishing, comparison and the framed case of Landherr are \tl{Space.orbitalIntegral\_eq\_zero}, \tl{trace\_eq\_of\_isCuspidalAt} and \tl{Space.landherr}.
+In \cite{GL}, the doubled parameter is \tl{HCParam}, and the integral coefficient is \tl{HCParam.dsCoeff}.  The condition \tl{HCParam.HasLargeGap} asks for gap at least \(500n^3+A\) with \(A\) a nonnegative integer.  The declaration \tl{dsCoeff\_schur\_orthogonality} uses this condition.  The degree formula \tl{Orbital.formalDegree\_eq\_weylDimensionPoly}, the sum \tl{Orbital.neg\_one\_pow\_mul\_sum\_integral\_dsKernel} and the trace comparison \tl{trace\_eq\_of\_isCuspidalAt} use \(A=10n^5\).  The decay estimate is \tl{DiscreteSeries.norm\_dsCoeff\_le\_pow}.  Vanishing and the framed case of Landherr are \tl{Space.orbitalIntegral\_eq\_zero} and \tl{Space.landherr}.
 \end{leanremark}
 
 \section*{Hints}
