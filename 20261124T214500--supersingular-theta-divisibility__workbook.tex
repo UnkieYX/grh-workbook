@@ -243,23 +243,21 @@ Let \(p \equiv 3 \pmod 4\).  Then \(F^{(p+1)}(0) \equiv 2 b_{p-1} \pmod p\).  He
 
 For \(p \equiv 3 \pmod 4\), write \(d=p+1\) and \(a=[u^d]\log F=c_p/p\), where \(c_p = 2b_{p-1}/\bigl((p+1)(p-1)!\bigr)\) is a unit.  For \(p = 3, 7, 11\) the coefficient \(a\) is \(\tfrac16, -\tfrac1{140}, \tfrac1{2475}\).  Which derivatives of \(F\) have the valuation predicted by this single term of its logarithm?
 
-Write \(f_k=[u^k]F\) and \(h_k=[u^k](F\exp(-au^d))\). Only multiples of \(4\) occur by Problem~\ref{pr:F}. For \(0\le r<d\) with \(4\mid r\), \(f_r\) is \(p\)-integral since \(r<p\).
+Write \(f_k=[u^k]F\) and \(h_k=[u^k](F\exp(-au^d))\).  Only multiples of \(4\) occur by Problem~\ref{pr:F}.  For \(0\le r<d\) with \(4\mid r\), \(f_r\) is \(p\)-integral since \(r<p\).
 
 \begin{problem}\label{pr:theta-remainder}
 For \(k>0\), one has \(v_3(h_k)>-k/4\) at \(p=3\), and \(v_p(h_k)>-k/(2d)\) at \(p\ge7\).
 \end{problem}
 
 \begin{problem}\label{pr:theta-residues}
-Write \(k=dm+r\) with \(4\mid k\) and \(0\le r<d\). Then
+Write \(k=dm+r\) with \(4\mid k\) and \(0\le r<d\).  Then
 \[
   m!\,a^{-m} f_k\equiv f_r\pmod {p\Z_{(p)}}.
 \]
-In particular, if \(f_r\) is a \(p\)-adic unit, then \(v_p(F^{(k)}(0))=v_p(k!)-m-v_p(m!)\). At \(p=3\) this gives \(v_3(F^{(60)}(0))=7\).
+In particular, if \(f_r\) is a \(p\)-adic unit, as for \(r=0\), then \(v_p(F^{(k)}(0))=v_p(k!)-m-v_p(m!)\).  At \(p=3\), where \(r=0\) for every multiple of \(4\), this gives \(v_3(F^{(60)}(0))=7\).  For fixed \(p\), deduce \(v_p(F^{(k)}(0))=k/(p^2-1)+O(\log k)\) on every class with \(f_r\) a unit, and \(v_p(F^{(k)}(0))\ge k/(p^2-1)-O(\log k)\) for all \(k\) divisible by \(4\).
 \end{problem}
 
-The class \(r=0\) always gives equality since \(f_0=1\). It includes every multiple of \(4\) when \(p=3\). For each fixed \(p\), Legendre's formula gives \(k/(p^2-1)+O_p(\log k)\) on every unit class and the lower bound \(k/(p^2-1)-O_p(\log k)\) on all multiples of \(4\). The upper bound on the other classes remains open here.
-
-For the product \(\Theta(Z_1,Z_2)=F(Z_1)F(Z_2)\), Chapter~\ref{ip-chap}, \emph{The isotropic plane}, shows that when \(p\equiv3\pmod8\) the restrictions to the axes in the directions \(e_\pm=(1,\pm\zeta)\) are integral in the lemniscate parameter (Theorem~\ref{ip-thm:line}). After division by both restrictions, the remaining factor equals \(1\) on both axes (Problem~\ref{ip-pr:factor}). At \(p=7\) the axis restriction is not integral (Problem~\ref{ip-pr:p7}).
+For the product \(\Theta(Z_1,Z_2)=F(Z_1)F(Z_2)\), Chapter~\ref{ip-chap}, \emph{The isotropic plane}, shows that when \(p\equiv3\pmod8\) the restrictions to the axes in the directions \(e_\pm=(1,\pm\zeta)\) are integral in the lemniscate parameter (Theorem~\ref{ip-thm:line}).  After division by both restrictions, the remaining factor equals \(1\) on both axes (Problem~\ref{ip-pr:factor}).  At \(p=7\) the axis restriction is not integral (Problem~\ref{ip-pr:p7}).
 
 \subsection*{Exercise}
 Let \(c\) be a \(p\)-adic unit and let \(g(u) := \exp(c u^{p+1}/p)\).  For an integer \(m \ge 0\), write \(k := (p+1)m\).  Then
@@ -310,8 +308,8 @@ where \(s_p\) is the sum of base-\(p\) digits.
 \item[\ref{pr:logF}] \((\log\sigma)'' = -\wp\), \(\wp'' = 6\wp^2 - 2\), \(\wp'^2 = 4\wp^3 - 4\wp\), and Problem~\ref{pr:wp-sl}.
 \item[\ref{pr:bp}] By Lagrange inversion, \([u^n]\, \sll^k u = \tfrac{k}{n}\, [X^{n-k}]\, (X/\ell(X))^n\).  Modulo \(p\) and modulo \(X^p\), \((X/\ell(X))^p \equiv 1\).
 \item[\ref{pr:failure}] In \(\exp(\log F)\), only the term \(2b_{p-1}u^{p+1}/(p+1)!\) of \(\log F\) has \(p\) in its denominator up to degree \(p + 1\).  For the second statement, compare with Problem~\ref{pr:first-gain}.
-\item[\ref{pr:theta-remainder}] Apply Problem~\ref{pr:Dp} and Legendre's formula to \(l_n=2b_{n-2}/n!\) for \(4\mid n>0\), \(n\ne d\). At \(p=3\), \(v_3((4j)!)\le2j-1\). At \(p\ge7\), show \(v_p(l_n)-1/(p-1)\ge-n/(2d)\): for \(n<p^2\), the remaining degrees congruent to \(0,1\bmod p\) start at \(4p\); for \(n\ge p^2\), bound the factorial tail by \(n/(p(p-1))\). Expand the exponential.
-\item[\ref{pr:theta-residues}] In \(F=\exp(au^d)\sum_jh_j u^j\), separate \(h_r=f_r\). A term involving \(h_{ds+r}\), \(1\le s\le m\), gains \(s\) powers of \(p\) from \(a^{-s}\).
+\item[\ref{pr:theta-remainder}] Bound the valuations of the other coefficients \(2b_{n-2}/n!\) of \(\log F\) by Problem~\ref{pr:Dp} and Legendre's formula, then expand the exponential.
+\item[\ref{pr:theta-residues}] In \(F=\exp(au^d)\sum_jh_j u^j\), separate \(h_r=f_r\).  A term involving \(h_{ds+r}\), \(1\le s\le m\), gains \(s\) powers of \(p\) from \(a^{-s}\).
 \end{description}
 
 \begin{thebibliography}{Si2}
