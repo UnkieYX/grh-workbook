@@ -52,7 +52,7 @@ Chapter~\ref{tt-chap}: Theorem~\ref{tt-thm:MW}, and from Section~\ref{tt-sec:odd
 
 \section{Odd classes}\label{sec:signs}
 
-For odd primes \(\ell\) and odd \(e\ge1\), Theorem~\ref{tt-thm:MW} gives the length \(h_{\ell,e}(\Q)\) in terms of \(B_{e+1}/(e+1)\).  The proof \cite{GL} needs a bound of this kind over a CM field \(E\), for all \(\ell\) at once, and for cocycles with values in \(\Oc/\ell^n\).  Which module is bounded, and by what?
+Let \(h_{\ell,e}(\Q)\) be the \(\Zl\)-length of \(\Sha_\ell(\Q,e)\), the kernel of localization at \(\ell\) on \(H^1(G_{\Q,\ell},\Ql/\Zl(-e))\), where \(G_{\Q,\ell}\) is the Galois group over \(\Q\) of the maximal extension unramified outside \(\ell\) and \(\infty\) (Section~\ref{tt-sec:twists}).  For odd \(\ell\) and odd \(e\ge1\), Theorem~\ref{tt-thm:MW} gives this length in terms of \(B_{e+1}/(e+1)\).  Which bound serves for cocycles over a CM field \(E\) at all primes at once?
 
 Recall from Section~\ref{tt-sec:odd} the CM field \(E\subset\overline\Q\), \(G_E=\Gal(\overline\Q/E)\), complex conjugation \(c\), \(\chi=\chi_\ell|_{G_E}\), the groups \(D_\Pp\supseteq I_\Pp\) in \(G_E\) of a place \(\Pp\) of \(\overline\Q\), and \(\Oc_n=\Oc/\ell^n\Oc\).  For \(e,n\ge0\), \(\Shao_\ell(E,\Oc;e,n)\) is the \(\Oc\)-module of maps \(z\colon G_E\to\Oc_n\) such that (Definition~\ref{tt-def:shaodd})
 \begin{enumerate}
@@ -61,13 +61,19 @@ Recall from Section~\ref{tt-sec:odd} the CM field \(E\subset\overline\Q\), \(G_E
 \item[(c)] for every \(\Pp\) above \(\ell\): \(z=0\) on \(I_\Pp\) if \(e=0\), and \(z=0\) on \(D_\Pp\cap\ker\chi\) if \(e>0\);
 \item[(d)] if \(e>0\), then \(z(cgc)=-z(g)\) for all \(g\in G_E\).
 \end{enumerate}
-We write \(\So_{e,n}\) when \(\ell\), \(E\) and \(\Oc\) are fixed.  For \(e=0\), Theorem~\ref{tt-thm:e0} gives \(\len_\Oc\So_{0,n}\le v_\Oc(h_E)\) for every CM field \(E\).  This chapter treats \(e>0\).
+Write \(\So_{e,n}\) when \(\ell\), \(E\) and \(\Oc\) are fixed, and let \(h_E\) be the class number of \(E\).  For \(E\subseteq\Q(\mu_N)\), Theorem~\ref{tt-thm:oddsha} bounds the \(\Oc\)-length by \(\len_\Oc\So_{e,n}\le v_\Oc(X_{\mathrm{odd}})\) for all \(\ell,\Oc,n\) and \(0\le e<t\), with one integer \(1\le X_{\mathrm{odd}}\le 2^{4(N+t+3)^{27}}h_E\).  For \(e=0\), Theorem~\ref{tt-thm:e0} gives \(\len_\Oc\So_{0,n}\le v_\Oc(h_E)\).
 
 \begin{problem}\label{pr:split}
-Let \(R\) be a commutative ring with \(2\in R^\times\), \(M\) an \(R\)-module of finite length, and \(\sigma\) an \(R\)-linear involution of \(M\).  Then \(M=M^{\sigma=1}\oplus M^{\sigma=-1}\) and \(\len M=\len M^{\sigma=1}+\len M^{\sigma=-1}\).
+Let \(R\) be a commutative ring with \(2\in R^\times\), \(M\) an \(R\)-module, and \(\sigma\) an \(R\)-linear involution of \(M\).  Then \(M=M^{\sigma=1}\oplus M^{\sigma=-1}\), and if \(M\) has finite length, \(\len M=\len M^{\sigma=1}+\len M^{\sigma=-1}\).  For odd \(\ell\) and \(e>0\), the maps satisfying (a)--(c) split as the direct sum of \(\So_{e,n}\) and the maps satisfying \(z(cgc)=z(g)\).
 \end{problem}
 
-By Problem~\ref{tt-pr:c-action}, for odd \(\ell\) and \(e>0\) the module of maps satisfying (a)--(c) therefore splits, when it has finite length, into \(\So_{e,n}\) and the part where \(z(cgc)=z(g)\).  Over \(\Q\) the odd cocycles are seen through characters.  Let \(e>0\) and \(E\subseteq\Q(\mu_N)\); in this chapter \(N\) is such a modulus, as in Theorem~\ref{tt-thm:oddsha}, not the level of Chapter~\ref{da-chap}.  Suppose that \(\Oc\) contains the values of all characters modulo \(N\).  Write \(H=\Gal(\overline\Q/\Q(\mu_N))\).  For an \(\Oc\)-valued Dirichlet character \(\psi\) modulo \(N\), put \(\Upsilon=\chi_\ell^e\cdot(\psi\circ\chi_N)\), where \(\chi_N\) is the cyclotomic character modulo \(N\).  We define the \emph{component} of \(\psi\) to consist of the locally constant \(\Upsilon^{-1}\)-cocycles \(\Gal(\overline\Q/\Q)\to\Oc_n\) that vanish at \(c\) and at the elements of \(H\) that lie in an inertia group at a place away from \(\ell\), or in a decomposition group above \(\ell\) with \(\chi_\ell(g)=1\); here inertia and decomposition groups are taken in \(\Gal(\overline\Q/\Q)\).  The proof associates to each \(z\in\So_{e,n}\) a cocycle in each component; if the associated cocycles vanish for every \(\psi\) with \(\Upsilon(c)=-1\), then \(4\varphi(N)z=0\).
+Let \(e>0\) and \(E\subseteq\Q(\mu_N)\), and suppose that \(\Oc\) contains the values of all characters modulo \(N\).  Write \(H=\Gal(\overline\Q/\Q(\mu_N))\) and \(U_N=(\Z/N)^\times\).  For an \(\Oc\)-valued Dirichlet character \(\psi\) modulo \(N\), let \(\Upsilon=\chi_\ell^e\cdot(\psi\circ\chi_N)\), where \(\chi_N\) is the cyclotomic character modulo \(N\).  We define the \emph{component} of \(\psi\) to consist of the locally constant \(\Upsilon^{-1}\)-cocycles \(\Gal(\overline\Q/\Q)\to\Oc_n\) that vanish at \(c\) and at the elements of \(H\) that lie in an inertia group at a place away from \(\ell\), or in a decomposition group above \(\ell\) with \(\chi_\ell(g)=1\), with inertia and decomposition groups taken in \(\Gal(\overline\Q/\Q)\).
+
+Choose lifts \(s_a\) of \(a\in U_N\) with \(s_1=1\), and write \(b(s,g)=s(cgcg^{-1})s^{-1}\in H\subseteq G_E\).  For \(z\in\So_{e,n}\) the associated cocycle in the component of \(\psi\) is
+\[
+  z_\psi(g)=\sum_{a\in U_N}\Upsilon(s_a)\,z(b(s_a,g)).
+\]
+Character orthogonality gives \(\sum_\psi z_\psi(h)=\varphi(N)(z(chc)-z(h))\) for \(h\in G_E\).  If the components with \(\Upsilon(c)=-1\) vanish, the sum is unchanged under \(h\mapsto chc\) since \(z_\psi(c)=0\), giving \(4\varphi(N)z=0\).
 
 \begin{problem}\label{pr:parts}
 \(\chi_\ell(c)=-1\).  Hence \(\Upsilon(c)=-1\) if and only if \(\psi(-1)=(-1)^{e+1}\), that is, if and only if \(\psi\) is \emph{critical} for \(e\).
@@ -79,13 +85,11 @@ For a primitive character \(\chi\) of conductor \(f\) and an integer \(k \ge 2\)
 Let \(\chi\) be a primitive Dirichlet character and \(k\ge2\).  Then \(B_{k,\chi}=0\) if \(\chi(-1)\ne(-1)^k\), and \(B_{k,\chi}\ne0\) if \(\chi(-1)=(-1)^k\).  So \(L(-e,\chi)\ne0\), for \(e\ge1\), exactly when \(\chi\) is critical for \(e\).
 \end{problem}
 
-The next problem describes the kind of field used in the proof.
+For the prime \(d\equiv3\pmod4\) in the admissible data, the proof uses \(E=\Q(\sqrt{-d},\mu_{q_1})\) with cyclotomic modulus \(N=q_1d\).  The data also include a separate level prime, denoted \(N\) in Chapter~\ref{da-chap}.  Here \(q_1\) is the modulus of the place labels and \(t=5r\) is the cutoff for target rank \(r\) (Section~\ref{sp-sec:two}).
 
 \begin{problem}\label{pr:degree}
 Let \(d\equiv3\pmod4\) be prime and \(q\ge1\).  Then \(\Q(\sqrt{-d})\subseteq\Q(\mu_d)\), and \(\Q(\sqrt{-d},\mu_q)\) is a CM field contained in \(\Q(\mu_{qd})\).
 \end{problem}
-
-The proof specializes the theorem of this chapter to \(E=\Q(\sqrt{-d},\mu_{q_1})\), \(N=q_1d\), and the twist cutoff \(t=5r\) with \(r\) the target rank (Section~\ref{sp-sec:two}); the chosen embedding of \(E\) has image in \(\Q(\mu_N)\) \cite{GL}.
 
 \section{One integer for all characters}\label{sec:bernoulli}
 
@@ -108,7 +112,7 @@ Let \(\chi\) be a Dirichlet character modulo \(N\), not necessarily primitive.  
 For \(k\ge2\) and \(0\le s\le1\), \(\lvert B_k(s)\rvert\le4\,k!/(2\pi)^k\).  Hence \(\lvert\beta_a\rvert<(e+2)!\,(e+1)!\,N^{e+1}\).
 \end{problem}
 
-Let \(U_N=(\Z/N)^\times\).  For \(t\in U_N\) put \(\kappa(t)=2\beta_t+(-1)^e[t=1]+[t=-1]\), where \(\beta_t\) is taken at the representative of \(t\) in \([0,N)\) and \([\,\cdot\,]\) is \(1\) or \(0\) as the condition holds or not.  Let \(T\) be the integer matrix with entries \(T_{s,t}=\kappa(t/s)\), \(s,t\in U_N\).  In this chapter \(T\) and \(\kappa\) denote this matrix and this function.
+For \(t\in U_N\) put \(\kappa(t)=2\beta_t+(-1)^e[t=1]+[t=-1]\), where \(\beta_t\) is taken at the representative of \(t\) in \([0,N)\) and \([\,\cdot\,]\) is \(1\) or \(0\) as the condition holds or not.  Let \(T\) be the integer matrix with entries \(T_{s,t}=\kappa(t/s)\), \(s,t\in U_N\).  In this chapter \(T\) and \(\kappa\) denote this matrix and this function.
 
 \begin{problem}\label{pr:matrix}
 For each Dirichlet character \(\psi\) modulo \(N\), the vector \((\psi(t))_{t\in U_N}\) is an eigenvector of \(T\) with eigenvalue \(\lambda_\psi=\sum_{t\in U_N}\psi(t)\kappa(t)\), and \(\det T=\prod_\psi\lambda_\psi\).
@@ -192,13 +196,30 @@ For \(a,b\in\Q^\times\), the Hilbert symbols satisfy \(\prod_v(a,b)_v=1\) \cite[
 The Hilbert symbol \((-1,-1)_v\) is \(-1\) for \(v=\infty\) and \(v=2\), and \(1\) for odd \(v\).  If \(a,b\in\Q^\times\) and \((a,b)_v=1\) for all places \(v\ne r\), then \((a,b)_r=1\).
 \end{problem}
 
-The reciprocity law used in the proof is Artin reciprocity over \(\Q(\mu_{Nm})\) at primes \(q\equiv1\pmod{Nm}\), where \(m\ge1\) kills the component cocycle.  Let \(e\ge1\), \(\psi\) critical for \(e\), and \(X\) as in Theorem~\ref{thm:stick}.  Then \(4X^2\) kills the component of \(\psi\), an analogue of Stickelberger's theorem; and if \(\ell>N+e+3\), Kolyvagin's descent gives a family \((\gamma_i)_{0\le i\le v_\ell(X)}\) in \(\Gal(\overline\Q/\Q)\) such that every cocycle in the component of \(\psi\) vanishing at all the \(\gamma_i\) is zero.  For a CM field \(E\subseteq\Q(\mu_N)\) and \(\Oc\) containing the values of the characters modulo \(N\), it follows that \(Y_e=4\varphi(N)\cdot4X^2\) kills \(\So_{e,n}\), and that for \(\ell>y^2\), where \(y\ge N+e+3\), the elements of \(G_E\) obtained from triples (a unit modulo \(N\), a character \(\psi\), an index \(0\le i\le v_\ell(X)\)) detect \(\So_{e,n}\).  For each \(E\subseteq\Q(\mu_N)\) and each prime \(\ell\), there is a finite set in \(G_E\) detecting all maps satisfying (a) and (b), simultaneously for all \(\Oc\), \(n\), \(e\); for every integer \(y\ge N\) with \(\ell\le y^2\), it has at most \(y^{20}\) elements.
+Let \(e\ge1\), let \(\psi\) be critical for \(e\), and take \(X\) as in Theorem~\ref{thm:stick}.  To bound the exponent of the component, take \(u\) from Theorem~\ref{thm:stick}(a), let \(F=N\ell^n\) with \(n\ge1\), and let \(z\) be a component cocycle.  Artin reciprocity applied to the Jacobi quotient with conjugate valuations \(\vartheta_u(a/F)\) gives, for any lift \(\sigma\) of arithmetic Frobenius at any place above a prime \(p\equiv1\pmod F\),
+\[
+  S_u\,2(u^e-1)z(\sigma)=0,\qquad
+  S_u=\sum_{a\in(\Z/F)^\times}\vartheta_u(a/F)a^e\psi(a)
+  \quad\text{in }\Oc_n,
+\]
+where \(a\) is taken in \([0,F)\).  The weight \(a^e\psi(a)\) changes sign under \(a\mapsto -a\bmod F\) in \(\Oc_n\), so \(S_u\) is twice the floor sum over the units.  In the full sum the nonzero terms omitted from the unit sum have \(\ell\mid a\), and together give \(\ell^e\psi(\ell)\) times the sum at \(F/\ell\).  Applying the same witness \(w\) from Theorem~\ref{thm:stick}(b) at \(\ell^n\) and \(\ell^{n-1}\) gives
+\[
+  wS_u=(1-\ell^e\psi(\ell))(u^{e+1}-1)X\quad\text{in }\Oc_n.
+\]
+The Euler factor is a unit, so \((u^e-1)(u^{e+1}-1)\mid X\) gives \(2X^2z(\sigma)=0\).  Write \(z'=2X^2z\).  In a finite Galois quotient through which \(z'\) and the action on \(\mu_F\) factor, Chebotarev realizes each element fixing \(\mu_F\) as Frobenius at a suitably chosen place above a prime split in \(\Q(\mu_F)\) \cite[Ch.~VII, \S13, Thm.~13.4]{Ne}.  Hence \(z'\) vanishes on \(G_{\Q(\mu_F)}\).  The action on \(\Oc_n\) also factors through \(\Gal(\Q(\mu_F)/\Q)\), so \(z'\) descends as a cocycle to this abelian quotient.  Since \(z'(c)=0\) and \(\Upsilon(c)=-1\), the cocycle identity gives \(z'(cg)=-z'(g)\) and \(z'(gc)=z'(g)\).  Thus \(2z'=0\), so \(4X^2\) kills the component.  This holds also for \(n=0\), when \(\Oc_n=0\).
+
+A set of Galois elements \emph{detects} a module of cocycles if the only cocycle vanishing on that set is zero.  For \(\ell>N+e+3\), the Gauss-sum Euler system supplies \(v_\ell(X)+1\) elements \((\gamma_{\psi,i})_{0\le i\le v_\ell(X)}\) in \(\Gal(\overline\Q/\Q)\) detecting the component of \(\psi\).
+
+For \(E\subseteq\Q(\mu_N)\), class field theory supplies a finite set in \(G_E\) detecting the cocycles satisfying (a) and (b), uniformly in \(\Oc,n,e\).  The count uses coset representatives over \(\Q(\mu_M)\), \(M=N\ell^2\), and at most \(M^3+5M^2+M\) points to detect homomorphisms over that field killed by \(M\) and unramified outside \(\ell\).  If \(N\le y\) and \(\ell\le y^2\), then \(4\le M\le y^5\) and \(\varphi(M)+M^3+5M^2+M\le M^4\le y^{20}\).
+
+For \(E\subseteq\Q(\mu_N)\) CM and \(\Oc\) containing the character values, applying the component formula to \(4X^2z\) shows that \(Y_e=4\varphi(N)\cdot4X^2\) kills \(\So_{e,n}\).  For \(\ell>y^2\) with \(y\ge N+e+3\), the elements \(b(s_a,\gamma_{\psi,i})\), for \(a\in U_N\), \(\psi\) critical and \(0\le i\le v_\ell(X)\), detect \(\So_{e,n}\) since \(4\varphi(N)\) is a unit in \(\Oc\).
+There are at most \(\varphi(N)^2(y^6+1)\le y^{20}\) such triples since \(X\le2^{y^6}\).
 
 \begin{problem}\label{pr:exponent-rank}
 Let \(Z\) be an \(\Oc\)-submodule of the functions \(G_E\to\Oc_n\), killed by an integer \(m\ge1\), and let \(g_1,\dots,g_k\in G_E\) be such that the only \(z\in Z\) with \(z(g_1)=\dots=z(g_k)=0\) is \(z=0\).  Then \(\len_\Oc Z\le v_\Oc(m^k)\).
 \end{problem}
 
-If \(X\le2^{y^6}\), \(y\ge4\) and \(N\le y\), there are at most \(\varphi(N)^2(y^6+1)\le y^{20}\) triples.  So for \(0<e<t\), every \(\ell\) and \(y=N+t+3\), \(\len_\Oc\So_{e,n}\le v_\Oc(Y_e^{y^{20}})\), where \(X_e\) is an integer as in Theorem~\ref{thm:stick} for \(N\) and \(e\), and \(Y_e=4\varphi(N)\cdot4X_e^2\).
+To combine the bounds for \(0<e<t\), take \(y=N+t+3\).  The two detecting sets and Problem~\ref{pr:exponent-rank} give \(\len_\Oc\So_{e,n}\le v_\Oc(Y_e^{y^{20}})\) for every \(\ell\), where \(X_e\) is an integer as in Theorem~\ref{thm:stick} for \(N\) and \(e\), and \(Y_e=4\varphi(N)\cdot4X_e^2\).
 
 \begin{problem}\label{pr:sum-e}
 Let \(N\ge1\), \(t\ge0\), \(y=N+t+3\), and let \(1\le X_e\le2^{(N+e+3)^6}\) for \(0<e<t\).  Then
@@ -226,13 +247,12 @@ Adjoin the character values to \(\operatorname{Frac}(\Oc)\) and use the ring of 
 
 \section{Examples, and the main conjecture}\label{sec:examples}
 
-How much is lost?  For odd \(\ell\) and odd \(e\ge1\), we can compare the eigenvalue for the principal character modulo \(\ell\) with the exact value of \(h_{\ell,e}(\Q)\) in Theorem~\ref{tt-thm:MW}.  First we compute the \(37\)-adic valuations of the eigenvalues for all critical characters modulo \(37\) at \(e=1\).  For \(N>1\) and \(\psi\) critical, \(\lambda_\psi=2\,(e+2)!\,N\,B^{(N)}_{e+1,\psi}\) with \(B^{(N)}_{k,\psi}=N^{k-1}\sum_{a=1}^N\psi(a)B_k(a/N)\), which is \(B_{k,\psi}\) when \(\psi\) is primitive of conductor \(N\).  Let \(\omega\) be the Teichm\"uller character modulo \(\ell\).
+How much is lost?  For odd \(\ell\) and odd \(e\ge1\), we can compare the eigenvalue for the principal character modulo \(\ell\) with the exact value of \(h_{\ell,e}(\Q)\) in Theorem~\ref{tt-thm:MW}.  First we compute the \(37\)-adic valuations of the eigenvalues for all critical characters modulo \(37\) at \(e=1\).  For \(N>1\) and \(\psi\) critical, \(\lambda_\psi=2\,(e+2)!\,N\,B^{(N)}_{e+1,\psi}\) with \(B^{(N)}_{k,\psi}=N^{k-1}\sum_{a=1}^N\psi(a)B_k(a/N)\), which is \(B_{k,\psi}\) when \(\psi\) is primitive of conductor \(N\).  At \(\ell=37\), the Teichm\"uller character \(\omega\) takes \(a\in(\Z/37)^\times\) to the \(36\)th root of unity in \(\Z_{37}\) satisfying \(\omega(a)\equiv a\pmod{37}\) (Section~\ref{ds-sec:stickelberger}).
 
 \begin{problem}\label{pr:37}
 Let \(\ell=N=37\), \(e=1\), and \(\psi=\omega^j\) with \(j\) even, \(0\le j<36\).  Then \(v_{37}(\lambda_\psi)=1+v_{37}(B_{2,\omega^j})\) for \(j\ne0\), and \(v_{37}(\lambda_\psi)=1\) for \(j=0\).  It equals \(2\) for \(j=30\), \(0\) for \(j=34\), and \(1\) for the other \(j\).
-\end{problem}
-
 At \(j=30\) the value reflects the irregular pair \((37,32)\) of Problem~\ref{ds-pr:irregular}, through Kummer's congruences \cite[Ch.~5]{Wa}.
+\end{problem}
 
 \begin{problem}\label{pr:psi-one}
 Let \(\ell\) be odd, \(N=\ell\), \(\psi=1\) and \(e\) odd.  Then \(v_\ell(\lambda_\psi)=v_\ell(B_{e+1})+1+v_\ell\bigl((e+2)!\bigr)\).  For \(\ell=691\), \(e=11\) this is \(2\), while \(h_{691,11}(\Q)=1\).
@@ -247,7 +267,7 @@ If \(\ell\) is odd, \(e\) is odd and \((\ell-1)\nmid(e+1)\) (so \(\ell\ge5\)), t
 For the data of Chapter~\ref{da-chap}, the bound on \(X_{\mathrm{odd}}\) gives \(\log X_{\mathrm{odd}}\le x^{2000}\), using \(\log h_E\le x^{30}\) \cite{GL}.  The denominator error of Chapter~\ref{dp-chap} includes \(t\,v_\ell(X_{\mathrm{odd}})\).  Its sum with weights \(\log\ell\) is at most \(t\log X_{\mathrm{odd}}\le t\,x^{2000}\) by prime factorization.
 
 \begin{leanremark}
-\raggedright In \cite{GL}, \tl{New.\allowbreak{}exists\_\allowbreak{}length\_\allowbreak{}shaOdd\_\allowbreak{}le}, in \tl{Lib/\allowbreak{}Cyclotomic/\allowbreak{}OddSha.lean}, gives the bound before coefficient extension and descent.  Theorem~\ref{thm:stick} is \tl{New.\allowbreak{}OddPart.\allowbreak{}exists\_\allowbreak{}isStickelbergerBound}, in \tl{Lib/\allowbreak{}Cyclotomic/\allowbreak{}Voronoi.lean}.
+\raggedright Paths are relative to \tl{grh/src/} in \cite{GL}.  In \tl{Lib/Cyclotomic/Kolyvagin/\allowbreak{}ReciprocityComponentBounds.lean}, the declarations in \tl{New.OddPart} are \tl{artin\_reciprocity\_of\_mem\_component}, \tl{sum\_floorDiff\_dvd}, \tl{nsmul\_component\_eq\_zero} and \tl{exists\_detecting\_points\_component}.  In \tl{Lib/Cyclotomic/OddSha.lean} they are \tl{New.OddPart.}\allowbreak\tl{exists\_detecting\_points\_cocycles}, \tl{New.exists\_character\_components} and \tl{New.exists\_length\_shaOdd\_le}.  The declaration \tl{New.OddPart.}\allowbreak\tl{exists\_isStickelbergerBound} is in \tl{Lib/Cyclotomic/Voronoi.lean}.
 \end{leanremark}
 
 \section*{Hints}
@@ -255,7 +275,7 @@ For the data of Chapter~\ref{da-chap}, the bound on \(X_{\mathrm{odd}}\) gives \
 
 \noindent\S\ref{sec:signs}.
 \begin{description}\setlength{\itemsep}{0pt}
-\item[\ref{pr:split}] The projections \((1\pm\sigma)/2\).
+\item[\ref{pr:split}] The projections \((1\pm\sigma)/2\), and Problem~\ref{tt-pr:c-action}.
 \item[\ref{pr:parts}] \(c\) acts on roots of unity by inversion.
 \item[\ref{pr:parity}] \(B_k(1-s)=(-1)^kB_k(s)\).  For nonvanishing, use the functional equation and \(L(k,\bar\chi)\ne0\).
 \item[\ref{pr:degree}] The quadratic Gauss sum.
@@ -296,6 +316,7 @@ For the data of Chapter~\ref{da-chap}, the bound on \(X_{\mathrm{odd}}\) gives \
 \bibitem[GL]{GL} L.~Sernau, \emph{GRH for Dirichlet \(L\)-functions, in Lean~4}, a shorter rewriting of the Lean proof, text by Claude, \url{https://github.com/lsernau/grh-lean}, commit \texttt{72fead1}, readable edition \texttt{grh/}.
 \bibitem[IR]{IR} K.~Ireland and M.~Rosen, \emph{A Classical Introduction to Modern Number Theory}, 2nd ed., Grad.\ Texts in Math.\ 84, Springer, 1990.
 \bibitem[Liu]{Liu} B.~Liu, \emph{On a complete written proof of the Generalized Riemann Hypothesis for Dirichlet \(L\)-functions}, Hexagon preprint 2611.01218v1, 2026, \url{https://hexagonmath.org/2611.01218v1}.
+\bibitem[Ne]{Ne} J.~Neukirch, \emph{Algebraic Number Theory}, Grundlehren Math.\ Wiss.\ 322, Springer, 1999.
 \bibitem[Ru91]{Ru91} K.~Rubin, \emph{Kolyvagin's system of Gauss sums}, in: Arithmetic Algebraic Geometry (Texel, 1989), Progr.\ Math.\ 89, Birkh\"auser, 1991, 309--324.
 \bibitem[Se]{Se} J.-P.~Serre, \emph{A Course in Arithmetic}, Grad.\ Texts in Math.\ 7, Springer, 1973.
 \bibitem[Wa]{Wa} L.~C.~Washington, \emph{Introduction to Cyclotomic Fields}, 2nd ed., Grad.\ Texts in Math.\ 83, Springer, 1997.

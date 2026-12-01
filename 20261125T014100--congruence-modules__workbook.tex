@@ -8,6 +8,8 @@
 \externaldocument[ts-]{20261125T004100--tate-twists-and-sha__workbook}
 \externaldocument[es-]{20261125T014500--eisenstein-congruences-and-selmer-classes__workbook}
 \externaldocument[pc-]{20261125T014700--pseudocharacters-and-the-length-bound__workbook}
+\externaldocument[dp-]{20261126T030900--denominators-of-projections-to-lifts__workbook}
+\externaldocument[cp-]{20261126T070000--clearing-a-projection-two-classes__workbook}
 
 % Chapter number; \ref{chap} gives it.
 \newcounter{chap}
@@ -18,6 +20,8 @@
 \newtheorem{problem}{Problem}[section]
 \theoremstyle{plain}
 \newtheorem{theorem}{Theorem}[section]
+\theoremstyle{remark}
+\newtheorem*{leanremark}{In the Lean formalization}
 
 \newcommand{\Z}{\mathbb{Z}}
 \newcommand{\Q}{\mathbb{Q}}
@@ -29,6 +33,7 @@
 \newcommand{\cc}{\mathfrak{c}}
 \newcommand{\pp}{\mathfrak{p}}
 \newcommand{\len}{\operatorname{len}}
+\newcommand{\Sha}{\mathrm{Sha}}
 \newcommand{\Sym}{\operatorname{Sym}}
 \newcommand{\Ad}{\operatorname{Ad}}
 \newcommand{\Cg}{\mathrm{C}}
@@ -46,7 +51,7 @@
 \paragraph{Prerequisites.}
 Modules over a Dedekind domain and the elementary divisor theorem.  Ideals in quadratic fields.  Modular forms of level \(1\): the structure of \(M_k\) and \(S_k\) \cite[Ch.~VII, \S3.2, Thm.~4]{SeA}, Eisenstein series and \(\Delta\) \cite[Ch.~VII, \S\S4.2--4.3]{SeA}, Hecke operators and their action on \(q\)-expansions, and normalized eigenforms \cite[Ch.~VII, \S\S5.3--5.5]{SeA}; Serre writes the weight as \(2k\) and numbers the Bernoulli numbers differently.  The Petersson product, for which the Hecke operators are self-adjoint \cite[\S5.5]{DS}.  From Chapter~\ref{ds-chap}, \emph{Denominators and the Stickelberger element}: the cost of a denominator (Problem~\ref{ds-pr:enlarge}) and Theorem~\ref{ds-thm:HR}.
 
-In Chapter~\ref{ds-chap} a linear map that does not respect integral structures cost \(\log [M + T(L) : M]\).  One step of the proof asks for an operator clearing the denominators of an orthogonal projection onto the image of a theta lift restricted to good forms.  It tests that operator on a restricted set of integral forms.  Projection onto a sum of whole Hecke eigenspaces is a model for this problem.  What does such a projection cost, and what controls the cost?  On the full lattice the answer is a congruence module.  We compute it for level \(1\), in weight \(12\), where it is \(\Z/691\Z\), and in weight \(24\), where it detects a congruence modulo the unique prime ideal above \(144169\) between the two newforms.
+One step of the proof asks for an operator clearing the denominators of an orthogonal projection onto the image of a theta lift restricted to good forms.  It tests that operator on a restricted set of integral forms.  Projection onto a sum of whole Hecke eigenspaces is a model for this problem.  What does such a projection cost, and what controls the cost?  On the full lattice the answer is a congruence module.  We compute it for level \(1\), in weight \(12\), where it is \(\Z/691\Z\), and in weight \(24\), where it detects a congruence modulo the unique prime ideal above \(144169\) between the two newforms.
 
 \section{Congruence modules}\label{sec:modules}
 
@@ -63,14 +68,16 @@ Let \(\Oc\) be a Dedekind domain with fraction field \(K\).  A \emph{lattice} in
 In particular \(\Cg(\Lambda; V_1)\) is a finitely generated torsion \(\Oc\)-module, and it vanishes exactly when \(\Lambda = (\Lambda \cap V_1) \oplus (\Lambda \cap V_2)\).
 \end{problem}
 
+For an injective map \(T\) from a source lattice \(L\) into the rational span of a target lattice \(M\), the logarithmic denominator cost is \(\log[M+T(L):M]\) (Problem~\ref{ds-pr:enlarge}).  Use the same index with \(T=\pi_1\) and \(L=M=\Lambda\) over \(\Z\).
+
 \begin{problem}\label{pr:denominator}
 \((\Lambda + \pi_1(\Lambda))/\Lambda \cong \Cg(\Lambda; V_1)\).  For \(\Oc = \Z\), the least positive integer \(c\) with \(c\,\pi_1(\Lambda) \subseteq \Lambda\) is the exponent of \(\Cg(\Lambda; V_1)\).
 \end{problem}
 
-So for \(\Oc = \Z\) the index \([\Lambda + \pi_1(\Lambda) : \Lambda]\) is \(\lvert \Cg(\Lambda; V_1) \rvert\): measured like the index cost of Problem~\ref{ds-pr:enlarge} (stated there for injective maps), the projection costs \(\log \lvert \Cg(\Lambda; V_1) \rvert\).
+Let \(T=\operatorname{diag}(0,5,5,10)\) on \(\Z^4\), and let \(e_0\) project to the first coordinate along the other three.  The projection \(e_0\) already preserves \(\Z^4\).  What does it cost to realize a multiple of it by an integral polynomial in \(T\)?
 
 \begin{problem}\label{pr:repeated}
-If \(T = \operatorname{diag}(0, 5, 5, 10)\) on \(\Z^4\) and \(e_0\) projects to the first line, the least \(c > 0\) with \(c\,e_0 \in \Z[T]\) is \(50 = (0 - 5)(0 - 10)\): the repeated eigenvalue is paid once.
+The least \(c > 0\) with \(c\,e_0 \in \Z[T]\) is \(50 = (0 - 5)(0 - 10)\).
 \end{problem}
 
 \begin{problem}\label{pr:toy}
@@ -120,6 +127,8 @@ so that \(E_4 = 1 + 240 \sum \sigma_3(n) q^n\), \(E_6 = 1 - 504 \sum \sigma_5(n)
 \(M_{12}(\Z) = \Z E_4^3 \oplus \Z \Delta\).
 \end{problem}
 
+The numerator \(691\) of \(\lvert B_{12}\rvert\) also determines a class-group component.  Theorem~\ref{ds-thm:HR} gives \(A^{(679)}\ne0\), where \(A^{(679)}\) is the \(\omega^{679}\)-eigenspace of the \(691\)-primary class group of \(\Q(\zeta_{691})\) for the Teichm\"uller character \(\omega\) (Section~\ref{ds-sec:stickelberger}).  Ribet constructs from the Eisenstein congruence at \(691\) an unramified extension whose Galois group is a quotient of order \(691\) of \(A^{(679)}\) (Chapter~\ref{es-chap}).
+
 \begin{problem}\label{pr:691}
 \(E_4^3 = E_{12} + \frac{432000}{691}\Delta\).  Hence, for the projection \(\pi_\Delta\) onto \(\Q\Delta\) along \(\Q E_{12}\), \(\pi_\Delta(M_{12}(\Z)) = \frac{1}{691}\Z\Delta\), and \(\Cg(M_{12}(\Z); \Q\Delta) \cong \Z/691\Z\).
 \end{problem}
@@ -140,7 +149,7 @@ After localization at \(691\), the length bound of Problem~\ref{pr:annihilate} i
 
 \begin{problem}\label{pr:notfree}
 \(M_{12}(\Z)\) is not free of rank one over \(\T_{12}\).
-\end{problem}  The prime \(691\) is also the one in Theorem~\ref{ds-thm:HR}: since \(691 \mid B_{12}\), the eigenspace \(A^{(679)}\) of the \(691\)-part of the class group of \(\Q(\zeta_{691})\) is nonzero.  That the same prime measures both is not an accident; Chapter~\ref{es-chap} builds the class from the congruence.
+\end{problem}
 
 \section{Two newforms of weight \texorpdfstring{\(24\)}{24}}\label{sec:24}
 
@@ -216,23 +225,38 @@ and let \(r_f^+\) and \(r_f^-\) be its even and odd parts in \(X\).  By Manin's 
   r_\Delta^- = \omega^- \bigl( 4X^9 - 25X^7 + 42X^5 - 25X^3 + 4X \bigr) .
 \end{gather*}
 
+The polynomial \(X^{10} - 1\) represents a coboundary in Eichler--Shimura cohomology.
+
 \begin{problem}\label{pr:relation}
 The two polynomials in parentheses, and \(X^{10} - 1\), satisfy \(P(X) + X^{10} P(-1/X) = 0\).
 \end{problem}
 
-The polynomial \(X^{10} - 1\) is a coboundary in the Eichler--Shimura cohomology, and the prime in front of it is the \(691\) of Problem~\ref{pr:691}.  For a cusp form one discards this direction.  Fix a prime \(\pp\) of \(\Oc\) above a prime \(p > k\), let \(\Oc_\pp\) be the localization of \(\Oc\) at \(\pp\), and let \(\Omega_f^\pm \in \C^\times\) be Hida's periods, defined by generators of the \(f\)-eigenlines in the parabolic cohomology of \(\mathrm{SL}_2(\Z)\) with coefficients in polynomials of degree at most \(k - 2\) over \(\Oc_\pp\); the period polynomial represents the class of \(f\) there, modulo the coboundary \(X^{k-2} - 1\).  For the numerical checks below we use instead the displayed period-polynomial coefficients: \(\Omega_f^\pm\) such that the coefficients of \(X^n\) in \(r_f^\pm\) with \(0 < n < k-2\) lie in \(\Omega_f^\pm \Oc_\pp\) and generate it.  Identifying this normalization with Hida's in general requires an integral comparison of period polynomials and cohomology classes modulo \(X^{k-2} - 1\).  The following theorem is due to Hida \cite{Hi1,Hi2}, with a contribution of Ribet \cite{Ri}; see \cite[Thm.~1]{Gh}.  We use it as a black box.
+Fix a prime \(\pp\) of \(\Oc\) above a prime \(p > k\), and let \(\Oc_\pp\) be the localization of \(\Oc\) at \(\pp\).  Hida's periods \(\Omega_f^\pm \in \C^\times\) normalize the two classes of \(f\) so that they generate the respective integral \(f\)-eigenlines in parabolic cohomology of \(\mathrm{SL}_2(\Z)\) with coefficients in polynomials of degree at most \(k-2\) over \(\Oc_\pp\).  The period polynomials represent these classes before normalization, modulo the coboundary \(X^{k-2}-1\).  We use the level-one case of the theorem of Hida \cite{Hi1,Hi2}, with Ribet's contribution \cite{Ri}, as an input \cite[\S5, Thm.~1]{Gh}.
 
 \begin{theorem}[Hida]\label{thm:hida}
 The number \(\eta_f := \langle f, f \rangle / (\ii\,\Omega_f^+ \Omega_f^-)\) lies in \(K\).  If \(\pp\) lies above a prime \(p > k\), then \(\Cg(f) \otimes \Oc_\pp \ne 0\) if and only if \(\eta_f \in \pp\Oc_\pp\).
 \end{theorem}
 
-By \eqref{eq:rankin}, \(\eta_f\) is, up to a \(\pp\)-adic unit, the algebraic part \(L(1, \Ad f)/(\pi^{k+1}\ii\,\Omega_f^+\Omega_f^-)\) of the adjoint \(L\)-value.  In outline, the proof applies Problem~\ref{pr:gram}(ii) to the parabolic cohomology lattice, self-dual for \(p > k\), whose \(f\)-part is spanned by isotropic \(\pm\) lines; the main difficulty is to compare this cohomological congruence module with \(\Cg(f)\) \cite[\S3]{Gh}; in weight \(2\) see \cite[\S4.4]{DDT}.  Two checks with PARI/GP \cite{PARI}.  For \(f=\Delta\), take the coefficient of \(X^2\) in \(r_\Delta^+\) as \(\Omega^+\) and take \(\Omega^-=\omega^-\).  The computation gives \(\eta_\Delta=\pm 2^{-10}\), in agreement with the absence of cuspidal congruence primes for \(S_{12}=\C\Delta\).  Replacing \(\Omega^+\) by \((36/691)\Omega^+\) would give \(v_{691}(\eta_\Delta)=1\).  For \(f=f_+\) of Section~\ref{sec:24}, take \(K=\Q(\sqrt D)\) and use the coefficients of \(X^2\) in \(r_f^+\) and of \(X\) in \(r_f^-\) for \(\Omega^+\) and \(\Omega^-\), respectively.  These coefficients generate the respective fractional ideals of the interior coefficients at every prime above \(p>24\).  The norm \(N_{K/\Q}(\eta_f)\) is \(D\) times a rational number whose numerator and denominator have no prime factor greater than \(24\).  Thus \(v_\pp(\eta_f)=1\) at \(\pp=\sqrt D\,\Oc\), as in Problem~\ref{pr:modp}.
+By \eqref{eq:rankin}, \(\eta_f\) is, up to a \(\pp\)-adic unit, the algebraic part \(L(1, \Ad f)/(\pi^{k+1}\ii\,\Omega_f^+\Omega_f^-)\) of the adjoint \(L\)-value.  In outline, the proof applies Problem~\ref{pr:gram}(ii) to the parabolic cohomology lattice, self-dual for \(p > k\), whose \(f\)-part is spanned by isotropic \(\pm\) lines.  The supports of the cohomological congruence module and \(\Cg(f)\) agree away from the index of the Hecke algebra in its saturation on cohomology \cite[\S3, Cor.~1]{Gh}.  In level one this index is prime to \(p>k\) by the index bound in \cite[\S5, proof of Thm.~1]{Gh}.  In weight \(2\) see \cite[\S4.4]{DDT}.
+
+For a calculation with period polynomials, let \(\widetilde\Omega_f^\pm\) generate the \(\Oc_\pp\)-span of the coefficients of \(X^n\) with \(0<n<k-2\) in \(r_f^\pm\), and set \(\widetilde\eta_f=\langle f,f\rangle/(\ii\,\widetilde\Omega_f^+\widetilde\Omega_f^-)\).  For \(f=\Delta\), take the coefficient of \(X^2\) in \(r_\Delta^+\) as \(\widetilde\Omega_\Delta^+\) and take \(\widetilde\Omega_\Delta^-=\omega^-\).  PARI/GP \cite{PARI} gives \(\widetilde\eta_\Delta=-2^{-10}\).  Replacing \(\widetilde\Omega_\Delta^+\) by the coefficient \((36/691)\widetilde\Omega_\Delta^+\) of \(X^{10}\) gives valuation \(1\) at \(691\).
+
+For \(f=f_+\) of Section~\ref{sec:24}, take \(K=\Q(\sqrt D)\) and use the coefficients of \(X^2\) in \(r_f^+\) and of \(X\) in \(r_f^-\) for \(\widetilde\Omega_f^+\) and \(\widetilde\Omega_f^-\), respectively.  These coefficients generate the respective spans at every prime above \(p>24\).  Computing the Petersson norm and these coefficients at both embeddings gives
+\[
+  \frac{N_{K/\Q}(\widetilde\eta_f)}{D}
+  =\frac{1}{2^{61}3^8 5^2\cdot7\cdot11\cdot17\cdot19}.
+\]
+Thus \(v_\pp(\widetilde\eta_f)=1\) at \(\pp=\sqrt D\,\Oc\).
 
 \paragraph{Comparison with the full lattice.}
-For a Hecke-stable lattice \(\Lambda\) as in Section~\ref{sec:modules}, let \(V_1=\bigoplus_{x\in I}V_x\) for a nonempty subset \(I\) of \(X\), and project along the sum of the remaining eigenspaces.  On the full lattice the obstruction is \(\Cg(\Lambda;V_1)\), by Problems~\ref{pr:symmetry} and~\ref{pr:denominator}, and the ideal \(\bigcap_{x\in I}\cc_x\) annihilates it, as in Problem~\ref{pr:annihilate}.  For a single cuspidal eigenline, Theorem~\ref{thm:hida} detects its congruence primes above \(p>k\) by an adjoint \(L\)-value.  For the Eisenstein congruence of \(\Delta\) at \(691\), Ribet's construction gives an unramified quotient of order \(691\) of \(A^{(679)}\) (Chapter~\ref{es-chap}).  For odd primes \(\ell\), Chapter~\ref{ts-chap} gives the Selmer length over \(\Q\) for positive odd twists \(e\) and identifies the classes killed by \(\ell\) with homomorphisms on a class-group eigenspace when \((\ell-1)\nmid e\).  Chapter~\ref{es-chap} constructs a class from an Eisenstein congruence, and Problem~\ref{pc-pr:sha-lower} of Chapter~\ref{pc-chap} bounds the congruence length of one eigenform by a Selmer length.
+For a Hecke-stable lattice \(\Lambda\) as in Section~\ref{sec:modules}, let \(V_1=\bigoplus_{x\in I}V_x\) for a nonempty subset \(I\) of \(X\), and project along the sum of the remaining eigenspaces.  On the full lattice the obstruction is \(\Cg(\Lambda;V_1)\), by Problems~\ref{pr:symmetry} and~\ref{pr:denominator}, and the ideal \(\bigcap_{x\in I}\cc_x\) annihilates it, as in Problem~\ref{pr:annihilate}.  For a single cuspidal eigenline, Theorem~\ref{thm:hida} detects its congruence primes above \(p>k\) by an adjoint \(L\)-value.  For odd \(\ell\) and \((\ell-1)\nmid e\), Theorem~\ref{ts-thm:sha-class} gives \(\Sha_\ell(\Q,e)[\ell]\cong\operatorname{Hom}(A^{(-e)},\F_\ell)\), with \(A^{(-e)}\) the \(\omega^{-e}\)-eigenspace of the \(\ell\)-primary class group of \(\Q(\zeta_\ell)\).  Problem~\ref{pc-pr:sha-lower} of Chapter~\ref{pc-chap} bounds the congruence length of one eigenform by a Selmer length.
 
 \paragraph{The step this chapter serves.}
-The chapter serves one step of the proof: clearing the denominators of an orthogonal projection onto a space of theta lifts.  The corresponding statement of the Lean proof \cite{GL} is \texttt{ClearsProjection}, in \texttt{grh/src/New/Determinant/Twist/FitTwists.lean}; the corresponding bound is \texttt{denominatorLe\_clearingBound}, in \texttt{grh/src/New/Congruences/FirstOrder/DenominatorBound.lean}, with its specialization \texttt{denominatorLe\_range\_goodLift}, in \texttt{grh/src/New/Congruences/FitTwistsExist.lean}.
+For a projection onto a space of theta lifts, the proof tests the clearing operator on specified integral forms and measures the cost by the \(\ell\)-adic valuation of its determinant (Definition~\ref{dp-def:denominator} and the example in Chapter~\ref{cp-chap}).
+
+\begin{leanremark}
+\raggedright In \cite{GL}, the clearing condition is \texttt{ClearsProjection} in \texttt{New/Determinant/Twist/FitTwists.lean}.  The bound is \texttt{denominatorLe\_clearingBound} in \texttt{New/Congruences/FirstOrder/DenominatorBound.lean}, with specialization \texttt{denominatorLe\_range\_goodLift} in \texttt{New/Congruences/FitTwistsExist.lean}.  Paths are relative to \texttt{grh/src/}.
+\end{leanremark}
 
 \paragraph{Exercise.}
 For \(k = 16, 18, 20, 22, 26\) the space \(S_k\) is spanned by one normalized eigenform \(f_k\), and \(a_\ell(f_k) \equiv 1 + \ell^{k-1} \pmod{N_k}\) for every prime \(\ell\), where \(N_k\) is the numerator of \(B_k/(2k)\) in lowest terms.

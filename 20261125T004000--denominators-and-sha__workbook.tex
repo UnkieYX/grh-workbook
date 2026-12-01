@@ -4,6 +4,7 @@
 \usepackage{xr-hyper}
 \usepackage[hidelinks]{hyperref}
 \externaldocument[sm-]{20261125T000000--slope-method__workbook}
+\externaldocument[tw-]{20261126T030100--a-twist-for-each-prime__workbook}
 \externaldocument[tt-]{20261125T004100--tate-twists-and-sha__workbook}
 \externaldocument[oc-]{20261126T020430--the-minus-part-by-gauss-sums__workbook}
 \externaldocument[cg-]{20261125T014100--congruence-modules__workbook}
@@ -72,7 +73,7 @@ For a finitely generated torsion \(\Z_p\)-module \(T\) let \(\len_{\Z_p} T\) be 
 If \(T\) is a finite abelian group, then \(\log \lvert T \rvert = \sum_p \len_{\Z_p}(T \otimes \Z_p) \log p\).  If \(M' \subseteq M\) are lattices of the same rank, then \(\log [M : M'] = \sum_p \len_{\Z_p}(M_p/M'_p) \log p\).
 \end{problem}
 
-Let \(L\) and \(M\) be Euclidean lattices and \(T \colon L_\Q \to M_\Q\) an injective linear map.  If \(T(L) \not\subseteq M\), one may replace \(M\) by the lattice \(M + T(L)\), with the same norm.
+Let \(L\) and \(M\) be Euclidean lattices and \(T \colon L_\Q \to M_\Q\) an injective linear map.  If \(B\) has the basis vectors of a lattice as columns in orthonormal coordinates on its span, its Gram determinant is \(\det(B^{\mathsf T}B)=(\det B)^2\), the square of its covolume.  If \(T(L) \not\subseteq M\), one may replace \(M\) by the lattice \(M + T(L)\), with the same norm.
 
 \begin{problem}\label{pr:enlarge}
 Suppose that \(L\) and \(M\) have the same rank.  Then \(\operatorname{covol}(M + T(L)) = \operatorname{covol}(M)/[M + T(L) : M]\), and
@@ -82,7 +83,7 @@ Suppose that \(L\) and \(M\) have the same rank.  Then \(\operatorname{covol}(M 
 where \(\det T\) is taken in orthonormal bases of \(L \otimes \R\) and \(M \otimes \R\).
 \end{problem}
 
-The logarithmic cost of a denominator is \(\log[(M+T(L)):M]\).  Suppose that several maps \(T_1,\ldots,T_k\) serve equally well, for instance because they have the same period.  How small an index can one obtain by choosing a lattice separately at each prime?  A map taking \(L\) into the resulting lattice must still be found.  The Stickelberger example below uses combinations of twists on individual character components.
+The logarithmic cost of a denominator is \(\log[(M+T(L)):M]\).  In the two-twist example of Problem~\ref{tw-pr:two-twists}, the ratios of untwisted to twisted squared volumes are \(p^2\) and \(r^2\), used at \(p\) and \(r\), respectively.  Suppose that several maps \(T_1,\ldots,T_k\) serve equally well.  How small an index can one obtain by choosing a lattice separately at each prime?  A map taking \(L\) into the resulting lattice must still be found.
 
 \begin{problem}\label{pr:gcd}
 Let \(M_j := M + T_j(L)\), and let \(M^*\) be the lattice with \(M^*_p = (M_j)_p\) for a \(j = j(p)\) that minimizes \(\len_{\Z_p}\bigl((M_j)_p/M_p\bigr)\).  Then \(M^* \supseteq M\) and
@@ -95,7 +96,7 @@ If \(M = \Z\) and \(M_j = D_j^{-1}\Z\) with positive integers \(D_j\), then \([M
 The announcement \cite[item~15]{Alp} describes gluing an integral structure across Hecke characters to obtain a gcd; Problem~\ref{pr:gcd} gives a lattice model for this.  It also mentions Galois cohomology classes ``that we couldn't kill by twisting'' \cite[item~17]{Alp}.  This chapter serves the denominator step of the proof; the corresponding statements are named in the remark below, and the odd classes are treated in Chapter~\ref{tt-chap} and Chapter~\ref{oc-chap}, \emph{Odd classes by Gauss sums}.  In the cyclotomic example below, integral twists of the Stickelberger element annihilate the class group, and their eigenvalues on the odd characters illustrate the connection with class groups.
 
 \begin{leanremark}
-\raggedright Paths are relative to \texttt{grh/src/} of the Lean proof \cite{GL}.  The corresponding statements are as follows.  The predicates \texttt{New.Data.ClearsProjection}, \texttt{New.Data.HasDenominatorsLe} and \texttt{New.Data.IsDenominatorBound} are in \texttt{New/Determinant/Twist/FitTwists.lean}.  The length bound \texttt{New.exists\_length\_shaOdd\_le} is in \texttt{Lib/Cyclotomic/OddSha.lean}.  The module of Definition~\ref{tt-def:shaodd} is a special case of \texttt{New.Selmer.shaOdd} in \texttt{Lib/GaloisRep/Main/SelmerModules.lean}.  The definitions \texttt{New.Selmer.oddClassBound} and \texttt{New.Selmer.denominatorError} are in \texttt{New/Congruences/FirstOrder/TraceRelations.lean}.
+\raggedright Paths are relative to \texttt{grh/src/} in \cite{GL}.  The declarations \texttt{New.Data.ClearsProjection}, \texttt{New.Data.HasDenominatorsLe} and \texttt{New.Data.IsDenominatorBound} are in \texttt{New/Determinant/Twist/FitTwists.lean}.  The declaration \texttt{New.exists\_length\_shaOdd\_le} is in \texttt{Lib/Cyclotomic/OddSha.lean}, \texttt{New.Selmer.shaOdd} is in \texttt{Lib/GaloisRep/Main/SelmerModules.lean}, and \texttt{New.Selmer.oddClassBound} and \texttt{New.Selmer.denominatorError} are in \texttt{New/Congruences/FirstOrder/TraceRelations.lean}.
 \end{leanremark}
 
 \section{The Stickelberger element}\label{sec:stickelberger}
@@ -137,13 +138,13 @@ For a nontrivial Dirichlet character \(\chi\) modulo \(p\) let \(B_{1,\chi} := \
 \(\varepsilon_i \theta = B_{1,\omega^{-i}} \varepsilon_i\) for \(i \not\equiv 0\).  If \(i \not\equiv 0\) is even, then \(B_{1,\omega^{-i}} = 0\).
 \end{problem}
 
-So \(\theta\) says nothing about \(A^+\).  For \(i\not\equiv0\pmod{p-1}\), the twist \((c - \sigma_c)\theta\) acts on \(A^{(i)}\) as \((c - \omega(c)^i)B_{1,\omega^{-i}}\), and the gluing of Problem~\ref{pr:gcd} asks for the ideal generated by the factors \(c - \omega(c)^i\).
+Here the choice of \(c\) is made separately for each character at a fixed \(p\).  If \(u=c-\omega(c)^i\) is a unit of \(\Z_p\), then \(u^{-1}\varepsilon_i(c-\sigma_c)\theta=\varepsilon_i\theta\).  Which characters admit such a choice?
 
 \begin{problem}\label{pr:gcd-c}
 The ideal of \(\Z_p\) generated by the numbers \(c - \omega(c)^i\), \(c\) prime to \(p\), is \(\Z_p\) if \(i \not\equiv 1\) and \(p\Z_p\) if \(i \equiv 1\).  Moreover \(v_p(B_{1,\omega^{-1}}) = -1\).
 \end{problem}
 
-For \(i\not\equiv0,1\pmod{p-1}\), the eigenvalues of the integral twists generate \(B_{1,\omega^{-i}}\Z_p\), so a \(\Z_p\)-linear combination recovers the eigenvalue of \(\theta\).  For \(i\equiv1\pmod{p-1}\) the twist eigenvalues generate \(\Z_p\), whereas \(B_{1,\omega^{-1}}\) has denominator \(p\).  This \(p\) is the order of \(\mu_p\), on which \(G\) acts by \(\omega\).  In particular \(A^{(1)}=0\) \cite[Prop.~6.16]{Wa}.  By Kummer's congruences \cite[Ch.~5]{Wa}, if \(i\) is odd and \(3 \le i \le p-2\), then
+For \(c=1+p\), the integral twist acts on \(A^{(1)}\) by the unit \(p B_{1,\omega^{-1}}\), so Stickelberger's theorem gives \(A^{(1)}=0\) \cite[Prop.~6.16]{Wa}.  For the other odd characters use Kummer's congruences \cite[Ch.~5]{Wa}.  If \(i\) is odd and \(3 \le i \le p-2\), then
 \begin{equation}\label{eq:kummer}
   B_{1,\omega^{-i}} \equiv \frac{B_{p-i}}{p-i} \pmod p .
 \end{equation}
@@ -156,7 +157,7 @@ For \(p = 7\) the character \(\omega^{-3}\) is the Legendre symbol, \(B_{1,\omeg
 Let \(i\) be odd with \(3 \le i \le p-2\).  If \(p \nmid B_{p-i}\), then \(A^{(i)} = 0\).
 \end{problem}
 
-This is Herbrand's theorem \cite[Thm.~6.17]{Wa}.  Its converse is due to Ribet \cite{Ri}, and the exact order to Mazur and Wiles \cite{MW}; see \cite[Ch.~15]{Wa}.  We use them as a black box.
+We use Ribet's converse to Herbrand's theorem \cite[Thm.~(1.1)]{Ri} and the exact order formula of Mazur and Wiles \cite[Ch.~1, \S10, Thm.~2]{MW} as inputs.
 
 \begin{theorem}[Herbrand, Ribet, Mazur--Wiles]\label{thm:HR}
 Let \(i\) be odd with \(3 \le i \le p-2\).  Then \(A^{(i)} \ne 0\) if and only if \(p \mid B_{p-i}\), and \(\lvert A^{(i)} \rvert = \lvert B_{1,\omega^{-i}} \rvert_p^{-1}\).
