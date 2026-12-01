@@ -61,6 +61,7 @@
 
 \paragraph{Prerequisites.}
 Complex inner product spaces and Gaussian binomial coefficients \cite[Ch.~1]{St}.  For lifts, norms and Gaussian moments over \(\Z[\ii]\), see Chapters~\ref{dt-chap} and~\ref{tn-chap}.  We use the data and spaces of Chapters~\ref{da-chap} and~\ref{ob-chap}, the descent pair of Definition~\ref{dp-def:descent-pair} and the definitions of Chapter~\ref{l1-chap}.
+A quantity is fixed if it depends only on \(q_0\) and \(d\) and on any additional parameters declared fixed in a statement.  We write \(A\ll B\) or \(A=O(B)\) if \(\lvert A\rvert\le c\lvert B\rvert\) for a fixed \(c>0\), \(A\asymp B\) if \(A\ll B\) and \(B\ll A\), and \(x\ggg 1\) if \(x\) is sufficiently large in terms of the fixed parameters.
 
 \medskip
 The cost bound in Theorem~\ref{col-thm:main} of Chapter~\ref{col-chap} uses a comparison operator \cite[LiftVolumeHeight, line 729]{GL}.  How is it constructed?  Clause (2) of Definition~\ref{l1-def:comparison} asks that all the pullbacks \(u_{\vt,j}^*\Upsilon_\vt u_{\vt,j}\) equal a common positive definite operator times \(\Hc_j(\vt)/\Hc_j(1)\).  A seesaw over \(\Z[\ii]\) illustrates how rescaling a period makes it independent of the twist.
@@ -122,7 +123,7 @@ In the proof, \(X\) consists of matrices modulo \(\pi_M^2\), where \((\pi_M)\) i
 
 \section{The general statement}\label{sec:general}
 
-Fix \(1\le j\le m\).  Write \(V_j=V''\oplus V^\circ\) with definite summands of ranks \(r+9m+1\) and \(t-9m-1\).  A choice \(i\) specifies a \(3m\times(r+9m+1)\) matrix modulo \(\pi_M^2\), a class of the standard definite space of rank \(6m+1\) at principal level \(\pi_M^2\), and at each infinite place \(r^8-(t+1)/2\) lists of \(2m\) row indices of that space.  Let \(c\) range over the classes of \(V^\circ\) at principal level \(\pi_M^2\).  Write \(\mu^-\) for the minus diagram of the untwisted \(j\)-th descent pair and \(h>0\) for its hook number.  Tuples \(\zeta=(\zeta_{i,c})\) carry one Weyl module of weight \(\mu^-\) per slot \((i,c)\), with the sum of the Gram pairings \cite[ExchangeData, lines 169--193, 294, 444--449 and GluingMaps, lines 58--88]{GL}.
+For the rest of the chapter, take admissible data with \(x\ggg 1\) and fix \(1\le j\le m\).  Write \(V_j=V''\oplus V^\circ\) with definite summands of ranks \(r+9m+1\) and \(t-9m-1\).  A choice \(i\) specifies a \(3m\times(r+9m+1)\) matrix modulo \(\pi_M^2\), a class of the standard definite space of rank \(6m+1\) at principal level \(\pi_M^2\), and at each infinite place \(r^8-(t+1)/2\) lists of \(2m\) row indices of that space.  Let \(c\) range over the classes of \(V^\circ\) at principal level \(\pi_M^2\).  Write \(\mu^-\) for the minus diagram of the untwisted \(j\)-th descent pair and \(h>0\) for its hook number.  Tuples \(\zeta=(\zeta_{i,c})\) carry one Weyl module of weight \(\mu^-\) per slot \((i,c)\), with the sum of the Gram pairings \cite[ExchangeData, lines 169--193, 294, 444--449 and GluingMaps, lines 58--88]{GL}.
 
 \begin{definition}\label{def:glue}
 For a twist \(\vt\), define the \emph{gluing map} from tuples \(\zeta\) to the target of \(u_{\vt,j}\) by
@@ -176,7 +177,7 @@ For \(q = 2\), \(n = 2\), \(\lvert X\rvert = 1/8\): \(\sum_U\lvert a_U\rvert=45/
 Fix a false lift \(\phif\) at a split place \(w\) with \(w,\bar w\notin\Mch\cup Q_\vt\) (Definition~\ref{l1-def:false}).  Its normalized descent to \(W_j\) vanishes, and every product of chosen-place hyperplane sums with a nonzero indexing row kills it.  The proof adds hyperbolic planes using boundedness and a Hecke equation as in Problem~\ref{pr:small-roots}.  If \(2\operatorname{rk}W_j+2n_{\mathbb H}+3<\operatorname{rk}V_j\), the theta descents to \(W_j\oplus\mathbb H^{n_{\mathbb H}}\) of every conjugate matrix coefficient of \(\phif\) vanish for the character \(\chi_W\upsilon^{n_{\mathbb H}}\) and every Schwartz datum vacuum off the level and its conjugate.  Here \(\chi_W=\upsilon^{r_-}\) is the character of the norm-one ideles attached to \(W_j\), where \(r_-\) is the number of negative signs of \(W_j\) \cite[AuxiliaryPair, line 332]{GL}.  Taking \(n_{\mathbb H}=\operatorname{rk}V''\) gives \(\Theta^\circ((g_\vt^*\phif)_i)(g)=0\) for all choices \(i\) and adelic \(g\).  \emph{Status}: read from the code \cite[HyperbolicPlaneStep, lines 64, 437 and GluingMaps, lines 912--958]{GL}.  For theta towers compare \cite[Ch.~I, \S\S1--2]{Ra84}.
 
 \begin{problem}\label{pr:tower-rank}
-With \(\operatorname{rk}W_j = r\), \(\operatorname{rk}V_j = r+t\), \(t = 5r\) and \(n_{\mathbb H} = r+9m+1\): the condition reads \(18m+5<2r\), and it holds for the data, where \(m\le2\sqrt x\), \(r\ge x^5\) and \(x>2\).
+For \(n_{\mathbb H}=r+9m+1\) the rank condition becomes \(18m+5<2r\), which holds since \(m\asymp\sqrt x\) and \(r\asymp x^5\).
 \end{problem}
 
 \begin{problem}\label{pr:clause3}
@@ -225,13 +226,12 @@ For either space, \(N_\sigma(v)\) is the squared Gram norm after
 applying \(\sigma\) to the coordinates, as in Chapter~\ref{l1-chap}
 for target forms.
 
-With \(\lambda := fmb\log^2 b\), the gluing estimate gives
+Write \(\lambda := fmb\log^2 b\).  The gluing estimate gives
 \(N_\sigma(g_1\zeta) \le e^{2\lambda}N_\sigma(\zeta)\) for every tuple
 \(\zeta\) and every \(\sigma\) \cite[GluingMaps, line 755]{GL}.
-Also \(\Nc h^2 \le e^\lambda\), since
-\(\log \Nc + 2\log h \le x^{32} + 2x^{999} < \lambda\)
-(Problem~\ref{ob-pr:group-order}, \cite[GluingMaps, line 599]{GL},
-and \(b \ge x^{10^6}\)).
+The bounds for \(\Nc\) and \(h\) give \(\log(\Nc h^2)\ll x^{999}\)
+(Problem~\ref{ob-pr:group-order} and \cite[GluingMaps, line 599]{GL}).
+Since \(\lambda\ge b\ge x^{10^6}\), we have \(\Nc h^2\le e^\lambda\).
 
 \begin{problem}\label{pr:clause5}
 In ambient class coordinates, \(C_S^{-1}\overline{g_1}^{\,t}C_T\)
