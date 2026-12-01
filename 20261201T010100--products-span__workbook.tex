@@ -49,6 +49,7 @@
 
 \paragraph{Prerequisites.}
 Level-one modular forms \cite[Ch.~VII, \S\S1--4]{SeA}, the even unimodular theta series of Section~\ref{sw-sec:even}, and elementary complex analysis.  For the last section we use the data of Definition~\ref{da-def:data}, the framed space \(W_j\) and its good forms from Sections~\ref{ob-sec:spaces} and~\ref{ob-sec:forms}, and the common periods of Section~\ref{l2-sec:general}.
+A quantity is fixed if it depends only on \(q_0\) and \(d\) and on any additional parameters declared fixed in a statement.  We write \(A\ll B\) or \(A=O(B)\) if \(\lvert A\rvert\le c\lvert B\rvert\) for a fixed \(c>0\), \(A\asymp B\) if \(A\ll B\) and \(B\ll A\), and \(x\ggg 1\) if \(x\) is sufficiently large in terms of the fixed parameters.
 
 \medskip
 How do products of theta kernels detect a good form on \(W_j\)?  Injectivity of the common period map makes its Gram operator positive definite in the construction of the comparison operator (Problem~\ref{l2-pr:clause2}).
@@ -59,12 +60,12 @@ Can a single product detect the cusp line?  For \(z=x+\ii y\) in the upper half-
 
 Write \(L_8\) for the lattice \(E_8\) and \(\Lambda_{24}\) for the Leech lattice.  Problems~\ref{sw-pr:E8}, \ref{sw-pr:rank16} and~\ref{sw-pr:leech} give \(\theta_{L_8}=E_4\), \(\theta_{L_8\oplus L_8}=E_4^2\) and \(\theta_{\Lambda_{24}}=E_{12}-(65520/691)\Delta\).  In the weight-\(12\) Petersson pairing, with the first argument conjugated, the cusp line is orthogonal to \(E_{12}\) \cite[\S5.4, pp.~182--183]{DS}.
 
-\begin{problem}\label{pr:theta-products}\label{pr:detect-delta}
-Put \(T=\theta_{L_8}\theta_{L_8\oplus L_8}\).
-\begin{enumerate}
-\item \(T-\theta_{\Lambda_{24}}=720\Delta\).
-\item \(\langle\Delta,T\rangle=(432000/691)\langle\Delta,\Delta\rangle\ne0\).  Thus a cusp form of weight \(12\) orthogonal to \(T\) is zero.
-\end{enumerate}
+\begin{problem}\label{pr:theta-products}
+Write \(T=\theta_{L_8}\theta_{L_8\oplus L_8}\).  Then \(T-\theta_{\Lambda_{24}}=720\Delta\).
+\end{problem}
+
+\begin{problem}\label{pr:detect-delta}
+For this product, \(\langle\Delta,T\rangle=(432000/691)\langle\Delta,\Delta\rangle\ne0\).  Thus a cusp form of weight \(12\) orthogonal to \(T\) is zero.
 \end{problem}
 
 \section{Peaks away from the cusp}\label{sec:peaks}
@@ -102,7 +103,7 @@ For \(d\ge0\), \(a>D\) and \(v\ne0\),
  |v|^d e^{-\pi |v|^2}\le
  \left(\frac{d+a}{2\pi e}\right)^{(d+a)/2}|v|^{-a}.
 \]
-For a polynomial \(P\) of degree \(d\) in the real coordinates on \(\R^D\), the sum \(\sum_{v\in L}P(v)e^{-\pi|v|^2}\) differs from \(P(0)\) by \(O_{P,D,a}(\lambda^{-a})\).
+For fixed \(D,a\) and a fixed polynomial \(P\) of degree \(d\) on \(\R^D\), the sum \(\sum_{v\in L}P(v)e^{-\pi|v|^2}\) differs from \(P(0)\) by \(O_{P,D,a}(\lambda^{-a})\).
 \end{problem}
 
 \section{The circle mean and evaluation}\label{sec:disc}
@@ -149,25 +150,25 @@ For \(A\) as in Problem~\ref{pr:group-circle-mean}, suppose \(m_v\in L^2(H)\) an
 
 \section{Detection by the common periods}\label{sec:general}
 
-How does vanishing of the common periods force a good form to vanish at a peak?  Fix admissible data, \(1\le j\le m\), and \(y\in H_g(W_j)\).  Write \(G=\mathrm U(W_j)(\A)\), \([G]\) for its quotient by the rational points on the left, and \(G_\infty\) for its real factor.  Write \(gh\) for \(g(h,1)\) with \(h\in G_\infty\).  Specializing equation~\eqref{l2-eq:period-pairing} of Section~\ref{l2-sec:general} to a tuple \(\eta\) supported in copy \(i\) with entry \(\zeta\) gives
+How does vanishing of the common periods force a good form to vanish at a peak?  Fix admissible data with \(x\ggg 1\), an index \(1\le j\le m\), and \(y\in H_g(W_j)\).  Write \(G=\mathrm U(W_j)(\A)\), \([G]\) for its quotient by the rational points on the left, and \(G_\infty\) for its real factor.  Write \(gh\) for \(g(h,1)\) with \(h\in G_\infty\).  Specializing equation~\eqref{l2-eq:period-pairing} of Section~\ref{l2-sec:general} to a tuple \(\eta\) supported in copy \(i\) with entry \(\zeta\) gives
 \begin{equation}\label{eq:periods}
  \langle\eta,\per_j y\rangle
        =c_i^\circ\int_{[G]}y(g)F_i(g)\Theta^\circ(\zeta)(g)\,dg,
        \qquad c_i^\circ\ne0 .
 \end{equation}
 
-Set \(n_*=2ft^3\), where \(f\) counts the infinite places of \(E\), and \(B=b^{n_*}>10\).  Write \(\|h\|\ge1\) for the largest Euclidean operator norm of the matrices of \(h\) at the infinite places.  Order the positive block first and order each block by decreasing original basis index \cite[ExchangeData, \tl{orderW}]{GL}.  Use the circle of Section~\ref{sec:disc} for this order.
+Write \(n_*=2ft^3\), where \(f\) counts the infinite places of \(E\), and \(B_*=b^{n_*}\).  Write \(\|h\|\ge1\) for the largest Euclidean operator norm of the matrices of \(h\) at the infinite places.  Order the positive block first and order each block by decreasing original basis index \cite[ExchangeData, \tl{orderW}]{GL}.  Use the circle of Section~\ref{sec:disc} for this order.
 
 Let \(u\) be the highest weight of the lowest compact type for the negated parameter of \(W_j\), and \(u'\) the weight on \(W_j\) of the kernel for \((W_j,V^\circ)\).  The function \(\bar y\) is continuous and bounded, and its real translates are holomorphic of weight \(u\).  The real translates of \(F_i\) are holomorphic of weight \(u-u'\).  Both \(u\) and \(u'\) decrease weakly within each sign block, every negative-sign entry exceeds every positive-sign entry at the same place by at least \(300n_*\), and the entries of \(u\) have modulus at most \(5b\).  With \(I=\int_{G_\infty}|m_u(h)|^2\,dh\), one has \(0<I<\infty\) and
 \begin{equation}\label{eq:weighted-bound}
- \int_{G_\infty}|m_{u'}(h)|\,\|h\|^{6n_*}\,dh\le BI .
+ \int_{G_\infty}|m_{u'}(h)|\,\|h\|^{6n_*}\,dh\le B_*I .
 \end{equation}
 In particular \(m_{u'}\) is integrable.  The weight bounds are in \cite[ExchangeData, lines 407--418 and 565--625]{GL}, the two holomorphy statements in \cite[ProductsSpan, line 735 and ThreeExchanges, line 1013]{GL}, and the integral bound in \cite[ThetaKernelEstimates, line 805]{GL}.
 
 \paragraph{Approximation.}
 For a moved frame with finite component \(x_f\) and real component \(x_\infty\), take the lattice of rational vectors \(v\) with \(x_f^{-1}v\) integral, using the Euclidean coordinates \(x_\infty^{-1}v\) at all infinite places.  Use its first minimum capped at \(1\).  At every peak of \(\bar y\) this minimum is at least \((5b^{24})^{-1/2}\).  The carrier \(\phi\), the lift of the constant function from the negative definite space of rank \(m\) to the space of signature \((2m,m)\), has a peak \(g_c\) with minimum at least \((5b^{3/2})^{-1/2}\).  The transvection and level argument for these bounds reduces to Schwarz's lemma at \(e^{-2\pi}\), as in Problem~\ref{pr:cusp} \cite[PeaksAwayFromCusp, \tl{New.Rows.IsPeak.le\_firstMinimum}, and ProductsSpan, lines 366--385 and 867--885]{GL}.
 
-For the comparison kernel the source is the moved carrier space and the target is \(W_j\) with fixed definite summands of both signs adjoined at the identity.  Both spaces have rank at most \(t\).  The identity lattices have minimum at least \(1\), so they preserve the capped minimum.  If the two minima obey the preceding bounds, their product is at least \((5b^{51/4})^{-1}\ge b^{-13}\) at the admissible scale.
+For the comparison kernel the source is the moved carrier space and the target is \(W_j\) with definite summands of both signs adjoined at the identity.  Both spaces have rank at most \(t\).  The identity lattices have minimum at least \(1\), so they preserve the capped minimum.  If the two minima obey the preceding bounds, their product is at least \((5b^{51/4})^{-1}\ge b^{-13}\) at the admissible scale.
 
 For the moved source lattice \(L_S\), let \(N_c=dq_1\in\mathfrak D_E\), where \(\mathfrak D_E\) is the different of \(E\) (Problem~\ref{sb-pr:data-bound}).  The finite Hermitian lattice is self-dual.  In archimedean coordinates the Hermitian trace pairing is twice the Euclidean pairing with the sign matrix \(J_\infty\) inserted in one argument.  Thus the trace-duality calculation of Problem~\ref{sb-pr:dual} gives the Euclidean dual
 \[
@@ -179,7 +180,7 @@ Since \(J_\infty\) is an isometry, this dual has minimum at least the source min
 For these two moved lattices, write \(\lambda_T\) for the target minimum.  A nonzero rational \(E\)-linear map \(Z\) sending \(L_S\) into the target lattice has Euclidean norm in the moved Hom coordinates at least \(\lambda_S\lambda_T/(6N_c(ft)^2t^2)\).
 \end{problem}
 
-Let \(P\) be the fixed product of minors on the Hom space for the padded target.  The finite datum averages the additive characters modulo \(\pi_M^2\), each weighted by the conjugate of its theta value at the base point, so its kernel is an average of products of theta values \cite[ThetaKernelEstimates, \tl{modKernel\_expect\_traceChar}]{GL}.  Character orthogonality selects rational Hom differences.  The zero difference gives the Fock matrix coefficient \(c_P\) of \(P\), and separation controls the other terms by rapid decay in the difference variable, as in Problem~\ref{pr:isolation}.  A surviving difference has finite matrix \(\alpha_{\mathrm W}\pi_M^2 Z_f\) in moved coordinates, with \(Z_f\) integral.  Here \(\alpha_{\mathrm W}\) is the scalar in the finite Weil coordinates and \(q_1\alpha_{\mathrm W}\) is integral.  The real Fock coordinates scale the Euclidean Hom norm by \((2\pi/\sqrt d)^{1/2}\).  The admissible scales give \(M\ge b^{20}\) and \(6q_1N_c(ft)^2t^2\le (2\pi/\sqrt d)^{1/2}b\).  The separation bound is from \cite[ProductsSpan, lines 112--155]{GL}.
+Write \(P\) for the comparison kernel's product of minors on the Hom space for the padded target.  The finite datum averages the additive characters modulo \(\pi_M^2\), each weighted by the conjugate of its theta value at the base point, so its kernel is an average of products of theta values \cite[ThetaKernelEstimates, \tl{modKernel\_expect\_traceChar}]{GL}.  Character orthogonality selects rational Hom differences.  The zero difference gives the Fock matrix coefficient \(c_P\) of \(P\), and separation controls the other terms by rapid decay in the difference variable, as in Problem~\ref{pr:isolation}.  A surviving difference has finite matrix \(\alpha_{\mathrm W}\pi_M^2 Z_f\) in moved coordinates, with \(Z_f\) integral.  Here \(\alpha_{\mathrm W}\) is the scalar in the finite Weil coordinates and \(q_1\alpha_{\mathrm W}\) is integral.  The real Fock coordinates scale the Euclidean Hom norm by \((2\pi/\sqrt d)^{1/2}\).  The admissible scales give \(M\ge b^{20}\) and \(6q_1N_c(ft)^2t^2\le (2\pi/\sqrt d)^{1/2}b\).  The separation bound is from \cite[ProductsSpan, lines 112--155]{GL}.
 
 \begin{problem}\label{pr:level-separation}
 Under these conditions, multiplication by \(q_1/\pi_M^2\) sends each surviving difference into the integral Hom lattice.  If \(\lambda_S\lambda_T\ge b^{-13}\), each nonzero surviving difference has real Fock length at least \(b^6\).
@@ -190,7 +191,7 @@ Convolve the weighted theta kernel at \(g_c h'\) and \(gh\) (with the padding fi
 Convolving \(c_P\) with the same weight gives the bounded reference function \(F_0\) on \(G_\infty\), with \(F_0(1)=\phi(g_c)c_P(1,1)J\), where \(c_P(1,1)\ne0\) and \(J>0\) is a squared-coefficient integral on the carrier's real group.  At each \(g\) of minimum at least \((5b^{24})^{-1/2}\), the resulting approximation satisfies
 \begin{equation}\label{eq:approximation}
  |K_g(h)-F_0(h)|\le\delta\|h\|^{6n_*},
- \qquad \delta=2B^{-19}|F_0(1)|.
+ \qquad \delta=2B_*^{-19}|F_0(1)|.
 \end{equation}
 See \cite[ProductsSpan, \tl{exists\_choiceFn\_approx}]{GL}.
 
@@ -210,28 +211,32 @@ Suppose all period integrals in \eqref{eq:periods} vanish.  For every \(g\) and 
 \end{equation}
 \end{problem}
 
-Now suppose \(y\ne0\), all the period integrals vanish, and \(g\) is a peak of \(\bar y\).  Fix any \(K_g\) as in \eqref{eq:approximation}.  For \(s\in\mathbb T\) put \(g_s=gr_s\) and \(W_s(h)=\chi_u(r_s)y(g_s h)\).
+Now suppose \(y\ne0\), all the period integrals vanish, and \(g\) is a peak of \(\bar y\).  Fix any \(K_g\) as in \eqref{eq:approximation}.  For \(s\in\mathbb T\) write \(g_s=gr_s\) and \(W_s(h)=\chi_u(r_s)y(g_s h)\).
 
 \begin{problem}\label{pr:rotated-peak}
 Each \(g_s\) is a peak of \(\bar y\), and \(|W_s(h)|\le2|y(g)|\) for every \(s,h\).
 \end{problem}
 
 \begin{problem}\label{pr:peak-slice}
-The function \((s,h)\mapsto W_s(h)K_g(h)m_{u'}(h)\) is jointly integrable.  For every \(s\in\mathbb T\) its integral over \(h\) has modulus at most \(4\delta |y(g)|BI\).
+The function \((s,h)\mapsto W_s(h)K_g(h)m_{u'}(h)\) is jointly integrable.  For each \(s\), its integral over \(h\) is \(O(\delta |y(g)|B_*I)\).
 \end{problem}
 
 The bound on \(F_0(1)\) in \tl{New.Data.}\allowbreak\tl{norm\_apply\_one\_le\_of\_forall\_isPeak} proceeds through a bound on \(K_g(1)\) \cite[ThetaKernelEstimates, lines 981 and 1047]{GL}.
 
 \begin{problem}\label{pr:peak-estimate}
-At the fixed peak, \(|K_g(1)|\le4B\delta\).
+At the peak \(g\), \(|K_g(1)|\ll B_*\delta\).
 \end{problem}
 
 \begin{theorem}[Products span]\label{thm:products-span}
-For admissible data, \(1\le j\le m\) and \(y\in H_g(W_j)\), if the period integrals in \eqref{eq:periods} vanish for every choice \(i\) and every class test \(\zeta\), then \(y=0\).  In particular, the common period map \(\per_j\) is injective on \(H_g(W_j)\).
+For the admissible data of this section, \(1\le j\le m\) and \(y\in H_g(W_j)\), if the period integrals in \eqref{eq:periods} vanish for every choice \(i\) and every class test \(\zeta\), then \(y=0\).  In particular, the common period map \(\per_j\) is injective on \(H_g(W_j)\).
 \end{theorem}
 
 \begin{proof}
-If \(y\ne0\) and all the periods vanish, apply the peak bound and \eqref{eq:approximation} at \(h=1\) to get \(|F_0(1)|\le(4B+1)\delta<|F_0(1)|\), since \(2(4B+1)<B^2\le B^{19}\) for \(B>10\).  For \(y\) in the kernel of \(\per_j\), equation~\eqref{eq:periods} gives the required vanishing one copy at a time.
+If \(y\ne0\) and all the periods vanish, the peak bound and \eqref{eq:approximation} at \(h=1\) give
+\[
+ |F_0(1)|\ll B_*\delta=2B_*^{-18}|F_0(1)|.
+\]
+This contradicts \(F_0(1)\ne0\), since \(B_*\ge b\to\infty\) as \(x\to\infty\).  For \(y\) in the kernel of \(\per_j\), equation~\eqref{eq:periods} gives the required vanishing one copy at a time.
 \end{proof}
 
 \begin{leanremark}
@@ -243,7 +248,8 @@ In \cite{GL}, the vanishing criterion is \tl{New.Data.}\allowbreak\tl{eq\_zero\_
 
 \subsection*{\S\ref{sec:products}}
 \begin{description}
-\item[\ref{pr:theta-products}] Use the Eisenstein and cusp components of \(T\).
+\item[\ref{pr:theta-products}] Use the cusp coefficients of the two theta series of weight \(12\).
+\item[\ref{pr:detect-delta}] Use orthogonality to \(E_{12}\).
 \end{description}
 
 \subsection*{\S\ref{sec:peaks}}
