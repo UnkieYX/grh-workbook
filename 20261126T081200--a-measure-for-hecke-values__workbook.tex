@@ -178,16 +178,24 @@ With the list \(L_z\) and character \(\alpha\), the \(\Theta_{\epsilon,Q}\) sati
 \end{problem}
 
 \begin{problem}\label{pr:root-val}
-For every \(n \ge 1\), \(\prod_{\zeta^n = 1,\, \zeta \ne 1} (1 - \zeta) = n\) in \(\Ql\), so every \(u \ne 1\) in \(\Ql\) with \(u^n = 1\) satisfies \(\val(u - 1) \le \val_\ell(n)\).  Hence any Stickelberger system \(\St\) for \((\Sigma_0, g_0)\) with \(\alpha(g_0)^{\#k_{w_0} - 1} = 1\) and \(\#L \le 2\) satisfies \(\bd(\St) \le \val(1(\St_\varnothing)) + 4\val_\ell(\#k_{w_0} - 1)\).
+For \(n \ge 1\), show that \(\prod_{\zeta^n = 1,\, \zeta \ne 1} (1 - \zeta) = n\) in \(\Ql\).  Deduce \(\val(u - 1) \le \val_\ell(n)\) for each factor \(1-u\).
+If a system \(\St\) for \((\Sigma_0,g_0)\) has \(\alpha(g_0)^{\#k_{w_0} - 1} = 1\) and \(\#L \le 2\), deduce \(\bd(\St) - \val(1(\St_\varnothing)) \le 4\val_\ell(\#k_{w_0} - 1)\).
 \end{problem}
 
 Take \(\St_Q=\Theta_{\epsilon,Q}\) at admissible \(Q\) and zero elsewhere.  The norm formula and Problems~\ref{pr:signed-class-sum}, \ref{pr:signed-insertion} and~\ref{pr:root-val} give the following theorem, since \(q_Q\) is an \(\ell\)-adic unit.
 
 \begin{theorem}[the systems of the ratios]\label{thm:pair-system}
-Use the data and notation of Chapter~\ref{ob-chap}, and let \(\iota \colon \C \simeq \Ql\).  Let \(\Sigma_0\) be the finite places of \(E\) dividing \(\ell MN\), \(w_0\in\Mcal\) a chosen place not above \(\ell\), and \(g_0 = s_{w_0}\) its tame generator at the fixed place above \(w_0\).  For every ramified critical pair \(P = (\nu, z)\) and sign \(\epsilon = \pm 1\), put \(n_z := 2\) if \(z = 1\) and \(n_z := 1\) otherwise; there is a Stickelberger system \(\St\) for \((\Sigma_0, g_0)\) with \(\bd(\St) \le \val(1(\St_\varnothing)) + 4\val_\ell(\#k_{w_0} - 1)\) such that, for every twist \(\xi\) whose set \(Q_\xi\) is admissible for \(\Sigma_0\) and whose inverse avatar \(\hat\xi\) is a character for \(Q_\xi\),
+Use the data and notation of Chapter~\ref{ob-chap}, and let \(\iota \colon \C \simeq \Ql\).  Let \(\Sigma_0\) be the finite places of \(E\) dividing \(\ell MN\), \(w_0\in\Mcal\) a chosen place not above \(\ell\), and \(g_0 = s_{w_0}\) its tame generator at the fixed place above \(w_0\).
+
+For each ramified critical pair \(P = (\nu, z)\) and sign \(\epsilon = \pm 1\), there is a Stickelberger system \(\St\) for \((\Sigma_0, g_0)\) with
+\[
+  \bd(\St) \le \val(1(\St_\varnothing)) + 4\val_\ell(\#k_{w_0} - 1).
+\]
+For this system and every twist \(\xi\) with \(Q_\xi\) admissible for \(\Sigma_0\) and inverse avatar \(\hat\xi\) a character for \(Q_\xi\),
 \[
   \bigl\lVert \hat\xi(\St_{Q_\xi}) \bigr\rVert = \bigl\lVert 1(\St_\varnothing) \bigr\rVert \cdot \bigl\lVert \iota\bigl(R_P(\xi, \epsilon)\bigr) \bigr\rVert^{n_z} .
 \]
+Here \(n_z = 2\) if \(z = 1\) and \(n_z = 1\) otherwise.
 \end{theorem}
 
 \begin{leanremark}
