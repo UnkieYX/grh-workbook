@@ -112,7 +112,7 @@ Let \(\mathcal X\) and \(\mathcal Y\) be finite-dimensional complex inner produc
 
 \section{The trace on the Bessel subgroup}\label{sec:trace}
 
-For the data, let \(\rho\) act on \(H(Y_0)\) and let \(\Po\) be the scaled Poincar\'e map.  The Gram operators are \(\Kc_s=\mathcal P^{\circ*}\rho(s)\Po\) on the Bessel coordinate space of dimension \(D_X=\dim S\), where \(S\) is the space of source forms (Definition~\ref{bp-def:scaled}), and \(\Did=\#\Rb\cdot D_X\).  By Problem~\ref{m1-pr:bessel-translate}, \(\rB\) vanishes off \(\Rb\), is unitary on \(\Rb\), and satisfies \(\Kc_{st}=\Kc_s\rB(t)\) and \(\Kc_{ts}=\rB(t)\Kc_s\) for \(t\in\Rb\).  In this sheet \(\iota_i\colon\Gb_i\to\Gb\) is the inclusion with identity component in the other factor, and \(\rho(g) := \sum_t g(t)\rho(\iota_i(t))\) for \(g \in \C[\Gb_i]\).
+For the data, let \(\rho\) act on \(H(Y_0)\) and let \(\Po\) be the scaled Poincar\'e map.  The Gram operators are \(\Kc_s=\mathcal P^{\circ*}\rho(s)\Po\) on the Bessel coordinate space of dimension \(D_X=\dim S\), where \(S\) is the space of source forms (Definition~\ref{bp-def:scaled}), and \(\Did=\#\Rb\cdot D_X\).  The representation \(\rB\) vanishes off \(\Rb\) and is unitary on \(\Rb\) (Definition~\ref{bp-def:bessel-rep}).  For \(t\in\Rb\), right covariance \(\Kc_{st}=\Kc_s\rB(t)\) is \eqref{m1-eq:right-covariance}, and left covariance \(\Kc_{ts}=\rB(t)\Kc_s\) follows by Problem~\ref{m1-pr:bessel-translate}.  In this sheet \(\iota_i\colon\Gb_i\to\Gb\) is the inclusion with identity component in the other factor, and \(\rho(g) := \sum_t g(t)\rho(\iota_i(t))\) for \(g \in \C[\Gb_i]\).
 
 \begin{problem}\label{pr:conv}
 (a) Let \(\varphi\colon H'\to H\) be a homomorphism of finite groups, \(g\) a central idempotent of \(\C[H']\), and \(F\) a function on \(H\) with values in a complex inner product space.  Then \(\sum_{s\in H}\lVert\sum_{t\in H'}g(t)F(s\varphi(t))\rVert^2\le\sum_{s\in H}\lVert F(s)\rVert^2\).
@@ -139,11 +139,11 @@ There remains the trace of \(\rB\) against \(g\).  Let \(\bar{\Uc}\subseteq\Gb\)
   0, & s\notin\bar{\Uc},
  \end{cases}
 \]
-where \(\sigma(u)\) is the sum of the entries just above the diagonal in the block on \((v_1,\dots,v_\varrho,z)\).  The phase only uses \(\sigma(u)\) modulo \(M\), is independent of the lift, and gives \(\psi_{\Uc}(1)=1\) \cite[\texttt{Moments.lean}, lines~728, 791]{GL}.  If \(s \in \Gb\) has component \(1\) in \(\Gb_0\) or in \(\Gb_1\), the trace input from the proof is
+where \(\sigma(u)\) is the sum of the entries just above the diagonal in the block on \((v_1,\dots,v_\varrho,z)\).  The phase only uses \(\sigma(u)\) modulo \(M\), is independent of the lift, and gives \(\psi_{\Uc}(1)=1\).  If \(s \in \Gb\) has component \(1\) in \(\Gb_0\) or in \(\Gb_1\), the trace input from the proof is
 \[
  \tr\rB(s) = D_X\,\psi_{\Uc}(s).
 \]
-(The trace uses the diagonal blocks \(\nu^{-1}\mathrm{Amp}(R(F);c,s^{-1},c)\) in the amplitude convention of Definition~\ref{m1-def:amplitude}, with \(\nu\) the common Bessel covolume.  The definite part of each Bessel term reduces to \(1\) at a chosen place of the identity component, so it is trivial by Problem~\ref{pr:one-place-free}.)
+(The trace sums the diagonal entries of the blocks \(\nu^{-1}\mathrm{Amp}(R(F);c,s^{-1},c)\) in the amplitude convention of Definition~\ref{m1-def:amplitude}, with \(\nu\) the common Bessel covolume.  The definite part of each Bessel term reduces to \(1\) at a chosen place of the identity component, so it is trivial by Problem~\ref{pr:one-place-free}.)
 
 \begin{definition}\label{def:conj-average}
 Define the \emph{conjugacy average} of a function \(\psi\) on a finite group \(H\) by \(\psi^\natural(s) := (\#H)^{-1}\sum_{y \in H}\psi(ysy^{-1})\).
@@ -165,7 +165,6 @@ Let \(U \subset \GL_2(\F_p)\) be the upper unitriangular group and \(\psi_U(u) :
 \[
  \sum_{s \in \Gb}\lvert\psi_{\Uc}^\natural(s)\rvert^2 \le 2 .
 \]
-This is the shell estimate in \cite[\texttt{Moments.lean}, line~991]{GL}.
 
 \begin{problem}\label{pr:one-prime}
 For a central idempotent \(g \in \C[\Gb_i]\),
@@ -181,7 +180,7 @@ Recall from Chapter~\ref{rl-chap} that \(L\colon\mathcal X\to\mathcal Y\) is a n
 If \(L\) is a near isometry with error \(\varepsilon\), \(p\) is an orthogonal projection and \(\lVert(1-p)L\rVert^2\le\varepsilon'\dim\mathcal X\), then \(pL\) is a near isometry with error \(\varepsilon+\varepsilon'\).
 \end{problem}
 
-\paragraph{The bad shares.}  For the idempotents of Section~\ref{sec:shares}, write \(\varepsilon'=(1+q_2+2r)/p_i\).  Recall \(q_2\le(q_0d)^{32\log x+6}\), \(r\le3x^5\), and \((10^6\log x)^6\le\log b\le x^{1/100}\) from Section~\ref{da-sec:field} and Definition~\ref{da-def:data}, and \(f\asymp x^{11}\log x\) from Problem~\ref{da-pr:T}.  The numerator of \(f\varepsilon'\) is polynomially bounded in \(x\), while \(b\) exceeds every fixed power of \(x\).  Since \(p_i\ge b^{10}\), we have \(1<r<p_i\), \(\varepsilon'\le1\) and \(f\varepsilon'\ll b^{-9}\).  Also
+\paragraph{The bad shares.}  For the idempotents of Section~\ref{sec:shares}, write \(\varepsilon'=(1+q_2+2r)/p_i\).  Recall \(q_2\le(q_0d)^{32\log x+6}\), \(r\le3x^5\), and \((10^6\log x)^6\le\log b\le x^{1/100}\) from Section~\ref{da-sec:field} and Definition~\ref{da-def:data}, and \(f\asymp x^{11}\log x\) from Problem~\ref{da-pr:T}.  The factor \(f(1+q_2+2r)\) is polynomially bounded in \(x\), while \(b\) exceeds every fixed power of \(x\).  Since \(p_i\ge b^{10}\), we have \(1<r<p_i\), \(\varepsilon'\le1\) and \(f\varepsilon'\ll b^{-9}\).  Also
 \[
  2r(2r\log p_i+1)\cdot9\log b\ll x^{10+1/50},
  \qquad f\gg x^{11},
@@ -222,13 +221,10 @@ For the doubled parameter \((6, 2, -2)\) the formal degree is \(8\), the dimensi
 
 The degree of the Bessel system at each infinite place \(\tau\) is the degree of Theorem~\ref{bd-thm:degree} for the doubled parameter \(2\varsigma_\tau\) from Section~\ref{ob-sec:weights}, so \(\deg\) is the product over \(\tau\) of the formal degrees.  On the definite space \(W_m\), the space of principal forms is isomorphic over \(\C\) to the space of functions in Problem~\ref{pr:class-count}(b) at the principal level, with values in a representation of dimension \(\deg\).
 
-We take the dimension clause of Corollary~\ref{c2-cor:equal} at \(j=m\) as an input:
-\[
- d_T=\dim H_g(W_m).
-\]
+We use \(d_T=\dim H_g(W_m)\) (Corollary~\ref{c2-cor:equal} at \(j=m\)).
 
 \begin{problem}\label{pr:count-toy}
-Hence \(\dim H(W_m) = \#\Gb\cdot\mass\cdot\deg\) and \(d_T \le \#\Gb\cdot\deg\cdot\mass\).  In the toy of Problem~\ref{m1-pr:reduction}, \(\Gamma_{I_2}\) is the group of monomial matrices with entries among the four Gaussian units.  Its \(32\) elements have distinct reductions modulo \(2 + \mathrm i\) in \(\GL_2(\F_5)\) (order \(480\)).  For weight \(\C^2\), the space of principal forms has dimension \(30 = 480\cdot\tfrac1{32}\cdot2\).
+Hence \(\dim H(W_m) = \#\Gb\cdot\mass\cdot\deg\) and \(d_T \le \#\Gb\cdot\deg\cdot\mass\).  For the Gaussian rank-two example, the dimension is \(30=480\cdot(1/32)\cdot2\) (Problem~\ref{m1-pr:reduction}).
 \end{problem}
 
 Problems~\ref{pr:class-count} and~\ref{pr:count-toy}, with Corollary~\ref{c2-cor:equal} and the degree formula, prove the following.
@@ -237,7 +233,7 @@ Problems~\ref{pr:class-count} and~\ref{pr:count-toy}, with Corollary~\ref{c2-cor
 For all data, \(d_T \le \#\Gb\cdot\deg\cdot\mass\).
 \end{theorem}
 
-By Theorem~\ref{m4-thm:second-moment}, the sum of \(\lVert\Kc_s\rVert^2\) over \(\Gb\) is at most \((1+O(b^{-6}))\Dmain\), where \(\Dmain=D_X^2/(\deg\cdot\mass)\) (Definition~\ref{m1-def:two-sizes}).  The relative excess is at most \(9b^{-4}\).  Given the moment bound and near isometry with common error \(\varepsilon\), Theorem~\ref{rl-thm:spread} gives, for each subspace of \(T\) of dimension fraction \(\alpha\), a translate \(e_0\rho(s)\Po\) whose preimage of that subspace has dimension at most \(\bigl((1+\alpha)/2+3\varepsilon/2\bigr)D_X\), with \(\alpha=0\) if \(T=0\).
+By Theorem~\ref{m4-thm:second-moment}, the sum of \(\lVert\Kc_s\rVert^2\) over \(\Gb\) is at most \((1+O(b^{-6}))\Dmain\), where \(\Dmain=D_X^2/(\deg\cdot\mass)\) (Definition~\ref{m1-def:two-sizes}).  The relative excess is at most \(9b^{-4}\).
 
 \begin{problem}\label{pr:spread-hyp}
 Show that
@@ -249,7 +245,7 @@ The relative excess is at most \(9b^{-4}\).  Deduce that the near-isometry and m
 
 \begin{leanremark}
 \begin{sloppypar}\raggedright
-In the Lean proof \cite{GL} (\tl{grh/src/}, namespace \tl{New} omitted), Theorem~\ref{thm:good}(a), (b) specialize \tl{Filling.HasAmplitudeBlocks.hilbertSchmidtNorm\_one\_sub\_piTensorElem\_comp\_sq\_le} and \tl{Filling.HasAmplitudeBlocks.isNearIsometry\_piTensorElem\_comp}.  Part~(c) is \tl{Data.bad\_types\_rare} with \tl{Data.isNearIsometry\_e\(_0\)\_comp\_scaledPoincare}.  The reduced character is \tl{Filling.reducedChar}, the trace formula is \tl{Filling.trace\_besselTranslate\_eq\_mul\_reducedChar}, and the bound for the conjugacy average is \tl{Filling.sum\_norm\_reducedCharMean\_sq\_le}.  The two inequalities for the character degrees are \tl{labelChar\_degree\_bounds}.  Theorem~\ref{thm:count} is \tl{Data.targetDim\_le\_card\_mul\_besselDegree\_mul\_mass}.
+In the Lean proof \cite{GL} (\tl{grh/src/}, namespace \tl{New} omitted), Theorem~\ref{thm:good}(a), (b) specialize \tl{Filling.HasAmplitudeBlocks.hilbertSchmidtNorm\_one\_sub\_piTensorElem\_comp\_sq\_le} and \tl{Filling.HasAmplitudeBlocks.isNearIsometry\_piTensorElem\_comp}.  Part~(c) is \tl{Data.bad\_types\_rare} with \tl{Data.isNearIsometry\_e\(_0\)\_comp\_scaledPoincare}.  The reduced character is \tl{Filling.reducedChar} (\tl{Moments.lean}, lines~728 and~791).  The sum of diagonal entries is \tl{Filling.trace\_besselTranslate} (\tl{Moments.lean}, line~275), and the trace formula is \tl{Filling.trace\_besselTranslate\_eq\_mul\_reducedChar}.  The bound for the conjugacy average is \tl{Filling.sum\_norm\_reducedCharMean\_sq\_le} (\tl{Moments.lean}, line~991).  The two inequalities for the character degrees are \tl{labelChar\_degree\_bounds}.  Theorem~\ref{thm:count} is \tl{Data.targetDim\_le\_card\_mul\_besselDegree\_mul\_mass}.
 \end{sloppypar}
 \end{leanremark}
 

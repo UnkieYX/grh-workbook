@@ -175,7 +175,7 @@ Thus \(h(\tilde v_a,\tilde v'_c)=\delta_{ac}\) and \(h(\tilde z,\tilde z)=-1\). 
 \]
 with self-pairings \(+1,-1\).  Order these vectors, \(\tilde z\) and the \(\mathbf e_j\) by the numbered signs for the target parameter \(2\varsigma_\tau\) (Sections~\ref{ob-sec:weights} and~\ref{ob-sec:forms}).  The change from the rescaled frame is Euclidean-unitary.
 
-Write \(G=G_\tau=U(Y_0)_\tau\), \(H=U(X_0)_\tau\), and \(R=\Uc_\tau\rtimes H\) as in Section~\ref{bp-sec:subgroup}.  Use \(ds=du\,dh\) with \(dh\) Haar probability.  In the rescaled basis, \(du\) is Lebesgue measure on the entries in row \(\tilde v_a\) and columns \(\tilde v_b,\tilde v'_b\) for \(b>a\), and on the entries in that row in the \(X_0\) columns and column \(\tilde z\), together with the imaginary part of the entry in column \(\tilde v'_a\).  The measure \(du\) is used in the covolume of Definition~\ref{bp-def:scaled}.  Use compact-dual Haar measure \(dg\) for the formal degree (Theorem~\ref{bd-thm:degree}); on the rank-one disk the hyperbolic area convention is \(4\pi\) times the induced measure (Problem~\ref{bd-pr:half-plane}).  The measures \(du,dg\) determine \(dy\) on \(\Uc_\tau\backslash G\).
+Write \(G=G_\tau=U(Y_0)_\tau\), \(H=U(X_0)_\tau\), and \(R=\Uc_\tau\rtimes H\) as in Section~\ref{bp-sec:subgroup}.  Use \(ds=du\,dh\) with \(dh\) Haar probability.  For \(du\) use the Lebesgue measure in the free entries of Section~\ref{m1-sec:blocks}.  The measure \(du\) is used in the covolume of Definition~\ref{bp-def:scaled}.  Use compact-dual Haar measure \(dg\) for the formal degree (Theorem~\ref{bd-thm:degree}); on the rank-one disk the hyperbolic area convention is \(4\pi\) times the induced measure (Problem~\ref{bd-pr:half-plane}).  The measures \(du,dg\) determine \(dy\) on \(\Uc_\tau\backslash G\).
 
 The character from Section~\ref{bp-sec:poincare} is \(\exp(\sigma_R-\overline{\sigma_R})\) at \(\tau\), where \(\sigma_R\) is the sum of the entries just above the diagonal on the rescaled Bessel tuple.  The character therefore uses \(\sigma_R=2\pi\ii\lambda(u)/(M\tau(\delta_E))\), with \(\lambda(u)\) the lattice-basis sum of Section~\ref{bp-sec:subgroup} evaluated at the real place.
 
@@ -186,7 +186,7 @@ For a position \(y_*\in G\), the \emph{Bessel average} at \(v\) is
 \[
  W_{y_*,v}(y)=\int_R\cf_\tau(y_*^{-1}sy)\,\pi(s)^{-1}v\,ds .
 \]
-For the data, the proof uses the bound \(|\cf_\tau(g)|\le(2/\|g\|)^c\) for integer \(c\) up to the gap (Theorem~\ref{bd-thm:decay}) to obtain \(\sup_{y\in G}\int_R |\cf_\tau(y_*^{-1}sy)|\,ds<\infty\) \cite[\tl{lintegral\_enorm\_besselIntegrand\_le}]{GL}.
+For the data, the proof uses the bound \(|\cf_\tau(g)|\le(2/\|g\|)^c\) for integer \(c\) up to the gap (Theorem~\ref{bd-thm:decay}) to obtain \(\sup_{y\in G}\int_R |\cf_\tau(y_*^{-1}sy)|\,ds<\infty\).
 \end{definition}
 
 \begin{definition}\label{def:period}
@@ -197,7 +197,7 @@ The period at \(y_*\) is \(\Per(y_*)=\langle W_{y_*,v}(y_*),v\rangle\), the inte
 using the operator norm in the sign basis.  The set contains a neighborhood of the identity in \(R\), so \(V_1(y_*)>0\).  The \emph{Bessel length} of \(y\) is \(\inf_{s\in R}(\|sy\|+1)\), with the operator norm in the rescaled basis.
 \end{definition}
 
-The following bound is an input \cite[\tl{IsSteep.exists\_stationary\_point}]{GL}.  Its proof constructs a position matching the character phase, then compares the central mass of the period integrand with the integrated cone error.  At that position \(g=y_*^{-1}sy_*\), for \(s\in R\), sends each member of the translated Bessel tuple \((y_*^{-1}\tilde v_1,\dots,y_*^{-1}\tilde v_\varrho,y_*^{-1}\tilde z)\) to itself plus a combination of earlier vectors.  Let \(h\) be the compact projection of \(s\).  Let \(D_l\) be the diagonal matrix of the highest weight of the lowest \(K\)-type of \(\pi_l\) in the sign basis, and \(D_u\) that of the highest weight of \(\sigma_\tau\) in the standard basis of \(X_0\).  In these coordinates,
+The following bound is an input.  At the position \(y_*\) used for the bound, \(g=y_*^{-1}sy_*\), for \(s\in R\), sends each member of the translated Bessel tuple \((y_*^{-1}\tilde v_1,\dots,y_*^{-1}\tilde v_\varrho,y_*^{-1}\tilde z)\) to itself plus a combination of earlier vectors.  Let \(h\) be the compact projection of \(s\).  Let \(D_l\) be the diagonal matrix of the highest weight of the lowest \(K\)-type of \(\pi_l\) in the sign basis, and \(D_u\) that of the highest weight of \(\sigma_\tau\) in the standard basis of \(X_0\).  In these coordinates,
 \(\tr(D_l(g-1))-\tr(D_u(h-1))=\sigma_R-\overline{\sigma_R}\), where the sum \(\sigma_R\) is additive under multiplication in \(R\).  Write \(F(s)\) for the period integrand of Definition~\ref{def:period}.  The counterpart of Problem~\ref{pr:cone} is
 \[
  |F(s)|\le2\operatorname{Re}F(s)+
@@ -215,7 +215,7 @@ The following calculations relate the period to the norm and correlation.  Take 
 \[
  d_\tau\int_G \cf(g_0 a g)\overline{\cf(a)}\,da=\cf(g_0)\cf(g).
 \]
-Assume \(\sup_y\int_R|\cf(y_*^{-1}sy)|\,ds<\infty\).  For the data the proof supplies this bound and \(\cf_\tau\in L^1(G)\), using the coefficient decay of Theorem~\ref{bd-thm:decay}.  Write \(W=W_{y_*,v}\).  On the space of \(V\)-valued functions with \(B(uy)=\pi(u)B(y)\) and square-integrable norm on \(\Uc\backslash G\), let \(\mathcal R(g)B(y):=B(yg)\) and
+Assume \(\sup_y\int_R|\cf(y_*^{-1}sy)|\,ds<\infty\).  For the data, \(\cf_\tau\in L^1(G)\) by Theorem~\ref{bd-thm:decay}.  Write \(W=W_{y_*,v}\).  On the space of \(V\)-valued functions with \(B(uy)=\pi(u)B(y)\) and square-integrable norm on \(\Uc\backslash G\), let \(\mathcal R(g)B(y):=B(yg)\) and
 \[
  P_{\cf}:=d_\tau\int_G\overline{\cf(a)}\mathcal R(a)\,da .
 \]
@@ -239,13 +239,13 @@ One has \(P_{\cf}\mathcal R(g)P_{\cf}=\cf(g)P_{\cf}\).  The correlation \(g\maps
 
 Scale the average to \(\|W_\tau\|_2^2=\#I_\tau\).  The problems give the transformation law, orthonormality and squared correlation of Theorem~\ref{m1-thm:bessel-system}(a)--(c) for \(W_\tau\).  The \emph{Bessel truncation} \(W_\tau^\flat\) is the product of \(W_\tau\) and the cutoff in Bessel length that is \(1\) up to half the radius \(b^{6n+2}\), decreases linearly to \(0\) at the radius and is \(0\) thereafter.  The length is left \(R\)-invariant.
 
-The tail bound in Theorem~\ref{m1-thm:bessel-system}(d) and the common decay majorant for the full and truncated functions are inputs \cite[\tl{exists\_isCutPair\_besselAverage}]{GL}.
+The tail bound in Theorem~\ref{m1-thm:bessel-system}(d) and the common decay majorant for the full and truncated functions are inputs.
 
 \begin{leanremark}
 \raggedright The period bound in \cite{GL} is \tl{IsSteep.exists\_stationary\_point}
 as used in \tl{Data.exists\_besselSystem}.  The real frame uses \tl{Filling.basisScale}.  The phase match and cone comparison use \tl{IsStationary.trace\_eq\_and\_phase\_eq} and \tl{IsLaplaceDatum.laplace\_method}.
 For the data, the average, convergence and reproduction are \tl{DiscreteSeries.besselAverage},
-\tl{integrable\_besselIntegrand} and \tl{convolve\_besselAverage}.
+\tl{integrable\_besselIntegrand} and \tl{convolve\_besselAverage}.  The bound uniform in \(y\) is \tl{lintegral\_enorm\_besselIntegrand\_le}, and the tail bound and common majorant use \tl{exists\_isCutPair\_besselAverage}.
 The data's norm identity is \tl{formalDegree\_mul\_integral\_norm\_sq\_besselAverage}
 with inner-product slots reversed.  The data's squared correlation and normalized coordinate
 pairings are \tl{IsBesselFunction.lintegral\_enorm\_sq\_integral\_inner\_translate}

@@ -47,7 +47,7 @@ Two steps of the proof use the same matrix coefficient at the real places.  The 
 
 \paragraph{Prerequisites.}
 Schur orthogonality for compact groups and Weyl's character formula for \(U(n)\).
-In this chapter \(K\) denotes a subgroup. We use inner products conjugate-linear in the first argument, as in the definition of the Petersson product in Chapter~\ref{ob-chap}.
+In this chapter \(K\) denotes a subgroup. We use inner products conjugate-linear in the first argument, as in the Petersson product of Definition~\ref{ob-def:petersson}.
 
 \section{One real group}\label{sec:real}
 
@@ -192,9 +192,9 @@ Let \(E\) be a CM field with a fixed CM type and \(V\) a framed space of rank \(
 Let \(\phi\) be a locally constant compactly supported function on \(G_f\). For a rational unitary element \(\gamma\) of \(V\), integrate the product of the real kernels and \(\phi\), evaluated at the real and finite factors of \(g^{-1}\gamma g\), over the left quotient of the adelic group by the rational centralizer of \(\gamma\). Use the quotient of product Haar measure by counting measure on the rational centralizer. At infinity use the compact-dual measures, and on \(G_f\) give the standard lattice stabilizer mass one. The orbital integral is zero if the characteristic polynomial over \(E\) is irreducible and has a root off the unit circle under the embedding selected by the CM type at some infinite place.
 \end{theorem}
 
-\noindent The adelic input is \cite[\tl{Space.orbitalIntegral\_eq\_zero}]{GL}. The local vanishing for discrete-series coefficients on regular nonelliptic classes is classical \cite[formula~(1)]{Art}.
+\noindent The adelic vanishing is used as an input.  The local vanishing for discrete-series coefficients on regular nonelliptic classes is classical \cite[formula~(1)]{Art}.
 
-For the comparison, the proof uses an auxiliary split place where the support of each modified test function consists of matrices whose reduction has characteristic polynomial with a simple root at \(0\). This excludes proper powers, and split cuspidality cancels the contributions of polynomials with coprime nonconstant factors. Theorem~\ref{thm:selberg} removes the remaining polynomials with a root off the unit circle at some infinite place. For each surviving irreducible polynomial, the finite orbital integral factor agrees for the two spaces, and summing over the real eigenvalue orderings and accounting for multiplicities gives the same product of conjugate compact characters by Theorem~\ref{thm:character}, since the local signs cancel over the even number of infinite places. The roots-of-unity hypothesis is used in the matching, in particular in the framed Landherr step that transports an auxiliary framed space with the prescribed signs to \(V\) \cite[\tl{Space.exists\_classIntegral\_eq}]{GL}. The data supply the roots through \(5040\mid q_1\) (Section~\ref{da-sec:field}).
+At an auxiliary split place, the modified test functions force \(0\) to be a simple root of the reduced characteristic polynomial, excluding proper powers.  Split cuspidality cancels the contributions of polynomials with coprime nonconstant factors. Theorem~\ref{thm:selberg} removes the remaining polynomials with a root off the unit circle at some infinite place. For each surviving irreducible polynomial, the finite orbital integral factor agrees for the two spaces, and summing over the real eigenvalue orderings and accounting for multiplicities gives the same product of conjugate compact characters by Theorem~\ref{thm:character}, since the local signs cancel over the even number of infinite places. The roots-of-unity hypothesis is used in the matching, in particular in the framed Landherr step that transports an auxiliary framed space with the prescribed signs to \(V\). The data supply the roots through \(5040\mid q_1\) (Section~\ref{da-sec:field}).  We use the following comparison as an input.
 
 \begin{theorem}[Comparison of traces]\label{thm:traces}
 With \(E\), \(V\) and \(l_\tau\) as in the setup for this section, suppose that
@@ -207,7 +207,7 @@ With \(E\), \(V\) and \(l_\tau\) as in the setup for this section, suppose that
 Then the operators induced by \(a\) through right translation have equal traces on the spaces of forms for \(V\) and \(V'\). As for principal forms in Section~\ref{ob-sec:forms}, these are the bounded continuous automorphic functions right invariant under \(K_f\) and fixed by right convolution with the product of the real kernels for the respective signs.
 \end{theorem}
 
-\noindent The comparison with these kernels and this split cuspidality condition is the input \cite[\tl{trace\_eq\_of\_isCuspidalAt}]{GL}. For the classical comparison see \cite{AC,FK,Lab}, and for the use of a cuspidal component see Harris--Labesse \cite[Proposition~1.10.5]{HL}.
+\noindent For the classical comparison see \cite{AC,FK,Lab}, and for the use of a cuspidal component see Harris--Labesse \cite[Proposition~1.10.5]{HL}.
 
 \begin{theorem}[Landherr's theorem]\label{thm:landherr}
 Hermitian spaces for a quadratic extension of number fields that are isometric at each completion of the base field are isometric over the extension.
@@ -223,7 +223,7 @@ At a real place use the Bessel subgroup \(R=\mathcal U\rtimes U(X)\), with the c
 
 \begin{leanremark}
 \raggedright
-In \cite{GL}, the doubled parameter is \tl{HCParam}, and the integral coefficient is \tl{HCParam.dsCoeff}.  The condition \tl{HCParam.HasLargeGap} asks for gap at least \(500n^3+A\) with \(A\) a nonnegative integer.  The declaration \tl{dsCoeff\_schur\_orthogonality} uses this condition.  The degree formula \tl{Orbital.formalDegree\_eq\_weylDimensionPoly}, the sum \tl{Orbital.neg\_one\_pow\_mul\_sum\_integral\_dsKernel} and the trace comparison \tl{trace\_eq\_of\_isCuspidalAt} use \(A=10n^5\).  The decay estimate is \tl{DiscreteSeries.norm\_dsCoeff\_le\_pow}.  Trace comparison uses \tl{Space.geometricSide\_singleton\_eq\_zero} for reducible polynomials, \tl{Space.orbitalIntegral\_eq\_zero} for Selberg vanishing, and \tl{Space.exists\_geometricSide\_singleton\_eq} for the matching. The framed case of Landherr used in the matching is \tl{Space.landherr}.
+In \cite{GL}, the doubled parameter is \tl{HCParam}, and the integral coefficient is \tl{HCParam.dsCoeff}.  The condition \tl{HCParam.HasLargeGap} asks for gap at least \(500n^3+A\) with \(A\) a nonnegative integer.  The declaration \tl{dsCoeff\_schur\_orthogonality} uses this condition.  The degree formula \tl{Orbital.formalDegree\_eq\_weylDimensionPoly}, the sum \tl{Orbital.neg\_one\_pow\_mul\_sum\_integral\_dsKernel} and the trace comparison \tl{trace\_eq\_of\_isCuspidalAt} use \(A=10n^5\).  The decay estimate is \tl{DiscreteSeries.norm\_dsCoeff\_le\_pow}.  Trace comparison uses \tl{Space.geometricSide\_singleton\_eq\_zero} for reducible polynomials, \tl{Space.orbitalIntegral\_eq\_zero} for Selberg vanishing, and \tl{Space.exists\_geometricSide\_singleton\_eq} for the matching. The matching uses \tl{Space.exists\_classIntegral\_eq} and the framed case \tl{Space.landherr} of Landherr's theorem.
 \end{leanremark}
 
 \section*{Hints}

@@ -10,6 +10,10 @@ Proved here in general are the deductions: the theorem from A, B and C; Theorem 
 
 ## What changed
 
+### 1 December 2026. Part VII card-test audit
+
+The sheets state the hypotheses for the Bessel unfolding, the strip bound and the open-cell comparison at their points of use.  The lattice class estimate uses the finite idele of the filling, and the sieve chapters state the local forms used to derive the recurrence and frequency bound.
+
 ### 1 December 2026. Theorem B
 
 *Theorem B: enough forms* uses a relative moment excess and near-isometry error of \(o(b^{-2})\) to choose the translate allowance. Restriction to the ramified source costs \(O(d_T b^{-8}\log b)\) dimensions. The explicit translate count and spanning threshold remain available to the main inequality.

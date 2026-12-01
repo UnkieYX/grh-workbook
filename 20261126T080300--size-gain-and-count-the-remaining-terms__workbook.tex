@@ -109,19 +109,19 @@ Recall that \(\Uc\) sends each member of the Bessel tuple to itself plus earlier
 \end{definition}
 
 \begin{definition}\label{def:cell}
-A term \(\gamma\) has \emph{cell rank} \(j\in\{0,\dots,\varrho+1\}\) if (i) for some \(\zeta\in E\) with \(\zeta\bar\zeta=1\) and every index \(a\) with \(j<a\le\varrho+1\), some vector \(\sum_{b\le a}x_bv_b=\gamma\sum_{b\le a}y_bv_b\) has \(x_a=\zeta\), \(y_a=1\); (ii) \(\langle\gamma\rangle_j\ne0\); (iii) \(j=\varrho+1\) if and only if \(\disc(\gamma)\ne0\).  This rank, when it exists, is unique \cite[\texttt{BorderedDeterminant.lean}, l.~550]{GL}.  Write it as \(\cri(\gamma)\).
+A term \(\gamma\) has \emph{cell rank} \(j\in\{0,\dots,\varrho+1\}\) if (i) for some \(\zeta\in E\) with \(\zeta\bar\zeta=1\) and every index \(a\) with \(j<a\le\varrho+1\), some vector \(\sum_{b\le a}x_bv_b=\gamma\sum_{b\le a}y_bv_b\) has \(x_a=\zeta\), \(y_a=1\); (ii) \(\langle\gamma\rangle_j\ne0\); (iii) \(j=\varrho+1\) if and only if \(\disc(\gamma)\ne0\).  This rank, when it exists, is unique.  Write it as \(\cri(\gamma)\).
 \end{definition}
 
 \begin{definition}\label{def:near}
-Let \(\Uc^0_c\) be the group of the \(u\in\Uc(F)\) that fix every \emph{member of the Bessel tuple} and have \(h_c^{-1}u_fh_c\in K_M\).  The set \(\Rep(\Sf;c,s,c')\) of \emph{near representatives} of \(\Sf\) over \((c,s,c')\) consists of the \(\gamma\in\Sf\) over \((c,s,c')\) such that \(s\) agrees, \(\gamma\) has a cell rank, \(\gamma\) is the chosen representative of its double coset \(\Uc^0_c\gamma\,\Uc^0_{c'}\) \cite[\texttt{BorderedDeterminant.lean}, l.~455]{GL}, and \(\gamma\) is \emph{near}: some archimedean point \(y\) has \(y\) and \(\gamma_\infty^{-1}y\) boxed.  Use the domain \(D_0\) of \cite[\texttt{Box.lean}, ll.~145, 200]{GL}, a measurable set of representatives of the tuples \((\mathsf w_\tau)_\tau\) of complex numbers modulo the diagonal image of \(M\Oc_E\), with \(\lvert\mathsf w_\tau\rvert\le b^{26}\) on \(D_0\); a point \(y\) is \emph{boxed} if its Bessel length \(\inf_{u\in R}(\lVert uy\rVert_{\mathrm{op}}+1)\) in the rescaled basis (Definition~\ref{b1-def:period}) is at most \(b^{6(\varrho+1)+2}\) at every infinite place and each entry above the diagonal of its Gram--Schmidt matrix in the rational Bessel tuple, as a tuple over the infinite places, lies in \(D_0\) \cite[\texttt{Setup.lean}, ll.~398--423]{GL}.  A \emph{pair of near representatives} over \(c,c'\) is a pair \((\gamma,\gamma')\) in \(\Rep(U(Y_0)(F);c,s,c')^2\) for some \(s\).
+Let \(\Uc^0_c\) be the group of the \(u\in\Uc(F)\) that fix every \emph{member of the Bessel tuple} and have \(h_c^{-1}u_fh_c\in K_M\).  The set \(\Rep(\Sf;c,s,c')\) of \emph{near representatives} of \(\Sf\) over \((c,s,c')\) consists of the \(\gamma\in\Sf\) over \((c,s,c')\) such that \(s\) agrees, \(\gamma\) has a cell rank, \(\gamma\) is the chosen representative of its double coset \(\Uc^0_c\gamma\,\Uc^0_{c'}\), and \(\gamma\) is \emph{near}: some archimedean point \(y\) has \(y\) and \(\gamma_\infty^{-1}y\) boxed.  Use a domain \(D_0\), a measurable set of representatives of the tuples \((\mathsf w_\tau)_\tau\) of complex numbers modulo the diagonal image of \(M\Oc_E\), with \(\lvert\mathsf w_\tau\rvert\le b^{26}\) on \(D_0\); a point \(y\) is \emph{boxed} if its Bessel length \(\inf_{u\in R}(\lVert uy\rVert_{\mathrm{op}}+1)\) in the rescaled basis (Definition~\ref{b1-def:period}) is at most \(b^{6(\varrho+1)+2}\) at every infinite place and each entry above the diagonal of its Gram--Schmidt matrix in the rational Bessel tuple, as a tuple over the infinite places, lies in \(D_0\).  A \emph{pair of near representatives} over \(c,c'\) is a pair \((\gamma,\gamma')\) in \(\Rep(U(Y_0)(F);c,s,c')^2\) for some \(s\).
 \end{definition}
 
 \begin{definition}\label{def:calibre}
-Let \(\gamma\) lie over a block and have cell rank \(\cri\).  Recall that \(M=p_0p_1\) is the principal level and \(N\) is the distinct prime with \(\pi_N\overline{\pi_N}=N\) (Definition~\ref{da-def:data} and the notation following it).  Let \(\hat{\Oc}_E\) be the ring of integral finite adeles of \(E\).  The \emph{pairing matrix} of \(\tilde\gamma\) has entries given by the \emph{Bessel pairings} \(h(\tilde\gamma v_b,v_a)\).  Let \(I(\gamma)\) be the index, in the \(\hat{\Oc}_E\)-module spanned by rows \(a=1,\dots,\varrho\) of this matrix, of the submodule spanned by its first \(\min(\varrho,\cri)\) rows, and \(I'(\gamma)\) the same index for \(\tilde\gamma^{-1}\); both are positive \cite[\texttt{LinkLattice.lean}, ll.~457, 464]{GL} and equal \(1\) if \(\cri\ge\varrho\), when all \(\varrho\) rows are taken.  Define the \emph{calibre} of \(\gamma\) by
+Let \(\gamma\) lie over a block and have cell rank \(\cri\).  Recall that \(M=p_0p_1\) is the principal level and \(N\) is the distinct prime with \(\pi_N\overline{\pi_N}=N\) (Definition~\ref{da-def:data} and the notation following it).  Let \(\hat{\Oc}_E\) be the ring of integral finite adeles of \(E\).  The \emph{pairing matrix} of \(\tilde\gamma\) has entries given by the \emph{Bessel pairings} \(h(\tilde\gamma v_b,v_a)\).  Let \(I(\gamma)\) be the index, in the \(\hat{\Oc}_E\)-module spanned by rows \(a=1,\dots,\varrho\) of this matrix, of the submodule spanned by its first \(\min(\varrho,\cri)\) rows, and \(I'(\gamma)\) the same index for \(\tilde\gamma^{-1}\); both are positive and equal \(1\) if \(\cri\ge\varrho\), when all \(\varrho\) rows are taken.  Define the \emph{calibre} of \(\gamma\) by
 \[
  \calb(\gamma):=M^{2f\min(\varrho,\cri)}\,\frac{\max\bigl(N^f\lvert\Nm_{E/\mathbb Q}\langle\gamma\rangle_{\cri}\rvert/N^{2f(\cri-\varrho)_+},\ \prod_\tau\lvert\tau(\disc\gamma)\rvert\bigr)}{I(\gamma)\,I'(\gamma)},
 \]
-where \(\tau\) runs over the \(f\) embeddings of the CM type.  For this formula see \cite[\texttt{Data.lean}, l.~74 and \texttt{BorderedDeterminant.lean}, l.~768]{GL}.  The pairing matrices used in \(I(\gamma)\) and \(I'(\gamma)\) are those of \(\gamma\) and \(\gamma^{-1}\) read in the finite adeles \cite[\texttt{Terms.lean}, l.~450]{GL}.  Thus \(\calb(\gamma)\) is independent of \(c,c'\).
+where \(\tau\) runs over the \(f\) embeddings of the CM type.  Thus \(\calb(\gamma)\) is independent of \(c,c'\).
 \end{definition}
 
 \begin{definition}\label{def:size}
@@ -140,9 +140,9 @@ where \(V_\tau(g)\) is the volume of the projection of the tuple in the rescaled
  \left(\frac{2^{i+1}|\det L|^2}{|\det B_\tau|}\right)^{k+i}
  \det\!\left(I_k+vv^*+(L_1^*a+B_0)^*(L_1^*a+B_0)\right)^{-(k+i)} .
 \]
-Hua's bound applies with \(I_k+vv^*\) and \(L_1^*\) \cite[\texttt{SchurTest.lean}, l.~59, \texttt{OneRealPlace.lean}, ll.~478, 522, 928 and \texttt{SchurOrbit.lean}, ll.~535, 583]{GL}.
+Hua's bound applies with \(I_k+vv^*\) and \(L_1^*\).
 
-We take the following size bound as an input \cite[\texttt{Size.lean}, l.~746]{GL}.
+We take the following size bound as an input.
 
 \begin{theorem}[size]\label{thm:size}
 For a stable \(\Sf\subseteq\Gamma^*\), all classes \(c,c'\) and all \(s\in\bar G\),
@@ -182,7 +182,7 @@ The congruence estimate uses a determinant on the complements of \(\lk(\gamma)\c
 \[
  Q^*\diag(J,-J)Q' ,
 \]
-whose determinant is invertible in the finite adeles and whose entries are in \(M\hat{\Oc}_E\).  Its bound supplies the factor \((2/M)^{2if}\).  The discriminant of the common lattice is bounded from each term using the discriminant of its part on the common link and the other term's torsion index, the index of the sum of the two integral flag-span lattices in its saturation.  The two row indices \(I,I'\) of each term enter through its calibre (Definition~\ref{def:calibre}).  We take these estimates and the following congruence saving as inputs \cite[\texttt{Gain.lean}, ll.~316, 373, 756, 826]{GL}.
+whose determinant is invertible in the finite adeles and whose entries are in \(M\hat{\Oc}_E\).  Its bound supplies the factor \((2/M)^{2if}\).  The discriminant of the common lattice is bounded from each term using the discriminant of its part on the common link and the other term's torsion index, the index of the sum of the two integral flag-span lattices in its saturation.  The two row indices \(I,I'\) of each term enter through its calibre (Definition~\ref{def:calibre}).  We take these estimates and the following congruence saving as inputs.
 
 \begin{theorem}[congruence saving]\label{thm:gain}
 Let \(\gamma,\gamma'\) have cell ranks and lie over one block \((c,s,c')\) with \(s\) agreeing.  Write \(i:=\lcr(\gamma,\gamma')\), \(\ell:=\crk(\gamma,\gamma')\), and \(\mt(s)\) for the meet norm of Definition~\ref{m2-def:meet}.
@@ -194,20 +194,18 @@ Let \(\gamma,\gamma'\) have cell ranks and lie over one block \((c,s,c')\) with 
 \end{enumerate}
 \end{theorem}
 
-The count groups pairs by common lattice and sums the lattice weights.  We use the following bound \cite[\texttt{Count.lean}, l.~187]{GL}.
+The count groups pairs by common lattice and sums the lattice weights.  We use the following bound.
 
 \begin{theorem}[count]\label{thm:count}
 For every integer \(0\le\ell\le(\varrho+1)^3\), the sum of \(\dsc(\gamma,\gamma')^{-k}\) over all classes \(c,c'\) and the pairs of near representatives over \(c,c'\) of corank \(\ell\) with \(\dsc\le b^{(\varrho+1)^3f}\) is at most \(\ts^{\ell+2}\pc\).
 \end{theorem}
-
-For a term \(\gamma\) with a cell rank over a block with \(s\) agreeing, \(\calb(\gamma)\ge1\).
 
 \section{Pairs}\label{sec:pairs}
 
 In this section \(\eta>0\), \(D\) and \(B\ge0\) are real numbers, \((\gamma,\gamma')\) is a pair of near representatives over \(c,c'\), \(i:=\lcr(\gamma,\gamma')\) and \(\ell:=\crk(\gamma,\gamma')\).
 
 \begin{problem}\label{pr:pair-size}
-Recall \(\dsc\ge1\) and \(\calb\ge1\).  If \((\dsc\cdot\eta)^2\le\calb(\gamma)\calb(\gamma')\) and \(\Dcell(\gamma),\Dcell(\gamma')\le D\), then \(\sz(\gamma)\sz(\gamma')\le\ts^4D/(\pc\,\eta^k\dsc^k)\).
+If \((\dsc\cdot\eta)^2\le\calb(\gamma)\calb(\gamma')\) and \(\Dcell(\gamma),\Dcell(\gamma')\le D\), then \(\sz(\gamma)\sz(\gamma')\le\ts^4D/(\pc\,\eta^k\dsc^k)\).
 \end{problem}
 
 \begin{problem}\label{pr:rule}
@@ -238,13 +236,13 @@ For the data:
 
 \section{From truncated to full amplitudes}\label{sec:back}
 
-Partition \(\Gamma^*\) into \emph{pieces} by labeling each term of nonzero discriminant by its link and giving all terms of discriminant \(0\) one further label.  We use the stability of each piece before restricting to a block \cite[\texttt{TermStructure.lean}, l.~843 and \texttt{Sum.lean}, l.~512]{GL}.  In each block the amplitude sum is the sum of the amplitude sums of the pieces \cite[\texttt{Sum.lean}, l.~498 and \texttt{Size.lean}, l.~709]{GL}.
+Partition \(\Gamma^*\) into \emph{pieces} by labeling each term of nonzero discriminant by its link and giving all terms of discriminant \(0\) one further label.  We use the stability of each piece before restricting to a block.  In each block the amplitude sum is the sum of the amplitude sums of the pieces.
 
 \begin{problem}\label{pr:pieces}
 For all \(c,s,c'\), \(\lVert\Amp^\flat(\Gamma^*;c,s,c')\rVert^2\) is at most \(\sum_\Lambda\lVert\Amp^\flat(\Gamma^*\cap\{\disc\ne0,\ \lk=\Lambda\};c,s,c')\rVert^2\) plus \(\nu^2\) times the sum of \(\sz(\gamma)\sz(\gamma')\) over the pairs in \(\Rep(\Gamma^*;c,s,c')^2\) that are not in the same link class, with \(\Rep(\Gamma^*;c,s,c')\) the set of near representatives of \(\Gamma^*\) over the block.
 \end{problem}
 
-For fixed \(c,s\), the sum over \(c'\) of the norms of the full-minus-truncated blocks of any \(\Sf\) is at most \(\nu b^{-k^3f}/2\) \cite[\texttt{Size.lean}, l.~125]{GL}.  This input bounds the squared block sum in each row \((c,s)\), and the class and reduction counts give the following tail estimate \cite[\texttt{Size.lean}, ll.~155, 184]{GL}.
+For fixed \(c,s\), the sum over \(c'\) of the norms of the full-minus-truncated blocks of any \(\Sf\) is at most \(\nu b^{-k^3f}/2\).  This input bounds the squared block sum in each row \((c,s)\), and the class and reduction counts give the following tail estimate.
 
 \begin{theorem}[the tail]\label{thm:tail}
 For every set \(\Sf\) of terms and every \(\Bc\subseteq\bar G\), the second moment over \(\Bc\) of the differences \(\Amp(\Sf;c,s,c')-\Amp^\flat(\Sf;c,s,c')\) is at most \(b^{-40}\Did\).
@@ -293,6 +291,10 @@ For Theorem~\ref{thm:size} see \tl{enorm\_amplitudeSum\_le\_tsum\_termSize}.
 Theorem~\ref{thm:gain} specializes \tl{pairDiscriminant\_sq\_le} (a), \tl{le\_finrank\_commonLink\_add} (b), \tl{termDisc\_eq\_zero\_iff\_of\_link\_eq} (c), and \tl{one\_le\_pairDiscriminant} and \tl{IsNearPairOverAgreeingBlock.}\allowbreak\tl{corank\_le\_and\_pairDiscriminant\_le} (d).
 For Theorems~\ref{thm:count} and~\ref{thm:tail} see \tl{sum\_pairDiscriminant\_inv\_le} and \tl{secondMoment\_sub\_cut\_le}, respectively.
 Theorem~\ref{thm:pairs}(a), (b) specializes \tl{sum\_termSize\_mul\_not\_inSameLinkClass\_le} and \tl{sum\_termSize\_mul\_inSameLinkClass\_le} to the data.
+
+The cell rank and the near representatives are in \texttt{BorderedDeterminant.lean}, lines~550 and~455.  For \(D_0\) and the boxed condition see \texttt{Box.lean}, lines~145 and~200, and \texttt{Setup.lean}, lines~398--423.  The independence of the pairing matrices is \tl{frameGram\_translateByClassReps} (\texttt{Terms.lean}, line~450).  The row indices and calibre are in \texttt{LinkLattice.lean}, lines~457 and~464, \texttt{Data.lean}, line~74, and \texttt{BorderedDeterminant.lean}, line~768.
+
+For the orbital integral and its bounds see \texttt{SchurTest.lean}, line~59, \texttt{OneRealPlace.lean}, lines~478, 522 and~928, \texttt{SchurOrbit.lean}, lines~535 and~583, and \texttt{Size.lean}, line~746.  The congruence and count inputs are in \texttt{Gain.lean}, lines~316, 373, 756 and~826, and \texttt{Count.lean}, line~187.  For the pair and tail bounds see \texttt{TermStructure.lean}, line~843, \texttt{Sum.lean}, lines~498 and~512, and \texttt{Size.lean}, lines~125, 155, 184 and~709.
 \end{leanremark}
 
 \section*{Hints}
@@ -314,7 +316,7 @@ Theorem~\ref{thm:pairs}(a), (b) specializes \tl{sum\_termSize\_mul\_not\_inSameL
 
 \subsection*{\S\ref{sec:pairs}}
 \begin{description}
-\item[\ref{pr:pair-size}] Multiply the squares of the two sizes.  For \(\calb\ge1\), use Theorem~\ref{thm:gain}(a), (d) with \(\gamma'=\gamma\) and \(t_0=1\).
+\item[\ref{pr:pair-size}] Multiply the squares of the two sizes.
 \item[\ref{pr:rule}] Sort the pairs by corank.  For the data \((\varrho+1)^3+1\le\ts\).
 \item[\ref{pr:different-links}] Reserve one factor \((2/M)^{kf}\) for \(\Dmain\).  How large can \(\ts(2/M)^{kf}\) be?
 \item[\ref{pr:zero-disc}] Theorem~\ref{thm:gain}(a) with \(t_0=1\), (b), (c), and Definition~\ref{def:cell}(iii).
