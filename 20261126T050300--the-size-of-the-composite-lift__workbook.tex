@@ -62,7 +62,7 @@
 \paragraph{Prerequisites.}
 Exterior powers and the singular value decomposition of a complex matrix \cite[\S2.6]{HJ}.  From Chapter~\ref{da-chap}: the data (Definition~\ref{da-def:data}), the weights \(\kappa\), the prime sums \(\sfin\), the sizes \(\sinf\), \(\Omega\), \(\hm\), \(\smain\), \(\rem\) and \(U\) (Section~\ref{da-sec:amounts}), and the level primes (Section~\ref{da-sec:level}).  From Chapter~\ref{ob-chap}: the places \(\Phi\), \(\Phi_a\), the spaces \(X_j\), \(Y_j\), the source forms \(S\), whose values lie in Weyl modules with their Weyl (Gram) norms, the lift weights \(\kappa_j\), the gap \(\Delta = 2r^8\), and the diagram \(\beta(\tau, h)\) (Definition~\ref{ob-def:diagram}).  From Chapter~\ref{dl-chap}, Section~\ref{dl-sec:gain}: \(c_p\), \(I_p\), \(\sfp\) and \(\gain(p)\); and weak chain data (Definition~\ref{dl-def:weak}), the restricted chain \(R_{\vartheta,\Psi}\) (Definition~\ref{dl-def:restricted}) and the expansion of a chain datum into a weak one (Theorem~\ref{dl-thm:plain}).  From Chapter~\ref{ss-chap}, Section~\ref{ss-sec:theorem}: translations \(\tr\), translated vacua \(v_j(\tr)\), chain data and the composite lift \(B_{\vartheta,\Psi}\) with its restriction to \(Y_m\).  From Chapter~\ref{d2-chap}: the jet scale \(c_{\mathrm{jet}}\) (Definition~\ref{d2-def:jet-series}) and the kernel of one lift (Section~\ref{d2-sec:kernel}).  The Chowla--Selberg formula, Theorem~\ref{kl-thm:cs}; the Fock norm \(\lVert z^a\rVert^2 = a!\) of Problem~\ref{sd-pr:fock}; Chapter~\ref{tn-chap} for the smallest definite lifts.
 
-A quantity is fixed if it depends only on \(q_0\) and \(d\) and on any additional parameters declared fixed in a statement.  We write \(A \ll B\) or \(A = O(B)\) if \(\lvert A\rvert \le c\lvert B\rvert\) for a fixed \(c>0\), \(A\asymp B\) if \(A\ll B\) and \(B\ll A\), and \(x\ggg 1\) if \(x\) is sufficiently large in terms of the fixed parameters.  We write \(A=o(B)\) if for every fixed \(\varepsilon>0\) we have \(\lvert A\rvert\le\varepsilon\lvert B\rvert\) once \(x\) is large enough in terms of the fixed parameters and \(\varepsilon\).
+We use the asymptotic conventions of Chapter~\ref{da-chap}, with \(q_0,d\) and any parameters declared fixed held fixed.
 
 \medskip
 For admissible data with \(x\ggg 1\), how large can \(B_{1,\Psi}\varphi\) be on every conjugate if \(\varphi\) is small?
@@ -73,7 +73,7 @@ Recall \(\sinf(j) = \log j! + j\log(M/\Omega)\) with \(\Omega = e^{\mathrm{CS}(d
 \[
   \Sigma = \sum_{p \in \Pi}\gain(p)\log p .
 \]
-We use the following consequences of Chapter~\ref{da-chap} (Definition~\ref{da-def:data} and Problems~\ref{da-pr:rd}, \ref{da-pr:weights} and~\ref{da-pr:MN}): \(x_1 \le a\); \(a/x_1 \le \kappa(\tau) \le b \le a\) for every \(\tau\); \(20\log b \le \log(M/\Omega) \le 23\log b\) (Definition~\ref{da-def:data}(5) and Problem~\ref{da-pr:omega}); hence \(\sinf(j)=\log j!+j\log(M/\Omega)\ge0\) for integers \(0\le j\le a\); \(m\le 2\sqrt x\), \(a=xb\) and \(x<b\); and \(\log(M\rd/2\pi) \le 23\log b\).  By Definition~\ref{da-def:data}, \(\log N \ge L_-(\kappa, m, M, \log b)\).
+The scales satisfy \(x<x_1<b\), \(a=xb\) and \(m\le2\sqrt x\) by Definition~\ref{da-def:data}, and \(a/x_1\le\kappa(\tau)\le b\) by Problem~\ref{da-pr:weights}.  Problem~\ref{da-pr:MN} gives \(b^{20}\le M\le b^{22}\), and \(\log(1/\Omega)\sim11\log x\) by Problem~\ref{da-pr:omega}.  The scale inequalities give \(\log x=o(\log b)\), since \(10^6\log x\le\log x_1\le(\log b)^{1/6}\).  Thus \(0<\log(M/\Omega)\asymp\log b\), and \(\sinf(j)\ge0\) for every integer \(j\ge0\) since \(\log j!\ge0\).  Also \(\log(M\rd/2\pi)=\log(M/\Omega)+\mathrm{CS}(d)\ll\log b\).  By Definition~\ref{da-def:data}(6), \(\log N\ge L_-(\kappa,m,M,\log b)\).
 
 Recall that \(\Phi\) is identified with \((\Z/q_1)^\times\), that \(\Phi_a\) consists of the places of class \(1\bmod q_0\), and that \(f=\#\Phi\) (Section~\ref{da-sec:field}).  By Problems~\ref{dl-pr:gain-zero} and~\ref{dl-pr:part-at-p}, and the sum over primes immediately after the latter,
 \[
@@ -229,7 +229,7 @@ The conjugated-jet integral is in JetConjugatesAndBounds, lines 586--655.  The c
 \begin{description}
 \item[\ref{pr:exponent-identity}] The identity for \(2\Sigma\) displayed before Problem~\ref{pr:exponent-identity}.
 \item[\ref{pr:factorial-excess}] Compare \(\log a!\) with \(\int_1^a \log t\,dt\), and insert the formulas for \(c_1\) and \(\Omega\).
-\item[\ref{pr:level-pays}] Use the lower endpoint \(L_-\) and Problem~\ref{pr:factorial-excess}.
+\item[\ref{pr:level-pays}] Subtract the lower endpoint \(L_-\) from the expression in Problem~\ref{pr:factorial-excess} after dividing by \(a\) and multiplying by \(m\).  Use \(\log(M\rd/2\pi)\ll\log b\).
 \item[\ref{pr:chain-size}] Problems~\ref{pr:exponent-identity} and~\ref{pr:level-pays}, and \(\#\Phi_a \le f\).
 \end{description}
 
@@ -246,7 +246,7 @@ The conjugated-jet integral is in JetConjugatesAndBounds, lines 586--655.  The c
 \begin{description}
 \item[\ref{pr:jet-size-add}] Compare \(l!\) with \((l_0 + l_1)!\); what is the sign of \(\log(M/\Omega)\)?
 \item[\ref{pr:row-bound}] Definition~\ref{ob-def:diagram}: which heights below \(n_{j+1}\) carry columns, and how many?  Use \(\kappa_1(\tau) = \kappa(\tau) + \frac32\Delta\), \(\kappa(\tau) \le b\) and the sizes of \(m\), \(r\), \(x\), \(b\) in Definition~\ref{da-def:data}.
-\item[\ref{pr:row-sum}] Use Problem~\ref{pr:jet-size-add} with \(l_0=a_\tau\) in row \(0\), \(l_0=\kappa(\tau)\) for \(0<i<k\), and \(l_0=0\) otherwise.  Compare \(n_j r^{16}\) with \(b\).
+\item[\ref{pr:row-sum}] Use Problem~\ref{pr:jet-size-add} with \(l_0=a_\tau\) in row \(0\), \(l_0=\kappa(\tau)\) for \(0<i<k\), and \(l_0=0\) otherwise.  Use \(\log(2a+1)+\log(M/\Omega)\ll\log b\) and compare \(n_j r^{16}\) with \(b\).
 \item[\ref{pr:restriction}] Use \(\lvert\psi(\bar\pi_N)\rvert^2 = N\) for every embedding \(\psi\colon E \to \C\), since \(\pi_N\bar\pi_N = N\) and every complex embedding of \(E\) respects complex conjugation.  An integral matrix commutes with \(\sigma\).
 \item[\ref{pr:scale-check}] Compare \(m^2r^8\) with \(a\) using \(m\asymp\sqrt x\), \(r\asymp x^5\), \(a=xb\), \(b\ge x_1^{10^6}\), and \(x_1\ge x^{10^6}\) (Definition~\ref{da-def:data}).
 \end{description}

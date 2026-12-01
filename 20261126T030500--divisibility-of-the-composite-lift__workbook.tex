@@ -60,7 +60,7 @@
 
 \paragraph{Prerequisites.}
 Chapter~\ref{da-chap}: the parameters, the field \(E\) and its places (Section~\ref{da-sec:field}), the scales and ranks (Section~\ref{da-sec:data}), the weights \(\kappa\) and the prime sums \(\sfin\) (Section~\ref{da-sec:amounts}), and the source forms, twists and integral vacuum (Chapter~\ref{ob-chap}).  Chapter~\ref{ss-chap}: chain data and the composite lift \(B_{\vartheta,\Psi}\).  The stage bound of one lift, Theorem~\ref{d2-thm:stage}, is used here and proved in Chapter~\ref{d2-chap}, which follows; its shape in the plane is Theorem~\ref{ip-thm:main}.  The colength of Chapter~\ref{sd-chap}, Section~\ref{sd-sec:index}, in the form of Chapter~\ref{hn-chap}, Section~\ref{hn-sec:colength}; the colength estimate at a marked prime (Section~\ref{sec:exceptional}),~\eqref{d4-eq:mark-colength}, is used here and deduced in Chapter~\ref{d4-chap}, which follows, from the theorem on elementary divisors (Theorem~\ref{d4-thm:elementary-divisors}).  The step at a full mark (Section~\ref{sec:exceptional}), Theorem~\ref{d3-thm:full-mark}, and the case of the level prime, Theorem~\ref{d5-thm:level}, are used here and proved in Chapters~\ref{d3-chap} and~\ref{d5-chap}, which follow.  Modules over a valuation ring; \(\C_p\), with \(\lvert p\rvert_p = p^{-1}\).
-A quantity is fixed if it depends only on \(q_0\) and \(d\) and on any additional parameters declared fixed in a statement.  We write \(A \ll B\) or \(A = O(B)\) if \(\lvert A\rvert \le c\lvert B\rvert\) for a fixed \(c>0\), \(A\asymp B\) if \(A\ll B\) and \(B\ll A\), and \(x\ggg 1\) if \(x\) is sufficiently large in terms of the fixed parameters.  For \(B>0\), \(A=o(B)\) means that for every fixed \(\varepsilon>0\), \(\lvert A\rvert\le\varepsilon B\) once \(x\) is sufficiently large in terms of the fixed parameters and \(\varepsilon\).
+We use the asymptotic conventions of Chapter~\ref{da-chap}, with \(q_0,d\) and any parameters declared fixed held fixed.
 
 \medskip
 Take admissible data with \(x\ggg 1\) and write \(L=\log b\), so \(U=faL^3\) (Section~\ref{da-sec:amounts}).
@@ -73,7 +73,7 @@ For the application to Theorem~A, we show that for every prime \(p\) and every r
 
 \section{The gain at a prime}\label{sec:gain}
 
-We use \(q_0\), \(d\), \(K\), \(\chi_K\), \(q_1\), \(E\), \(\Phi\), \(f\), \([\nu]\) for \(\nu\) prime to \(q_1\), the partner \([-n]\sigma\) for \(n\) prime to \(q_1\), \(\Phi_a\), \(\Phi_b\), the weight \(\kappa\) and \(\sfin\) as in Chapter~\ref{da-chap}; recall that \(a/x_1 \le \kappa(\sigma) \le b \le a\), that \(\Phi_a=\mathrm{cl}_{q_0}^{-1}(1)\) (Section~\ref{da-sec:field}), and that \(q_1\) is \(q_0\) times a product of powers of \(2\) and \(3\).  The parameters satisfy \(d\equiv q_0/2-1\pmod{q_0}\) (Problem~\ref{da-pr:class}).
+We use \(q_0\), \(d\), \(K\), \(\chi_K\), \(q_1\), \(E\), \(\Phi\), \(f\), \([\nu]\) for \(\nu\) prime to \(q_1\), the partner \([-n]\sigma\) for \(n\) prime to \(q_1\), \(\Phi_a\), \(\Phi_b\), the weight \(\kappa\) and \(\sfin\) as in Chapter~\ref{da-chap}; recall that \(a/x_1 \le \kappa(\sigma) \le b\) (Problem~\ref{da-pr:weights}) and \(b\le a=xb\) (Definition~\ref{da-def:data}(1)), that \(\Phi_a=\mathrm{cl}_{q_0}^{-1}(1)\) (Section~\ref{da-sec:field}), and that \(q_1\) is \(q_0\) times a product of powers of \(2\) and \(3\).  The parameters satisfy \(d\equiv q_0/2-1\pmod{q_0}\) (Problem~\ref{da-pr:class}).
 
 \begin{problem}\label{pr:qone-split}
 Every prime dividing \(q_1\) splits in \(K\).  Hence a prime \(p\) with \(\chi_K(p) \ne 1\) is prime to \(q_1\), and \([-p^e]\) is the place of the class of \(-p^e\).
@@ -131,7 +131,7 @@ Let \(q_0 = 18480\) and let \(p\) be a prime not dividing \(q_0\).  If \(o_p\) i
 Let \(o \ge 0\) be an integer.  If every collision \((\tau, e)\) outside \(\Phi'\) has \(e \ge o\), then \(C_p(\Phi') \le 2fa/p^o\).
 \end{problem}
 
-From Chapter~\ref{da-chap} we use \((\log b)^2 \ge 15\) and \(m \ge 2\).
+Definition~\ref{da-def:data}(1) gives \(L\ge 10^6\log x_1\to\infty\), so \(L^2\ge 15\) in this setting.  Item (2) gives \(m\ge2\).
 
 \begin{problem}\label{pr:non-exceptional}
 Let \(p < x_1\) be a prime with \(\chi_K(p) \ne 1\) that is not exceptional.  Then \(m\, C_p(\varnothing) \le L_p\).
@@ -188,7 +188,7 @@ Let \(\mathcal V_0, \dots, \mathcal V_m\) be finite-dimensional \(\C_p\)-spaces 
 Let \(p < x_1\) be prime with \(\chi_K(p) \ne 1\), \(p \nmid \Nm Q_\vartheta\), and \(\Psi\) a chain datum for \(\vartheta\).  For \(\varphi \in S_\eta\), \(B_{\vartheta,\Psi}\varphi\) has valuation at least \(\gain(p) - L_p - m\, C_p(\varnothing)\).
 \end{problem}
 
-Let \(p \nmid \Nm Q_\vartheta\) and let \(\Psi\) be a chain datum for \(\vartheta\).  If \(p < x_1\) is non-split and not exceptional, then by Problems~\ref{pr:non-exceptional} and~\ref{pr:collision-chain}, \(B_{\vartheta,\Psi}\) has valuation at least \(\gain(p) - 2L_p\) on \(S_\eta\).  If \(p \ne N\) and either \(\chi_K(p) = 1\) or \(p \ge x_1\), then \(p \ne d\), as \(d < x_1\) by Chapter~\ref{da-chap}; by~(i), \(B_{\vartheta,\Psi}\) maps \(S_\eta\) to integral forms, and \(\gain(p) = 0\).
+Let \(p \nmid \Nm Q_\vartheta\) and let \(\Psi\) be a chain datum for \(\vartheta\).  If \(p < x_1\) is non-split and not exceptional, then by Problems~\ref{pr:non-exceptional} and~\ref{pr:collision-chain}, \(B_{\vartheta,\Psi}\) has valuation at least \(\gain(p) - 2L_p\) on \(S_\eta\).  If \(p \ne N\) and either \(\chi_K(p) = 1\) or \(p \ge x_1\), then \(p \ne d\), since \(d\) is fixed and \(x_1\ge x^{10^6}\) by Definition~\ref{da-def:data}(1).  By~(i), \(B_{\vartheta,\Psi}\) maps \(S_\eta\) to integral forms, and \(\gain(p) = 0\).
 
 \section{Exceptional primes}\label{sec:exceptional}
 
