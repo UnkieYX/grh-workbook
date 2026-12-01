@@ -140,13 +140,13 @@ Clause~(f) of Definition~\ref{dp-def:main-summand-like} supplies a scalar \(y\) 
 Show that some inertia element at a place dividing \(M\) prime to \(\ell\) acts on \(L\) by a scalar \(\lambda\) with \(\lambda^2-1\in\Oc^\times\), and that its conjugate inverse acts by the same scalar.  To test the square-unit condition at \(\ell=3\), show that no unit whose residue belongs to \(\F_3^\times\) satisfies \(\lambda^2-1\in\Oc^\times\), and that \(\mathrm i\) satisfies the condition in \(\Z_3[\mathrm i]\).
 \end{problem}
 
-At \(w\mid\ell\) choose a local datum \(e\) identifying the fixed decomposition group \(G_w\) with \(G_K\), where \(K=e(E_w)\).  Put \(P=\operatorname{Frac}\Oc\), \(V=L\otimes_{\Oc}P\), and \(\mathcal Z_w=Z_f(L|_{G_w})\) as in Definition~\ref{bk-def:Zf}.  Write \(h^-_\sigma\) for the number of negative entries of \(\mathrm{HT}_\sigma\), counted with multiplicity.  By the Tate--Sen theorem, for every finite \(F/\Q_\ell\), the \(G_F\)-invariants of \(\C_\ell(j)\) are \(F\) for \(j=0\) and zero otherwise \cite[Thm.~2.2.7]{BC}.
+At \(w\mid\ell\) choose a local datum \(e\) identifying the fixed decomposition group \(G_w\) with \(G_K\), where \(K=e(E_w)\).  Write \(P=\operatorname{Frac}\Oc\), \(V=L\otimes_{\Oc}P\), and \(\mathcal Z_w=Z_f(L|_{G_w})\) as in Definition~\ref{bk-def:Zf}.  By Definition~\ref{dp-def:main-summand-like}(b), \(R\) is potentially crystalline at \(w\) with labeled jumps \(\mathrm{HT}_\sigma\); write \(h^-_\sigma\) for the number of negative entries of \(\mathrm{HT}_\sigma\), counted with multiplicity.  Potentially crystalline lattices are Hodge--Tate (Definition~\ref{bk-def:jump} and the statement following it).  By the Tate--Sen theorem, for every finite \(F/\Q_\ell\), the \(G_F\)-invariants of \(\C_\ell(j)\) are \(F\) for \(j=0\) and zero otherwise \cite[Thm.~2.2.7]{BC}.
 
 \begin{problem}\label{pr:local-periods}
 Show that \(L\), regarded as a \(\Z_\ell\)-lattice, is potentially crystalline over \(K\) and that \(\mathcal Z_w\) is stable under \(\Oc\).
 \end{problem}
 
-The underlying lattice is therefore Hodge--Tate (Definition~\ref{bk-def:jump} and the statement following it).  Choose a finite Galois extension \(D/\Q_\ell\) containing \(K\) and \(P\).  For \(\tau:P\hookrightarrow D\), write \(b_\tau\) for the number of negative jumps of \(\C_\ell\otimes_{P,\tau} V\) on \(G_D\), and write \(n^-\) for the number after forgetting the \(P\)-action on \(V\).
+Choose a finite Galois extension \(D/\Q_\ell\) containing \(K\) and \(P\).  For \(\tau:P\hookrightarrow D\), write \(b_\tau\) for the number of negative jumps of \(\C_\ell\otimes_{P,\tau} V\) on \(G_D\), and write \(n^-\) for the number after forgetting the \(P\)-action on \(V\).
 
 \begin{problem}\label{pr:coefficient-jumps}
 Show that \(n^-=\sum_\tau b_\tau\).  For \(g\in\operatorname{Gal}(D/\Q_\ell)\), use a lift to \(G_{\Q_\ell}\) and the semilinear maps of Section~\ref{bk-sec:limits} to identify \(b_{g|_P}\) with \(h^-_{\iota^{-1}g^{-1}e|_E}\).
@@ -159,12 +159,16 @@ As \(g\) ranges over \(\operatorname{Gal}(D/\Q_\ell)\), each \(\tau\) occurs \([
 \]
 \end{problem}
 
+For a potentially crystalline \(\Z_\ell\)-lattice \(L\) of \(G_{F_v}\) with \(n^-\) negative jumps, Theorem~\ref{bk-thm:rank} gives \(\rk_{\Z_\ell}Z_f(L)=\rk_{\Z_\ell}L+[F_v:\Q_\ell]n^-\).
+
 \begin{problem}\label{pr:local-cocycle-rank}
 Apply Theorem~\ref{bk-thm:rank} over \(K\) to deduce
 \[
   \rk_{\Oc}\mathcal Z_w=r'+\sum_{\sigma\mapsto w}h^-_\sigma .
 \]
 \end{problem}
+
+By clause~(c) of Definition~\ref{dp-def:main-summand-like} and Definition~\ref{dp-def:jumps}(iv), \(h^-_\sigma+h^-_{\bar\sigma}\le r'\) for every \(\sigma\).
 
 \begin{problem}\label{pr:rank}
 Show that \(\sum_{w\mid\ell}(\rk_{\Oc}\mathcal Z_w-r')\le fr'\).  With \(\mathcal Z_w\) as the modules of local cocycles, check the conditions of Definition~\ref{w2-def:selmer-datum} for \(L\).
